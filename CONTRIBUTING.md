@@ -106,6 +106,21 @@ infraestructura para los flujos que de verdad la necesitan. Prueba el
 comportamiento observable, no los detalles internos, y cubre también el caso de
 error, no solo el camino feliz.
 
+## Cambios en la base de datos
+
+El esquema lo gestiona Flyway; Hibernate solo comprueba al arrancar que las
+entidades encajan con él. Si cambias una entidad, acompáñala de una migración
+en `backend/src/main/resources/db/migration`:
+
+- Nómbrala `V<número>__<descripcion>.sql`, con el número siguiente al último;
+  por ejemplo, `V2__add_project_deadline.sql`.
+- **No modifiques una migración ya integrada en `develop`**: Flyway detecta el
+  cambio y el backend no arranca. Corrígela con una migración nueva.
+- Al añadir un valor a un `enum` persistido, actualiza también su restricción
+  `CHECK`. Hibernate no comprueba ni las restricciones ni los índices.
+
+Las pruebas de integración crean la base de datos con estas mismas migraciones.
+
 ## Decisiones de arquitectura
 
 Estas decisiones son deliberadas. Si crees que alguna debería cambiar, ábrelo

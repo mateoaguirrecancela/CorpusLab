@@ -35,12 +35,12 @@ Desarrollada como Trabajo de Fin de Grado del Grao en Enxeñaría Informática d
 
 ## Tecnologías
 
-| Capa            | Tecnologías                                                           |
-| --------------- | --------------------------------------------------------------------- |
-| Backend         | Java 21, Spring Boot 4, Spring Security, Spring Data JPA, Apache Tika |
-| Frontend        | React 19, TypeScript, Vite, TailwindCSS 4, TanStack Query             |
-| Datos           | PostgreSQL 16, Redis 7                                                |
-| Infraestructura | Docker Compose, Caddy 2, Prometheus, Grafana                          |
+| Capa            | Tecnologías                                                                   |
+| --------------- | ----------------------------------------------------------------------------- |
+| Backend         | Java 21, Spring Boot 4, Spring Security, Spring Data JPA, Flyway, Apache Tika |
+| Frontend        | React 19, TypeScript, Vite, TailwindCSS 4, TanStack Query                     |
+| Datos           | PostgreSQL 16, Redis 7                                                        |
+| Infraestructura | Docker Compose, Caddy 2, Prometheus, Grafana                                  |
 
 ## Puesta en marcha
 
@@ -168,8 +168,6 @@ respetar.
 CorpusLab cubre hoy el ciclo completo de anotación. Estas son las líneas por las
 que va a crecer, y donde una contribución tendría más impacto:
 
-- **Migraciones de esquema versionadas**, con Flyway o Liquibase, para dar
-  control de versiones a la base de datos en despliegues con datos reales.
 - **Sesiones más largas**: renovación del token y guardado local de la anotación
   en curso, pensando en campañas de varias horas.
 - **Anotación combinada** sobre un mismo elemento, para aplicar varios tipos de

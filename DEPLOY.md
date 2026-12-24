@@ -127,7 +127,6 @@ Variables importantes:
 | `POSTGRES_USER`                      | Usuario de PostgreSQL.                      |
 | `POSTGRES_PASSWORD`                  | Contraseña de PostgreSQL.                   |
 | `JWT_SECRET`                         | Secreto para firmar tokens.                 |
-| `JPA_DDL_AUTO`                       | Estrategia de esquema de Hibernate.         |
 | `JPA_SHOW_SQL`, `JPA_FORMAT_SQL`     | Logging de SQL de Hibernate.                |
 | `GRAFANA_ADMIN_USER`                 | Usuario de Grafana.                         |
 | `GRAFANA_ADMIN_PASSWORD`             | Contraseña de Grafana.                      |
@@ -140,12 +139,6 @@ Variables importantes:
 > las resuelve al arrancar y, si falta alguna, falla con un error de
 > _placeholder_ no resuelto. Si no usas un proveedor, deja su valor de ejemplo
 > en lugar de borrar la línea.
-
-> [!NOTE]
-> `JPA_DDL_AUTO=validate` es la opción recomendada en producción, siempre que la
-> base de datos ya tenga el esquema creado. Para un primer despliegue sin
-> migraciones se puede usar temporalmente `update`, revisar el arranque y volver
-> a `validate`.
 
 Si se configura OAuth2, registra en los proveedores las siguientes URLs de callback:
 
@@ -222,6 +215,8 @@ el frontend responda. Mientras `docker compose ps` muestre servicios en
 
 ### Actualizar una instalación existente
 
+Haz primero una copia de seguridad ([sección 6](#backup-lógico)) y después:
+
 ```bash
 git pull
 docker compose up -d --build
@@ -234,17 +229,23 @@ configuración haya cambiado; el resto sigue en ejecución.
 > Si editas `.env`, vuelve a ejecutar `docker compose up -d`. Las variables se
 > leen al crear el contenedor, así que un simple `restart` no las recoge.
 
-Si el `git pull` trae cambios en las entidades de la base de datos (columnas o tablas nuevas), y
-tienes `JPA_DDL_AUTO=validate` como se recomienda en producción, el backend
-**no arrancará**: Hibernate compara el esquema que espera con el que ya existe
-en PostgreSQL y, al no coincidir, falla en vez de alterarlo por su cuenta. Es
-el comportamiento buscado — preferible a que una actualización modifique el
-esquema de producción sin que nadie lo revise. Para aplicar el cambio, haz
-primero una copia de seguridad ([sección 6](#backup-lógico)) y repite el
-procedimiento del primer despliegue: pon temporalmente `JPA_DDL_AUTO=update` en
-`.env`, vuelve a levantar el backend (`docker compose up -d --build backend`),
-comprueba en los logs que arrancó sin errores y que el cambio se aplicó, y
-vuelve a dejar `JPA_DDL_AUTO=validate`.
+El esquema de la base de datos se actualiza solo: al arrancar, el backend aplica
+con Flyway las migraciones pendientes y deja constancia de ellas en la tabla
+`flyway_schema_history`. Si una migración falla, el backend **no arranca** y el
+log indica cuál ha sido (`docker compose logs backend`).
+
+> [!WARNING]
+> **Las bases de datos creadas con la versión 1.0.0 no se pueden actualizar.** Esa
+> versión no usaba migraciones, así que el backend no arrancará y avisará de que
+> el esquema no está vacío (`Found non-empty schema(s)`). Hay que empezar con una
+> base de datos nueva, lo que **borra todos los datos**:
+>
+> ```bash
+> docker compose down
+> docker volume ls --filter name=postgres-data   # localiza el nombre del volumen
+> docker volume rm <volumen>
+> docker compose up -d --build
+> ```
 
 ### Volver a una versión anterior
 
@@ -257,10 +258,10 @@ docker compose up -d --build
 ```
 
 Ten en cuenta que esto revierte el **código**, no la base de datos. Si la
-actualización llegó a modificar el esquema (con `JPA_DDL_AUTO=update`), la
-vuelta atrás exige además restaurar el backup previo, porque Hibernate no
-deshace los cambios que ya aplicó. Es la razón por la que conviene hacer la
-copia de seguridad _antes_ de tocar el esquema.
+actualización llegó a aplicar alguna migración, la vuelta atrás exige además
+restaurar el backup previo, porque Flyway no deshace las migraciones ya
+aplicadas. Es la razón por la que conviene hacer la copia de seguridad _antes_
+de actualizar.
 
 `git checkout <commit>` deja el repositorio en estado _detached HEAD_, es decir,
 fuera de cualquier rama. Mientras siga así, el `git pull` de

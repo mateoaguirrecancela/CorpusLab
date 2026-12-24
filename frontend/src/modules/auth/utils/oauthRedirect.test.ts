@@ -9,7 +9,7 @@ import {
 } from '@/modules/auth/utils/oauthRedirect';
 
 const t = ((key: string, opts?: Record<string, unknown>) =>
-  opts ? `${key}:${JSON.stringify(opts)}` : key) as TFunction;
+  opts ? `${key}:${JSON.stringify(opts)}` : key) as unknown as TFunction;
 
 describe('getOAuthRedirectParams', () => {
   it('reads and trims known params', () => {

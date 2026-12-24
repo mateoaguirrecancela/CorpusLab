@@ -8,7 +8,7 @@ import {
 import { type NotificationItem } from '@/modules/notification/types/notification';
 
 const t = ((key: string, opts?: Record<string, unknown>) =>
-  opts ? `${key}:${JSON.stringify(opts)}` : key) as TFunction;
+  opts ? `${key}:${JSON.stringify(opts)}` : key) as unknown as TFunction;
 
 const baseNotification: NotificationItem = {
   id: 1,
