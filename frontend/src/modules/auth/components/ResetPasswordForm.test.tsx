@@ -31,10 +31,7 @@ describe('ResetPasswordForm', () => {
     const onFieldChange = vi.fn();
     renderWithRouter(<ResetPasswordForm {...baseProps({ onFieldChange })} />);
 
-    await user.type(
-      screen.getByLabelText('auth.resetPassword.newPassword', { exact: false }),
-      'a',
-    );
+    await user.type(screen.getByLabelText('auth.resetPassword.newPassword', { exact: false }), 'a');
 
     expect(onFieldChange).toHaveBeenCalledWith('newPassword', 'a');
   });
@@ -69,7 +66,9 @@ describe('ResetPasswordForm', () => {
     const user = userEvent.setup();
     renderWithRouter(
       <ResetPasswordForm
-        {...baseProps({ form: { token: 'tok', newPassword: 'secret1', confirmPassword: 'secret1' } })}
+        {...baseProps({
+          form: { token: 'tok', newPassword: 'secret1', confirmPassword: 'secret1' },
+        })}
       />,
     );
 

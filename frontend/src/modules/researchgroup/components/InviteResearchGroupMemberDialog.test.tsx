@@ -115,7 +115,9 @@ describe('InviteResearchGroupMemberDialog', () => {
 
     await user.click(screen.getByRole('button', { name: 'researchGroup.invite.submit' }));
 
-    await waitFor(() => expect(mutateAsync).toHaveBeenCalledWith({ email: 'a@b.com', role: 'ANNOTATOR' }));
+    await waitFor(() =>
+      expect(mutateAsync).toHaveBeenCalledWith({ email: 'a@b.com', role: 'ANNOTATOR' }),
+    );
     expect(toast.success).toHaveBeenCalledWith('researchGroup.invite.success');
   });
 
@@ -151,9 +153,9 @@ describe('InviteResearchGroupMemberDialog', () => {
     await user.click(screen.getByRole('button', { name: 'Close' }));
     await user.click(screen.getByRole('button', { name: 'Open' }));
 
-    expect(
-      screen.getByLabelText('researchGroup.invite.emailLabel', { exact: false }),
-    ).toHaveValue('');
+    expect(screen.getByLabelText('researchGroup.invite.emailLabel', { exact: false })).toHaveValue(
+      '',
+    );
   });
 
   it('shows a saving indicator and disables submit while the mutation is pending', async () => {

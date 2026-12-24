@@ -47,10 +47,7 @@ describe('useProjectsPage', () => {
   it('flattens the paginated project pages', () => {
     mockQuery({
       data: {
-        pages: [
-          { content: [{ id: 1 }] },
-          { content: [{ id: 2 }] },
-        ],
+        pages: [{ content: [{ id: 1 }] }, { content: [{ id: 2 }] }],
       },
     });
 

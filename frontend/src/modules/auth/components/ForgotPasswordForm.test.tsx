@@ -55,9 +55,7 @@ describe('ForgotPasswordForm', () => {
 
   it('shows a field-level error', () => {
     renderWithRouter(
-      <ForgotPasswordForm
-        {...baseProps({ fieldErrors: { email: 'auth.login.invalidEmail' } })}
-      />,
+      <ForgotPasswordForm {...baseProps({ fieldErrors: { email: 'auth.login.invalidEmail' } })} />,
     );
 
     expect(screen.getByText('auth.login.invalidEmail')).toBeInTheDocument();
@@ -68,8 +66,6 @@ describe('ForgotPasswordForm', () => {
       <ForgotPasswordForm {...baseProps({ canSubmit: true, isSubmitting: true })} />,
     );
 
-    expect(
-      screen.getByRole('button', { name: 'auth.forgotPassword.submitting' }),
-    ).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'auth.forgotPassword.submitting' })).toBeDisabled();
   });
 });

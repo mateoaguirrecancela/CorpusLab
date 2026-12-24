@@ -25,7 +25,14 @@ vi.mock('@/modules/dashboard/services/dashboardService', () => ({
   getAnnotationTrendsErrorMessage: vi.fn(() => 'trends-error'),
 }));
 
-function mockQuery(overrides: Partial<{ data: AnnotationTrendsResponse; isLoading: boolean; isError: boolean; error: unknown }>) {
+function mockQuery(
+  overrides: Partial<{
+    data: AnnotationTrendsResponse;
+    isLoading: boolean;
+    isError: boolean;
+    error: unknown;
+  }>,
+) {
   vi.mocked(useQuery).mockReturnValue({
     data: undefined,
     isLoading: false,

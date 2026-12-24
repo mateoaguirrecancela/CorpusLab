@@ -1,0 +1,39 @@
+name: Funcionalidad
+description: Propón una funcionalidad nueva o una mejora.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe primero el caso de uso y después la solución. Si la propuesta cambia alguna de las
+        [decisiones de arquitectura](https://github.com/mateoaguirrecancela/CorpusLab/blob/develop/CONTRIBUTING.md#decisiones-de-arquitectura),
+        explica por qué.
+  - type: textarea
+    id: caso-de-uso
+    attributes:
+      label: Caso de uso
+      description: Qué problema resuelve y para quién.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Solución propuesta
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+  - type: dropdown
+    id: modulo
+    attributes:
+      label: Módulo afectado
+      multiple: true
+      options:
+        - auth
+        - researchgroup
+        - dashboard
+        - notification
+        - project
+        - Infraestructura y despliegue

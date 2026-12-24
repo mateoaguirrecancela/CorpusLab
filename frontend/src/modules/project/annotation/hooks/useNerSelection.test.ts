@@ -6,8 +6,14 @@ import {
   clearTextSelection,
   selectionOffsetsWithinElement,
 } from '@/modules/project/annotation/utils/annotationPageUtils';
-import { type AnnotationDraft, type NerAnnotationEntity } from '@/modules/project/annotation/utils/annotationPageUtils';
-import { type AnnotationStep, type ProjectSetupLabel } from '@/modules/project/shared/types/project';
+import {
+  type AnnotationDraft,
+  type NerAnnotationEntity,
+} from '@/modules/project/annotation/utils/annotationPageUtils';
+import {
+  type AnnotationStep,
+  type ProjectSetupLabel,
+} from '@/modules/project/shared/types/project';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
@@ -213,8 +219,18 @@ describe('useNerSelection derived data', () => {
 
 describe('removeNerEntity', () => {
   it('removes the matching entity from the step draft', () => {
-    const entity: NerAnnotationEntity = { label: 'PERSON', text: 'Ana', startOffset: 0, endOffset: 3 };
-    const other: NerAnnotationEntity = { label: 'LOC', text: 'Vigo', startOffset: 10, endOffset: 14 };
+    const entity: NerAnnotationEntity = {
+      label: 'PERSON',
+      text: 'Ana',
+      startOffset: 0,
+      endOffset: 3,
+    };
+    const other: NerAnnotationEntity = {
+      label: 'LOC',
+      text: 'Vigo',
+      startOffset: 10,
+      endOffset: 14,
+    };
     const { result, updateDraft, getDraft, currentStep } = setup();
     getDraft.mockReturnValue(draft([entity, other]));
 
@@ -224,7 +240,12 @@ describe('removeNerEntity', () => {
   });
 
   it('does nothing when in review mode or there is no step', () => {
-    const entity: NerAnnotationEntity = { label: 'PERSON', text: 'Ana', startOffset: 0, endOffset: 3 };
+    const entity: NerAnnotationEntity = {
+      label: 'PERSON',
+      text: 'Ana',
+      startOffset: 0,
+      endOffset: 3,
+    };
     const { result, updateDraft } = setup({ isReviewMode: true });
 
     result.current.removeNerEntity(null, entity);

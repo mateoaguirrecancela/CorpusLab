@@ -94,8 +94,11 @@ describe('useGuidelinePdf', () => {
   });
 
   it('ignores a load that resolves after the project changed again', async () => {
-    let resolveFirstLoad: (value: { blob: Blob; mimeType: string; fileName: string }) => void =
-      () => {};
+    let resolveFirstLoad: (value: {
+      blob: Blob;
+      mimeType: string;
+      fileName: string;
+    }) => void = () => {};
     vi.mocked(getProjectGuidelinePdf).mockImplementationOnce(
       () =>
         new Promise((resolve) => {
