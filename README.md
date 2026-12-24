@@ -140,6 +140,7 @@ npm run test:coverage
 backend/                 API REST en Spring Boot
 frontend/                Interfaz en React + TypeScript
 observability/           Configuración de Prometheus y paneles de Grafana
+.github/                 Integración continua, Dependabot y plantillas
 docker-compose.yml       Despliegue de producción
 docker-compose.dev.yml   Complemento para desarrollo local
 ```
