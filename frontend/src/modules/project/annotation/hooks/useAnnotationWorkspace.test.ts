@@ -11,7 +11,10 @@ import {
   getProjectAnnotationLoadErrorMessage,
   getProjectDetailLoadErrorMessage,
 } from '@/modules/project/shared/services/projectService';
-import { type ProjectAnnotationWorkspace, type ProjectDetail } from '@/modules/project/shared/types/project';
+import {
+  type ProjectAnnotationWorkspace,
+  type ProjectDetail,
+} from '@/modules/project/shared/types/project';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
@@ -39,7 +42,15 @@ const project: ProjectDetail = {
   labels: [{ name: 'positive', color: null }],
   annotationTargetColumn: null,
   participants: [
-    { userId: 5, firstName: 'Jane', lastName: 'Doe', email: 'a@b.com', role: 'PARTICIPANT', iaaGroup: 'GROUP_A', completionPercentage: 0 },
+    {
+      userId: 5,
+      firstName: 'Jane',
+      lastName: 'Doe',
+      email: 'a@b.com',
+      role: 'PARTICIPANT',
+      iaaGroup: 'GROUP_A',
+      completionPercentage: 0,
+    },
   ],
 } as unknown as ProjectDetail;
 
@@ -57,7 +68,9 @@ const workspace: ProjectAnnotationWorkspace = {
   steps: [],
 };
 
-function idleQuery(overrides: Partial<{ data: unknown; isLoading: boolean; isError: boolean; error: unknown }> = {}) {
+function idleQuery(
+  overrides: Partial<{ data: unknown; isLoading: boolean; isError: boolean; error: unknown }> = {},
+) {
   return { data: undefined, isLoading: false, isError: false, error: null, ...overrides };
 }
 
@@ -68,7 +81,9 @@ beforeEach(() => {
 describe('useAnnotationWorkspace', () => {
   it('uses the own-workspace query outside review mode', () => {
     vi.mocked(useProjectDetailQuery).mockReturnValue(idleQuery({ data: project }) as never);
-    vi.mocked(useProjectAnnotationWorkspaceQuery).mockReturnValue(idleQuery({ data: workspace }) as never);
+    vi.mocked(useProjectAnnotationWorkspaceQuery).mockReturnValue(
+      idleQuery({ data: workspace }) as never,
+    );
     vi.mocked(useProjectParticipantAnnotationWorkspaceQuery).mockReturnValue(idleQuery() as never);
 
     const { result } = renderHook(() =>
@@ -211,7 +226,9 @@ describe('useAnnotationWorkspace', () => {
 
   it('is ready to render once project and workspace both loaded without errors', () => {
     vi.mocked(useProjectDetailQuery).mockReturnValue(idleQuery({ data: project }) as never);
-    vi.mocked(useProjectAnnotationWorkspaceQuery).mockReturnValue(idleQuery({ data: workspace }) as never);
+    vi.mocked(useProjectAnnotationWorkspaceQuery).mockReturnValue(
+      idleQuery({ data: workspace }) as never,
+    );
     vi.mocked(useProjectParticipantAnnotationWorkspaceQuery).mockReturnValue(idleQuery() as never);
 
     const { result } = renderHook(() =>

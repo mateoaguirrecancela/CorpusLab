@@ -24,9 +24,7 @@ describe('extractCsvHeadersFromFile', () => {
   });
 
   it('throws with the parser message when the csv is malformed', async () => {
-    await expect(extractCsvHeadersFromFile(csvFile('"unterminated'))).rejects.toThrow(
-      /quote/i,
-    );
+    await expect(extractCsvHeadersFromFile(csvFile('"unterminated'))).rejects.toThrow(/quote/i);
   });
 });
 

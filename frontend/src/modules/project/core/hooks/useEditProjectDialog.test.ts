@@ -1,7 +1,10 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { toast } from 'sonner';
-import { useEditProjectDialog, type UseEditProjectDialogParams } from '@/modules/project/core/hooks/useEditProjectDialog';
+import {
+  useEditProjectDialog,
+  type UseEditProjectDialogParams,
+} from '@/modules/project/core/hooks/useEditProjectDialog';
 import {
   useDeleteProjectMutation,
   useProjectAssignmentContextQuery,
@@ -51,7 +54,9 @@ const deleteMutateAsync = vi.fn();
 // renderHook re-invokes its callback), which retriggers the hook's
 // close-resets-the-form effect and causes an infinite render loop. Build the
 // params once per test and reuse the same reference.
-function baseParams(overrides: Partial<UseEditProjectDialogParams> = {}): UseEditProjectDialogParams {
+function baseParams(
+  overrides: Partial<UseEditProjectDialogParams> = {},
+): UseEditProjectDialogParams {
   return {
     groupId: 1,
     initialDescription: 'desc',

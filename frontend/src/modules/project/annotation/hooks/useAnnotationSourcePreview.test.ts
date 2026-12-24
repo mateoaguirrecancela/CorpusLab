@@ -5,7 +5,10 @@ import {
   getProjectDatasetItemContent,
   getProjectDatasetItemContentErrorMessage,
 } from '@/modules/project/shared/services/projectService';
-import { type AnnotationStep, type ProjectDatasetItemContent } from '@/modules/project/shared/types/project';
+import {
+  type AnnotationStep,
+  type ProjectDatasetItemContent,
+} from '@/modules/project/shared/types/project';
 
 vi.mock('@/modules/project/shared/services/projectService', () => ({
   getProjectDatasetItemContent: vi.fn(),
@@ -91,7 +94,9 @@ describe('useAnnotationSourcePreview', () => {
 
     // Navigate to an unrelated (non-fetched) step and back to the same dataset item.
     act(() =>
-      rerender({ s: step({ datasetItemId: 2, sourceMimeType: 'text/csv', sourceName: 'other.csv' }) }),
+      rerender({
+        s: step({ datasetItemId: 2, sourceMimeType: 'text/csv', sourceName: 'other.csv' }),
+      }),
     );
     expect(result.current.sourceFileName).toBe('other.csv');
     act(() => rerender({ s: step() }));

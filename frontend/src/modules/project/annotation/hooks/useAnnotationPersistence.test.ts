@@ -52,7 +52,9 @@ function step(overrides: Partial<AnnotationStep> = {}): AnnotationStep {
   };
 }
 
-function renderPersistence(overrides: Partial<Parameters<typeof useAnnotationPersistence>[0]> = {}) {
+function renderPersistence(
+  overrides: Partial<Parameters<typeof useAnnotationPersistence>[0]> = {},
+) {
   return renderHook(() =>
     useAnnotationPersistence({
       annotationOffset: 0,

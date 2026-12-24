@@ -105,7 +105,10 @@ describe('useNotificationMenu', () => {
 
     result.current.markNotificationAsRead(notification);
 
-    expect(markOneMutate).toHaveBeenCalledWith(1, expect.objectContaining({ onError: expect.any(Function) }));
+    expect(markOneMutate).toHaveBeenCalledWith(
+      1,
+      expect.objectContaining({ onError: expect.any(Function) }),
+    );
   });
 
   it('ignores marking an already-read notification', () => {

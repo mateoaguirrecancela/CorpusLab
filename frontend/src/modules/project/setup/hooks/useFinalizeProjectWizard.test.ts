@@ -29,7 +29,10 @@ vi.mock('@/modules/project/shared/hooks/useProjectQueries', () => ({
   useProjectCreateMutation: () => ({ mutateAsync: createMutateAsync, isPending: false }),
   useUploadProjectDatasetMutation: () => ({ mutateAsync: uploadMutateAsync, isPending: false }),
   useConfigureProjectSetupMutation: () => ({ mutateAsync: configureMutateAsync, isPending: false }),
-  useAssignProjectParticipantsMutation: () => ({ mutateAsync: assignMutateAsync, isPending: false }),
+  useAssignProjectParticipantsMutation: () => ({
+    mutateAsync: assignMutateAsync,
+    isPending: false,
+  }),
 }));
 
 const projectInfo: CreateProjectPayload = { name: 'Project', description: undefined };

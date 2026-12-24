@@ -99,7 +99,11 @@ beforeEach(() => {
     isPending: false,
   } as never);
   vi.stubGlobal('open', vi.fn());
-  vi.stubGlobal('URL', { ...URL, createObjectURL: vi.fn(() => 'blob:mock-url'), revokeObjectURL: vi.fn() });
+  vi.stubGlobal('URL', {
+    ...URL,
+    createObjectURL: vi.fn(() => 'blob:mock-url'),
+    revokeObjectURL: vi.fn(),
+  });
   vi.mocked(useParams).mockReturnValue({ projectId: '1' } as never);
   mockDetailQuery();
 });
@@ -129,7 +133,11 @@ describe('guideline pdf metadata', () => {
 
   it('shows just the mime type when the size is unknown', () => {
     mockDetailQuery({
-      data: project({ guidelinePdfAvailable: true, guidelinePdfMimeType: 'application/pdf', guidelinePdfSizeBytes: 0 }),
+      data: project({
+        guidelinePdfAvailable: true,
+        guidelinePdfMimeType: 'application/pdf',
+        guidelinePdfSizeBytes: 0,
+      }),
     });
     const { result } = renderHook(() => useProjectDetailPage());
     expect(result.current.guidelinePdfMetadata).toBe('application/pdf');
@@ -227,7 +235,11 @@ describe('guideline pdf actions', () => {
 
   it('opens the pdf in a new tab', async () => {
     const blob = new Blob(['pdf']);
-    vi.mocked(getProjectGuidelinePdf).mockResolvedValue({ blob, mimeType: 'application/pdf', fileName: null });
+    vi.mocked(getProjectGuidelinePdf).mockResolvedValue({
+      blob,
+      mimeType: 'application/pdf',
+      fileName: null,
+    });
     mockDetailQuery({ data: project({ guidelinePdfAvailable: true }) });
     const { result } = renderHook(() => useProjectDetailPage());
 
@@ -240,7 +252,11 @@ describe('guideline pdf actions', () => {
 
   it('downloads the pdf with a fallback file name', async () => {
     const blob = new Blob(['pdf']);
-    vi.mocked(getProjectGuidelinePdf).mockResolvedValue({ blob, mimeType: 'application/pdf', fileName: null });
+    vi.mocked(getProjectGuidelinePdf).mockResolvedValue({
+      blob,
+      mimeType: 'application/pdf',
+      fileName: null,
+    });
     mockDetailQuery({ data: project({ guidelinePdfAvailable: true }) });
     const { result } = renderHook(() => useProjectDetailPage());
 
@@ -268,7 +284,11 @@ describe('guideline pdf actions', () => {
 describe('dataset file actions', () => {
   it('downloads a dataset file, falling back to a generated name', async () => {
     const blob = new Blob(['data']);
-    vi.mocked(getProjectDatasetItemContent).mockResolvedValue({ blob, mimeType: 'text/csv', fileName: null });
+    vi.mocked(getProjectDatasetItemContent).mockResolvedValue({
+      blob,
+      mimeType: 'text/csv',
+      fileName: null,
+    });
     const { result } = renderHook(() => useProjectDetailPage());
 
     await act(async () => {
@@ -305,7 +325,11 @@ describe('csv export', () => {
 
   it('exports and downloads the csv with a generated file name', async () => {
     const blob = new Blob(['csv']);
-    vi.mocked(exportProjectAnnotationResultsCsv).mockResolvedValue({ blob, mimeType: 'text/csv', fileName: null });
+    vi.mocked(exportProjectAnnotationResultsCsv).mockResolvedValue({
+      blob,
+      mimeType: 'text/csv',
+      fileName: null,
+    });
     const { result } = renderHook(() => useProjectDetailPage());
 
     await act(async () => {

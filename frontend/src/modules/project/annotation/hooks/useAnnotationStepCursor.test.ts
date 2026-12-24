@@ -11,9 +11,7 @@ function useCursorHarness(
   initialResume: number | null = null,
 ) {
   const [annotationOffset, setAnnotationOffset] = useState(initialOffset);
-  const [resumeGlobalStepIndex, setResumeGlobalStepIndex] = useState<number | null>(
-    initialResume,
-  );
+  const [resumeGlobalStepIndex, setResumeGlobalStepIndex] = useState<number | null>(initialResume);
 
   const cursor = useAnnotationStepCursor(
     stepsLength,

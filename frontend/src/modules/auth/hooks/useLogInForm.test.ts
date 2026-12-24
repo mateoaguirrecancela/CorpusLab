@@ -42,16 +42,18 @@ async function fillValidForm(result: { current: ReturnType<typeof useLogInForm> 
 }
 
 beforeEach(() => {
-  vi.mocked(login).mockReset().mockResolvedValue({
-    token: 'tok',
-    email: 'a@b.com',
-    firstName: 'Jane',
-    lastName: 'Doe',
-    birth: null,
-    gender: null,
-    countryCode: null,
-    city: null,
-  } as never);
+  vi.mocked(login)
+    .mockReset()
+    .mockResolvedValue({
+      token: 'tok',
+      email: 'a@b.com',
+      firstName: 'Jane',
+      lastName: 'Doe',
+      birth: null,
+      gender: null,
+      countryCode: null,
+      city: null,
+    } as never);
   navigateMock.mockClear();
   vi.mocked(storeAuthenticatedSession).mockClear();
 });
