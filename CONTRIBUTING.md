@@ -90,7 +90,7 @@ una asociada; en ese caso omítelo, no inventes uno.
 
 ## Estilo
 
-- **Backend.** Java 21. No hay formateador automático configurado,
+- **Backend.** Java 25. No hay formateador automático configurado,
   mantén el estilo del fichero y del módulo en los que trabajes.
 - **Frontend.** TypeScript con Prettier y ESLint. Ejecuta `npm run format` antes
   de hacer _commit_; `npm run lint` comprueba las dos cosas.
