@@ -37,9 +37,9 @@ Desarrollada como Trabajo de Fin de Grado del Grao en Enxeñaría Informática d
 
 | Capa            | Tecnologías                                                                   |
 | --------------- | ----------------------------------------------------------------------------- |
-| Backend         | Java 21, Spring Boot 4, Spring Security, Spring Data JPA, Flyway, Apache Tika |
+| Backend         | Java 25, Spring Boot 4, Spring Security, Spring Data JPA, Flyway, Apache Tika |
 | Frontend        | React 19, TypeScript, Vite, TailwindCSS 4, TanStack Query                     |
-| Datos           | PostgreSQL 16, Redis 7                                                        |
+| Datos           | PostgreSQL 19, Redis 8                                                        |
 | Infraestructura | Docker Compose, Caddy 2, Prometheus, Grafana                                  |
 
 ## Puesta en marcha
@@ -52,7 +52,7 @@ local**.
 
 ### Requisitos
 
-Java 21, Node 24, Docker y Docker Compose v2.
+Java 25, Node 24, Docker y Docker Compose v2.
 
 ### Configuración
 
