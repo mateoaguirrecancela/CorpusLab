@@ -108,7 +108,7 @@ async function waitForDatasetUploadCompletion(
     throw new Error(i18n.t('project.errors.datasetUploadFailed'));
   } catch (error) {
     if (timedOut || (error instanceof DOMException && error.name === 'AbortError')) {
-      throw new Error(i18n.t('project.errors.datasetUploadFailed'));
+      throw new Error(i18n.t('project.errors.datasetUploadFailed'), { cause: error });
     }
     throw error;
   } finally {

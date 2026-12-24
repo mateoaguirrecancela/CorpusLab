@@ -52,7 +52,7 @@ local**.
 
 ### Requisitos
 
-Java 25, Node 24, Docker y Docker Compose v2.
+Java 25, Node 26, Docker y Docker Compose v2.
 
 ### Configuración
 

@@ -8,8 +8,7 @@ export function isValidResearchGroupId(groupId: number): boolean {
 
 export function getAssignedProjectsFromPages(
   assignedProjectsData:
-    | InfiniteData<SliceResponse<ResearchGroupAssignedProjectSummary>>
-    | undefined,
+    InfiniteData<SliceResponse<ResearchGroupAssignedProjectSummary>> | undefined,
 ): ResearchGroupAssignedProjectSummary[] {
   return assignedProjectsData?.pages.flatMap((page) => page.content) ?? [];
 }

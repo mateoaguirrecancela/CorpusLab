@@ -8,17 +8,10 @@ export type ProjectParticipantAssignment = {
 };
 
 export type ProjectType =
-  | 'TEXT_CLASSIFICATION_SIMPLE'
-  | 'TEXT_CLASSIFICATION_MULTILABEL'
-  | 'NER'
-  | 'SEQ2SEQ';
+  'TEXT_CLASSIFICATION_SIMPLE' | 'TEXT_CLASSIFICATION_MULTILABEL' | 'NER' | 'SEQ2SEQ';
 
 export type ProjectMetricType =
-  | 'COHENS_KAPPA'
-  | 'KRIPPENDORFFS_ALPHA'
-  | 'FLEISS_KAPPA'
-  | 'XRR'
-  | 'SPAN_OVERLAP_F1';
+  'COHENS_KAPPA' | 'KRIPPENDORFFS_ALPHA' | 'FLEISS_KAPPA' | 'XRR' | 'SPAN_OVERLAP_F1';
 
 export type ProjectMetricStatus =
   | 'CALCULABLE'
