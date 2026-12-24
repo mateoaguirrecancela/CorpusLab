@@ -8,7 +8,7 @@ vi.mock('sonner', () => ({
 }));
 
 const t = ((key: string, opts?: Record<string, unknown>) =>
-  opts ? `${key}:${JSON.stringify(opts)}` : key) as TFunction;
+  opts ? `${key}:${JSON.stringify(opts)}` : key) as unknown as TFunction;
 
 function file(name: string, sizeBytes: number, type = 'text/plain'): File {
   return new File([new Uint8Array(sizeBytes)], name, { type });
