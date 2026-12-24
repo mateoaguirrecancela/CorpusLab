@@ -33,7 +33,7 @@ type DashboardKpiMetadata = Readonly<{
 const KPI_METADATA: Record<DashboardMetricKind, DashboardKpiMetadata> = {
   'active-projects': {
     Icon: FolderKanban,
-    iconClassName: 'bg-primary/10 text-primary',
+    iconClassName: 'bg-primary/10 text-link dark:bg-primary/25',
     titleKey: 'home.dashboard.kpis.activeProjects.title',
   },
   'annotations-today': {
@@ -43,7 +43,7 @@ const KPI_METADATA: Record<DashboardMetricKind, DashboardKpiMetadata> = {
   },
   'pending-annotations': {
     Icon: ClipboardList,
-    iconClassName: 'bg-amber-100 text-amber-700',
+    iconClassName: 'bg-amber-100 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300',
     titleKey: 'home.dashboard.kpis.pendingAnnotations.title',
   },
   'open-alerts': {

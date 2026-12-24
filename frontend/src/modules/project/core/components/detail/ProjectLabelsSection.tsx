@@ -36,7 +36,7 @@ export function ProjectLabelsSection({ project }: ProjectLabelsSectionProps) {
                 />
               )}
               <span
-                className="truncate text-sm font-semibold"
+                className="truncate text-sm font-semibold dark:text-foreground!"
                 style={{ color: label.color ?? undefined }}
               >
                 {label.name}

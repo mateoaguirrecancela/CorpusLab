@@ -20,7 +20,7 @@ export default function NotFoundPage({ embedded = false }: Readonly<NotFoundPage
             <Link className="inline-flex items-center gap-2" to="/home">
               <img
                 alt={t('common.appName')}
-                className="h-10 w-10 rounded-sm object-cover"
+                className="h-10 w-10 rounded-sm object-cover dark:hue-rotate-180 dark:invert"
                 src={corpusLabLogo}
               />
               <span className="text-lg font-semibold tracking-tight text-foreground">

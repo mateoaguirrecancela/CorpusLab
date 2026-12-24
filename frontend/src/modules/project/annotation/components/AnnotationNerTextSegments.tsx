@@ -43,7 +43,7 @@ export function AnnotationNerTextSegments({
         const nestedMarks = segment.entities.reduce(
           (acc, entity) => (
             <mark
-              className="rounded-xs px-px text-current"
+              className="rounded-xs px-px text-current dark:bg-primary/30"
               key={`${entity.label}-${entity.startOffset}`}
               style={getNerEntityStyle(entity.label, nerLabelColorMap)}
               title={entity.label}

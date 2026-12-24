@@ -59,7 +59,11 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppTopbarProp
     <header className="fixed inset-x-0 top-0 z-50 flex h-18 items-center border-b border-border bg-surface-header px-4 sm:px-6">
       <div className="flex items-center gap-3">
         <Link className="inline-flex items-center gap-2" to="/home">
-          <img alt="CorpusLab" className="h-10 w-10 rounded-sm object-cover" src={corpusLabLogo} />
+          <img
+            alt="CorpusLab"
+            className="h-10 w-10 rounded-sm object-cover dark:hue-rotate-180 dark:invert"
+            src={corpusLabLogo}
+          />
           <span className="text-lg font-semibold tracking-tight text-foreground">
             {t('common.appName')}
           </span>

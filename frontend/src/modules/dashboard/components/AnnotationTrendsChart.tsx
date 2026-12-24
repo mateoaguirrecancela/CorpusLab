@@ -128,6 +128,11 @@ function ResearchGroupFilter({
   );
 }
 
+// Series colours come from the backend and are too dark for the dark theme, which lightens them.
+function seriesColor(color: string): string {
+  return `color-mix(in srgb, ${color} var(--chart-series-strength), white)`;
+}
+
 type AnnotationTrendLineChartProps = Readonly<{
   data: AnnotationTrendDatum[];
   series: AnnotationTrendSeries[];
@@ -170,7 +175,7 @@ function AnnotationTrendLineChart({ data, series }: AnnotationTrendLineChartProp
               dot={{ r: 3, strokeWidth: 2 }}
               key={item.dataKey}
               name={item.name}
-              stroke={item.color}
+              stroke={seriesColor(item.color)}
               strokeWidth={2.5}
               type="linear"
             />

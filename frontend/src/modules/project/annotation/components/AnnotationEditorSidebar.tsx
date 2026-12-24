@@ -83,7 +83,7 @@ export function AnnotationEditorSidebar({
                 return (
                   <button
                     className={[
-                      'flex w-full items-center justify-between rounded-md border px-3 py-2 text-left text-sm font-medium transition',
+                      'flex w-full items-center justify-between rounded-md border px-3 py-2 text-left text-sm font-medium transition dark:text-foreground!',
                       selected
                         ? 'bg-primary/8 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.03)]'
                         : 'hover:bg-background',
@@ -112,7 +112,7 @@ export function AnnotationEditorSidebar({
                   return (
                     <button
                       className={[
-                        'flex w-full items-center justify-between rounded-md border px-3 py-2 text-left text-sm font-medium transition',
+                        'flex w-full items-center justify-between rounded-md border px-3 py-2 text-left text-sm font-medium transition dark:text-foreground!',
                         selected
                           ? 'bg-primary/8 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.03)]'
                           : 'hover:bg-transparent',

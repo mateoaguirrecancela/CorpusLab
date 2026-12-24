@@ -87,6 +87,8 @@
       "searchCountry": "Search country",
       "requiredFields": "Please complete all required fields and use a birth date for someone at least 16 years old.",
       "updated": "Profile updated successfully.",
+      "switchToDark": "Switch to dark mode",
+      "switchToLight": "Switch to light mode",
       "validation": {
         "cityMax": "City cannot exceed 128 characters.",
         "nameMax": "Name cannot exceed 128 characters."

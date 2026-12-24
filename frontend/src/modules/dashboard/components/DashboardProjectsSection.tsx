@@ -93,7 +93,7 @@ export function DashboardProjectsSection({
       <DashboardPanel
         action={
           <button
-            className="cursor-pointer text-sm font-semibold text-primary hover:text-primary-strong"
+            className="cursor-pointer text-sm font-semibold text-link hover:text-link-strong"
             onClick={onOpenProjects}
             type="button"
           >

@@ -78,7 +78,7 @@ function ResearchGroupInvitationCard({
       <div className="flex shrink-0 items-center gap-2">
         <Button
           aria-label={t('researchGroup.invitationsDialog.acceptAria')}
-          className="cursor-pointer rounded-full border-success bg-surface-base text-success hover:bg-success hover:text-white"
+          className="cursor-pointer rounded-full border-success bg-surface-base text-success hover:bg-success hover:text-white dark:border-success dark:bg-surface-base dark:hover:bg-success dark:hover:text-background"
           disabled={isInvitationActionPending}
           onClick={() => onAcceptInvitation(invitation.id)}
           size="icon"
@@ -94,7 +94,7 @@ function ResearchGroupInvitationCard({
 
         <Button
           aria-label={t('researchGroup.invitationsDialog.declineAria')}
-          className="cursor-pointer rounded-full border-destructive bg-surface-base text-destructive hover:bg-destructive hover:text-white"
+          className="cursor-pointer rounded-full border-destructive bg-surface-base text-destructive hover:bg-destructive hover:text-white dark:border-destructive dark:bg-surface-base dark:hover:bg-destructive dark:hover:text-background"
           disabled={isInvitationActionPending}
           onClick={() => onDeclineInvitation(invitation.id)}
           size="icon"

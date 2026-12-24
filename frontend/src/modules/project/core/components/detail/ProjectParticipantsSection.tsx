@@ -90,7 +90,7 @@ export function ProjectParticipantsSection({ project }: ProjectParticipantsSecti
 
                     <TableCell className="px-4 py-3">
                       {participant.iaaGroup ? (
-                        <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-primary/10 px-2.5 text-xs font-bold text-primary">
+                        <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-primary/10 px-2.5 text-xs font-bold text-link dark:bg-primary/25">
                           {participant.iaaGroup === 'GROUP_A' ? 'A' : 'B'}
                         </span>
                       ) : (

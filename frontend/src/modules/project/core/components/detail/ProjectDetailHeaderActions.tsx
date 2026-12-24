@@ -103,7 +103,7 @@ export function ProjectDetailHeaderActions({
               <Popover open={projectActionsOpen} onOpenChange={onProjectActionsOpenChange}>
                 <PopoverTrigger
                   aria-label={t('project.detail.projectActions')}
-                  className="inline-flex size-10 items-center justify-center border rounded-md bg-white text-muted-foreground transition-colors hover:bg-accent hover:text-primary cursor-pointer"
+                  className="inline-flex size-10 items-center justify-center border rounded-md bg-surface-base text-muted-foreground transition-colors hover:bg-accent hover:text-primary cursor-pointer"
                   type="button"
                 >
                   <MoreVertical className="size-4" />
