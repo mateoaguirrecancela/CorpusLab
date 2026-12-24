@@ -1,10 +1,7 @@
 import { type ProjectParticipantRole } from '@/modules/project/shared/types/project';
 
 export type DashboardMetricKind =
-  | 'active-projects'
-  | 'annotations-today'
-  | 'pending-annotations'
-  | 'open-alerts';
+  'active-projects' | 'annotations-today' | 'pending-annotations' | 'open-alerts';
 
 export type DashboardMetricTrendDirection = 'up' | 'down' | 'neutral';
 

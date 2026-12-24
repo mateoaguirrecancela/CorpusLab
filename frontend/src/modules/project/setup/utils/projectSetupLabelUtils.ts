@@ -4,8 +4,7 @@ import { type ProjectSetupLabel, type ProjectType } from '@/modules/project/shar
 export type LabelDialogMode = 'create' | 'edit';
 export type LabelNameOption = { label: string; value: string };
 export type ProjectSetupLabelsUpdate =
-  | ProjectSetupLabel[]
-  | ((currentLabels: ProjectSetupLabel[]) => ProjectSetupLabel[]);
+  ProjectSetupLabel[] | ((currentLabels: ProjectSetupLabel[]) => ProjectSetupLabel[]);
 export type SetProjectSetupLabels = (nextLabels: ProjectSetupLabelsUpdate) => void;
 
 function normalizeLabelName(labelName: string): string {

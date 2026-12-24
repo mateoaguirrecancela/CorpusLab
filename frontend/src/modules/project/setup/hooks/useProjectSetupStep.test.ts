@@ -250,9 +250,11 @@ describe('useProjectSetupStep guideline pdf handling', () => {
     const onCompleted = vi.fn();
     const { result } = renderHook(() => useProjectSetupStep({ datasetFiles, onCompleted }));
 
+    const file = Object.assign(pdfFile(), { path: 'guide.pdf', relativePath: 'guide.pdf' });
+
     act(() =>
       result.current.handleGuidelinePdfRejected([
-        { file: pdfFile(), errors: [{ code: 'too-many-files', message: 'Too many files' }] },
+        { file, errors: [{ code: 'too-many-files', message: 'Too many files' }] },
       ]),
     );
 
