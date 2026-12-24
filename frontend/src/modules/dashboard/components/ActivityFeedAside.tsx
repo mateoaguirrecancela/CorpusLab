@@ -36,7 +36,7 @@ export function ActivityFeedAside({
           {t('home.dashboard.activity.title')}
         </h2>
 
-        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-link dark:bg-primary/25">
           <Bell className="size-5" />
         </span>
       </header>

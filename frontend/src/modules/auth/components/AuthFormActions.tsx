@@ -53,7 +53,7 @@ export function AuthLinkPrompt({ message, linkLabel, to }: Readonly<AuthLinkProm
   return (
     <p className="mt-8 text-center text-sm text-muted-foreground">
       {message}{' '}
-      <Link className="font-semibold text-primary hover:underline" to={to}>
+      <Link className="font-semibold text-link hover:underline" to={to}>
         {linkLabel}
       </Link>
     </p>

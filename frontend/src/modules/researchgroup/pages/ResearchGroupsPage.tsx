@@ -21,7 +21,7 @@ export default function ResearchGroupsPage() {
             <Mail className="size-4" />
             {t('researchGroup.invitations')}
             {invitations.length > 0 && (
-              <span className="inline-flex size-5 items-center justify-center rounded-full bg-foreground text-[11px] font-bold leading-none text-white">
+              <span className="inline-flex size-5 items-center justify-center rounded-full bg-foreground text-[11px] font-bold leading-none text-white dark:text-background">
                 {invitations.length}
               </span>
             )}

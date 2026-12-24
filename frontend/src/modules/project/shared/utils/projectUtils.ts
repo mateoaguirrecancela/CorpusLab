@@ -26,14 +26,14 @@ export function normalizeCompletionPercentage(value: number): number {
 
 export function completionBadgeClassName(completionPercentage: number): string {
   if (completionPercentage >= 100) {
-    return 'bg-emerald-100 text-emerald-800';
+    return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300';
   }
 
   if (completionPercentage >= 50) {
-    return 'bg-amber-100 text-amber-800';
+    return 'bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300';
   }
 
-  return 'bg-sky-100 text-sky-800';
+  return 'bg-sky-100 text-sky-800 dark:bg-sky-400/15 dark:text-sky-300';
 }
 
 export function completionColor(pct: number): {
@@ -44,23 +44,23 @@ export function completionColor(pct: number): {
   if (pct >= 100) {
     return {
       bar: 'bg-emerald-500',
-      text: 'text-emerald-700',
-      bg: 'bg-emerald-50',
+      text: 'text-emerald-700 dark:text-emerald-300',
+      bg: 'bg-emerald-50 dark:bg-emerald-400/15',
     };
   }
 
   if (pct >= 50) {
     return {
       bar: 'bg-amber-500',
-      text: 'text-amber-700',
-      bg: 'bg-amber-50',
+      text: 'text-amber-700 dark:text-amber-300',
+      bg: 'bg-amber-50 dark:bg-amber-400/15',
     };
   }
 
   return {
     bar: 'bg-sky-500',
-    text: 'text-sky-700',
-    bg: 'bg-sky-50',
+    text: 'text-sky-700 dark:text-sky-300',
+    bg: 'bg-sky-50 dark:bg-sky-400/15',
   };
 }
 

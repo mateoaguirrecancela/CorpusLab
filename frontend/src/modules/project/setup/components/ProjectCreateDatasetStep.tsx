@@ -63,7 +63,7 @@ export function ProjectCreateDatasetStep({
             >
               <div className="flex min-w-0 items-center gap-3">
                 <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-danger-soft text-danger-border">
-                  <FileText className="size-5 text-red-600" />
+                  <FileText className="size-5 text-red-600 dark:text-red-400" />
                 </div>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium text-foreground">{file.name}</p>

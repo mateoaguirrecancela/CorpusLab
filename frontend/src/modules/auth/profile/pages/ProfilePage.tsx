@@ -5,6 +5,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { ProfileDetailsView } from '@/modules/auth/profile/components/ProfileDetailsView';
 import { ProfileEditForm } from '@/modules/auth/profile/components/ProfileEditForm';
 import { ProfileUserCard } from '@/modules/auth/profile/components/ProfileUserCard';
+import { ThemeToggle } from '@/modules/auth/profile/components/ThemeToggle';
 import { useProfilePage } from '@/modules/auth/profile/hooks/useProfilePage';
 import { type ProfileFormState, type ProfileResponse } from '@/modules/auth/types/profile';
 
@@ -98,7 +99,7 @@ export default function ProfilePage() {
 
   return (
     <PageContainer>
-      <PageHeader title={t('home.profile.title')} />
+      <PageHeader actions={<ThemeToggle />} title={t('home.profile.title')} />
 
       <div className="mt-6 rounded-2xl border border-border bg-surface-base p-4 sm:p-6">
         <ProfileContent

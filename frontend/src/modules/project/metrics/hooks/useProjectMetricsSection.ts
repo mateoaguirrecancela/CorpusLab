@@ -89,6 +89,7 @@ function metricValue(metric: ProjectMetric): number | null {
   return Number.isFinite(numericValue) ? numericValue : null;
 }
 
+// Each tone needs its dark counterpart in DARK_VALUE_TONES (ProjectMetricsSection).
 function valueTone(value: number | null, calculable: boolean): string {
   if (!calculable || value == null) {
     return 'text-muted-foreground';

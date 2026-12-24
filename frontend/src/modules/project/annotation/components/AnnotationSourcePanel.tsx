@@ -95,8 +95,8 @@ export function AnnotationSourcePanel({
             className={[
               'inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold',
               currentStep.completed
-                ? 'bg-emerald-100 text-emerald-700'
-                : 'bg-amber-100 text-amber-700',
+                ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300'
+                : 'bg-amber-100 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300',
             ].join(' ')}
           >
             {currentStep.completed ? (

@@ -4,11 +4,11 @@ export type RoleBadgeRole = 'ANNOTATOR' | 'PARTICIPANT' | 'ADMIN' | 'CREATOR' | 
 
 function roleBadgeColorClassName(role: RoleBadgeRole): string {
   if (role === 'ADMIN') {
-    return 'bg-accent text-primary';
+    return 'bg-accent text-link';
   }
 
   if (role === 'CREATOR' || role === 'OWNER') {
-    return 'bg-primary text-white';
+    return 'bg-primary text-primary-foreground';
   }
 
   return 'bg-muted text-muted-foreground';

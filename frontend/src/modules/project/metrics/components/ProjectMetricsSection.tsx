@@ -90,7 +90,7 @@ function ProjectMetricsEmptyState({ isError, message }: ProjectMetricsEmptyState
   return (
     <div className="flex items-center gap-2 text-sm text-muted-foreground">
       {isError ? (
-        <AlertCircle className="size-4 shrink-0 text-amber-600" />
+        <AlertCircle className="size-4 shrink-0 text-amber-600 dark:text-amber-400" />
       ) : (
         <CircleDashed className="size-4 shrink-0 text-primary" />
       )}
@@ -98,6 +98,13 @@ function ProjectMetricsEmptyState({ isError, message }: ProjectMetricsEmptyState
     </div>
   );
 }
+
+const DARK_VALUE_TONES: Record<string, string> = {
+  'text-emerald-700': 'dark:text-emerald-300',
+  'text-sky-700': 'dark:text-sky-300',
+  'text-amber-700': 'dark:text-amber-300',
+  'text-rose-700': 'dark:text-rose-300',
+};
 
 type ProjectMetricItemProps = Readonly<{
   item: ProjectMetricDisplayItem;
@@ -111,7 +118,13 @@ function ProjectMetricItem({ item }: ProjectMetricItemProps) {
       <dt className="mb-1 truncate text-xs font-semibold tracking-wider text-muted-foreground uppercase">
         {t(item.labelKey)}
       </dt>
-      <dd className={cn('text-2xl font-black leading-none tabular-nums', item.valueToneClassName)}>
+      <dd
+        className={cn(
+          'text-2xl font-black leading-none tabular-nums',
+          item.valueToneClassName,
+          DARK_VALUE_TONES[item.valueToneClassName],
+        )}
+      >
         {item.valueText}
       </dd>
       {!item.calculable && item.nonCalculableMessage != null && (

@@ -74,7 +74,7 @@ export function ProjectSetupGuidelineSection({
           </button>
         </div>
 
-        <div className="bg-slate-50/60 p-4 sm:p-6">
+        <div className="bg-slate-50/60 dark:bg-background/60 p-4 sm:p-6">
           {isTextMode ? (
             <>
               <Textarea
@@ -108,7 +108,7 @@ export function ProjectSetupGuidelineSection({
                 <div className="mt-4 flex items-center justify-between gap-4 rounded-lg border border-border bg-surface-base p-4">
                   <div className="flex min-w-0 items-center gap-3">
                     <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-danger-soft text-danger-border">
-                      <FileText className="size-5 text-red-600" />
+                      <FileText className="size-5 text-red-600 dark:text-red-400" />
                     </div>
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium text-foreground">

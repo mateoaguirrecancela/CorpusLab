@@ -28,14 +28,16 @@ function membersSelectionCardClassName(
   }
 
   if (group === 'GROUP_B') {
-    return 'border-sky-500/70 bg-sky-50 shadow-sm shadow-sky-500/10 ring-2 ring-sky-500/20';
+    return 'border-sky-500/70 bg-sky-50 dark:bg-sky-400/10 shadow-sm shadow-sky-500/10 ring-2 ring-sky-500/20';
   }
 
   return 'border-border bg-background hover:border-primary/40 hover:bg-accent/30';
 }
 
 function groupBadgeClassName(group: ProjectParticipantAssignmentGroup): string {
-  return group === 'GROUP_A' ? 'bg-primary/10 text-primary' : 'bg-sky-100 text-sky-700';
+  return group === 'GROUP_A'
+    ? 'bg-primary/10 text-link dark:bg-primary/25'
+    : 'bg-sky-100 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300';
 }
 
 export function ProjectAssignmentMembersList({
@@ -87,7 +89,7 @@ export function ProjectAssignmentMembersList({
             type="button"
           >
             <div className="flex items-center gap-3">
-              <div className="flex size-10 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+              <div className="flex size-10 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-link dark:bg-primary/25">
                 {memberInitials(member.firstName, member.lastName)}
               </div>
               <div className="min-w-0 flex-1">

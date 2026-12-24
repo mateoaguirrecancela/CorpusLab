@@ -50,7 +50,7 @@ export function ProjectSetupLabelsSection({
 
         {canUseCsvColumnsAsLabels && (
           <label
-            className="flex cursor-pointer items-start gap-3 rounded-md border border-border bg-white px-4 py-5 text-sm text-primary"
+            className="flex cursor-pointer items-start gap-3 rounded-md border border-border bg-surface-base px-4 py-5 text-sm text-primary"
             htmlFor="create-project-use-csv-columns-as-labels"
           >
             <input

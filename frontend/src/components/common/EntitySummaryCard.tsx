@@ -29,14 +29,14 @@ function normalizeCompletionPercentage(value: number): number {
 
 function completionBadgeClassName(completionPercentage: number): string {
   if (completionPercentage >= 100) {
-    return 'bg-emerald-100 text-emerald-800';
+    return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300';
   }
 
   if (completionPercentage >= 50) {
-    return 'bg-amber-100 text-amber-800';
+    return 'bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300';
   }
 
-  return 'bg-sky-100 text-sky-800';
+  return 'bg-sky-100 text-sky-800 dark:bg-sky-400/15 dark:text-sky-300';
 }
 
 export function EntitySummaryCard({
@@ -127,7 +127,7 @@ export function EntitySummaryCard({
         )}
 
         <button
-          className="group ml-auto inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-primary transition-colors hover:text-primary-strong"
+          className="group ml-auto inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-link transition-colors hover:text-link-strong"
           onClick={onAction}
           type="button"
         >

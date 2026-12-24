@@ -19,8 +19,8 @@ export const buttonVariants = cva(
         destructive:
           'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40',
         danger:
-          'bg-destructive text-white hover:brightness-95 focus-visible:border-destructive/40 focus-visible:ring-destructive/20',
-        link: 'text-primary underline-offset-4 hover:underline',
+          'bg-destructive text-white dark:bg-destructive/15 dark:text-destructive dark:hover:bg-destructive/25 hover:brightness-95 focus-visible:border-destructive/40 focus-visible:ring-destructive/20',
+        link: 'text-link underline-offset-4 hover:underline',
         text: 'appearance-none border-0 bg-transparent p-0 text-muted-foreground shadow-none hover:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60',
       },
       size: {

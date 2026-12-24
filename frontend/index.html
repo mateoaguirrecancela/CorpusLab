@@ -10,6 +10,23 @@
     />
     <link rel="icon" type="image/x-icon" href="/public/favicon.ico" />
     <title>CorpusLab</title>
+    <script>
+      // Applies the theme before the first paint: next-themes only does it once React has mounted.
+      // Keep in sync with the ThemeProvider in src/app/providers/AppProviders.tsx.
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {
+          // Storage unavailable: fall back to the system theme.
+        }
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(theme);
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
