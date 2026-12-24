@@ -21,7 +21,14 @@ vi.mock('@/modules/dashboard/services/dashboardService', () => ({
   getDashboardMetricsErrorMessage: vi.fn(() => 'dashboard-metrics-error'),
 }));
 
-function mockQuery(overrides: Partial<{ data: DashboardMetricsResponse; isLoading: boolean; isError: boolean; error: unknown }>) {
+function mockQuery(
+  overrides: Partial<{
+    data: DashboardMetricsResponse;
+    isLoading: boolean;
+    isError: boolean;
+    error: unknown;
+  }>,
+) {
   vi.mocked(useQuery).mockReturnValue({
     data: undefined,
     isLoading: false,
@@ -42,7 +49,9 @@ describe('useDashboardMetrics', () => {
   });
 
   it('shows an upward trend when annotations increased since yesterday', () => {
-    mockQuery({ data: { annotationsToday: 12, annotationsYesterday: 5 } as DashboardMetricsResponse });
+    mockQuery({
+      data: { annotationsToday: 12, annotationsYesterday: 5 } as DashboardMetricsResponse,
+    });
 
     const { result } = renderHook(() => useDashboardMetrics());
 
@@ -54,7 +63,9 @@ describe('useDashboardMetrics', () => {
   });
 
   it('shows a downward trend when annotations dropped since yesterday', () => {
-    mockQuery({ data: { annotationsToday: 3, annotationsYesterday: 10 } as DashboardMetricsResponse });
+    mockQuery({
+      data: { annotationsToday: 3, annotationsYesterday: 10 } as DashboardMetricsResponse,
+    });
 
     const { result } = renderHook(() => useDashboardMetrics());
 
@@ -68,9 +79,9 @@ describe('useDashboardMetrics', () => {
   it('only flags open alerts as trending up when there are new alerts since yesterday', () => {
     mockQuery({ data: { alertsSinceYesterday: 0 } as DashboardMetricsResponse });
     const flat = renderHook(() => useDashboardMetrics());
-    expect(flat.result.current.metrics.find((m) => m.kind === 'open-alerts')?.trend?.direction).toBe(
-      'neutral',
-    );
+    expect(
+      flat.result.current.metrics.find((m) => m.kind === 'open-alerts')?.trend?.direction,
+    ).toBe('neutral');
 
     mockQuery({ data: { alertsSinceYesterday: 2 } as DashboardMetricsResponse });
     const rising = renderHook(() => useDashboardMetrics());

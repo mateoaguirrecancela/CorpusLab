@@ -137,7 +137,12 @@ describe('saveLabelFromDialog', () => {
   });
 
   it('replaces the label at the editing index when saving an edit', () => {
-    const params = baseParams({ labels: [{ name: 'Positive', color: null }, { name: 'Negative', color: null }] });
+    const params = baseParams({
+      labels: [
+        { name: 'Positive', color: null },
+        { name: 'Negative', color: null },
+      ],
+    });
     const { result } = renderHook(() => useProjectSetupLabelEditor(params));
     act(() => result.current.openEditLabelDialog(0));
     act(() => result.current.setDraftLabelName('Great'));
@@ -156,7 +161,12 @@ describe('saveLabelFromDialog', () => {
 
 describe('removeLabelAt', () => {
   it('removes the label at the given index', () => {
-    const params = baseParams({ labels: [{ name: 'A', color: null }, { name: 'B', color: null }] });
+    const params = baseParams({
+      labels: [
+        { name: 'A', color: null },
+        { name: 'B', color: null },
+      ],
+    });
     const { result } = renderHook(() => useProjectSetupLabelEditor(params));
 
     act(() => result.current.removeLabelAt(0));
@@ -179,10 +189,14 @@ describe('availableCsvLabelOptions', () => {
   });
 
   it('exposes csvLabelNameOptions only when csv label mode is enabled', () => {
-    const enabled = renderHook(() => useProjectSetupLabelEditor(baseParams({ isCsvLabelModeEnabled: true })));
+    const enabled = renderHook(() =>
+      useProjectSetupLabelEditor(baseParams({ isCsvLabelModeEnabled: true })),
+    );
     expect(enabled.result.current.csvLabelNameOptions).toBeDefined();
 
-    const disabled = renderHook(() => useProjectSetupLabelEditor(baseParams({ isCsvLabelModeEnabled: false })));
+    const disabled = renderHook(() =>
+      useProjectSetupLabelEditor(baseParams({ isCsvLabelModeEnabled: false })),
+    );
     expect(disabled.result.current.csvLabelNameOptions).toBeUndefined();
   });
 });

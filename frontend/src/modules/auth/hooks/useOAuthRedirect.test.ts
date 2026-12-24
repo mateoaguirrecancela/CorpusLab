@@ -45,14 +45,18 @@ describe('useOAuthRedirect', () => {
   it('fails with a missing-code message when there is no code or error', async () => {
     renderHook(() => useOAuthRedirect(new URLSearchParams('')));
 
-    await waitFor(() => expect(navigateMock).toHaveBeenCalledWith('/auth/login', { replace: true }));
+    await waitFor(() =>
+      expect(navigateMock).toHaveBeenCalledWith('/auth/login', { replace: true }),
+    );
     expect(toast.error).toHaveBeenCalledWith('auth.oauth.errors.missingCode');
   });
 
   it('fails with the mapped provider error when an oauthError param is present', async () => {
     renderHook(() => useOAuthRedirect(new URLSearchParams('oauthError=missing_email')));
 
-    await waitFor(() => expect(navigateMock).toHaveBeenCalledWith('/auth/login', { replace: true }));
+    await waitFor(() =>
+      expect(navigateMock).toHaveBeenCalledWith('/auth/login', { replace: true }),
+    );
     expect(toast.error).toHaveBeenCalledWith('auth.oauth.errors.missingEmail');
   });
 
@@ -83,7 +87,9 @@ describe('useOAuthRedirect', () => {
 
     renderHook(() => useOAuthRedirect(new URLSearchParams('code=abc-failure')));
 
-    await waitFor(() => expect(navigateMock).toHaveBeenCalledWith('/auth/login', { replace: true }));
+    await waitFor(() =>
+      expect(navigateMock).toHaveBeenCalledWith('/auth/login', { replace: true }),
+    );
     expect(clearSession).toHaveBeenCalledWith(queryClientMock);
     expect(toast.error).toHaveBeenCalledWith('auth.oauth.errors.profileLoad');
   });
@@ -121,7 +127,9 @@ describe('useOAuthRedirect', () => {
       }) as never,
     );
 
-    const { unmount } = renderHook(() => useOAuthRedirect(new URLSearchParams('code=abc-unmount-ok')));
+    const { unmount } = renderHook(() =>
+      useOAuthRedirect(new URLSearchParams('code=abc-unmount-ok')),
+    );
     unmount();
     resolveExchange({
       token: 'tok',
@@ -148,7 +156,9 @@ describe('useOAuthRedirect', () => {
       }) as never,
     );
 
-    const { unmount } = renderHook(() => useOAuthRedirect(new URLSearchParams('code=abc-unmount-fail')));
+    const { unmount } = renderHook(() =>
+      useOAuthRedirect(new URLSearchParams('code=abc-unmount-fail')),
+    );
     unmount();
     rejectExchange(new Error('boom'));
     await Promise.resolve();

@@ -1,0 +1,54 @@
+name: Error
+description: Algo no funciona como debería.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de abrirla, comprueba que no exista ya una incidencia sobre lo mismo.
+        Si es una vulnerabilidad, no sigas aquí: repórtala de forma privada desde la pestaña _Security_.
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Qué ocurre
+      description: Describe el error y qué esperabas que ocurriera.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Cómo reproducirlo
+      placeholder: |
+        1. Entrar en el proyecto…
+        2. Pulsar en…
+        3. Ver el error
+    validations:
+      required: true
+  - type: dropdown
+    id: componente
+    attributes:
+      label: Componente
+      options:
+        - Frontend
+        - Backend
+        - Despliegue (Docker, Caddy)
+        - Observabilidad (Prometheus, Grafana)
+        - No lo sé
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión o commit
+      placeholder: 1.0.0
+  - type: textarea
+    id: entorno
+    attributes:
+      label: Entorno
+      description: Navegador, sistema operativo y versiones de Docker, Java o Node si son relevantes.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Trazas o capturas
+      description: Se formatea como código; no incluyas secretos ni datos personales.
+      render: shell

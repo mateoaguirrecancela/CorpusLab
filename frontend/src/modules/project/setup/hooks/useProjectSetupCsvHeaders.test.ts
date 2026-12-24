@@ -75,7 +75,9 @@ describe('useProjectSetupCsvHeaders', () => {
 
     renderHook(() => useProjectSetupCsvHeaders(params));
 
-    await waitFor(() => expect(params.pruneLabelsMatchingTargetColumn).toHaveBeenCalledWith('text'));
+    await waitFor(() =>
+      expect(params.pruneLabelsMatchingTargetColumn).toHaveBeenCalledWith('text'),
+    );
   });
 
   it('reports the read error and clears state when parsing fails', async () => {

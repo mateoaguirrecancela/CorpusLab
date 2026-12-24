@@ -19,7 +19,7 @@ concretas y _pull requests_ pequeñas y enfocadas.
 
 Si encuentras una vulnerabilidad, **no abras una incidencia pública**. Repórtala
 de forma privada desde la pestaña _Security_ del repositorio, con _Report a
-vulnerability_.
+vulnerability_. El procedimiento completo está en [SECURITY.md](SECURITY.md).
 
 Los puntos recogidos en la [hoja de ruta](README.md#hoja-de-ruta) son alcance
 asumido de la versión actual, no vulnerabilidades.
@@ -71,8 +71,9 @@ proyecto. **Una contribución externa parte siempre de `develop` y vuelve a
 
 6. Abre la _pull request_ **contra `develop`**.
 
-No hay integración continua, así que el paso 5 es la única red de seguridad que
-existe antes de la revisión.
+La integración continua (GitHub Actions) repite estas comprobaciones en cada
+_pull request_ y además construye las imágenes Docker; ejecutarlas antes en
+local te ahorra esperar a que falle.
 
 ## Mensajes de _commit_
 

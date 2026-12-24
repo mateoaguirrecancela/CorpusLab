@@ -27,7 +27,9 @@ function makeSteps(count: number): AnnotationStep[] {
   }));
 }
 
-function workspace(overrides: Partial<ProjectAnnotationWorkspace> = {}): ProjectAnnotationWorkspace {
+function workspace(
+  overrides: Partial<ProjectAnnotationWorkspace> = {},
+): ProjectAnnotationWorkspace {
   const steps = makeSteps(5);
   return {
     projectId: 1,
@@ -45,7 +47,10 @@ function workspace(overrides: Partial<ProjectAnnotationWorkspace> = {}): Project
   };
 }
 
-function useNavigationHarness(initialWorkspace: ProjectAnnotationWorkspace | undefined, isReviewMode = false) {
+function useNavigationHarness(
+  initialWorkspace: ProjectAnnotationWorkspace | undefined,
+  isReviewMode = false,
+) {
   const [annotationOffset, setAnnotationOffset] = useState(0);
   const [hasResolvedResumeStep, setHasResolvedResumeStep] = useState(false);
   const [resumeGlobalStepIndex, setResumeGlobalStepIndex] = useState<number | null>(null);

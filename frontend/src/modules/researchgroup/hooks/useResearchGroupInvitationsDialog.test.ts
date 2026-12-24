@@ -127,7 +127,9 @@ describe('useResearchGroupInvitationsDialog', () => {
     });
     await waitFor(() => expect(joinMutateAsync).toHaveBeenCalledWith('ABC123'));
 
-    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('researchGroup.invitationsDialog.joinSuccess'));
+    await waitFor(() =>
+      expect(toast.success).toHaveBeenCalledWith('researchGroup.invitationsDialog.joinSuccess'),
+    );
     await waitFor(() => expect(result.current.invitationCode).toBe(''));
   });
 

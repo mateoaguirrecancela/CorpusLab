@@ -41,9 +41,7 @@ describe('LogInForm', () => {
   it('submits the form when the submit button is clicked', async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
-    renderWithRouter(
-      <LogInForm {...baseProps({ canSubmit: true, onSubmit })} />,
-    );
+    renderWithRouter(<LogInForm {...baseProps({ canSubmit: true, onSubmit })} />);
 
     await user.click(screen.getByRole('button', { name: 'auth.login.submit' }));
 
@@ -57,9 +55,7 @@ describe('LogInForm', () => {
   });
 
   it('shows the submitting label and disables submit while in flight', () => {
-    renderWithRouter(
-      <LogInForm {...baseProps({ canSubmit: true, isSubmitting: true })} />,
-    );
+    renderWithRouter(<LogInForm {...baseProps({ canSubmit: true, isSubmitting: true })} />);
 
     expect(screen.getByRole('button', { name: 'auth.login.submitting' })).toBeDisabled();
   });

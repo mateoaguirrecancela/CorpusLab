@@ -321,7 +321,9 @@ describe('useProjectSetupStep csv-columns-as-labels toggle', () => {
     act(() => result.current.labelEditor.openCreateLabelDialog());
     act(() => result.current.labelEditor.setDraftLabelName('sentiment'));
     act(() => result.current.labelEditor.saveLabelFromDialog());
-    await waitFor(() => expect(result.current.labels).toEqual([{ name: 'sentiment', color: null }]));
+    await waitFor(() =>
+      expect(result.current.labels).toEqual([{ name: 'sentiment', color: null }]),
+    );
 
     act(() => result.current.handleAnnotationTargetColumnChange('sentiment'));
 
