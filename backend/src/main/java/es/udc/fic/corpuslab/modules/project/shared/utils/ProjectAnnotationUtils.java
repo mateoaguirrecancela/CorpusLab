@@ -9,7 +9,6 @@ import java.util.Set;
 
 import es.udc.fic.corpuslab.common.utils.StringUtils;
 import es.udc.fic.corpuslab.modules.project.shared.entities.DatasetItem;
-import es.udc.fic.corpuslab.modules.project.shared.entities.ProjectParticipant;
 import es.udc.fic.corpuslab.modules.project.shared.exceptions.InvalidProjectDatasetException;
 
 public class ProjectAnnotationUtils {
@@ -159,74 +158,6 @@ public class ProjectAnnotationUtils {
         return true;
     }
 
-    public static ProjectProgressSnapshot buildProjectProgressSnapshot(
-            List<ProjectParticipant> participants,
-            List<DatasetItem> datasetItems,
-            Map<Long, Map<Long, Map<Integer, Object>>> annotationLookup) {
-        Map<Long, Long> completedStepsByUser = new LinkedHashMap<>();
-        for (ProjectParticipant participant : participants) {
-            completedStepsByUser.put(participant.getUser().getId(), 0L);
-        }
-
-        long totalSteps = 0L;
-
-        for (DatasetItem datasetItem : datasetItems) {
-            ProjectDatasetUtils.DatasetStepDefinition stepDefinition = ProjectDatasetUtils.resolveStepDefinition(datasetItem);
-            int itemTotalSteps = stepDefinition.totalSteps();
-            totalSteps += itemTotalSteps;
-
-            if (itemTotalSteps <= 0) {
-                continue;
-            }
-
-            Map<Long, Map<Integer, Object>> annotationsByUser = annotationLookup
-                    .getOrDefault(datasetItem.getId(), Map.of());
-
-            for (Long userId : completedStepsByUser.keySet()) {
-                long itemCompletedSteps = countCompletedSteps(annotationsByUser.get(userId), itemTotalSteps);
-                completedStepsByUser.put(userId, completedStepsByUser.get(userId) + itemCompletedSteps);
-            }
-        }
-
-        Map<Long, Integer> completionPercentageByUser = new LinkedHashMap<>();
-        for (Map.Entry<Long, Long> entry : completedStepsByUser.entrySet()) {
-            completionPercentageByUser.put(entry.getKey(), toPercentage(entry.getValue(), totalSteps));
-        }
-
-        long totalCompletedSteps = completedStepsByUser.values().stream()
-                .mapToLong(Long::longValue)
-                .sum();
-        long totalPossibleSteps = totalSteps * completedStepsByUser.size();
-
-        return new ProjectProgressSnapshot(
-                totalSteps,
-                toPercentage(totalCompletedSteps, totalPossibleSteps),
-                completedStepsByUser,
-                completionPercentageByUser);
-    }
-
-    public static long countCompletedSteps(Map<Integer, Object> steps, int maxSteps) {
-        if (steps == null || steps.isEmpty()) {
-            return 0L;
-        }
-
-        Set<Integer> validStepIndexes = new HashSet<>();
-        for (Map.Entry<Integer, Object> stepEntry : steps.entrySet()) {
-            Integer stepIndex = stepEntry.getKey();
-            if (stepIndex == null || stepIndex < 0 || stepIndex >= maxSteps) {
-                continue;
-            }
-
-            if (!hasAnnotationPayload(stepEntry.getValue())) {
-                continue;
-            }
-
-            validStepIndexes.add(stepIndex);
-        }
-
-        return validStepIndexes.size();
-    }
-
     public static int toPercentage(long numerator, long denominator) {
         if (denominator <= 0) {
             return 0;
@@ -234,21 +165,6 @@ public class ProjectAnnotationUtils {
 
         long boundedNumerator = Math.max(0L, Math.min(numerator, denominator));
         return (int) Math.round((boundedNumerator * 100.0) / denominator);
-    }
-
-    public record ProjectProgressSnapshot(
-            long totalSteps,
-            int projectCompletionPercentage,
-            Map<Long, Long> completedStepsByUser,
-            Map<Long, Integer> completionPercentageByUser) {
-
-        public long completedStepsForUser(Long userId) {
-            return completedStepsByUser.getOrDefault(userId, 0L);
-        }
-
-        public int completionPercentageForUser(Long userId) {
-            return completionPercentageByUser.getOrDefault(userId, 0);
-        }
     }
 
     public record ExportStepRow(

@@ -165,8 +165,9 @@ class DashboardIntegrationTest extends AbstractIntegrationTest {
                 .withProject(project)
                 .withRole(ProjectParticipantRole.CREATOR)
                 .build());
-        DatasetItem annotatedItem = createDatasetItem(project, 0);
-        createDatasetItem(project, 1);
+        DatasetItem annotatedItem = createDatasetItem(project, 0, Map.of("stepCount", 1));
+        // Items uploaded by old versions do not have stepCount.
+        createDatasetItem(project, 1, Map.of("text", "Sample"));
         createAnnotationWithWarning(annotatedItem, user);
         String session = loginAs(email);
 
@@ -206,13 +207,17 @@ class DashboardIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.recentProjects[0].participantRole").value("CREATOR"))
                 .andExpect(jsonPath("$.recentProjects[0].researchGroupName").value("Dashboard Group"))
                 .andExpect(jsonPath("$.recentProjects[0].updatedAt").isString());
+
+        mockMvc.perform(get("/api/projects/" + project.getId())
+                .header("Authorization", "Bearer " + session))
+                .andExpect(status().isOk());
     }
 
-    private DatasetItem createDatasetItem(Project project, int index) {
+    private DatasetItem createDatasetItem(Project project, int index, Map<String, Object> content) {
         DatasetItem item = new DatasetItem();
         item.setProject(project);
         item.setItemIndex(index);
-        item.setContent(Map.of("text", "Sample " + index));
+        item.setContent(content);
         return datasetItemRepository.save(item);
     }
 

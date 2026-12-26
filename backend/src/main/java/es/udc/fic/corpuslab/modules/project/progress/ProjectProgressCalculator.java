@@ -1,5 +1,6 @@
 package es.udc.fic.corpuslab.modules.project.progress;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -9,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import es.udc.fic.corpuslab.modules.project.shared.repositories.DatasetItemSummaryProjection;
 import es.udc.fic.corpuslab.modules.project.shared.repositories.UserAnnotationCountDto;
-import es.udc.fic.corpuslab.modules.project.shared.entities.Annotation;
 import es.udc.fic.corpuslab.modules.project.shared.entities.DatasetItem;
 import es.udc.fic.corpuslab.modules.project.shared.entities.ProjectParticipant;
 import es.udc.fic.corpuslab.modules.project.shared.repositories.AnnotationRepository;
@@ -36,16 +36,16 @@ public class ProjectProgressCalculator {
 
     @Transactional(readOnly = true)
     public int calculateProjectCompletionPercentage(Long projectId) {
-        return ProjectAnnotationUtils.buildProjectProgressSnapshot(
+        return buildProjectProgressSnapshot(
+                projectId,
                 projectParticipantRepository.findByProjectIdWithUserAndProject(projectId),
-                datasetItemRepository.findByProjectIdOrderByItemIndexAsc(projectId),
-                buildAnnotationLookup(projectId))
+                datasetItemRepository.findSummariesByProjectId(projectId))
                 .projectCompletionPercentage();
     }
 
     @Transactional(readOnly = true)
     public long countPendingSteps(Long projectId, Long userId) {
-        long totalSteps = countTotalSteps(datasetItemRepository.findByProjectIdOrderByItemIndexAsc(projectId));
+        long totalSteps = resolveTotalStepsFromSummaries(datasetItemRepository.findSummariesByProjectId(projectId));
         long completedSteps = annotationRepository.countByDatasetItemProjectIdAndUserId(projectId, userId);
         return Math.max(0L, totalSteps - completedSteps);
     }
@@ -115,11 +115,25 @@ public class ProjectProgressCalculator {
                 completionPercentageByUser);
     }
 
+    /**
+     * Uses the step count stored with each item, to avoid loading its file.
+     * Only the items uploaded before that count existed have to be loaded and parsed.
+     */
     private long resolveTotalStepsFromSummaries(List<DatasetItemSummaryProjection> datasetItemSummaries) {
-        return datasetItemSummaries.stream()
-                .map(DatasetItemSummaryProjection::getStepCount)
-                .mapToLong(Long::longValue)
-                .sum();
+        long totalSteps = 0L;
+        List<Long> itemIdsWithoutStepCount = new ArrayList<>();
+        for (DatasetItemSummaryProjection summary : datasetItemSummaries) {
+            if (summary.getStepCount() == null) {
+                itemIdsWithoutStepCount.add(summary.getId());
+            } else {
+                totalSteps += summary.getStepCount();
+            }
+        }
+
+        if (itemIdsWithoutStepCount.isEmpty()) {
+            return totalSteps;
+        }
+        return totalSteps + countTotalSteps(datasetItemRepository.findAllById(itemIdsWithoutStepCount));
     }
 
     private long countTotalSteps(List<DatasetItem> datasetItems) {
@@ -128,29 +142,5 @@ public class ProjectProgressCalculator {
             totalSteps += ProjectDatasetUtils.resolveStepDefinition(datasetItem).totalSteps();
         }
         return totalSteps;
-    }
-
-    private Map<Long, Map<Long, Map<Integer, Object>>> buildAnnotationLookup(Long projectId) {
-        List<Annotation> annotations = annotationRepository.findByProjectIdWithDatasetItemAndUser(projectId);
-        Map<Long, Map<Long, Map<Integer, Object>>> annotationLookup = new LinkedHashMap<>();
-        for (Annotation annotation : annotations) {
-            if (annotation.getDatasetItem() == null || annotation.getUser() == null) {
-                continue;
-            }
-
-            Long datasetItemId = annotation.getDatasetItem().getId();
-            Long userId = annotation.getUser().getId();
-            Integer stepIndex = annotation.getStepIndex();
-            if (datasetItemId == null || userId == null || stepIndex == null) {
-                continue;
-            }
-
-            annotationLookup
-                    .computeIfAbsent(datasetItemId, ignored -> new LinkedHashMap<>())
-                    .computeIfAbsent(userId, ignored -> new LinkedHashMap<>())
-                    .put(stepIndex, annotation.getPayload());
-        }
-
-        return annotationLookup;
     }
 }

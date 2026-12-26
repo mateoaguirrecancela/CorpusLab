@@ -1,12 +1,15 @@
 package es.udc.fic.corpuslab.modules.project.progress;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.util.Base64;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.IntStream;
 
 import org.junit.jupiter.api.Test;
 
@@ -16,9 +19,17 @@ import es.udc.fic.corpuslab.modules.project.shared.entities.DatasetItem;
 import es.udc.fic.corpuslab.modules.project.shared.entities.ProjectParticipant;
 import es.udc.fic.corpuslab.modules.project.shared.repositories.AnnotationRepository;
 import es.udc.fic.corpuslab.modules.project.shared.repositories.DatasetItemRepository;
+import es.udc.fic.corpuslab.modules.project.shared.repositories.DatasetItemSummaryProjection;
+import es.udc.fic.corpuslab.modules.project.shared.repositories.ProjectParticipantRepository;
+import es.udc.fic.corpuslab.modules.project.shared.repositories.UserAnnotationCountDto;
+import es.udc.fic.corpuslab.modules.project.shared.utils.ProjectConstants;
 import es.udc.fic.corpuslab.modules.project.fixtures.ProjectParticipantTestBuilder;
 
 class ProjectProgressCalculatorTest {
+
+    private final ProjectParticipantRepository projectParticipantRepository = mock(ProjectParticipantRepository.class);
+    private final DatasetItemRepository datasetItemRepository = mock(DatasetItemRepository.class);
+    private final AnnotationRepository annotationRepository = mock(AnnotationRepository.class);
 
     @Test
     void buildProjectProgressSnapshotShouldClampCountsAndCalculateProjectCompletion() {
@@ -57,29 +68,84 @@ class ProjectProgressCalculatorTest {
 
     @Test
     void countPendingStepsShouldSubtractTheStepsCompletedByTheUser() {
-        assertThat(countPendingSteps(2, 1L)).isEqualTo(1L);
+        List<DatasetItemSummaryProjection> summaries = List.of(summary(3L), summary(1L));
+        when(datasetItemRepository.findSummariesByProjectId(100L)).thenReturn(summaries);
+        when(annotationRepository.countByDatasetItemProjectIdAndUserId(100L, 7L)).thenReturn(1L);
+
+        assertThat(calculator().countPendingSteps(100L, 7L)).isEqualTo(3L);
+        verifyNoFileIsLoaded();
     }
 
     @Test
     void countPendingStepsShouldNeverBeNegative() {
-        assertThat(countPendingSteps(1, 5L)).isZero();
+        List<DatasetItemSummaryProjection> summaries = List.of(summary(1L));
+        when(datasetItemRepository.findSummariesByProjectId(100L)).thenReturn(summaries);
+        when(annotationRepository.countByDatasetItemProjectIdAndUserId(100L, 7L)).thenReturn(5L);
+
+        assertThat(calculator().countPendingSteps(100L, 7L)).isZero();
     }
 
-    private long countPendingSteps(int datasetItems, long completedSteps) {
-        DatasetItemRepository datasetItemRepository = mock(DatasetItemRepository.class);
-        AnnotationRepository annotationRepository = mock(AnnotationRepository.class);
-        List<DatasetItem> items = IntStream.range(0, datasetItems).mapToObj(this::textDatasetItem).toList();
-        when(datasetItemRepository.findByProjectIdOrderByItemIndexAsc(100L)).thenReturn(items);
-        when(annotationRepository.countByDatasetItemProjectIdAndUserId(100L, 7L)).thenReturn(completedSteps);
+    @Test
+    void countPendingStepsShouldLoadOnlyTheItemsWithoutStoredStepCount() {
+        DatasetItemSummaryProjection oldItem = summary(null);
+        when(oldItem.getId()).thenReturn(9L);
+        List<DatasetItemSummaryProjection> summaries = List.of(summary(2L), oldItem);
+        when(datasetItemRepository.findSummariesByProjectId(100L)).thenReturn(summaries);
+        when(datasetItemRepository.findAllById(List.of(9L))).thenReturn(List.of(csvDatasetItem("text\na\nb\nc")));
 
-        return new ProjectProgressCalculator(null, datasetItemRepository, annotationRepository)
-                .countPendingSteps(100L, 7L);
+        assertThat(calculator().countPendingSteps(100L, 7L)).isEqualTo(5L);
     }
 
-    private DatasetItem textDatasetItem(int index) {
+    @Test
+    void calculateProjectCompletionPercentageShouldUseTheStepsOfEveryParticipant() {
+        List<ProjectParticipant> participants = List.of(
+                participant(userWithId(1L, "first@example.com")),
+                participant(userWithId(2L, "second@example.com")));
+        when(projectParticipantRepository.findByProjectIdWithUserAndProject(100L)).thenReturn(participants);
+        List<DatasetItemSummaryProjection> summaries = List.of(summary(2L), summary(1L));
+        when(datasetItemRepository.findSummariesByProjectId(100L)).thenReturn(summaries);
+        when(annotationRepository.countCompletedStepsByUser(100L)).thenReturn(List.of(
+                new UserAnnotationCountDto(1L, 2L),
+                new UserAnnotationCountDto(2L, 1L)));
+
+        assertThat(calculator().calculateProjectCompletionPercentage(100L)).isEqualTo(50);
+        verifyNoFileIsLoaded();
+    }
+
+    @Test
+    void calculateProjectCompletionPercentageShouldBeZeroWhenThereAreNoSteps() {
+        List<ProjectParticipant> participants = List.of(participant(userWithId(1L, "only@example.com")));
+        when(projectParticipantRepository.findByProjectIdWithUserAndProject(100L)).thenReturn(participants);
+        List<DatasetItemSummaryProjection> summaries = List.of(summary(0L));
+        when(datasetItemRepository.findSummariesByProjectId(100L)).thenReturn(summaries);
+
+        assertThat(calculator().calculateProjectCompletionPercentage(100L)).isZero();
+    }
+
+    private ProjectProgressCalculator calculator() {
+        return new ProjectProgressCalculator(projectParticipantRepository, datasetItemRepository, annotationRepository);
+    }
+
+    /** Each item stores its whole file, also when it is reached through its annotations. */
+    private void verifyNoFileIsLoaded() {
+        verify(datasetItemRepository, never()).findByProjectIdOrderByItemIndexAsc(any());
+        verify(datasetItemRepository, never()).findAllById(any());
+        verify(annotationRepository, never()).findByProjectIdWithDatasetItemAndUser(any());
+    }
+
+    private DatasetItemSummaryProjection summary(Long stepCount) {
+        DatasetItemSummaryProjection summary = mock(DatasetItemSummaryProjection.class);
+        when(summary.getStepCount()).thenReturn(stepCount);
+        return summary;
+    }
+
+    private DatasetItem csvDatasetItem(String csv) {
         DatasetItem item = new DatasetItem();
-        item.setItemIndex(index);
-        item.setContent(Map.of("text", "Sample " + index));
+        item.setItemIndex(0);
+        item.setContent(Map.of(
+                ProjectConstants.CONTENT_KEY_FILE_NAME, "rows.csv",
+                ProjectConstants.CONTENT_KEY_MIME_TYPE, "text/csv",
+                ProjectConstants.CONTENT_KEY_BASE64, Base64.getEncoder().encodeToString(csv.getBytes())));
         return item;
     }
 
