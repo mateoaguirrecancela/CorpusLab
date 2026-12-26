@@ -1,6 +1,7 @@
 import { PenSquare, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { RoleBadge } from '@/components/common/RoleBadge';
 import { buttonVariants } from '@/components/ui/buttonVariants';
 import {
@@ -65,9 +66,11 @@ export function ProjectParticipantsSection({ project }: ProjectParticipantsSecti
                   <TableRow key={participant.userId}>
                     <TableCell>
                       <div className="flex items-center gap-3">
-                        <div className="flex size-8 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
-                          {getPersonInitials(participant.firstName, participant.lastName)}
-                        </div>
+                        <Avatar>
+                          <AvatarFallback>
+                            {getPersonInitials(participant.firstName, participant.lastName)}
+                          </AvatarFallback>
+                        </Avatar>
                         <div>
                           <p className="text-sm font-semibold text-primary">
                             {participant.firstName} {participant.lastName}

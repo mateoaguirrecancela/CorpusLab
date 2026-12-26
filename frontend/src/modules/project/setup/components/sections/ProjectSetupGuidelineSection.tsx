@@ -1,6 +1,7 @@
 import { FileText, FileUp, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import {
   UploadDropzone,
@@ -24,16 +25,6 @@ type ProjectSetupGuidelineSectionProps = Readonly<{
   onGuidelineTextChange: (nextText: string) => void;
 }>;
 
-function getTabClassName(isSelected: boolean, includesDivider = false): string {
-  return [
-    'inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-bold tracking-wider uppercase transition-colors sm:justify-start sm:px-6',
-    includesDivider ? 'border-r border-primary/20' : '',
-    isSelected
-      ? 'bg-surface-base text-primary shadow-[inset_0_-2px_0_0] shadow-primary'
-      : 'text-muted-foreground hover:bg-accent/30',
-  ].join(' ');
-}
-
 export function ProjectSetupGuidelineSection({
   guidelineMode,
   guidelinePdfErrorMessage,
@@ -47,7 +38,6 @@ export function ProjectSetupGuidelineSection({
   onGuidelineTextChange,
 }: ProjectSetupGuidelineSectionProps) {
   const { t } = useTranslation();
-  const isTextMode = guidelineMode === 'TEXT';
 
   return (
     <section className="space-y-3">
@@ -55,87 +45,75 @@ export function ProjectSetupGuidelineSection({
         {t('project.create.guidelineSectionTitle')}
       </p>
 
-      <div className="overflow-hidden rounded-lg border border-primary/20 bg-surface-base">
-        <div className="flex border-b border-primary/20 bg-primary/5">
-          <button
-            className={getTabClassName(isTextMode, true)}
-            onClick={() => onGuidelineModeChange('TEXT')}
-            type="button"
-          >
-            <FileText className="size-3.5 text-muted-foreground" />
+      <Tabs onValueChange={onGuidelineModeChange} value={guidelineMode}>
+        <TabsList aria-label={t('project.create.guidelineSectionTitle')}>
+          <TabsTrigger value="TEXT">
+            <FileText />
             {t('project.create.guidelineWriteTab')}
-          </button>
-          <button
-            className={getTabClassName(!isTextMode)}
-            onClick={() => onGuidelineModeChange('PDF')}
-            type="button"
-          >
-            <FileUp className="size-3.5 text-muted-foreground" />
+          </TabsTrigger>
+          <TabsTrigger value="PDF">
+            <FileUp />
             {t('project.create.guidelineUploadTab')}
-          </button>
-        </div>
+          </TabsTrigger>
+        </TabsList>
 
-        <div className="bg-slate-50/60 dark:bg-background/60 p-4 sm:p-6">
-          {isTextMode ? (
-            <>
-              <Textarea
-                aria-invalid={Boolean(guidelineTextErrorMessage)}
-                id="project-guideline-text"
-                maxLength={5000}
-                onChange={(event) => onGuidelineTextChange(event.target.value)}
-                placeholder={t('project.create.guidelineTextPlaceholder')}
-                required
-                value={guidelineText}
-              />
-              {guidelineTextErrorMessage ? (
-                <p className="mt-2 text-xs text-destructive">{guidelineTextErrorMessage}</p>
-              ) : null}
-            </>
-          ) : (
-            <>
-              <UploadDropzone
-                accept={GUIDELINE_PDF_ACCEPT}
-                description={t('project.create.guidelinePdfHint')}
-                onFilesChange={onGuidelinePdfSelected}
-                onFilesRejected={onGuidelinePdfRejected}
-                title={t('project.create.guidelineUploadTitle')}
-              />
+        <TabsContent value="TEXT">
+          <Textarea
+            aria-invalid={Boolean(guidelineTextErrorMessage)}
+            id="project-guideline-text"
+            maxLength={5000}
+            onChange={(event) => onGuidelineTextChange(event.target.value)}
+            placeholder={t('project.create.guidelineTextPlaceholder')}
+            required
+            value={guidelineText}
+          />
+          {guidelineTextErrorMessage ? (
+            <p className="mt-2 text-xs text-destructive">{guidelineTextErrorMessage}</p>
+          ) : null}
+        </TabsContent>
 
-              {guidelinePdfErrorMessage ? (
-                <p className="mt-2 text-xs text-destructive">{guidelinePdfErrorMessage}</p>
-              ) : null}
+        <TabsContent value="PDF">
+          <UploadDropzone
+            accept={GUIDELINE_PDF_ACCEPT}
+            description={t('project.create.guidelinePdfHint')}
+            onFilesChange={onGuidelinePdfSelected}
+            onFilesRejected={onGuidelinePdfRejected}
+            title={t('project.create.guidelineUploadTitle')}
+          />
 
-              {guidelinePdfFile && (
-                <div className="mt-4 flex items-center justify-between gap-4 rounded-lg border border-border bg-surface-base p-4">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-danger-soft text-danger-border">
-                      <FileText className="size-5 text-red-600 dark:text-red-400" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-foreground">
-                        {guidelinePdfFile.name}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {guidelinePdfFile.type || 'application/pdf'} -{' '}
-                        {formatFileSize(guidelinePdfFile.size)}
-                      </p>
-                    </div>
-                  </div>
-                  <Button
-                    aria-label={t('project.create.removeFile')}
-                    onClick={onGuidelinePdfRemove}
-                    size="icon-lg"
-                    type="button"
-                    variant="ghost"
-                  >
-                    <X className="size-4" />
-                  </Button>
+          {guidelinePdfErrorMessage ? (
+            <p className="mt-2 text-xs text-destructive">{guidelinePdfErrorMessage}</p>
+          ) : null}
+
+          {guidelinePdfFile && (
+            <div className="mt-4 flex items-center justify-between gap-4 rounded-lg border border-border bg-surface-base p-4">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-danger-soft text-danger-border">
+                  <FileText className="size-5 text-red-600 dark:text-red-400" />
                 </div>
-              )}
-            </>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium text-foreground">
+                    {guidelinePdfFile.name}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {guidelinePdfFile.type || 'application/pdf'} -{' '}
+                    {formatFileSize(guidelinePdfFile.size)}
+                  </p>
+                </div>
+              </div>
+              <Button
+                aria-label={t('project.create.removeFile')}
+                onClick={onGuidelinePdfRemove}
+                size="icon-lg"
+                type="button"
+                variant="ghost"
+              >
+                <X className="size-4" />
+              </Button>
+            </div>
           )}
-        </div>
-      </div>
+        </TabsContent>
+      </Tabs>
     </section>
   );
 }

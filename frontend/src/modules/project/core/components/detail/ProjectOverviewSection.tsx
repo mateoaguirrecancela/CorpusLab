@@ -1,5 +1,6 @@
 import { CalendarDays, FolderKanban, Layers } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Progress } from '@/components/ui/progress';
 import { ProjectMetricsSection } from '@/modules/project/metrics/components/ProjectMetricsSection';
 import { useProjectMetricsQuery } from '@/modules/project/shared/hooks/useProjectQueries';
 import { type ProjectDetail } from '@/modules/project/shared/types/project';
@@ -80,12 +81,11 @@ export function ProjectOverviewSection({
           </p>
           <span className={`text-sm font-bold ${colors.text}`}>{completionPercentage}%</span>
         </div>
-        <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted/60">
-          <div
-            className={`h-full rounded-full transition-all duration-700 ease-out ${colors.bar}`}
-            style={{ width: `${completionPercentage}%` }}
-          />
-        </div>
+        <Progress
+          aria-label={t('project.detail.cards.completion')}
+          indicatorClassName={colors.bar}
+          value={completionPercentage}
+        />
       </div>
       <ProjectMetricsSection
         completionPercentage={completionPercentage}

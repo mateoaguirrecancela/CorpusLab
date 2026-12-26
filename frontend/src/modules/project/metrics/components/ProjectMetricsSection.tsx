@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react';
 import { Activity, AlertCircle, CircleDashed } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Spinner } from '@/components/ui/spinner';
 import { cn } from '@/shared/utils/cn';
 import {
@@ -71,10 +72,10 @@ function ProjectMetricsSkeleton({ gridClassName, metricTypes }: ProjectMetricsSk
   return (
     <div className={cn('grid gap-x-6 gap-y-4', gridClassName)}>
       {metricTypes.map((metricType) => (
-        <div className="min-w-0 animate-pulse" key={metricType}>
-          <div className="mb-2 h-3 w-24 rounded-full bg-muted" />
-          <div className="mb-2 h-7 w-16 rounded-full bg-muted" />
-          <div className="h-3 w-28 rounded-full bg-muted" />
+        <div className="min-w-0" key={metricType}>
+          <Skeleton className="mb-2 h-3 w-24" />
+          <Skeleton className="mb-2 h-7 w-16" />
+          <Skeleton className="h-3 w-28" />
         </div>
       ))}
     </div>

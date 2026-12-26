@@ -1,5 +1,6 @@
 import { MoreVertical, Plus, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { RoleBadge } from '@/components/common/RoleBadge';
 import { Button } from '@/components/ui/button';
 import {
@@ -69,9 +70,9 @@ function ResearchGroupMemberRow({
     <TableRow>
       <TableCell>
         <div className="flex items-center gap-3">
-          <div className="flex size-8 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
-            {getResearchGroupMemberInitials(member)}
-          </div>
+          <Avatar>
+            <AvatarFallback>{getResearchGroupMemberInitials(member)}</AvatarFallback>
+          </Avatar>
           <div>
             <p className="text-sm font-semibold text-primary">
               {member.firstName} {member.lastName}

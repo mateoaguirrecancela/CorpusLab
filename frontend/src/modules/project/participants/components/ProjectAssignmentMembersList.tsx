@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Spinner } from '@/components/ui/spinner';
 import { cn } from '@/shared/utils/cn';
 import {
@@ -89,9 +90,9 @@ export function ProjectAssignmentMembersList({
             type="button"
           >
             <div className="flex items-center gap-3">
-              <div className="flex size-10 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-link dark:bg-primary/25">
-                {memberInitials(member.firstName, member.lastName)}
-              </div>
+              <Avatar size="lg">
+                <AvatarFallback>{memberInitials(member.firstName, member.lastName)}</AvatarFallback>
+              </Avatar>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-primary">{memberName}</p>
                 <p className="truncate text-xs text-muted-foreground">{member.email}</p>

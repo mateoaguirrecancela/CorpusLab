@@ -1,6 +1,7 @@
 import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { LabelRow } from '@/modules/project/setup/components/LabelRow';
 import { type ProjectSetupLabel } from '@/modules/project/shared/types/project';
 
@@ -53,12 +54,11 @@ export function ProjectSetupLabelsSection({
             className="flex cursor-pointer items-start gap-3 rounded-md border border-border bg-surface-base px-4 py-5 text-sm text-primary"
             htmlFor="create-project-use-csv-columns-as-labels"
           >
-            <input
+            <Checkbox
               checked={useCsvColumnsAsLabels}
-              className="mt-0.5 size-4 rounded border-border accent-primary"
+              className="mt-0.5"
               id="create-project-use-csv-columns-as-labels"
-              onChange={(event) => onUseCsvColumnsAsLabelsChange(event.currentTarget.checked)}
-              type="checkbox"
+              onCheckedChange={onUseCsvColumnsAsLabelsChange}
             />
             <span className="block font-semibold">{t('project.create.useCsvColumnsAsLabels')}</span>
           </label>
