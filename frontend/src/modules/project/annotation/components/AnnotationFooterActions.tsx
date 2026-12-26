@@ -35,9 +35,8 @@ export function AnnotationFooterActions({
           <Button
             disabled={!canMovePrevious || areStepActionsDisabled}
             onClick={onPrevious}
-            size="action"
             type="button"
-            variant="secondaryAction"
+            variant="outline"
           >
             <ArrowLeft className="size-4" />
             {t('project.annotationPage.previous')}
@@ -45,24 +44,12 @@ export function AnnotationFooterActions({
         )}
 
         {isLastStep ? (
-          <Button
-            disabled={areStepActionsDisabled}
-            onClick={onFinish}
-            size="action"
-            type="button"
-            variant="primaryAction"
-          >
+          <Button disabled={areStepActionsDisabled} onClick={onFinish} type="button">
             {isSavingCurrentStep && <Spinner aria-hidden className="size-4" />}
             {t('project.annotationPage.finish')}
           </Button>
         ) : (
-          <Button
-            disabled={!canMoveNext || areStepActionsDisabled}
-            onClick={onNext}
-            size="action"
-            type="button"
-            variant="primaryAction"
-          >
+          <Button disabled={!canMoveNext || areStepActionsDisabled} onClick={onNext} type="button">
             {isSavingCurrentStep && <Spinner aria-hidden className="size-4" />}
             {t('project.annotationPage.next')}
             <ArrowRight className="size-4" />

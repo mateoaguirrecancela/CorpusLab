@@ -32,7 +32,6 @@ export function AuthSubmitButton({
       isSubmitting={isSubmitting}
       size="auth"
       submittingLabel={submittingLabel}
-      variant="primaryAction"
     />
   );
 }

@@ -41,10 +41,7 @@ export default function NotFoundPage({ embedded = false }: Readonly<NotFoundPage
             {t('common.notFound.name')}
           </h1>
 
-          <Link
-            className={cn(buttonVariants({ variant: 'primaryAction', size: 'action' }), 'mt-8')}
-            to="/home"
-          >
+          <Link className={cn(buttonVariants(), 'mt-8')} to="/home">
             {t('common.notFound.primaryAction')}
           </Link>
         </div>

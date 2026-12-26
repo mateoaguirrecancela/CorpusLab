@@ -1,6 +1,7 @@
 import { type ReactNode, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 
+import { Button } from '@/components/ui/button';
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
@@ -136,14 +137,16 @@ export function FormFieldControl(props: FormFieldControlProps) {
             value={props.value}
             {...props.inputProps}
           />
-          <button
+          <Button
             aria-label={toggleAriaLabel}
-            className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground transition hover:text-primary"
+            className="absolute inset-y-0 right-1.5 my-auto"
             onClick={() => setIsPasswordVisible((current) => !current)}
+            size="icon-sm"
             type="button"
+            variant="ghost"
           >
             {isPasswordVisible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-          </button>
+          </Button>
         </div>
       );
     }

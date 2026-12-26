@@ -42,7 +42,7 @@ export function ProjectSetupLabelsSection({
             {t('project.create.labelsSectionTitle')} *
           </p>
 
-          <Button onClick={onAddLabel} size="action" type="button" variant="primaryAction">
+          <Button onClick={onAddLabel} type="button">
             <Plus className="mr-1 size-4" />
             {t('project.create.addLabel')}
           </Button>

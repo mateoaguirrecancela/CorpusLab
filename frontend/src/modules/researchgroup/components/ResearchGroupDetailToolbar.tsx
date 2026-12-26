@@ -30,7 +30,7 @@ export function ResearchGroupDetailToolbar({
           onDeleted={onDeleted}
           showDeleteButton
           trigger={
-            <Button size="action" type="button" variant="secondaryAction">
+            <Button type="button" variant="outline">
               <FilePenLine className="size-4" />
               {t('researchGroup.detail.editGroup')}
             </Button>

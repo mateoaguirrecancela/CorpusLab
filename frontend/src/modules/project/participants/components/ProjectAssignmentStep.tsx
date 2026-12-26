@@ -45,15 +45,14 @@ export function ProjectAssignmentStep({
       />
 
       <div className="flex justify-end gap-3">
-        <Button onClick={onBack} size="action" type="button" variant="secondaryAction">
+        <Button onClick={onBack} type="button" variant="outline">
           {t('project.create.previousStepSimple')}
         </Button>
         <Button
           disabled={isSubmitting || isLoading || isError}
           onClick={() => void handleAssign()}
-          size="action-xl"
+          size="wide"
           type="button"
-          variant="primaryAction"
         >
           {isSubmitting ? (
             <span className="inline-flex items-center gap-2">

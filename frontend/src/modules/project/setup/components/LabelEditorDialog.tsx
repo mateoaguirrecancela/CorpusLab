@@ -124,13 +124,7 @@ export function LabelEditorDialog({
         </div>
 
         <DialogFooter>
-          <Button
-            disabled={isSaveDisabled}
-            onClick={onSave}
-            size="action-sm"
-            type="button"
-            variant="primaryAction"
-          >
+          <Button disabled={isSaveDisabled} onClick={onSave} size="wide" type="button">
             {mode === 'create' ? saveCreateText : saveEditText}
           </Button>
         </DialogFooter>

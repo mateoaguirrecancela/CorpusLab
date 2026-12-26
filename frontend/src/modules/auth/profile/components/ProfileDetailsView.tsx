@@ -61,7 +61,7 @@ export function ProfileDetailsView({ profile, onEdit }: ProfileDetailsViewProps)
       </div>
 
       <div className="mt-5 flex justify-center">
-        <Button onClick={onEdit} size="action-md" type="button" variant="primaryAction">
+        <Button onClick={onEdit} size="wide" type="button">
           {t('common.actions.editProfile')}
         </Button>
       </div>

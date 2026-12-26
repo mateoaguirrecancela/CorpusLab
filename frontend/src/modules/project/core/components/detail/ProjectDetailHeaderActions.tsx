@@ -9,10 +9,10 @@ import {
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { BackButton } from '@/components/common/BackButton';
+import { Button } from '@/components/ui/button';
 import { buttonVariants } from '@/components/ui/buttonVariants';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Spinner } from '@/components/ui/spinner';
-import { cn } from '@/shared/utils/cn';
 import { EditProjectDialog } from '@/modules/project/core/components/EditProjectDialog';
 import { type ProjectDetail } from '@/modules/project/shared/types/project';
 
@@ -89,10 +89,7 @@ export function ProjectDetailHeaderActions({
       {!isLoading && !detailErrorMessage && project && (
         <div className="flex items-center gap-2">
           {canOpenAnnotationWorkspace && (
-            <Link
-              className={cn(buttonVariants({ variant: 'primaryAction', size: 'action' }), 'px-3')}
-              to={`/home/projects/${project.id}/annotate`}
-            >
+            <Link className={buttonVariants()} to={`/home/projects/${project.id}/annotate`}>
               <PenSquare className="size-4" />
               {t('project.detail.openAnnotationWorkspace')}
             </Link>
@@ -103,8 +100,7 @@ export function ProjectDetailHeaderActions({
               <Popover open={projectActionsOpen} onOpenChange={onProjectActionsOpenChange}>
                 <PopoverTrigger
                   aria-label={t('project.detail.projectActions')}
-                  className="inline-flex size-10 items-center justify-center border rounded-md bg-surface-base text-muted-foreground transition-colors hover:bg-accent hover:text-primary cursor-pointer"
-                  type="button"
+                  render={<Button size="icon-xl" variant="outline" />}
                 >
                   <MoreVertical className="size-4" />
                 </PopoverTrigger>

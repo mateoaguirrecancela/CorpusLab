@@ -77,16 +77,10 @@ function ProfileEditActions({ canSave, isSaving, onCancel, onSave }: ProfileEdit
 
   return (
     <div className="mt-5 flex flex-wrap justify-center gap-3">
-      <Button onClick={onCancel} size="action-md" type="button" variant="secondaryAction">
+      <Button onClick={onCancel} size="wide" type="button" variant="outline">
         {t('common.actions.cancel')}
       </Button>
-      <Button
-        disabled={!canSave}
-        onClick={onSave}
-        size="action-md"
-        type="button"
-        variant="primaryAction"
-      >
+      <Button disabled={!canSave} onClick={onSave} size="wide" type="button">
         {isSaving ? (
           <span className="inline-flex items-center gap-2">
             <Spinner aria-hidden className="size-4" />

@@ -27,9 +27,8 @@ export function OAuthButtons({ disabled, onProviderClick }: Readonly<OAuthButton
           disabled={disabled}
           key={provider}
           onClick={() => onProviderClick(provider)}
-          size="action"
           type="button"
-          variant="secondaryAction"
+          variant="outline"
         >
           <img alt="" aria-hidden className={cn('size-4', logoClassName)} src={logo} />
           <span>{label}</span>

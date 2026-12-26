@@ -19,16 +19,10 @@ export function ProjectSetupFooterActions({
 
   return (
     <div className="flex justify-end gap-3">
-      <Button onClick={onBack} size="action" type="button" variant="secondaryAction">
+      <Button onClick={onBack} type="button" variant="outline">
         {t('project.create.previousStepSimple')}
       </Button>
-      <Button
-        disabled={!canSaveSetup}
-        onClick={onSave}
-        size="action-xl"
-        type="button"
-        variant="primaryAction"
-      >
+      <Button disabled={!canSaveSetup} onClick={onSave} size="wide" type="button">
         {isPreparingSetup ? (
           <span className="inline-flex items-center gap-2">
             <Spinner aria-hidden className="size-4" />

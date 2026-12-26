@@ -44,9 +44,8 @@ export function BackButton({
       className={className}
       disabled={disabled}
       onClick={handleClick}
-      size="action"
       type="button"
-      variant="secondaryAction"
+      variant="outline"
     >
       <ArrowLeft className="size-4" />
       {t('common.actions.goBack')}

@@ -1,5 +1,6 @@
 import { Bell } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { NotificationList } from '@/modules/notification/components/NotificationList';
 import { useNotificationMenu } from '@/modules/notification/hooks/useNotificationMenu';
@@ -32,7 +33,7 @@ export function NotificationMenu() {
     <Popover>
       <PopoverTrigger
         aria-label={t('notification.aria.openMenu')}
-        className="relative inline-flex cursor-pointer items-center justify-center rounded-md border border-transparent p-2 text-primary transition hover:border-border hover:bg-accent"
+        render={<Button className="relative" size="icon-lg" variant="ghost" />}
       >
         <Bell className="size-5" />
         <NotificationUnreadIndicator unreadCount={unreadCount} />
@@ -44,14 +45,15 @@ export function NotificationMenu() {
       >
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <h3 className="text-sm font-semibold text-foreground">{t('notification.title')}</h3>
-          <button
-            className="cursor-pointer rounded-md px-2 py-1 text-xs font-medium text-primary transition hover:bg-accent disabled:cursor-default disabled:bg-surface-base disabled:opacity-50"
+          <Button
             disabled={!canMarkAllAsRead}
             onClick={markAllNotificationsAsRead}
+            size="sm"
             type="button"
+            variant="ghost"
           >
             {t('notification.markAllRead')}
-          </button>
+          </Button>
         </div>
 
         <div className="max-h-90 overflow-y-auto p-2">

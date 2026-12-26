@@ -72,30 +72,25 @@ export function ProjectCreateDatasetStep({
                   </p>
                 </div>
               </div>
-              <button
+              <Button
                 aria-label={t('project.create.removeFile')}
-                className="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-surface-soft hover:text-primary cursor-pointer"
                 onClick={() => onRemoveFile(file.name, index)}
+                size="icon-lg"
                 type="button"
+                variant="ghost"
               >
                 <X className="size-4" />
-              </button>
+              </Button>
             </div>
           ))}
         </div>
       )}
 
       <div className="flex justify-end gap-3">
-        <Button onClick={onBack} size="action" type="button" variant="secondaryAction">
+        <Button onClick={onBack} type="button" variant="outline">
           {t('project.create.previousStepSimple')}
         </Button>
-        <Button
-          disabled={!canContinue}
-          onClick={onContinue}
-          size="action-wide"
-          type="button"
-          variant="primaryAction"
-        >
+        <Button disabled={!canContinue} onClick={onContinue} size="wide" type="button">
           {t('project.create.nextStepSimple')}
         </Button>
       </div>

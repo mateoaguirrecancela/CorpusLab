@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { EntitySummaryCard } from '@/components/common/EntitySummaryCard';
+import { Button } from '@/components/ui/button';
 import { DashboardPanel } from '@/modules/dashboard/components/DashboardPanel';
 import { type DashboardProject } from '@/modules/dashboard/types/dashboard';
 import { participantRoleI18nKey } from '@/modules/project/shared/utils/projectDisplayUtils';
@@ -92,13 +93,9 @@ export function DashboardProjectsSection({
     <div className="space-y-4">
       <DashboardPanel
         action={
-          <button
-            className="cursor-pointer text-sm font-semibold text-link hover:text-link-strong"
-            onClick={onOpenProjects}
-            type="button"
-          >
+          <Button onClick={onOpenProjects} size="text" type="button" variant="link">
             {t('home.dashboard.projects.viewAll')}
-          </button>
+          </Button>
         }
         title={t('home.dashboard.projects.recentTitle')}
       >

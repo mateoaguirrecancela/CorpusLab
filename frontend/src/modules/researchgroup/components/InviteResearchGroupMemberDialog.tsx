@@ -124,7 +124,8 @@ export function InviteResearchGroupMemberDialog({
             renderControl={() => (
               <Button
                 aria-label={t('researchGroup.detail.copyCode')}
-                className="h-10 w-full justify-between rounded-md border-dashed border-border bg-background px-4 text-sm font-semibold text-muted-foreground cursor-pointer"
+                className="w-full justify-between border-dashed"
+                variant="outline"
                 onClick={() => void handleCopyInvitationCode()}
                 type="button"
               >

@@ -29,12 +29,11 @@ export function ThemeToggle() {
   return (
     <Button
       aria-label={label}
-      className="size-10"
       onClick={toggleTheme}
-      size="icon"
+      size="icon-xl"
       title={label}
       type="button"
-      variant="secondaryAction"
+      variant="outline"
     >
       {isDark ? <Sun aria-hidden className="size-5" /> : <Moon aria-hidden className="size-5" />}
     </Button>

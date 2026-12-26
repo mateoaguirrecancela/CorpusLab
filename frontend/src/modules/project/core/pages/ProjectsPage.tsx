@@ -33,7 +33,7 @@ export default function ProjectsPage() {
         {showArchived ? t('project.list.viewActive') : t('project.list.viewArchived')}
       </Button>
 
-      <Button onClick={openCreateProject} size="action" type="button" variant="primaryAction">
+      <Button onClick={openCreateProject} type="button">
         <Plus className="size-4" />
         {t('project.list.newProject')}
       </Button>

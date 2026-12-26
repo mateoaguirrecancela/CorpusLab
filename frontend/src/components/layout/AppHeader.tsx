@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import corpusLabLogo from '@/assets/corpuslab.webp';
+import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { getUserInitials } from '@/shared/utils/user';
 import { useProfileQuery } from '@/modules/auth/hooks/useProfileQuery';
@@ -69,20 +70,21 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppTopbarProp
           </span>
         </Link>
 
-        <button
+        <Button
           aria-label={
             isSidebarCollapsed ? t('common.aria.expandSidebar') : t('common.aria.collapseSidebar')
           }
-          className="inline-flex items-center justify-center rounded-md border border-transparent p-2 text-primary transition hover:border-border hover:bg-accent cursor-pointer"
           onClick={onToggleSidebar}
+          size="icon-lg"
           type="button"
+          variant="ghost"
         >
           {isSidebarCollapsed ? (
             <PanelLeftOpen className="size-5" />
           ) : (
             <PanelLeftClose className="size-5" />
           )}
-        </button>
+        </Button>
       </div>
 
       <div className="ml-auto flex items-center justify-end gap-5">

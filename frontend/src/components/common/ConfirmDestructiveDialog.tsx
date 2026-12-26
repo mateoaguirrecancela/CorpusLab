@@ -47,9 +47,8 @@ export function ConfirmDestructiveDialog({
           <Button
             disabled={isConfirming}
             onClick={() => onOpenChange(false)}
-            size="action"
             type="button"
-            variant="secondaryAction"
+            variant="outline"
           >
             {t('common.actions.cancel')}
           </Button>
@@ -57,9 +56,9 @@ export function ConfirmDestructiveDialog({
           <Button
             disabled={isConfirming}
             onClick={() => void onConfirm()}
-            size="action-md"
+            size="wide"
             type="button"
-            variant="danger"
+            variant="destructive"
           >
             {isConfirming ? (
               <span className="inline-flex items-center gap-2">

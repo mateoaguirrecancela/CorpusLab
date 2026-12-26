@@ -50,19 +50,21 @@ export function ProjectGuidelineSection({
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <Button
-              className="h-9 gap-1.5 rounded-md border border-border bg-transparent px-3 text-xs font-semibold text-foreground hover:bg-surface-soft hover:text-primary cursor-pointer"
               onClick={() => void onDownloadGuidelinePdf()}
+              size="sm"
               type="button"
+              variant="outline"
             >
-              <Download className="size-3.5" />
+              <Download />
               {t('project.detail.downloadDatasetFile')}
             </Button>
             <Button
-              className="h-9 gap-1.5 rounded-md border border-border bg-transparent px-3 text-xs font-semibold text-foreground hover:bg-surface-soft hover:text-primary cursor-pointer"
               onClick={() => void onOpenGuidelinePdf()}
+              size="sm"
               type="button"
+              variant="outline"
             >
-              <ExternalLink className="size-3.5" />
+              <ExternalLink />
               {t('project.detail.openDatasetFile')}
             </Button>
           </div>

@@ -1,7 +1,9 @@
 import { AlertTriangle, CheckCircle2, CircleDashed } from 'lucide-react';
 import { type RefObject, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
+import { cn } from '@/shared/utils/cn';
 import { AnnotationNerTextSegments } from '@/modules/project/annotation/components/AnnotationNerTextSegments';
 import { type AnnotationStep, type ProjectType } from '@/modules/project/shared/types/project';
 import {
@@ -69,24 +71,28 @@ export function AnnotationSourcePanel({
         </div>
         <div className="flex items-center gap-2">
           {currentStep.completed && (isReviewMode || currentStep.warning) && (
-            <button
+            <Button
               aria-label={t('project.annotationPage.warningToggleLabel')}
-              className={[
-                'inline-flex items-center justify-center transition-colors',
-                currentStep.warning ? 'text-red-500' : 'text-muted-foreground/40',
-                canToggleWarning ? 'cursor-pointer hover:text-red-400' : 'cursor-default',
-              ].join(' ')}
+              className={cn(
+                // In review mode it is a read-only indicator, so it keeps its colour and tooltip.
+                'disabled:pointer-events-auto disabled:cursor-default disabled:bg-transparent disabled:opacity-100',
+                currentStep.warning
+                  ? 'text-red-500 enabled:hover:text-red-400 disabled:hover:text-red-500'
+                  : 'text-muted-foreground/40 disabled:hover:text-muted-foreground/40',
+              )}
               disabled={!canToggleWarning || isWarningUpdating}
               onClick={onToggleWarning}
+              size="icon-sm"
               title={t(
                 isReviewMode
                   ? 'project.annotationPage.warningTooltip'
                   : 'project.annotationPage.warningResolveTooltip',
               )}
               type="button"
+              variant="ghost"
             >
               <AlertTriangle aria-hidden className="size-5" />
-            </button>
+            </Button>
           )}
           <span className="inline-flex items-center px-2 py-1 text-xs font-semibold text-muted-foreground">
             {currentGlobalStepIndex}/{totalSteps}

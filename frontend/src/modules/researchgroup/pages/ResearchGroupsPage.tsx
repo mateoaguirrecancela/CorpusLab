@@ -17,7 +17,7 @@ export default function ResearchGroupsPage() {
     <>
       <ResearchGroupInvitationsDialog
         trigger={
-          <Button size="action" type="button" variant="secondaryAction">
+          <Button type="button" variant="outline">
             <Mail className="size-4" />
             {t('researchGroup.invitations')}
             {invitations.length > 0 && (
@@ -31,7 +31,7 @@ export default function ResearchGroupsPage() {
 
       <CreateResearchGroupDialog
         trigger={
-          <Button size="action" type="button" variant="primaryAction">
+          <Button type="button">
             <Plus className="size-4" />
             {t('researchGroup.newGroup')}
           </Button>

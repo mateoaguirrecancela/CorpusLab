@@ -137,9 +137,9 @@ export function EditProjectDialog({
               <Button
                 disabled={isBusy}
                 onClick={handleDeleteRequest}
-                size="action-md"
+                size="wide"
                 type="button"
-                variant="danger"
+                variant="destructive"
               >
                 {t('project.edit.delete')}
               </Button>
@@ -147,9 +147,8 @@ export function EditProjectDialog({
             <Button
               disabled={!canSave}
               onClick={() => void handleUpdateProject()}
-              size="action-md"
+              size="wide"
               type="button"
-              variant="primaryAction"
             >
               {isUpdating ? (
                 <span className="inline-flex items-center gap-2">

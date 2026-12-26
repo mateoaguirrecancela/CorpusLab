@@ -2,6 +2,7 @@ import { PenSquare, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { RoleBadge } from '@/components/common/RoleBadge';
+import { buttonVariants } from '@/components/ui/buttonVariants';
 import {
   Table,
   TableBody,
@@ -10,6 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { cn } from '@/shared/utils/cn';
 import { type ProjectDetail } from '@/modules/project/shared/types/project';
 import {
   getPersonInitials,
@@ -106,10 +108,10 @@ export function ProjectParticipantsSection({ project }: ProjectParticipantsSecti
                       <TableCell className="px-4 py-3 text-right">
                         {participant.role === 'PARTICIPANT' && canOpenAnnotationWorkspace ? (
                           <Link
-                            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-transparent px-3 text-xs font-semibold text-foreground transition hover:bg-surface-soft hover:text-primary"
+                            className={cn(buttonVariants({ size: 'sm', variant: 'outline' }))}
                             to={`/home/projects/${project.id}/annotate?participantUserId=${participant.userId}`}
                           >
-                            <PenSquare className="size-3.5" />
+                            <PenSquare />
                             {t('project.detail.viewParticipantAnnotations')}
                           </Link>
                         ) : (

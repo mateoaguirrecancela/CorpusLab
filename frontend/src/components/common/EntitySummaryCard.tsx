@@ -1,6 +1,7 @@
 import { ArrowRight, FolderKanban, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { type RoleBadgeRole, RoleBadge } from '@/components/common/RoleBadge';
+import { Button } from '@/components/ui/button';
 import { cn } from '@/shared/utils/cn';
 
 type EntityFooterMeta = Readonly<{
@@ -126,14 +127,10 @@ export function EntitySummaryCard({
           <div className="flex-1" />
         )}
 
-        <button
-          className="group ml-auto inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-link transition-colors hover:text-link-strong"
-          onClick={onAction}
-          type="button"
-        >
+        <Button className="ml-auto" onClick={onAction} size="text" type="button" variant="link">
           {actionLabel}
           <ArrowRight className="size-3.5" />
-        </button>
+        </Button>
       </div>
     </article>
   );

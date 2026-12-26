@@ -6,7 +6,6 @@ type DialogActionButtonProps = Readonly<{
   isPending: boolean;
   label: string;
   loadingLabel: string;
-  size?: 'action-sm' | 'action-md' | 'action-wide' | 'action-xl';
   onClick: () => void;
 }>;
 
@@ -15,11 +14,10 @@ export function DialogActionButton({
   isPending,
   label,
   loadingLabel,
-  size = 'action-sm',
   onClick,
 }: DialogActionButtonProps) {
   return (
-    <Button disabled={disabled} onClick={onClick} size={size} type="button" variant="primaryAction">
+    <Button disabled={disabled} onClick={onClick} size="wide" type="button">
       {isPending ? (
         <span className="inline-flex items-center gap-2">
           <Spinner aria-hidden className="size-4" />

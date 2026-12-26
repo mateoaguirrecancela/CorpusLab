@@ -45,13 +45,14 @@ function ResearchGroupMemberActions({
       groupId={groupId}
       member={member}
       trigger={
-        <button
+        <Button
           aria-label={t('researchGroup.detail.memberActions')}
-          className="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
+          size="icon"
           type="button"
+          variant="ghost"
         >
           <MoreVertical className="size-4" />
-        </button>
+        </Button>
       }
     />
   );
@@ -117,7 +118,7 @@ export function ResearchGroupMembersSection({
           groupId={group.id}
           invitationCode={group.invitationCode}
           trigger={
-            <Button size="action" type="button" variant="primaryAction">
+            <Button type="button">
               <Plus className="size-4" />
               {t('researchGroup.detail.inviteMember')}
             </Button>

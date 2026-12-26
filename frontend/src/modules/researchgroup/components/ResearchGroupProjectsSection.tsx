@@ -162,7 +162,7 @@ export function ResearchGroupProjectsSection({
           </Button>
 
           {canCreateProjects && (
-            <Button onClick={onCreateProject} size="action" type="button" variant="primaryAction">
+            <Button onClick={onCreateProject} type="button">
               <Plus className="size-4" />
               {t('researchGroup.detail.newProject')}
             </Button>

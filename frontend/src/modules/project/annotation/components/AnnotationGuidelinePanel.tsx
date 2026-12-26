@@ -25,7 +25,7 @@ export function AnnotationGuidelinePanel({
         <Button
           aria-controls="annotation-guideline-content"
           aria-expanded={!isCollapsed}
-          className="h-8 gap-1 px-2 text-xs"
+          size="icon"
           onClick={onToggleCollapsed}
           type="button"
           variant="ghost"

@@ -23,7 +23,7 @@ export function AuthHeader() {
             {t('auth.header.login')}
           </Link>
           <Link to="/auth/signup">
-            <Button className="px-4 text-xs" type="button" variant="primaryAction">
+            <Button size="sm" type="button">
               {t('auth.header.signup')}
             </Button>
           </Link>

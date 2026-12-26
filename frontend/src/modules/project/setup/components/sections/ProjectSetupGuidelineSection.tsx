@@ -1,5 +1,6 @@
 import { FileText, FileUp, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import {
   UploadDropzone,
@@ -120,14 +121,15 @@ export function ProjectSetupGuidelineSection({
                       </p>
                     </div>
                   </div>
-                  <button
+                  <Button
                     aria-label={t('project.create.removeFile')}
-                    className="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-surface-soft hover:text-primary cursor-pointer"
                     onClick={onGuidelinePdfRemove}
+                    size="icon-lg"
                     type="button"
+                    variant="ghost"
                   >
                     <X className="size-4" />
-                  </button>
+                  </Button>
                 </div>
               )}
             </>

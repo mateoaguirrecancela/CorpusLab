@@ -160,9 +160,9 @@ export function EditResearchGroupDialog({
                   setOpen(false);
                   setConfirmDeleteOpen(true);
                 }}
-                size="action-md"
+                size="wide"
                 type="button"
-                variant="danger"
+                variant="destructive"
               >
                 {t('researchGroup.edit.delete')}
               </Button>
@@ -173,7 +173,6 @@ export function EditResearchGroupDialog({
               label={t('researchGroup.edit.submit')}
               loadingLabel={t('common.actions.saving')}
               onClick={() => void handleSubmit(submitForm)()}
-              size="action-md"
             />
           </DialogFooter>
         </DialogContent>

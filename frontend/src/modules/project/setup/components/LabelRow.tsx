@@ -1,4 +1,5 @@
 import { Pencil, Trash2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { type ProjectSetupLabel } from '@/modules/project/shared/types/project';
 
 type LabelRowProps = Readonly<{
@@ -38,22 +39,24 @@ export function LabelRow({
         )}
 
         <div className="inline-flex items-center gap-1">
-          <button
+          <Button
             aria-label={editLabelText}
-            className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
             onClick={onEdit}
+            size="icon"
             type="button"
+            variant="ghost"
           >
             <Pencil className="size-4" />
-          </button>
-          <button
+          </Button>
+          <Button
             aria-label={removeLabelText}
-            className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-destructive"
             onClick={onRemove}
+            size="icon"
             type="button"
+            variant="ghost"
           >
             <Trash2 className="size-4" />
-          </button>
+          </Button>
         </div>
       </div>
     </div>
