@@ -19,8 +19,8 @@ import org.springframework.transaction.annotation.Transactional;
 import es.udc.fic.corpuslab.modules.auth.api.AuthApiService;
 import es.udc.fic.corpuslab.modules.auth.api.dtos.UserInfo;
 import es.udc.fic.corpuslab.common.utils.StringUtils;
-import es.udc.fic.corpuslab.modules.notification.services.EmailService;
-import es.udc.fic.corpuslab.modules.notification.services.NotificationService;
+import es.udc.fic.corpuslab.modules.email.api.EmailApiService;
+import es.udc.fic.corpuslab.modules.notification.api.NotificationApiService;
 import es.udc.fic.corpuslab.modules.project.metrics.ProjectMetricsCacheService;
 import es.udc.fic.corpuslab.modules.project.participant.dtos.AssignProjectParticipantsRequestDto;
 import es.udc.fic.corpuslab.modules.project.participant.dtos.ProjectAssignableMemberDto;
@@ -48,8 +48,8 @@ public class ProjectParticipantServiceImpl implements ProjectParticipantService 
     private final AnnotationRepository annotationRepository;
     private final AuthApiService authApiService;
     private final ResearchGroupApiService researchGroupApiService;
-    private final NotificationService notificationService;
-    private final EmailService emailService;
+    private final NotificationApiService notificationService;
+    private final EmailApiService emailService;
     private final ProjectMetricsCacheService projectMetricsCacheService;
     private final ProjectEntityReferenceService entityReferenceService;
     private final ProjectParticipantAssignmentPolicy assignmentPolicy;
@@ -63,8 +63,8 @@ public class ProjectParticipantServiceImpl implements ProjectParticipantService 
             AnnotationRepository annotationRepository,
             AuthApiService authApiService,
             ResearchGroupApiService researchGroupApiService,
-            NotificationService notificationService,
-            EmailService emailService,
+            NotificationApiService notificationService,
+            EmailApiService emailService,
             ProjectMetricsCacheService projectMetricsCacheService,
             ProjectEntityReferenceService entityReferenceService,
             ProjectParticipantAssignmentPolicy assignmentPolicy,

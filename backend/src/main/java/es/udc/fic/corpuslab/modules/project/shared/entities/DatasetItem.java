@@ -38,6 +38,9 @@ public class DatasetItem {
     @Column(nullable = false, columnDefinition = "jsonb")
     private Map<String, Object> content;
 
+    @Column(name = "upload_job_id", length = 36, updatable = false)
+    private String uploadJobId;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -72,6 +75,14 @@ public class DatasetItem {
 
     public void setContent(Map<String, Object> content) {
         this.content = content;
+    }
+
+    public String getUploadJobId() {
+        return uploadJobId;
+    }
+
+    public void setUploadJobId(String uploadJobId) {
+        this.uploadJobId = uploadJobId;
     }
 
     public Instant getCreatedAt() {

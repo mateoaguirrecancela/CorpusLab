@@ -64,8 +64,15 @@ public class ProjectDatasetItemServiceImpl implements ProjectDatasetItemService 
 
     @Override
     @Transactional
-    public UploadProjectDatasetResponseDto uploadDataset(String authenticatedEmail, Long researchGroupId,
-            Long projectId, List<MultipartFile> files) {
+    public UploadProjectDatasetResponseDto uploadDataset(String uploadJobId, String authenticatedEmail,
+            Long researchGroupId, Long projectId, List<MultipartFile> files) {
+        // Goes before the validation: the setup may have been completed since the first delivery.
+        List<DatasetItem> storedItems = datasetItemRepository
+                .findByProjectIdAndUploadJobIdOrderByItemIndexAsc(projectId, uploadJobId);
+        if (!storedItems.isEmpty()) {
+            return toUploadResponse(projectId, storedItems);
+        }
+
         Project project = validateAndFindProject(authenticatedEmail, researchGroupId, projectId, files);
 
         int nextIndex = (int) datasetItemRepository.countByProjectId(projectId);
@@ -98,6 +105,7 @@ public class ProjectDatasetItemServiceImpl implements ProjectDatasetItemService 
                 DatasetItem item = new DatasetItem();
                 item.setProject(project);
                 item.setItemIndex(nextIndex++);
+                item.setUploadJobId(uploadJobId);
                 item.setContent(content);
                 content.put(ProjectConstants.CONTENT_KEY_STEP_COUNT,
                         ProjectDatasetUtils.resolveStepDefinition(item).totalSteps());
@@ -108,10 +116,14 @@ public class ProjectDatasetItemServiceImpl implements ProjectDatasetItemService 
         }
 
         List<DatasetItem> savedItems = datasetItemRepository.saveAll(createdItems);
-        List<DatasetItemDto> itemDtos = savedItems.stream().map(this::toDatasetItemDto).toList();
         project.markUpdated();
         projectMetricsCacheService.evictProjectReadCaches(projectId);
 
+        return toUploadResponse(projectId, savedItems);
+    }
+
+    private UploadProjectDatasetResponseDto toUploadResponse(Long projectId, List<DatasetItem> items) {
+        List<DatasetItemDto> itemDtos = items.stream().map(this::toDatasetItemDto).toList();
         return new UploadProjectDatasetResponseDto(projectId, itemDtos.size(), itemDtos);
     }
 

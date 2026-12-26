@@ -42,7 +42,7 @@ Servicios levantados:
 | `frontend`   | React compilado + Caddy.   |
 | `backend`    | API Spring Boot.           |
 | `postgres`   | Base de datos.             |
-| `redis`      | Caché.                     |
+| `redis`      | Caché y colas de trabajo.  |
 | `prometheus` | Métricas.                  |
 | `grafana`    | Paneles de monitorización. |
 
@@ -298,7 +298,7 @@ son las mismas cambiando el host, por ejemplo `https://localhost/` o
 | Volumen           | Contenido                       |
 | ----------------- | ------------------------------- |
 | `postgres-data`   | Datos de PostgreSQL.            |
-| `redis-data`      | Datos de Redis.                 |
+| `redis-data`      | Caché y colas de Redis.         |
 | `grafana-data`    | Datos de Grafana.               |
 | `prometheus-data` | Métricas de Prometheus.         |
 | `caddy-data`      | Certificados HTTPS de Caddy.    |

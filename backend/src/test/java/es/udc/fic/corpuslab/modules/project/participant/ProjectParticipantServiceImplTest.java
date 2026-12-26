@@ -22,8 +22,8 @@ import es.udc.fic.corpuslab.modules.auth.api.AuthApiService;
 import es.udc.fic.corpuslab.modules.auth.api.dtos.UserInfo;
 import es.udc.fic.corpuslab.modules.auth.entities.User;
 import es.udc.fic.corpuslab.modules.auth.fixtures.UserTestBuilder;
-import es.udc.fic.corpuslab.modules.notification.services.EmailService;
-import es.udc.fic.corpuslab.modules.notification.services.NotificationService;
+import es.udc.fic.corpuslab.modules.email.api.EmailApiService;
+import es.udc.fic.corpuslab.modules.notification.api.NotificationApiService;
 import es.udc.fic.corpuslab.modules.project.metrics.ProjectMetricsCacheService;
 import es.udc.fic.corpuslab.modules.project.shared.entities.Project;
 import es.udc.fic.corpuslab.modules.project.shared.entities.ProjectParticipant;
@@ -48,8 +48,8 @@ class ProjectParticipantServiceImplTest {
     @Mock private AuthApiService authApiService;
     @Mock private ResearchGroupApiService researchGroupApiService;
     @Mock private AnnotationRepository annotationRepository;
-    @Mock private NotificationService notificationService;
-    @Mock private EmailService emailService;
+    @Mock private NotificationApiService notificationService;
+    @Mock private EmailApiService emailService;
     @Mock private ProjectMetricsCacheService projectMetricsCacheService;
     @Mock private ProjectEntityReferenceService entityReferenceService;
 

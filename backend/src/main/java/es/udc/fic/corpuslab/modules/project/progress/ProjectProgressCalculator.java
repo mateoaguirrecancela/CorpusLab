@@ -7,8 +7,8 @@ import java.util.Map;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import es.udc.fic.corpuslab.modules.project.dataset.dtos.DatasetItemSummaryProjection;
-import es.udc.fic.corpuslab.modules.project.progress.UserAnnotationCountDto;
+import es.udc.fic.corpuslab.modules.project.shared.repositories.DatasetItemSummaryProjection;
+import es.udc.fic.corpuslab.modules.project.shared.repositories.UserAnnotationCountDto;
 import es.udc.fic.corpuslab.modules.project.shared.entities.Annotation;
 import es.udc.fic.corpuslab.modules.project.shared.entities.DatasetItem;
 import es.udc.fic.corpuslab.modules.project.shared.entities.ProjectParticipant;
@@ -41,6 +41,13 @@ public class ProjectProgressCalculator {
                 datasetItemRepository.findByProjectIdOrderByItemIndexAsc(projectId),
                 buildAnnotationLookup(projectId))
                 .projectCompletionPercentage();
+    }
+
+    @Transactional(readOnly = true)
+    public long countPendingSteps(Long projectId, Long userId) {
+        long totalSteps = countTotalSteps(datasetItemRepository.findByProjectIdOrderByItemIndexAsc(projectId));
+        long completedSteps = annotationRepository.countByDatasetItemProjectIdAndUserId(projectId, userId);
+        return Math.max(0L, totalSteps - completedSteps);
     }
 
     @Transactional(readOnly = true)

@@ -121,7 +121,7 @@ class ProjectDatasetUploadWorkerTest {
                 .thenReturn(List.of(record));
         when(uploadQueue.readStagedFiles(payload)).thenReturn(List.of(stagedFile));
         when(uploadQueue.resolveStagedJobDirectory(stagedFilePath.toString())).thenReturn(jobDirectory);
-        when(projectDatasetItemService.uploadDataset(eq("owner@example.com"), eq(11L), eq(100L), any()))
+        when(projectDatasetItemService.uploadDataset(eq("job-3"), eq("owner@example.com"), eq(11L), eq(100L), any()))
                 .thenReturn(uploadResult);
 
         worker.processNextUploadJob();
@@ -152,7 +152,7 @@ class ProjectDatasetUploadWorkerTest {
                 .thenReturn(List.of(record));
         when(uploadQueue.readStagedFiles(payload)).thenReturn(List.of(stagedFile));
         when(uploadQueue.resolveStagedJobDirectory(stagedFilePath.toString())).thenReturn(jobDirectory);
-        when(projectDatasetItemService.uploadDataset(eq("owner@example.com"), eq(11L), eq(100L), any()))
+        when(projectDatasetItemService.uploadDataset(eq("job-4"), eq("owner@example.com"), eq(11L), eq(100L), any()))
                 .thenThrow(new RuntimeException("upload failed"));
 
         worker.processNextUploadJob();

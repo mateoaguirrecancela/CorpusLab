@@ -42,7 +42,7 @@ import es.udc.fic.corpuslab.modules.auth.fixtures.UserUpdateProfileRequestTestBu
 import es.udc.fic.corpuslab.modules.auth.repositories.PasswordResetTokenRepository;
 import es.udc.fic.corpuslab.modules.auth.repositories.UserRepository;
 import es.udc.fic.corpuslab.modules.auth.utils.SecureTokenUtils;
-import es.udc.fic.corpuslab.modules.notification.services.EmailService;
+import es.udc.fic.corpuslab.modules.email.api.EmailApiService;
 import es.udc.fic.corpuslab.common.security.JwtTokenService;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -60,7 +60,7 @@ class AuthServiceTest {
     private PasswordResetTokenRepository passwordResetTokenRepository;
 
     @Mock
-    private EmailService emailService;
+    private EmailApiService emailService;
 
     @Mock
     private JwtTokenService jwtTokenService;

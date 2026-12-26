@@ -77,7 +77,7 @@ class ProjectDatasetItemServiceImplTest {
 
         MockMultipartFile file = new MockMultipartFile("files", "data.txt", "text/plain", "content".getBytes());
 
-        UploadProjectDatasetResponseDto result = projectDatasetItemService.uploadDataset("owner@example.com", 10L, 100L, List.of(file));
+        UploadProjectDatasetResponseDto result = projectDatasetItemService.uploadDataset("job-1", "owner@example.com", 10L, 100L, List.of(file));
 
         assertThat(result.projectId()).isEqualTo(100L);
         assertThat(result.uploadedItems()).isEqualTo(1);
@@ -95,7 +95,7 @@ class ProjectDatasetItemServiceImplTest {
         MockMultipartFile file1 = new MockMultipartFile("files", "1.csv", "text/csv", "a,b".getBytes());
         MockMultipartFile file2 = new MockMultipartFile("files", "2.csv", "text/csv", "c,d".getBytes());
 
-        assertThatThrownBy(() -> projectDatasetItemService.uploadDataset("owner@example.com", 10L, 100L, List.of(file1, file2)))
+        assertThatThrownBy(() -> projectDatasetItemService.uploadDataset("job-1", "owner@example.com", 10L, 100L, List.of(file1, file2)))
                 .isInstanceOf(InvalidProjectDatasetException.class)
                 .hasMessageContaining("single file is allowed");
     }
@@ -110,7 +110,7 @@ class ProjectDatasetItemServiceImplTest {
 
         MockMultipartFile file = new MockMultipartFile("files", "data.txt", "text/plain", "content".getBytes());
 
-        assertThatThrownBy(() -> projectDatasetItemService.uploadDataset("annotator@example.com", 10L, 100L, List.of(file)))
+        assertThatThrownBy(() -> projectDatasetItemService.uploadDataset("job-1", "annotator@example.com", 10L, 100L, List.of(file)))
                 .isInstanceOf(AccessDeniedException.class);
     }
 

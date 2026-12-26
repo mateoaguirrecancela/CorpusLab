@@ -9,8 +9,12 @@ import es.udc.fic.corpuslab.modules.project.dataset.dtos.UploadProjectDatasetRes
 
 public interface ProjectDatasetItemService {
 
-        UploadProjectDatasetResponseDto uploadDataset(String authenticatedEmail, Long researchGroupId, Long projectId,
-                        List<MultipartFile> files);
+        /**
+         * Stores the files of an upload job. The queue may deliver the same job more than once:
+         * if it was already stored, returns the existing items without creating new ones.
+         */
+        UploadProjectDatasetResponseDto uploadDataset(String uploadJobId, String authenticatedEmail,
+                        Long researchGroupId, Long projectId, List<MultipartFile> files);
 
         void validateDatasetUploadRequest(String authenticatedEmail, Long researchGroupId, Long projectId,
                         List<MultipartFile> files);

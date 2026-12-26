@@ -13,7 +13,7 @@ import org.springframework.security.access.AccessDeniedException;
 
 import es.udc.fic.corpuslab.modules.auth.api.AuthApiService;
 import es.udc.fic.corpuslab.modules.auth.api.dtos.UserInfo;
-import es.udc.fic.corpuslab.modules.notification.services.NotificationService;
+import es.udc.fic.corpuslab.modules.notification.api.NotificationApiService;
 import es.udc.fic.corpuslab.modules.project.metrics.ProjectMetricsCacheService;
 import es.udc.fic.corpuslab.modules.project.progress.ProjectProgressCalculator;
 import es.udc.fic.corpuslab.modules.project.progress.ProjectProgressSnapshot;
@@ -49,7 +49,7 @@ public class ProjectAnnotationServiceImpl implements ProjectAnnotationService {
     private final DatasetItemRepository datasetItemRepository;
     private final AnnotationRepository annotationRepository;
     private final AuthApiService authApiService;
-    private final NotificationService notificationService;
+    private final NotificationApiService notificationService;
     private final ProjectMetricsCacheService projectMetricsCacheService;
     private final ProjectEntityReferenceService entityReferenceService;
     private final ProjectProgressCalculator projectProgressCalculator;
@@ -63,7 +63,7 @@ public class ProjectAnnotationServiceImpl implements ProjectAnnotationService {
             DatasetItemRepository datasetItemRepository,
             AnnotationRepository annotationRepository,
             AuthApiService authApiService,
-            NotificationService notificationService,
+            NotificationApiService notificationService,
             ProjectMetricsCacheService projectMetricsCacheService,
             ProjectEntityReferenceService entityReferenceService,
             ProjectProgressCalculator projectProgressCalculator,

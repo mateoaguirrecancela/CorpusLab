@@ -16,10 +16,10 @@ import org.springframework.transaction.annotation.Transactional;
 import es.udc.fic.corpuslab.common.utils.StringUtils;
 import es.udc.fic.corpuslab.modules.auth.api.AuthApiService;
 import es.udc.fic.corpuslab.modules.auth.api.dtos.UserInfo;
-import es.udc.fic.corpuslab.modules.notification.services.NotificationService;
+import es.udc.fic.corpuslab.modules.notification.api.NotificationApiService;
 import es.udc.fic.corpuslab.modules.project.core.dtos.CreateProjectRequestDto;
 import es.udc.fic.corpuslab.modules.project.dataset.dtos.DatasetItemDto;
-import es.udc.fic.corpuslab.modules.project.dataset.dtos.DatasetItemSummaryProjection;
+import es.udc.fic.corpuslab.modules.project.shared.repositories.DatasetItemSummaryProjection;
 import es.udc.fic.corpuslab.modules.project.core.dtos.ProjectAssignedSummaryDto;
 import es.udc.fic.corpuslab.modules.project.core.dtos.ProjectDetailDto;
 import es.udc.fic.corpuslab.modules.project.participant.dtos.ProjectDetailParticipantDto;
@@ -58,7 +58,7 @@ public class ProjectServiceImpl implements ProjectService {
     private final AnnotationRepository annotationRepository;
     private final AuthApiService authApiService;
     private final ResearchGroupApiService researchGroupApiService;
-    private final NotificationService notificationService;
+    private final NotificationApiService notificationService;
     private final ProjectParticipantService projectParticipantService;
     private final ProjectMetricsCacheService projectMetricsCacheService;
     private final ProjectEntityReferenceService entityReferenceService;
@@ -74,7 +74,7 @@ public class ProjectServiceImpl implements ProjectService {
             AnnotationRepository annotationRepository,
             AuthApiService authApiService,
             ResearchGroupApiService researchGroupApiService,
-            NotificationService notificationService,
+            NotificationApiService notificationService,
             ProjectParticipantService projectParticipantService,
             ProjectMetricsCacheService projectMetricsCacheService,
             ProjectEntityReferenceService entityReferenceService,

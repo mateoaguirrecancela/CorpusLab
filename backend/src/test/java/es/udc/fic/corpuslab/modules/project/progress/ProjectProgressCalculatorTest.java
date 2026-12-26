@@ -1,15 +1,21 @@
 package es.udc.fic.corpuslab.modules.project.progress;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import java.util.List;
 import java.util.Map;
+import java.util.stream.IntStream;
 
 import org.junit.jupiter.api.Test;
 
 import es.udc.fic.corpuslab.modules.auth.entities.User;
 import es.udc.fic.corpuslab.modules.auth.fixtures.UserTestBuilder;
+import es.udc.fic.corpuslab.modules.project.shared.entities.DatasetItem;
 import es.udc.fic.corpuslab.modules.project.shared.entities.ProjectParticipant;
+import es.udc.fic.corpuslab.modules.project.shared.repositories.AnnotationRepository;
+import es.udc.fic.corpuslab.modules.project.shared.repositories.DatasetItemRepository;
 import es.udc.fic.corpuslab.modules.project.fixtures.ProjectParticipantTestBuilder;
 
 class ProjectProgressCalculatorTest {
@@ -47,6 +53,34 @@ class ProjectProgressCalculatorTest {
                 Map.of(1L, 1L));
 
         assertThat(snapshot.completedStepsByUser()).containsOnlyKeys(1L);
+    }
+
+    @Test
+    void countPendingStepsShouldSubtractTheStepsCompletedByTheUser() {
+        assertThat(countPendingSteps(2, 1L)).isEqualTo(1L);
+    }
+
+    @Test
+    void countPendingStepsShouldNeverBeNegative() {
+        assertThat(countPendingSteps(1, 5L)).isZero();
+    }
+
+    private long countPendingSteps(int datasetItems, long completedSteps) {
+        DatasetItemRepository datasetItemRepository = mock(DatasetItemRepository.class);
+        AnnotationRepository annotationRepository = mock(AnnotationRepository.class);
+        List<DatasetItem> items = IntStream.range(0, datasetItems).mapToObj(this::textDatasetItem).toList();
+        when(datasetItemRepository.findByProjectIdOrderByItemIndexAsc(100L)).thenReturn(items);
+        when(annotationRepository.countByDatasetItemProjectIdAndUserId(100L, 7L)).thenReturn(completedSteps);
+
+        return new ProjectProgressCalculator(null, datasetItemRepository, annotationRepository)
+                .countPendingSteps(100L, 7L);
+    }
+
+    private DatasetItem textDatasetItem(int index) {
+        DatasetItem item = new DatasetItem();
+        item.setItemIndex(index);
+        item.setContent(Map.of("text", "Sample " + index));
+        return item;
     }
 
     private ProjectParticipant participant(User user) {

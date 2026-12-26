@@ -32,7 +32,7 @@ import es.udc.fic.corpuslab.modules.researchgroup.fixtures.ResearchGroupTestBuil
 import es.udc.fic.corpuslab.modules.researchgroup.repositories.ResearchGroupInvitationRepository;
 import es.udc.fic.corpuslab.modules.researchgroup.repositories.ResearchGroupMemberRepository;
 import es.udc.fic.corpuslab.modules.researchgroup.repositories.ResearchGroupRepository;
-import es.udc.fic.corpuslab.modules.notification.services.EmailService;
+import es.udc.fic.corpuslab.modules.email.api.EmailApiService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -81,7 +81,7 @@ class ResearchGroupInvitationIntegrationTest extends AbstractIntegrationTest {
         private PasswordEncoder passwordEncoder;
 
         @MockitoBean
-        private EmailService emailService;
+        private EmailApiService emailService;
 
         private final ObjectMapper objectMapper = JsonMapper.builder().findAndAddModules().build();
 

@@ -14,6 +14,7 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 import es.udc.fic.corpuslab.modules.auth.api.AuthApiService;
 import es.udc.fic.corpuslab.modules.auth.api.dtos.UserInfo;
 import es.udc.fic.corpuslab.modules.auth.entities.User;
+import es.udc.fic.corpuslab.modules.notification.api.NotificationApiService;
 import es.udc.fic.corpuslab.modules.notification.dtos.NotificationDto;
 import es.udc.fic.corpuslab.modules.notification.dtos.NotificationListResponseDto;
 import es.udc.fic.corpuslab.modules.notification.entities.Notification;
@@ -23,7 +24,7 @@ import es.udc.fic.corpuslab.modules.notification.repositories.NotificationReposi
 import jakarta.persistence.EntityManager;
 
 @Service
-public class NotificationServiceImpl implements NotificationService {
+public class NotificationServiceImpl implements NotificationService, NotificationApiService {
 
     private static final int DEFAULT_LIMIT = 10;
     private static final int MAX_LIMIT = 50;

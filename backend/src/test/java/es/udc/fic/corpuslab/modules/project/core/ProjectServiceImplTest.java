@@ -25,7 +25,7 @@ import es.udc.fic.corpuslab.modules.auth.api.AuthApiService;
 import es.udc.fic.corpuslab.modules.auth.api.dtos.UserInfo;
 import es.udc.fic.corpuslab.modules.auth.entities.User;
 import es.udc.fic.corpuslab.modules.auth.fixtures.UserTestBuilder;
-import es.udc.fic.corpuslab.modules.notification.services.NotificationService;
+import es.udc.fic.corpuslab.modules.notification.api.NotificationApiService;
 import es.udc.fic.corpuslab.modules.project.core.dtos.CreateProjectRequestDto;
 import es.udc.fic.corpuslab.modules.project.core.dtos.ProjectAssignedSummaryDto;
 import es.udc.fic.corpuslab.modules.project.core.dtos.ProjectDetailDto;
@@ -60,7 +60,7 @@ class ProjectServiceImplTest {
     @Mock private ProjectParticipantRepository projectParticipantRepository;
     @Mock private DatasetItemRepository datasetItemRepository;
     @Mock private AnnotationRepository annotationRepository;
-    @Mock private NotificationService notificationService;
+    @Mock private NotificationApiService notificationService;
     @Mock private ProjectParticipantService projectParticipantService;
     @Mock private ProjectMetricsCacheService projectMetricsCacheService;
     @Mock private ProjectEntityReferenceService entityReferenceService;

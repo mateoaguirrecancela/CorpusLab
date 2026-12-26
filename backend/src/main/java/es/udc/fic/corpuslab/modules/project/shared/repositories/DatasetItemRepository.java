@@ -8,7 +8,6 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import es.udc.fic.corpuslab.modules.project.dataset.dtos.DatasetItemSummaryProjection;
 import es.udc.fic.corpuslab.modules.project.shared.entities.DatasetItem;
 
 public interface DatasetItemRepository extends JpaRepository<DatasetItem, Long> {
@@ -40,6 +39,8 @@ public interface DatasetItemRepository extends JpaRepository<DatasetItem, Long> 
             order by d.item_index asc
             """, nativeQuery = true)
     List<DatasetItemSummaryProjection> findSummariesByProjectId(@Param("projectId") Long projectId);
+
+    List<DatasetItem> findByProjectIdAndUploadJobIdOrderByItemIndexAsc(Long projectId, String uploadJobId);
 
     Optional<DatasetItem> findByIdAndProjectId(Long id, Long projectId);
 }

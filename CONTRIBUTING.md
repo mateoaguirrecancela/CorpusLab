@@ -131,6 +131,36 @@ como incidencia para discutirlo antes de crear la _pull request_.
   plano: Controller → Service → ServiceImpl → Repository → DTO/Entity. La
   asimetría es intencionada: aísla el cálculo estadístico del CRUD y permite
   probarlo sin infraestructura. No se homogeneiza.
+- **Los módulos del backend se comunican solo a través de `api/`, y sin ciclos.**
+  Un módulo puede usar las interfaces, los DTO y los eventos de
+  `modules/<módulo>/api` de otro, nunca sus servicios, repositorios, enumerados
+  ni `api/impl`. Cada `package-info.java` declara de qué módulos depende el suyo;
+  `common` no depende de ninguno. `ModularityTest` lo verifica con
+  [Spring Modulith](https://docs.spring.io/spring-modulith/reference/). Un módulo
+  nuevo necesita su `@ApplicationModule` y figurar en ese test, que también impide
+  los ciclos entre los subpaquetes de `project`.
+- **Si dos módulos se necesitan mutuamente, se invierte una de las dependencias.**
+  `project` depende de `researchgroup`, no al revés: `researchgroup` publica
+  eventos (`ResearchGroupDeletionStarted`, `ResearchGroupMemberRemoved`) y define
+  la interfaz `ResearchGroupProjectCounter`, que implementa `project`. Los
+  _listeners_ son síncronos y comparten la transacción de quien publica, para que
+  todo se confirme o se deshaga a la vez. No los hagas asíncronos.
+- **Los efectos externos esperan al _commit_.** Los correos, los avisos en tiempo
+  real y la invalidación de la caché de Redis se aplican solo si la transacción
+  se confirma. Si Redis falla justo después, la operación se conserva y el correo
+  se pierde, con un error en el log. No se usa una tabla _outbox_ porque el
+  correo solo avisa: las invitaciones y asignaciones se ven también en la
+  aplicación, y el restablecimiento de contraseña se puede volver a pedir.
+- **Los trabajos de las colas pueden llegar dos veces.** Redis Streams entrega
+  cada trabajo al menos una vez, así que repetirlo no debe duplicar datos. Las
+  importaciones lo resuelven con `dataset_items.upload_job_id`.
+- **Las relaciones JPA entre módulos son la única excepción a la regla de `api/`.**
+  Las entidades de `notification`, `project` y `researchgroup` apuntan a `User`
+  (`auth`), y `Project` apunta a `ResearchGroup`. Comparten una sola base de
+  datos, y así se conservan las claves foráneas y las consultas con _join_. Se
+  declara con la dependencia `<módulo>::entities` y cubre definir la relación,
+  navegarla, consultarla y asignarla con `EntityManager.getReference`; para
+  cualquier otra cosa, usa la `api/` del otro módulo.
 - **La autorización se aplica en la capa de servicio**, no con `@PreAuthorize`
   declarativo sobre los controladores.
 - **Toda subida de ficheros pasa por `FileSecurityUtil`**, que valida el tipo
