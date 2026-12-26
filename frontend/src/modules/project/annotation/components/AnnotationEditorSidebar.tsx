@@ -1,5 +1,6 @@
 import { CheckCircle2, Tag } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { OptionSelect } from '@/components/common/OptionSelect';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -60,19 +61,16 @@ export function AnnotationEditorSidebar({
 
         <div className="mt-4 space-y-3">
           {annotationProjectType === 'TEXT_CLASSIFICATION_SIMPLE' && labels.length > 0 && (
-            <select
-              className="h-10 w-full rounded-md border border-input bg-surface-base px-3 text-sm"
+            <OptionSelect
+              aria-label={classificationHeading}
               disabled={isReviewMode}
-              onChange={(event) => onUpdateDraft(currentStep, { value: event.currentTarget.value })}
+              onValueChange={(value) => onUpdateDraft(currentStep, { value })}
+              options={[
+                { label: t('project.annotationPage.fields.selectLabelPlaceholder'), value: '' },
+                ...labels.map((label) => ({ label: label.name, value: label.name })),
+              ]}
               value={currentDraft.value}
-            >
-              <option value="">{t('project.annotationPage.fields.selectLabelPlaceholder')}</option>
-              {labels.map((label) => (
-                <option key={label.name} value={label.name}>
-                  {label.name}
-                </option>
-              ))}
-            </select>
+            />
           )}
 
           {annotationProjectType === 'TEXT_CLASSIFICATION_MULTILABEL' && labels.length > 0 && (

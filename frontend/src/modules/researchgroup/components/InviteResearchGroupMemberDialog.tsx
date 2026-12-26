@@ -164,15 +164,13 @@ export function InviteResearchGroupMemberDialog({
                 DIRTY_VALIDATED_FIELD_OPTIONS,
               )
             }
+            options={INVITABLE_ROLES.map((roleOption) => ({
+              label: t(`researchGroup.roles.${roleOption}`),
+              value: roleOption,
+            }))}
             selectProps={{ 'aria-invalid': Boolean(errors.role) }}
             value={role}
-          >
-            {INVITABLE_ROLES.map((roleOption) => (
-              <option key={roleOption} value={roleOption}>
-                {t(`researchGroup.roles.${roleOption}`)}
-              </option>
-            ))}
-          </FormFieldControl>
+          />
         </div>
 
         <DialogFooter>

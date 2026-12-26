@@ -9,7 +9,7 @@ import {
   YAxis,
 } from 'recharts';
 import { useTranslation } from 'react-i18next';
-import { Select } from '@/components/ui/select';
+import { OptionSelect } from '@/components/common/OptionSelect';
 import { Spinner } from '@/components/ui/spinner';
 import { DashboardPanel } from '@/modules/dashboard/components/DashboardPanel';
 import {
@@ -113,17 +113,12 @@ function ResearchGroupFilter({
       <label className="sr-only" htmlFor="annotation-trends-group-filter">
         {t('home.dashboard.trends.filterLabel')}
       </label>
-      <Select
+      <OptionSelect
         id="annotation-trends-group-filter"
+        onValueChange={onChange}
+        options={options}
         value={value}
-        onChange={(event) => onChange(event.target.value)}
-      >
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </Select>
+      />
     </div>
   );
 }

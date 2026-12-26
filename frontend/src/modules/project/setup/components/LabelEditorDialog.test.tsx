@@ -51,7 +51,8 @@ describe('LabelEditorDialog', () => {
     expect(onNameChange).toHaveBeenCalledWith('P');
   });
 
-  it('renders a select with a disabled placeholder when csv label options are provided', () => {
+  it('renders a select with a disabled placeholder when csv label options are provided', async () => {
+    const user = userEvent.setup();
     render(
       <LabelEditorDialog
         {...baseProps({
@@ -60,9 +61,15 @@ describe('LabelEditorDialog', () => {
       />,
     );
 
-    const select = screen.getByLabelText('Name', { exact: false });
-    expect(select.tagName).toBe('SELECT');
-    expect(screen.getByRole('option', { name: 'e.g. Positive' })).toBeDisabled();
+    const select = screen.getByRole('combobox', { name: /Name/ });
+    expect(select).toHaveTextContent('e.g. Positive');
+
+    await user.click(select);
+
+    expect(await screen.findByRole('option', { name: 'e.g. Positive' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
   });
 
   it('hides the color palette for non-NER project types', () => {

@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { SignUpForm } from '@/modules/auth/components/SignUpForm';
@@ -56,10 +56,8 @@ describe('SignUpForm', () => {
     const onFieldChange = vi.fn();
     renderWithRouter(<SignUpForm {...baseProps({ onFieldChange })} />);
 
-    await user.selectOptions(
-      screen.getByLabelText('auth.signup.gender', { exact: false }),
-      'FEMALE',
-    );
+    await user.click(screen.getByRole('combobox', { name: /auth.signup.gender/ }));
+    await user.click(await screen.findByRole('option', { name: 'auth.gender.female' }));
 
     expect(onFieldChange).toHaveBeenCalledWith('gender', 'FEMALE');
   });
@@ -123,12 +121,9 @@ describe('SignUpForm', () => {
     expect(screen.getByDisplayValue('Jane')).toBeInTheDocument();
     expect(screen.getByDisplayValue('Doe')).toBeInTheDocument();
     expect(screen.getByDisplayValue('Coruna')).toBeInTheDocument();
-    expect(
-      within(screen.getByLabelText('auth.signup.gender', { exact: false })).getByRole('option', {
-        name: 'auth.gender.female',
-        selected: true,
-      }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: /auth.signup.gender/ })).toHaveTextContent(
+      'auth.gender.female',
+    );
   });
 
   it('disables the OAuth buttons while submitting', () => {

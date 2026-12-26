@@ -1,17 +1,11 @@
 import { type ReactNode, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 
+import { OptionSelect, type SelectOption } from '@/components/common/OptionSelect';
 import { Button } from '@/components/ui/button';
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-
-type SelectOption = {
-  label: string;
-  value: string;
-  disabled?: boolean;
-};
 
 type BaseProps = {
   id: string;
@@ -46,9 +40,11 @@ type SelectControlProps = {
   controlType: 'select';
   value: string;
   onValueChange: (value: string) => void;
-  options?: SelectOption[];
-  children?: ReactNode;
-  selectProps?: Omit<React.ComponentProps<'select'>, 'id' | 'value' | 'onChange' | 'className'>;
+  options: SelectOption[];
+  selectProps?: Omit<
+    React.ComponentProps<typeof OptionSelect>,
+    'id' | 'options' | 'value' | 'onValueChange'
+  >;
 };
 
 type CustomControlProps = {
@@ -80,23 +76,13 @@ export function FormFieldControl(props: FormFieldControlProps) {
 
     if (props.controlType === 'select') {
       return (
-        <Select
+        <OptionSelect
           id={id}
-          onChange={(event) => props.onValueChange(event.currentTarget.value)}
+          onValueChange={props.onValueChange}
+          options={props.options}
           value={props.value}
           {...props.selectProps}
-        >
-          {props.options?.map((option) => (
-            <option
-              disabled={option.disabled}
-              key={`${option.value}-${option.label}`}
-              value={option.value}
-            >
-              {option.label}
-            </option>
-          ))}
-          {props.children}
-        </Select>
+        />
       );
     }
 
