@@ -15,8 +15,11 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.core.OAuth2TokenValidator;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
+import org.springframework.security.oauth2.jwt.JwtValidators;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
@@ -76,6 +79,7 @@ public class SecurityConfig {
                                     "/api/auth/logout",
                                     "/api/auth/oauth/exchange",
                                     "/api/auth/forgot-password",
+                                    "/api/auth/verify-reset-code",
                                     "/api/auth/reset-password")
                             .permitAll()
                             .anyRequest().authenticated())
@@ -104,12 +108,16 @@ public class SecurityConfig {
     }
 
     @Bean
-    JwtDecoder jwtDecoder(@Value("${app.jwt.secret}") String jwtSecret) {
+    JwtDecoder jwtDecoder(
+            @Value("${app.jwt.secret}") String jwtSecret,
+            ObjectProvider<OAuth2TokenValidator<Jwt>> tokenValidators) {
         validateJwtSecret(jwtSecret);
         SecretKey secretKey = new SecretKeySpec(jwtSecret.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
-        return NimbusJwtDecoder.withSecretKey(secretKey)
+        NimbusJwtDecoder jwtDecoder = NimbusJwtDecoder.withSecretKey(secretKey)
                 .macAlgorithm(MacAlgorithm.HS256)
                 .build();
+        jwtDecoder.setJwtValidator(JwtValidators.createDefaultWithValidators(tokenValidators.orderedStream().toList()));
+        return jwtDecoder;
     }
 
     private void validateJwtSecret(String jwtSecret) {

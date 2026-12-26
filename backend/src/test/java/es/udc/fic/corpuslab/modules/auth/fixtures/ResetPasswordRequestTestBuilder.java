@@ -4,15 +4,21 @@ import es.udc.fic.corpuslab.modules.auth.dtos.ResetPasswordRequestDto;
 
 public class ResetPasswordRequestTestBuilder {
 
-    private String token = "valid-token-example";
+    private String email = "new.user@example.com";
+    private String code = "123456";
     private String newPassword = "new-strong-password";
 
     public static ResetPasswordRequestTestBuilder validRequest() {
         return new ResetPasswordRequestTestBuilder();
     }
 
-    public ResetPasswordRequestTestBuilder withToken(String token) {
-        this.token = token;
+    public ResetPasswordRequestTestBuilder withEmail(String email) {
+        this.email = email;
+        return this;
+    }
+
+    public ResetPasswordRequestTestBuilder withCode(String code) {
+        this.code = code;
         return this;
     }
 
@@ -22,6 +28,6 @@ public class ResetPasswordRequestTestBuilder {
     }
 
     public ResetPasswordRequestDto build() {
-        return new ResetPasswordRequestDto(token, newPassword);
+        return new ResetPasswordRequestDto(email, code, newPassword);
     }
 }

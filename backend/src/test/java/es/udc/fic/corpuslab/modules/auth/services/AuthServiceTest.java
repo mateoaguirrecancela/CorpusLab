@@ -3,6 +3,7 @@ package es.udc.fic.corpuslab.modules.auth.services;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
@@ -32,9 +33,9 @@ import es.udc.fic.corpuslab.modules.auth.entities.User;
 import es.udc.fic.corpuslab.modules.auth.exceptions.EmailAlreadyRegisteredException;
 import es.udc.fic.corpuslab.modules.auth.exceptions.EmailNotFoundException;
 import es.udc.fic.corpuslab.modules.auth.exceptions.InvalidCredentialsException;
+import es.udc.fic.corpuslab.modules.auth.exceptions.InvalidPasswordResetCodeException;
 import es.udc.fic.corpuslab.modules.auth.exceptions.OAuthLoginCodeNotFoundException;
 import es.udc.fic.corpuslab.modules.auth.exceptions.PasswordResetEmailDeliveryException;
-import es.udc.fic.corpuslab.modules.auth.exceptions.PasswordResetTokenNotFoundException;
 import es.udc.fic.corpuslab.modules.auth.fixtures.UserLoginRequestTestBuilder;
 import es.udc.fic.corpuslab.modules.auth.fixtures.UserRegisterRequestTestBuilder;
 import es.udc.fic.corpuslab.modules.auth.fixtures.UserTestBuilder;
@@ -49,6 +50,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 @ExtendWith(MockitoExtension.class)
 class AuthServiceTest {
+
+    private static final String CODE_SECRET = "test-code-secret";
+    private static final String EMAIL = "new.user@example.com";
 
     @Mock
     private UserRepository userRepository;
@@ -79,7 +83,7 @@ class AuthServiceTest {
                 emailService,
                 jwtTokenService,
                 oAuthLoginCodeService,
-                "http://frontend.test",
+                CODE_SECRET,
                 15L);
     }
 
@@ -101,7 +105,7 @@ class AuthServiceTest {
             User user = invocation.getArgument(0);
             return savedWithIdAndCreatedAt(user, 42L, createdAt);
         });
-        when(jwtTokenService.generateToken("new.user@example.com")).thenReturn("jwt-token");
+        when(jwtTokenService.generateToken("new.user@example.com", 0)).thenReturn("jwt-token");
 
         UserLoginResponseDto response = authService.signup(request);
 
@@ -174,7 +178,7 @@ class AuthServiceTest {
 
         when(userRepository.findByEmailIgnoreCase("new.user@example.com")).thenReturn(Optional.of(user));
         when(passwordEncoder.matches("strong-password", user.getPasswordHash())).thenReturn(true);
-        when(jwtTokenService.generateToken("new.user@example.com")).thenReturn("jwt-token");
+        when(jwtTokenService.generateToken("new.user@example.com", 0)).thenReturn("jwt-token");
 
         UserLoginResponseDto response = authService.login(request);
 
@@ -260,7 +264,7 @@ class AuthServiceTest {
                 .withCity("  ")
                 .build();
 
-        when(userRepository.findByEmailIgnoreCase("new.user@example.com")).thenReturn(Optional.of(existingUser));
+        when(userRepository.findWithLockByEmailIgnoreCase("new.user@example.com")).thenReturn(Optional.of(existingUser));
         when(userRepository.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         UserProfileResponseDto response = authService.updateProfile(" NEW.USER@EXAMPLE.COM ", request);
@@ -289,7 +293,7 @@ class AuthServiceTest {
     void updateProfileShouldThrowWhenUserDoesNotExist() {
         UserUpdateProfileRequestDto request = UserUpdateProfileRequestTestBuilder.validRequest().build();
 
-        when(userRepository.findByEmailIgnoreCase("missing.user@example.com")).thenReturn(Optional.empty());
+        when(userRepository.findWithLockByEmailIgnoreCase("missing.user@example.com")).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> authService.updateProfile(" MISSING.USER@EXAMPLE.COM ", request))
                 .isInstanceOf(EmailNotFoundException.class)
@@ -319,7 +323,7 @@ class AuthServiceTest {
         setId(oauthUser, 55L);
 
         when(oAuthLoginCodeService.consumeCode("valid-oauth-code")).thenReturn(oauthUser);
-        when(jwtTokenService.generateToken("oauth.user@example.com")).thenReturn("oauth-jwt-token");
+        when(jwtTokenService.generateToken("oauth.user@example.com", 0)).thenReturn("oauth-jwt-token");
 
         UserLoginResponseDto response = authService.exchangeOAuthCode("valid-oauth-code");
 
@@ -337,7 +341,7 @@ class AuthServiceTest {
                 .isInstanceOf(OAuthLoginCodeNotFoundException.class)
                 .hasMessageContaining("not found or expired");
 
-        verify(jwtTokenService, never()).generateToken(any());
+        verify(jwtTokenService, never()).generateToken(any(), anyInt());
     }
 
     @Test
@@ -345,7 +349,7 @@ class AuthServiceTest {
         User user = UserTestBuilder.validUser().withEmail("new.user@example.com").build();
         setId(user, 15L);
 
-        when(userRepository.findByEmailIgnoreCase("new.user@example.com")).thenReturn(Optional.of(user));
+        when(userRepository.findWithLockByEmailIgnoreCase("new.user@example.com")).thenReturn(Optional.of(user));
         when(passwordResetTokenRepository.findByUserId(15L)).thenReturn(Optional.empty());
 
         authService.requestPasswordReset(" NEW.USER@EXAMPLE.COM ");
@@ -358,7 +362,10 @@ class AuthServiceTest {
         assertThat(savedToken.getToken()).isNotBlank();
         assertThat(savedToken.getToken()).hasSize(64);
         assertThat(savedToken.getExpiryDate()).isAfter(LocalDateTime.now());
-        verify(emailService).sendPasswordResetEmail(eq("new.user@example.com"), any(String.class));
+        ArgumentCaptor<String> codeCaptor = ArgumentCaptor.forClass(String.class);
+        verify(emailService).sendPasswordResetEmail(eq(EMAIL), codeCaptor.capture());
+        assertThat(codeCaptor.getValue()).matches("[0-9]{6}");
+        assertThat(savedToken.getToken()).isEqualTo(codeHash(15L, codeCaptor.getValue()));
     }
 
     @Test
@@ -368,22 +375,24 @@ class AuthServiceTest {
 
         PasswordResetToken existingToken = new PasswordResetToken();
         existingToken.setToken("old-token");
+        existingToken.setFailedAttempts(5);
         existingToken.setUser(user);
         existingToken.setExpiryDate(LocalDateTime.now().plusMinutes(1));
 
-        when(userRepository.findByEmailIgnoreCase("new.user@example.com")).thenReturn(Optional.of(user));
+        when(userRepository.findWithLockByEmailIgnoreCase("new.user@example.com")).thenReturn(Optional.of(user));
         when(passwordResetTokenRepository.findByUserId(15L)).thenReturn(Optional.of(existingToken));
 
         authService.requestPasswordReset("new.user@example.com");
 
         verify(passwordResetTokenRepository).save(existingToken);
         assertThat(existingToken.getToken()).isNotEqualTo("old-token");
+        assertThat(existingToken.getFailedAttempts()).isZero();
         assertThat(existingToken.getExpiryDate()).isAfter(LocalDateTime.now());
     }
 
     @Test
-    void requestPasswordResetShouldThrowWhenUserDoesNotExist() {
-        when(userRepository.findByEmailIgnoreCase("missing.user@example.com")).thenReturn(Optional.empty());
+    void requestPasswordResetShouldDoNothingWhenUserDoesNotExist() {
+        when(userRepository.findWithLockByEmailIgnoreCase("missing.user@example.com")).thenReturn(Optional.empty());
 
         authService.requestPasswordReset("missing.user@example.com");
 
@@ -396,7 +405,7 @@ class AuthServiceTest {
         User user = UserTestBuilder.validUser().withEmail("new.user@example.com").build();
         setId(user, 15L);
 
-        when(userRepository.findByEmailIgnoreCase("new.user@example.com")).thenReturn(Optional.of(user));
+        when(userRepository.findWithLockByEmailIgnoreCase("new.user@example.com")).thenReturn(Optional.of(user));
         when(passwordResetTokenRepository.findByUserId(15L)).thenReturn(Optional.empty());
         doThrow(new RuntimeException("smtp down"))
                 .when(emailService)
@@ -410,53 +419,83 @@ class AuthServiceTest {
     }
 
     @Test
-    void resetPasswordShouldUpdatePasswordAndDeleteTokenWhenTokenIsValid() {
-        User user = UserTestBuilder.validUser().build();
-        PasswordResetToken token = new PasswordResetToken();
-        token.setToken("valid-token-example");
-        token.setUser(user);
-        token.setExpiryDate(LocalDateTime.now().plusMinutes(10));
-
-        when(passwordResetTokenRepository.findByToken(SecureTokenUtils.sha256("valid-token-example")))
-                .thenReturn(Optional.of(token));
+    void resetPasswordShouldUpdatePasswordAndDeleteTokenWhenCodeIsValid() {
+        PasswordResetToken token = givenPendingCode("012345");
         when(passwordEncoder.encode("my-new-password")).thenReturn("encoded-new-password");
 
-        authService.resetPassword("valid-token-example", "my-new-password");
+        authService.resetPassword(" NEW.USER@EXAMPLE.COM ", "012345", "my-new-password");
 
-        assertThat(user.getPasswordHash()).isEqualTo("encoded-new-password");
-        verify(userRepository).save(user);
+        assertThat(token.getUser().getPasswordHash()).isEqualTo("encoded-new-password");
+        assertThat(token.getUser().getSessionVersion()).isEqualTo(1);
+        verify(userRepository).save(token.getUser());
+        verify(passwordResetTokenRepository).delete(token);
+        verify(emailService).sendPasswordChangedEmail(EMAIL);
+    }
+
+    @Test
+    void resetPasswordShouldCountTheFailedAttemptWhenCodeIsWrong() {
+        PasswordResetToken token = givenPendingCode("012345");
+
+        assertCodeIsRejected("999999");
+
+        assertThat(token.getFailedAttempts()).isEqualTo(1);
+    }
+
+    @Test
+    void resetPasswordShouldAcceptTheCodeAfterFourFailedAttempts() {
+        PasswordResetToken token = givenPendingCode("012345");
+        token.setFailedAttempts(4);
+
+        authService.resetPassword(EMAIL, "012345", "my-new-password");
+
         verify(passwordResetTokenRepository).delete(token);
     }
 
     @Test
-    void resetPasswordShouldThrowWhenTokenIsInvalid() {
-        when(passwordResetTokenRepository.findByToken(SecureTokenUtils.sha256("invalid-token"))).thenReturn(Optional.empty());
+    void resetPasswordShouldRejectTheRightCodeAfterFiveFailedAttempts() {
+        givenPendingCode("012345").setFailedAttempts(5);
 
-        assertThatThrownBy(() -> authService.resetPassword("invalid-token", "new-password"))
-                .isInstanceOf(PasswordResetTokenNotFoundException.class)
-                .hasMessage("Password reset token not found or expired");
-
-        verify(userRepository, never()).save(any(User.class));
-        verify(passwordResetTokenRepository, never()).delete(any(PasswordResetToken.class));
+        assertCodeIsRejected("012345");
     }
 
     @Test
-    void resetPasswordShouldThrowWhenTokenIsExpired() {
-        User user = UserTestBuilder.validUser().build();
+    void resetPasswordShouldRejectTheRightCodeWhenItIsExpired() {
+        givenPendingCode("012345").setExpiryDate(LocalDateTime.now().minusMinutes(1));
+
+        assertCodeIsRejected("012345");
+    }
+
+    @Test
+    void resetPasswordShouldRejectAnUnknownEmailLikeAWrongCode() {
+        when(userRepository.findWithLockByEmailIgnoreCase(EMAIL)).thenReturn(Optional.empty());
+
+        assertCodeIsRejected("012345");
+    }
+
+    private PasswordResetToken givenPendingCode(String code) {
+        User user = UserTestBuilder.validUser().withEmail(EMAIL).build();
+        setId(user, 15L);
         PasswordResetToken token = new PasswordResetToken();
-        token.setToken("expired-token-example");
+        token.setToken(codeHash(15L, code));
         token.setUser(user);
-        token.setExpiryDate(LocalDateTime.now().minusMinutes(1));
+        token.setExpiryDate(LocalDateTime.now().plusMinutes(10));
 
-        when(passwordResetTokenRepository.findByToken(SecureTokenUtils.sha256("expired-token-example")))
-                .thenReturn(Optional.of(token));
+        when(userRepository.findWithLockByEmailIgnoreCase(EMAIL)).thenReturn(Optional.of(user));
+        when(passwordResetTokenRepository.findByUserId(15L)).thenReturn(Optional.of(token));
+        return token;
+    }
 
-        assertThatThrownBy(() -> authService.resetPassword("expired-token-example", "new-password"))
-                .isInstanceOf(PasswordResetTokenNotFoundException.class)
-                .hasMessage("Password reset token not found or expired");
+    private void assertCodeIsRejected(String code) {
+        assertThatThrownBy(() -> authService.resetPassword(EMAIL, code, "my-new-password"))
+                .isInstanceOf(InvalidPasswordResetCodeException.class);
 
         verify(userRepository, never()).save(any(User.class));
         verify(passwordResetTokenRepository, never()).delete(any(PasswordResetToken.class));
+        verify(emailService, never()).sendPasswordChangedEmail(any());
+    }
+
+    private static String codeHash(Long userId, String code) {
+        return SecureTokenUtils.hmacSha256(CODE_SECRET, "password-reset:" + userId + ":" + code);
     }
 
     private static void setId(User user, Long id) {

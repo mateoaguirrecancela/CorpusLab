@@ -5,16 +5,8 @@ import { useForgotPasswordForm } from '@/modules/auth/hooks/useForgotPasswordFor
 
 export default function ForgotPasswordPage() {
   const { t } = useTranslation();
-  const {
-    form,
-    canSubmit,
-    fieldErrors,
-    isSubmitting,
-    errorMessage,
-    successMessage,
-    updateField,
-    handleSubmit,
-  } = useForgotPasswordForm();
+  const { form, canSubmit, fieldErrors, isSubmitting, errorMessage, updateField, handleSubmit } =
+    useForgotPasswordForm();
 
   return (
     <AuthCard title={t('auth.forgotPassword.title')}>
@@ -24,7 +16,6 @@ export default function ForgotPasswordPage() {
         fieldErrors={fieldErrors}
         form={form}
         isSubmitting={isSubmitting}
-        successMessage={successMessage}
         onFieldChange={updateField}
         onSubmit={handleSubmit}
       />

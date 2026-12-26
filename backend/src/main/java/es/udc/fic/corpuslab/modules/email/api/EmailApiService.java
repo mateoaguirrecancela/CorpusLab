@@ -6,7 +6,9 @@ package es.udc.fic.corpuslab.modules.email.api;
  * services of the email module.
  */
 public interface EmailApiService {
-    void sendPasswordResetEmail(String to, String resetUrl);
+    void sendPasswordResetEmail(String to, String code);
+
+    void sendPasswordChangedEmail(String to);
 
     void sendResearchGroupInvitationToExistingUser(
             String to,

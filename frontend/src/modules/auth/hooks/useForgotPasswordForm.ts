@@ -1,5 +1,6 @@
 import { type FormEvent, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
 import { INITIAL_FORGOT_PASSWORD_STATE } from '@/modules/auth/constants/forgotPassword';
 import {
   createForgotPasswordSchema,
@@ -9,6 +10,7 @@ import {
   getForgotPasswordErrorMessage,
   requestPasswordReset,
 } from '@/modules/auth/services/authService';
+import { usePasswordResetStore } from '@/modules/auth/stores/usePasswordResetStore';
 import { type ForgotPasswordFormState } from '@/modules/auth/types/forgotPassword';
 import { useAuthFormController } from '@/modules/auth/hooks/useAuthFormController';
 
@@ -18,6 +20,8 @@ const FORGOT_PASSWORD_FIELDS = [
 
 export function useForgotPasswordForm() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const registerCodeSent = usePasswordResetStore((state) => state.registerCodeSent);
   const forgotPasswordSchema = useMemo(() => createForgotPasswordSchema(t), [t]);
   const {
     form,
@@ -25,9 +29,7 @@ export function useForgotPasswordForm() {
     fieldErrors,
     isSubmitting,
     errorMessage,
-    successMessage,
     setErrorMessage,
-    setSuccessMessage,
     submitForm,
     updateField,
   } = useAuthFormController<ForgotPasswordFormValues>({
@@ -44,8 +46,9 @@ export function useForgotPasswordForm() {
       invalidMessage: t('auth.forgotPassword.required'),
       onError: (error) => setErrorMessage(getForgotPasswordErrorMessage(error)),
       onValid: async (values) => {
-        const response = await requestPasswordReset(values);
-        setSuccessMessage(response.message);
+        await requestPasswordReset(values);
+        registerCodeSent(values.email);
+        navigate('/auth/reset-password');
       },
     });
   };
@@ -56,7 +59,6 @@ export function useForgotPasswordForm() {
     fieldErrors,
     isSubmitting,
     errorMessage,
-    successMessage,
     updateField,
     handleSubmit,
   };

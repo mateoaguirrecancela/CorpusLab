@@ -7,3 +7,11 @@ export function extractApiErrorMessage(error: unknown, fallbackMessage: string):
 
   return fallbackMessage;
 }
+
+export function getApiErrorStatus(error: unknown): number | undefined {
+  if (typeof error === 'object' && error !== null && 'response' in error) {
+    return (error as { response?: { status?: number } }).response?.status;
+  }
+
+  return undefined;
+}

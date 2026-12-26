@@ -1,5 +1,7 @@
 package es.udc.fic.corpuslab.modules.project.integration;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -9,6 +11,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.json.JsonMapper;
+import java.time.Duration;
+import java.util.Set;
 import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -146,13 +150,29 @@ class ProjectDatasetUploadIntegrationTest extends AbstractIntegrationTest {
                                 MediaType.TEXT_PLAIN_VALUE,
                                 "more data".getBytes());
 
-                mockMvc.perform(multipart("/api/research-groups/{groupId}/projects/{projectId}/dataset", group.getId(),
+                MvcResult upload = mockMvc.perform(multipart(
+                                "/api/research-groups/{groupId}/projects/{projectId}/dataset", group.getId(),
                                 project.getId())
                                 .file(txt1)
                                 .file(txt2)
                                 .header("Authorization", "Bearer " + session))
                                 .andExpect(status().isAccepted())
-                                .andExpect(jsonPath("$.jobId").isNotEmpty());
+                                .andExpect(jsonPath("$.jobId").isNotEmpty())
+                                .andReturn();
+
+                // The import runs in the background. Without waiting for it, it could deadlock with the
+                // truncation of the tables for the next test.
+                String jobId = objectMapper.readTree(upload.getResponse().getContentAsString()).get("jobId").asText();
+                assertThat(waitForUploadToFinish(jobId).status()).isEqualTo("COMPLETED");
+                assertThat(datasetItemRepository.findByProjectIdOrderByItemIndexAsc(project.getId()))
+                                .extracting(item -> item.getContent().get("fileName"))
+                                .containsExactly("notes.txt", "items.txt");
+        }
+
+        private ProjectDatasetUploadEventDto waitForUploadToFinish(String jobId) {
+                return await().atMost(Duration.ofSeconds(20))
+                                .until(() -> uploadStatusStore.findEvent(jobId).orElseThrow(),
+                                                event -> Set.of("COMPLETED", "FAILED").contains(event.status()));
         }
 
         @Test

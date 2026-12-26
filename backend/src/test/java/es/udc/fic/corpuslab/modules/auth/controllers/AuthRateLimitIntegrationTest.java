@@ -44,8 +44,8 @@ import es.udc.fic.corpuslab.modules.researchgroup.repositories.ResearchGroupInvi
         "app.rate-limit.auth.forgot-password.email.max-attempts=1",
         "app.rate-limit.auth.forgot-password.email.window-seconds=60",
         "app.rate-limit.auth.reset-password.ip.max-attempts=100",
-        "app.rate-limit.auth.reset-password.token.max-attempts=1",
-        "app.rate-limit.auth.reset-password.token.window-seconds=60"
+        "app.rate-limit.auth.reset-password.email.max-attempts=1",
+        "app.rate-limit.auth.reset-password.email.window-seconds=60"
 })
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
@@ -133,13 +133,13 @@ class AuthRateLimitIntegrationTest extends AbstractIntegrationTest {
     @Test
     void resetPasswordShouldReturnTooManyRequestsAfterRateLimitIsReached() throws Exception {
         ResetPasswordRequestDto request = ResetPasswordRequestTestBuilder.validRequest()
-                .withToken("valid-token-" + UUID.randomUUID())
+                .withEmail("ratelimit.reset+" + UUID.randomUUID() + "@example.com")
                 .build();
 
         mockMvc.perform(post("/api/auth/reset-password")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isBadRequest());
 
         MvcResult rateLimitedResult = mockMvc.perform(post("/api/auth/reset-password")
                 .contentType(MediaType.APPLICATION_JSON)

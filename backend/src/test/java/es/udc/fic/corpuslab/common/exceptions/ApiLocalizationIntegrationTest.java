@@ -97,7 +97,7 @@ class ApiLocalizationIntegrationTest extends AbstractIntegrationTest {
                                 .withPassword("wrong-password")
                                 .build())))
                 .andExpect(status().isUnauthorized())
-                .andExpect(jsonPath("$.message").value("Correo o contrasena invalidos"));
+                .andExpect(jsonPath("$.message").value("Correo o contraseña inválidos"));
     }
 
     @Test
@@ -117,7 +117,7 @@ class ApiLocalizationIntegrationTest extends AbstractIntegrationTest {
                                 .withPassword("wrong-password")
                                 .build())))
                 .andExpect(status().isUnauthorized())
-                .andExpect(jsonPath("$.message").value("Correo ou contrasinal invalidos"));
+                .andExpect(jsonPath("$.message").value("Correo ou contrasinal inválidos"));
     }
 
     @Test

@@ -19,7 +19,6 @@ function baseProps(overrides: Partial<Parameters<typeof ForgotPasswordForm>[0]> 
     fieldErrors: {},
     isSubmitting: false,
     errorMessage: '',
-    successMessage: '',
     onSubmit: vi.fn(),
     onFieldChange: vi.fn(),
     ...overrides,

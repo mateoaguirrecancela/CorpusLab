@@ -6,5 +6,6 @@ package es.udc.fic.corpuslab.modules.auth.security.ratelimit;
 public enum RateLimitType {
     LOGIN,
     FORGOT_PASSWORD,
+    VERIFY_RESET_CODE,
     RESET_PASSWORD
 }

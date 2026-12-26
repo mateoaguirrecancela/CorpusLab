@@ -1,5 +1,7 @@
 package es.udc.fic.corpuslab.modules.auth.services;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.Locale;
@@ -20,8 +22,8 @@ import es.udc.fic.corpuslab.modules.auth.entities.User;
 import es.udc.fic.corpuslab.modules.auth.exceptions.EmailAlreadyRegisteredException;
 import es.udc.fic.corpuslab.modules.auth.exceptions.EmailNotFoundException;
 import es.udc.fic.corpuslab.modules.auth.exceptions.InvalidCredentialsException;
+import es.udc.fic.corpuslab.modules.auth.exceptions.InvalidPasswordResetCodeException;
 import es.udc.fic.corpuslab.modules.auth.exceptions.PasswordResetEmailDeliveryException;
-import es.udc.fic.corpuslab.modules.auth.exceptions.PasswordResetTokenNotFoundException;
 import es.udc.fic.corpuslab.modules.auth.repositories.PasswordResetTokenRepository;
 import es.udc.fic.corpuslab.modules.auth.repositories.UserRepository;
 import es.udc.fic.corpuslab.common.utils.EmailNormalizer;
@@ -32,13 +34,16 @@ import es.udc.fic.corpuslab.common.utils.StringUtils;
 @Service
 public class AuthServiceImpl implements AuthService {
 
+    private static final int PASSWORD_RESET_CODE_LENGTH = 6;
+    private static final int PASSWORD_RESET_MAX_FAILED_ATTEMPTS = 5;
+
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final PasswordResetTokenRepository passwordResetTokenRepository;
     private final EmailApiService emailService;
     private final es.udc.fic.corpuslab.common.security.JwtTokenService jwtTokenService;
     private final OAuthLoginCodeService oAuthLoginCodeService;
-    private final String frontendBaseUrl;
+    private final String passwordResetCodeSecret;
     private final long passwordResetTokenExpirationMinutes;
 
     public AuthServiceImpl(
@@ -48,7 +53,7 @@ public class AuthServiceImpl implements AuthService {
             EmailApiService emailService,
             es.udc.fic.corpuslab.common.security.JwtTokenService jwtTokenService,
             OAuthLoginCodeService oAuthLoginCodeService,
-            @Value("${app.frontend.base-url:http://localhost:5173}") String frontendBaseUrl,
+            @Value("${app.jwt.secret}") String passwordResetCodeSecret,
             @Value("${app.auth.password-reset-token-expiration-minutes:15}") long passwordResetTokenExpirationMinutes) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
@@ -56,7 +61,7 @@ public class AuthServiceImpl implements AuthService {
         this.emailService = emailService;
         this.jwtTokenService = jwtTokenService;
         this.oAuthLoginCodeService = oAuthLoginCodeService;
-        this.frontendBaseUrl = frontendBaseUrl;
+        this.passwordResetCodeSecret = passwordResetCodeSecret;
         this.passwordResetTokenExpirationMinutes = passwordResetTokenExpirationMinutes;
     }
 
@@ -79,7 +84,7 @@ public class AuthServiceImpl implements AuthService {
         user.setPasswordHash(passwordEncoder.encode(request.password()));
 
         User saved = userRepository.save(user);
-        String token = jwtTokenService.generateToken(saved.getEmail());
+        String token = jwtTokenService.generateToken(saved.getEmail(), saved.getSessionVersion());
         return toLoginResponse(saved, token);
     }
 
@@ -95,7 +100,7 @@ public class AuthServiceImpl implements AuthService {
             throw new InvalidCredentialsException();
         }
 
-        String token = jwtTokenService.generateToken(user.getEmail());
+        String token = jwtTokenService.generateToken(user.getEmail(), user.getSessionVersion());
 
         return toLoginResponse(user, token);
     }
@@ -116,7 +121,8 @@ public class AuthServiceImpl implements AuthService {
     public UserProfileResponseDto updateProfile(String authenticatedEmail, UserUpdateProfileRequestDto request) {
         String normalizedEmail = EmailNormalizer.canonicalizeGoogleEmail(authenticatedEmail);
 
-        User user = userRepository.findByEmailIgnoreCase(normalizedEmail)
+        // Saving writes every column, so without the lock it could undo a password reset in progress.
+        User user = userRepository.findWithLockByEmailIgnoreCase(normalizedEmail)
                 .orElseThrow(() -> new EmailNotFoundException(normalizedEmail));
 
         user.setFirstName(request.firstName().trim());
@@ -165,7 +171,7 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     public UserLoginResponseDto exchangeOAuthCode(String code) {
         User user = oAuthLoginCodeService.consumeCode(code);
-        String token = jwtTokenService.generateToken(user.getEmail());
+        String token = jwtTokenService.generateToken(user.getEmail(), user.getSessionVersion());
 
         return toLoginResponse(user, token);
     }
@@ -178,7 +184,7 @@ public class AuthServiceImpl implements AuthService {
         }
 
         String normalizedEmail = EmailNormalizer.canonicalizeGoogleEmail(email);
-        User user = userRepository.findByEmailIgnoreCase(normalizedEmail)
+        User user = userRepository.findWithLockByEmailIgnoreCase(normalizedEmail)
                 .orElse(null);
 
         if (user == null) {
@@ -192,35 +198,69 @@ public class AuthServiceImpl implements AuthService {
                     return created;
                 });
 
-        String rawToken = SecureTokenUtils.randomUrlSafeToken(32);
-        token.setToken(SecureTokenUtils.sha256(rawToken));
+        String code = SecureTokenUtils.randomNumericCode(PASSWORD_RESET_CODE_LENGTH);
+        token.setToken(hashPasswordResetCode(user, code));
         token.setExpiryDate(LocalDateTime.now().plus(passwordResetTokenExpirationMinutes, ChronoUnit.MINUTES));
+        token.setFailedAttempts(0);
         passwordResetTokenRepository.save(token);
 
-        String resetUrl = frontendBaseUrl + "/auth/reset-password?token=" + rawToken;
         try {
-            emailService.sendPasswordResetEmail(user.getEmail(), resetUrl);
+            emailService.sendPasswordResetEmail(user.getEmail(), code);
         } catch (RuntimeException ex) {
             throw new PasswordResetEmailDeliveryException();
         }
     }
 
     @Override
-    @Transactional
-    public void resetPassword(String token, String newPassword) {
-        if (token == null || token.isBlank() || newPassword == null || newPassword.isBlank()) {
-            return;
+    @Transactional(noRollbackFor = InvalidPasswordResetCodeException.class)
+    public void verifyPasswordResetCode(String email, String code) {
+        findTokenByValidCode(email, code);
+    }
+
+    @Override
+    @Transactional(noRollbackFor = InvalidPasswordResetCodeException.class)
+    public void resetPassword(String email, String code, String newPassword) {
+        PasswordResetToken token = findTokenByValidCode(email, code);
+
+        User user = token.getUser();
+        user.setPasswordHash(passwordEncoder.encode(newPassword));
+        user.closeSessions();
+        userRepository.save(user);
+        passwordResetTokenRepository.delete(token);
+        emailService.sendPasswordChangedEmail(user.getEmail());
+    }
+
+    /**
+     * Every failure throws the same exception, so that the response does not reveal whether the account exists.
+     * The callers must not roll back on it, so that the failed attempt is kept, and the lock on the user prevents
+     * parallel requests from exceeding the maximum number of attempts.
+     */
+    private PasswordResetToken findTokenByValidCode(String email, String code) {
+        User user = userRepository.findWithLockByEmailIgnoreCase(EmailNormalizer.canonicalizeGoogleEmail(email))
+                .orElseThrow(InvalidPasswordResetCodeException::new);
+        PasswordResetToken token = passwordResetTokenRepository.findByUserId(user.getId())
+                .filter(current -> current.getExpiryDate().isAfter(LocalDateTime.now()))
+                .filter(current -> current.getFailedAttempts() < PASSWORD_RESET_MAX_FAILED_ATTEMPTS)
+                .orElseThrow(InvalidPasswordResetCodeException::new);
+
+        if (!matchesPasswordResetCode(token, user, code)) {
+            token.setFailedAttempts(token.getFailedAttempts() + 1);
+            passwordResetTokenRepository.save(token);
+            throw new InvalidPasswordResetCodeException();
         }
 
-        PasswordResetToken passwordResetToken = passwordResetTokenRepository.findByToken(
-                SecureTokenUtils.sha256(token.trim()))
-                .filter(currentToken -> currentToken.getExpiryDate().isAfter(LocalDateTime.now()))
-                .orElseThrow(PasswordResetTokenNotFoundException::new);
+        return token;
+    }
 
-        User user = passwordResetToken.getUser();
-        user.setPasswordHash(passwordEncoder.encode(newPassword));
-        userRepository.save(user);
-        passwordResetTokenRepository.delete(passwordResetToken);
+    private boolean matchesPasswordResetCode(PasswordResetToken token, User user, String code) {
+        return MessageDigest.isEqual(
+                token.getToken().getBytes(StandardCharsets.UTF_8),
+                hashPasswordResetCode(user, code).getBytes(StandardCharsets.UTF_8));
+    }
+
+    /** The prefix keeps these hashes apart from the JWT signatures, which use the same secret. */
+    private String hashPasswordResetCode(User user, String code) {
+        return SecureTokenUtils.hmacSha256(passwordResetCodeSecret, "password-reset:" + user.getId() + ":" + code);
     }
 
     private String normalizeCountryCode(String countryCode) {

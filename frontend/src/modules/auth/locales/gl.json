@@ -12,6 +12,8 @@
     },
     "validation": {
       "cityMax": "A cidade non pode superar 128 caracteres.",
+      "passwordBlank": "O contrasinal non pode ter só espazos.",
+      "passwordMax": "O contrasinal é demasiado longo. Usa como máximo 72 caracteres, ou menos se leva acentos ou símbolos.",
       "emailMax": "O correo non pode superar 254 caracteres.",
       "nameMax": "O nome non pode superar 128 caracteres."
     },
@@ -54,8 +56,8 @@
     "forgotPassword": {
       "title": "Recuperar Contrasinal",
       "email": "Correo electrónico",
-      "submit": "Enviar ligazón de recuperación",
-      "submitting": "Enviando ligazón...",
+      "submit": "Enviar código",
+      "submitting": "Enviando código...",
       "remembered": "Lembraches o contrasinal?",
       "backToLogin": "Volver a iniciar sesión",
       "required": "Introduce un correo electrónico válido antes de continuar."
@@ -68,8 +70,16 @@
       "submitting": "Actualizando contrasinal...",
       "alreadyUpdated": "Contrasinal xa actualizado?",
       "goToLogin": "Ir a iniciar sesión",
-      "missingToken": "Falta o token de recuperacion na URL. Abre a ligazón enviada ao teu correo.",
-      "passwordMismatch": "A confirmacion do contrasinal non coincide.",
+      "codeSent": "Se existe unha conta para {{email}}, enviámoslle un código de 6 díxitos.",
+      "code": "Código de verificación",
+      "codeNotReceived": "Non recibiches o código?",
+      "resend": "Enviar outro",
+      "resendIn": "Enviar outro en {{seconds}} s",
+      "resending": "Enviando...",
+      "invalidCode": "Introduce os 6 díxitos do código.",
+      "verify": "Continuar",
+      "verifying": "Comprobando código...",
+      "passwordMismatch": "A confirmación do contrasinal non coincide.",
       "required": "Completa todos os campos obrigatorios antes de continuar."
     },
     "oauth": {
@@ -93,8 +103,8 @@
         "login": "Erro inesperado ao iniciar sesión. Intentalo de novo.",
         "signup": "Erro inesperado ao crear a conta. Intentalo de novo.",
         "logout": "Erro inesperado ao pechar sesión. Intentalo de novo.",
-        "accountRecovery": "Erro inesperado ao solicitar recuperación de contrasinal. Intentalo de novo.",
-        "credentialUpdate": "Erro inesperado ao restablecer o contrasinal. Intentalo de novo.",
+        "accountRecovery": "Erro inesperado ao solicitar recuperación de contrasinal. Inténtao de novo.",
+        "credentialUpdate": "Erro inesperado ao restablecer o contrasinal. Inténtao de novo.",
         "profile": "Erro inesperado ao cargar o teu perfil. Intentalo de novo.",
         "updateProfile": "Erro inesperado ao actualizar o teu perfil. Intentalo de novo."
       }

@@ -12,6 +12,8 @@
     },
     "validation": {
       "cityMax": "City cannot exceed 128 characters.",
+      "passwordBlank": "Password cannot contain only spaces.",
+      "passwordMax": "Password is too long. Use up to 72 characters, or fewer if it has accents or symbols.",
       "emailMax": "Email cannot exceed 254 characters.",
       "nameMax": "Name cannot exceed 128 characters."
     },
@@ -54,8 +56,8 @@
     "forgotPassword": {
       "title": "Forgot Password",
       "email": "Email",
-      "submit": "Send reset link",
-      "submitting": "Sending link...",
+      "submit": "Send code",
+      "submitting": "Sending code...",
       "remembered": "Remembered your password?",
       "backToLogin": "Back to log in",
       "required": "Please enter a valid email before continuing."
@@ -68,7 +70,15 @@
       "submitting": "Updating password...",
       "alreadyUpdated": "Password already updated?",
       "goToLogin": "Go to log in",
-      "missingToken": "Missing reset token in URL. Open the link sent to your email.",
+      "codeSent": "If there is an account for {{email}}, we have sent it a 6-digit code.",
+      "code": "Verification code",
+      "codeNotReceived": "Didn't get the code?",
+      "resend": "Send another",
+      "resendIn": "Send another in {{seconds}} s",
+      "resending": "Sending...",
+      "invalidCode": "Enter the 6 digits of the code.",
+      "verify": "Continue",
+      "verifying": "Checking code...",
       "passwordMismatch": "Password confirmation does not match.",
       "required": "Please complete all required fields before continuing."
     },

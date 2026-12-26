@@ -23,24 +23,6 @@ class PasswordResetTokenRepositoryTest {
     private PasswordResetTokenRepository passwordResetTokenRepository;
 
     @Test
-    void findByTokenShouldReturnTokenWhenExists() {
-        User user = UserTestBuilder.validUser().withEmail("reset.user@example.com").build();
-        userRepository.save(user);
-
-        PasswordResetToken token = new PasswordResetToken();
-        token.setToken("known-token");
-        token.setUser(user);
-        token.setExpiryDate(LocalDateTime.now().plusMinutes(15));
-        passwordResetTokenRepository.save(token);
-
-        assertThat(passwordResetTokenRepository.findByToken("known-token"))
-                .isPresent()
-                .get()
-                .extracting(PasswordResetToken::getToken)
-                .isEqualTo("known-token");
-    }
-
-    @Test
     void findByUserIdShouldReturnTokenWhenExists() {
         User user = UserTestBuilder.validUser().withEmail("reset.user.byid@example.com").build();
         userRepository.save(user);
@@ -56,5 +38,25 @@ class PasswordResetTokenRepositoryTest {
                 .get()
                 .extracting(PasswordResetToken::getToken)
                 .isEqualTo("known-token-by-user-id");
+    }
+
+    @Test
+    void shouldAllowTheSameCodeHashForDifferentUsers() {
+        saveToken("first.user@example.com");
+        saveToken("second.user@example.com");
+
+        passwordResetTokenRepository.flush();
+
+        assertThat(passwordResetTokenRepository.findAll())
+                .extracting(PasswordResetToken::getToken)
+                .containsExactly("same-hash", "same-hash");
+    }
+
+    private void saveToken(String email) {
+        PasswordResetToken token = new PasswordResetToken();
+        token.setToken("same-hash");
+        token.setUser(userRepository.save(UserTestBuilder.validUser().withEmail(email).build()));
+        token.setExpiryDate(LocalDateTime.now().plusMinutes(15));
+        passwordResetTokenRepository.save(token);
     }
 }

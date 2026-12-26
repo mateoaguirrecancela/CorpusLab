@@ -45,7 +45,7 @@ class EmailServiceImplTest {
         when(templateRenderer.render(any(), any())).thenReturn("<html/>");
         TransactionSynchronizationManager.initSynchronization();
 
-        service().sendPasswordResetEmail("user@example.com", "https://corpuslab.test/reset");
+        service().sendPasswordResetEmail("user@example.com", "012345");
 
         verify(emailQueue, never()).enqueue(any());
 
@@ -61,7 +61,7 @@ class EmailServiceImplTest {
         TransactionSynchronizationManager.initSynchronization();
 
         assertThatCode(() -> {
-            service().sendPasswordResetEmail("user@example.com", "https://corpuslab.test/reset");
+            service().sendPasswordResetEmail("user@example.com", "012345");
             TransactionSynchronizationManager.getSynchronizations().forEach(TransactionSynchronization::afterCommit);
         }).doesNotThrowAnyException();
     }
@@ -70,7 +70,7 @@ class EmailServiceImplTest {
     void sendPasswordResetEmailShouldRenderTemplateAndEnqueueJob() {
         when(templateRenderer.render(eq("password-reset.html"), any())).thenReturn("<html>reset</html>");
 
-        service().sendPasswordResetEmail("user@example.com", "https://corpuslab.test/reset");
+        service().sendPasswordResetEmail("user@example.com", "012345");
 
         ArgumentCaptor<EmailJob> jobCaptor = ArgumentCaptor.forClass(EmailJob.class);
         verify(emailQueue).enqueue(jobCaptor.capture());
@@ -80,8 +80,18 @@ class EmailServiceImplTest {
         assertThat(job.content()).isEqualTo("<html>reset</html>");
 
         verify(templateRenderer).render("password-reset.html", Map.of(
-                "resetUrl", "https://corpuslab.test/reset",
+                "code", "012345",
                 "expirationMinutes", 15L));
+    }
+
+    @Test
+    void sendPasswordChangedEmailShouldRenderTheRealTemplate() {
+        new EmailServiceImpl(emailQueue, new EmailTemplateRenderer(), 15).sendPasswordChangedEmail("user@example.com");
+
+        ArgumentCaptor<EmailJob> jobCaptor = ArgumentCaptor.forClass(EmailJob.class);
+        verify(emailQueue).enqueue(jobCaptor.capture());
+        assertThat(jobCaptor.getValue().to()).isEqualTo("user@example.com");
+        assertThat(jobCaptor.getValue().content()).contains("Your password was changed").doesNotContain("{{");
     }
 
     @Test

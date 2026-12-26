@@ -15,6 +15,7 @@ import {
 import {
   type ResetPasswordPayload,
   type ResetPasswordResponse,
+  type VerifyResetCodePayload,
 } from '@/modules/auth/types/resetPassword';
 import { type RegisterFormState } from '@/modules/auth/types/signup';
 import {
@@ -24,6 +25,7 @@ import {
   toProfileUpdatePayload,
   toResetPasswordPayload,
   toSignupPayload,
+  toVerifyResetCodePayload,
 } from '@/modules/auth/utils/authPayloads';
 
 const AUTH_ERROR_KEYS = {
@@ -73,6 +75,10 @@ export async function requestPasswordReset(
     toForgotPasswordPayload(form),
   );
   return response.data;
+}
+
+export async function verifyResetCode(payload: VerifyResetCodePayload): Promise<void> {
+  await api.post('/auth/verify-reset-code', toVerifyResetCodePayload(payload));
 }
 
 export async function resetPassword(payload: ResetPasswordPayload): Promise<ResetPasswordResponse> {
