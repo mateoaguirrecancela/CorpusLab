@@ -4,7 +4,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.AdditionalMatchers.aryEq;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -47,13 +46,13 @@ class GlobalExceptionHandlerTest {
     }
 
     @Test
-    void handleAuthRateLimitExceededShouldKeepRetryAfterHeader() {
+    void handleTranslatableApiExceptionShouldKeepRetryAfterHeaderOfRateLimitErrors() {
         GlobalExceptionHandler handler = new GlobalExceptionHandler(messageSource);
-        when(messageSource.getMessage(eq("auth.error.rate.limit.exceeded"), isNull(), any(Locale.class)))
+        when(messageSource.getMessage(eq("auth.error.rate.limit.exceeded"), any(Object[].class), any(Locale.class)))
                 .thenReturn("Too many requests");
 
         ResponseEntity<ApiErrorResponse> response =
-                handler.handleAuthRateLimitExceeded(new AuthRateLimitExceededException(15L));
+                handler.handleTranslatableApiException(new AuthRateLimitExceededException(15L));
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.TOO_MANY_REQUESTS);
         assertThat(response.getHeaders().getFirst(HttpHeaders.RETRY_AFTER)).isEqualTo("15");

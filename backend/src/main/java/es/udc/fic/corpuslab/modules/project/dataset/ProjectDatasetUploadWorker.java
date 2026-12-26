@@ -163,6 +163,7 @@ public class ProjectDatasetUploadWorker {
                     jobMessage.authenticatedEmail(), jobMessage.projectId());
 
             UploadProjectDatasetResponseDto result = projectDatasetItemService.uploadDataset(
+                    jobMessage.jobId(),
                     jobMessage.authenticatedEmail(),
                     jobMessage.researchGroupId(),
                     jobMessage.projectId(),

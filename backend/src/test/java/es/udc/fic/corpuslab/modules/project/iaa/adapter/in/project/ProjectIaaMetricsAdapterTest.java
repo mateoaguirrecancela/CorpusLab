@@ -17,7 +17,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import es.udc.fic.corpuslab.modules.auth.entities.User;
 import es.udc.fic.corpuslab.modules.auth.fixtures.UserTestBuilder;
-import es.udc.fic.corpuslab.modules.project.metrics.dtos.ProjectMetricsDto;
+
 import es.udc.fic.corpuslab.modules.project.shared.entities.Annotation;
 import es.udc.fic.corpuslab.modules.project.shared.entities.DatasetItem;
 import es.udc.fic.corpuslab.modules.project.shared.entities.Project;
@@ -92,10 +92,8 @@ class ProjectIaaMetricsAdapterTest {
                 annotationRepository,
                 calculateIaaMetricsUseCase);
 
-        ProjectMetricsDto result = adapter.calculate(100L);
-
-        assertThat(result.projectId()).isEqualTo(100L);
-        assertThat(result.metrics()).containsExactly(expectedMetric);
+        List<IaaResult> result = adapter.calculate(100L);
+        assertThat(result).containsExactly(expectedMetric);
 
         ArgumentCaptor<CalculateIaaMetricsCommand> commandCaptor =
                 ArgumentCaptor.forClass(CalculateIaaMetricsCommand.class);
@@ -131,10 +129,8 @@ class ProjectIaaMetricsAdapterTest {
                 calculateIaaMetricsUseCase);
         when(projectParticipantRepository.findByProjectIdWithUserAndProject(100L)).thenReturn(List.of());
 
-        ProjectMetricsDto result = adapter.calculate(100L);
-
-        assertThat(result.projectId()).isEqualTo(100L);
-        assertThat(result.metrics()).isEmpty();
+        List<IaaResult> result = adapter.calculate(100L);
+        assertThat(result).isEmpty();
     }
 
     private User userWithId(Long id, String email) {

@@ -6,7 +6,6 @@ import java.util.Map;
 
 import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -18,7 +17,6 @@ import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import es.udc.fic.corpuslab.modules.auth.exceptions.AuthRateLimitExceededException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
@@ -62,10 +60,13 @@ public class GlobalExceptionHandler {
         @ExceptionHandler(RuntimeException.class)
         public ResponseEntity<ApiErrorResponse> handleTranslatableApiException(RuntimeException ex) {
                 if (ex instanceof TranslatableApiException translatable) {
-                        return buildErrorResponse(
+                        ResponseEntity<ApiErrorResponse> response = buildErrorResponse(
                                         translatable.getHttpStatus(),
                                         translatable.getMessageKey(),
                                         translatable.getMessageArgs());
+                        return ResponseEntity.status(response.getStatusCode())
+                                        .headers(translatable.getHeaders())
+                                        .body(response.getBody());
                 }
                 return handleUnhandledException(ex);
         }
@@ -89,25 +90,6 @@ public class GlobalExceptionHandler {
                                 Map.of("errorId", errorId));
 
                 return ResponseEntity.status(status).body(response);
-        }
-
-        @ExceptionHandler(AuthRateLimitExceededException.class)
-        public ResponseEntity<ApiErrorResponse> handleAuthRateLimitExceeded(AuthRateLimitExceededException ex) {
-                HttpStatus status = HttpStatus.TOO_MANY_REQUESTS;
-                String translatedMessage = messageSource.getMessage(
-                                "auth.error.rate.limit.exceeded",
-                                null,
-                                LocaleContextHolder.getLocale());
-                ApiErrorResponse response = new ApiErrorResponse(
-                                Instant.now(),
-                                status.value(),
-                                status.getReasonPhrase(),
-                                translatedMessage,
-                                null);
-
-                return ResponseEntity.status(status)
-                                .header(HttpHeaders.RETRY_AFTER, String.valueOf(ex.getRetryAfterSeconds()))
-                                .body(response);
         }
 
         @ExceptionHandler(MethodArgumentNotValidException.class)

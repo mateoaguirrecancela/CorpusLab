@@ -147,7 +147,8 @@ docker-compose.dev.yml   Complemento para desarrollo local
 
 Backend y frontend comparten el mismo particionado en módulos funcionales
 —`auth`, `researchgroup`, `dashboard`, `notification` y `project`—, de manera que
-una funcionalidad se toca en el mismo sitio a los dos lados. `project` es el
+una funcionalidad se toca en el mismo sitio a los dos lados. El backend añade
+`email`, que envía los correos de los demás módulos. `project` es el
 núcleo, con submódulos para la configuración, el conjunto de datos, la guía, los
 participantes, la anotación, el progreso, el cálculo de acuerdo, las métricas y
 la exportación.

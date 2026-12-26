@@ -9,7 +9,6 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.List;
-import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -22,16 +21,9 @@ import es.udc.fic.corpuslab.modules.auth.api.dtos.UserInfo;
 import es.udc.fic.corpuslab.modules.dashboard.dtos.DashboardAnnotationTrendsDto;
 import es.udc.fic.corpuslab.modules.dashboard.dtos.DashboardMetricsDto;
 import es.udc.fic.corpuslab.modules.dashboard.dtos.DashboardProjectsDto;
-import es.udc.fic.corpuslab.modules.project.metrics.ProjectMetricsCacheService;
-import es.udc.fic.corpuslab.modules.project.shared.entities.DatasetItem;
-import es.udc.fic.corpuslab.modules.project.shared.entities.Project;
-import es.udc.fic.corpuslab.modules.project.shared.entities.ProjectParticipant;
-import es.udc.fic.corpuslab.modules.project.shared.enums.ProjectParticipantRole;
-import es.udc.fic.corpuslab.modules.project.shared.repositories.AnnotationRepository;
-import es.udc.fic.corpuslab.modules.project.shared.repositories.AnnotationRepository.AnnotationTrendRow;
-import es.udc.fic.corpuslab.modules.project.shared.repositories.DatasetItemRepository;
-import es.udc.fic.corpuslab.modules.project.shared.repositories.ProjectParticipantRepository;
-import es.udc.fic.corpuslab.modules.researchgroup.entities.ResearchGroup;
+import es.udc.fic.corpuslab.modules.project.api.ProjectApiService;
+import es.udc.fic.corpuslab.modules.project.api.dtos.DailyAnnotationCountInfo;
+import es.udc.fic.corpuslab.modules.project.api.dtos.UserProjectInfo;
 
 @ExtendWith(MockitoExtension.class)
 class DashboardServiceImplTest {
@@ -40,50 +32,29 @@ class DashboardServiceImplTest {
     private AuthApiService authApiService;
 
     @Mock
-    private ProjectParticipantRepository projectParticipantRepository;
-
-    @Mock
-    private DatasetItemRepository datasetItemRepository;
-
-    @Mock
-    private AnnotationRepository annotationRepository;
-
-    @Mock
-    private ProjectMetricsCacheService projectMetricsCacheService;
+    private ProjectApiService projectApiService;
 
     private DashboardService dashboardService;
 
     @BeforeEach
     void setUp() {
-        dashboardService = new DashboardServiceImpl(
-                authApiService,
-                projectParticipantRepository,
-                datasetItemRepository,
-                annotationRepository,
-                projectMetricsCacheService);
+        dashboardService = new DashboardServiceImpl(authApiService, projectApiService);
     }
 
     @Test
     void getMetricsShouldAggregatePendingAndActivityCounters() {
         Long userId = 7L;
-        ProjectParticipant firstParticipant = participant(100L, "Project A", 11L, "Group One");
-        ProjectParticipant secondParticipant = participant(101L, "Project B", 12L, "Group Two");
 
         when(authApiService.findUserByEmail("annotator@example.com"))
                 .thenReturn(new UserInfo(userId, "annotator@example.com", "Ann", "Otator"));
-        when(projectParticipantRepository.findActiveByUserIdWithProjectAndResearchGroup(userId))
-                .thenReturn(List.of(firstParticipant, secondParticipant));
-        when(datasetItemRepository.findByProjectIdOrderByItemIndexAsc(100L))
-                .thenReturn(List.of(textDatasetItem(0), textDatasetItem(1)));
-        when(datasetItemRepository.findByProjectIdOrderByItemIndexAsc(101L))
-                .thenReturn(List.of(textDatasetItem(0)));
-        when(annotationRepository.countByDatasetItemProjectIdAndUserId(100L, userId)).thenReturn(1L);
-        when(annotationRepository.countByDatasetItemProjectIdAndUserId(101L, userId)).thenReturn(5L);
-        when(annotationRepository.countByUserIdAndUpdatedAtGreaterThanEqualAndUpdatedAtLessThan(eq(userId), any(), any()))
-                .thenReturn(5L, 3L);
-        when(annotationRepository.countActiveWarningsByUserId(userId)).thenReturn(2L);
-        when(annotationRepository.countActiveWarningsByUserIdAndWarningMarkedAtGreaterThanEqual(eq(userId), any()))
-                .thenReturn(1L);
+        when(projectApiService.findActiveProjectsByUserId(userId)).thenReturn(List.of(
+                project(100L, 11L, "2026-05-01T10:15:30Z"),
+                project(101L, 12L, "2026-05-02T10:15:30Z")));
+        when(projectApiService.countPendingAnnotations(100L, userId)).thenReturn(1L);
+        when(projectApiService.countPendingAnnotations(101L, userId)).thenReturn(0L);
+        when(projectApiService.countAnnotationsUpdatedBetween(eq(userId), any(), any())).thenReturn(5L, 3L);
+        when(projectApiService.countActiveWarnings(userId)).thenReturn(2L);
+        when(projectApiService.countActiveWarningsMarkedSince(eq(userId), any())).thenReturn(1L);
 
         DashboardMetricsDto metrics = dashboardService.getMetrics("annotator@example.com");
 
@@ -102,10 +73,10 @@ class DashboardServiceImplTest {
         Long userId = 7L;
         when(authApiService.findUserByEmail("annotator@example.com"))
                 .thenReturn(new UserInfo(userId, "annotator@example.com", "Ann", "Otator"));
-        when(annotationRepository.findDailyAnnotationTrendsByUserId(eq(userId), any(), any()))
+        when(projectApiService.findDailyAnnotationCounts(eq(userId), any(), any()))
                 .thenReturn(List.of(
-                        new StubTrendRow(null, "Invalid", LocalDate.now(ZoneOffset.UTC), 2L),
-                        new StubTrendRow(10L, "Invalid", null, 4L)));
+                        new DailyAnnotationCountInfo(null, "Invalid", LocalDate.now(ZoneOffset.UTC), 2L),
+                        new DailyAnnotationCountInfo(10L, "Invalid", null, 4L)));
 
         DashboardAnnotationTrendsDto trends = dashboardService.getAnnotationTrends("annotator@example.com");
 
@@ -122,11 +93,11 @@ class DashboardServiceImplTest {
 
         when(authApiService.findUserByEmail("annotator@example.com"))
                 .thenReturn(new UserInfo(userId, "annotator@example.com", "Ann", "Otator"));
-        when(annotationRepository.findDailyAnnotationTrendsByUserId(eq(userId), any(), any()))
+        when(projectApiService.findDailyAnnotationCounts(eq(userId), any(), any()))
                 .thenReturn(List.of(
-                        new StubTrendRow(11L, "Group One", firstDay, 3L),
-                        new StubTrendRow(12L, "Group Two", middleDay, 5L),
-                        new StubTrendRow(11L, "Group One", middleDay, 2L)));
+                        new DailyAnnotationCountInfo(11L, "Group One", firstDay, 3L),
+                        new DailyAnnotationCountInfo(12L, "Group Two", middleDay, 5L),
+                        new DailyAnnotationCountInfo(11L, "Group One", middleDay, 2L)));
 
         DashboardAnnotationTrendsDto trends = dashboardService.getAnnotationTrends("annotator@example.com");
 
@@ -149,31 +120,19 @@ class DashboardServiceImplTest {
     @Test
     void getProjectsShouldSortRecentAndAdvancedViews() {
         Long userId = 7L;
-        ProjectParticipant firstParticipant = participant(100L, "Project A", 11L, "Group One");
-        ProjectParticipant secondParticipant = participant(101L, "Project B", 11L, "Group One");
-        ProjectParticipant thirdParticipant = participant(102L, "Project C", 12L, "Group Two");
-        setField(firstParticipant.getProject(), "lastActivityAt", Instant.parse("2026-05-01T10:15:30Z"));
-        setField(secondParticipant.getProject(), "updatedAt", Instant.parse("2026-05-03T10:15:30Z"));
-        setField(secondParticipant.getProject(), "createdAt", Instant.parse("2026-04-01T00:00:00Z"));
-        setField(thirdParticipant.getProject(), "lastActivityAt", Instant.parse("2026-05-02T10:15:30Z"));
 
         when(authApiService.findUserByEmail("annotator@example.com"))
                 .thenReturn(new UserInfo(userId, "annotator@example.com", "Ann", "Otator"));
-        when(projectParticipantRepository.findActiveByUserIdWithProjectAndResearchGroup(userId))
-                .thenReturn(List.of(firstParticipant, secondParticipant, thirdParticipant));
-
-        when(projectMetricsCacheService.getProjectCompletionPercentage(100L)).thenReturn(60);
-        when(projectMetricsCacheService.getProjectCompletionPercentage(101L)).thenReturn(90);
-        when(projectMetricsCacheService.getProjectCompletionPercentage(102L)).thenReturn(30);
-
-        when(datasetItemRepository.findByProjectIdOrderByItemIndexAsc(100L)).thenReturn(List.of(textDatasetItem(0)));
-        when(datasetItemRepository.findByProjectIdOrderByItemIndexAsc(101L))
-                .thenReturn(List.of(textDatasetItem(0), textDatasetItem(1)));
-        when(datasetItemRepository.findByProjectIdOrderByItemIndexAsc(102L))
-                .thenReturn(List.of(textDatasetItem(0), textDatasetItem(1), textDatasetItem(2)));
-        when(annotationRepository.countByDatasetItemProjectIdAndUserId(100L, userId)).thenReturn(0L);
-        when(annotationRepository.countByDatasetItemProjectIdAndUserId(101L, userId)).thenReturn(2L);
-        when(annotationRepository.countByDatasetItemProjectIdAndUserId(102L, userId)).thenReturn(1L);
+        when(projectApiService.findActiveProjectsByUserId(userId)).thenReturn(List.of(
+                project(100L, 11L, "2026-05-01T10:15:30Z"),
+                project(101L, 11L, "2026-05-03T10:15:30Z"),
+                project(102L, 12L, "2026-05-02T10:15:30Z")));
+        when(projectApiService.getProjectCompletionPercentage(100L)).thenReturn(60);
+        when(projectApiService.getProjectCompletionPercentage(101L)).thenReturn(90);
+        when(projectApiService.getProjectCompletionPercentage(102L)).thenReturn(30);
+        when(projectApiService.countPendingAnnotations(100L, userId)).thenReturn(1L);
+        when(projectApiService.countPendingAnnotations(101L, userId)).thenReturn(0L);
+        when(projectApiService.countPendingAnnotations(102L, userId)).thenReturn(2L);
 
         DashboardProjectsDto projects = dashboardService.getProjects("annotator@example.com");
 
@@ -185,72 +144,14 @@ class DashboardServiceImplTest {
         assertThat(projects.advancedProjects().get(1).pendingAnnotations()).isEqualTo(1L);
     }
 
-    private ProjectParticipant participant(Long projectId, String projectName, Long researchGroupId, String researchGroupName) {
-        ResearchGroup researchGroup = new ResearchGroup();
-        setField(researchGroup, "id", researchGroupId);
-        researchGroup.setName(researchGroupName);
-
-        Project project = new Project();
-        setField(project, "id", projectId);
-        project.setName(projectName);
-        project.setDescription("Description for " + projectName);
-        project.setResearchGroup(researchGroup);
-
-        ProjectParticipant participant = new ProjectParticipant();
-        participant.setProject(project);
-        participant.setRole(ProjectParticipantRole.PARTICIPANT);
-        return participant;
-    }
-
-    private DatasetItem textDatasetItem(int index) {
-        DatasetItem item = new DatasetItem();
-        item.setItemIndex(index);
-        item.setContent(Map.of("text", "Sample " + index));
-        return item;
-    }
-
-    private void setField(Object target, String fieldName, Object value) {
-        try {
-            var field = target.getClass().getDeclaredField(fieldName);
-            field.setAccessible(true);
-            field.set(target, value);
-        } catch (ReflectiveOperationException ex) {
-            throw new IllegalStateException(ex);
-        }
-    }
-
-    private static final class StubTrendRow implements AnnotationTrendRow {
-
-        private final Long researchGroupId;
-        private final String researchGroupName;
-        private final LocalDate isoDate;
-        private final Long annotationCount;
-
-        private StubTrendRow(Long researchGroupId, String researchGroupName, LocalDate isoDate, Long annotationCount) {
-            this.researchGroupId = researchGroupId;
-            this.researchGroupName = researchGroupName;
-            this.isoDate = isoDate;
-            this.annotationCount = annotationCount;
-        }
-
-        @Override
-        public Long getResearchGroupId() {
-            return researchGroupId;
-        }
-
-        @Override
-        public String getResearchGroupName() {
-            return researchGroupName;
-        }
-
-        @Override
-        public LocalDate getIsoDate() {
-            return isoDate;
-        }
-
-        @Override
-        public Long getAnnotationCount() {
-            return annotationCount;
-        }
+    private UserProjectInfo project(Long projectId, Long researchGroupId, String lastActivityAt) {
+        return new UserProjectInfo(
+                projectId,
+                "Project " + projectId,
+                "Description for project " + projectId,
+                "PARTICIPANT",
+                researchGroupId,
+                "Group " + researchGroupId,
+                Instant.parse(lastActivityAt));
     }
 }

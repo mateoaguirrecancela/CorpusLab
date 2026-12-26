@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -17,7 +18,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
+import org.mockito.InOrder;
 import org.mockito.Mock;
+import org.springframework.context.ApplicationEventPublisher;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.access.AccessDeniedException;
 
@@ -26,9 +29,11 @@ import es.udc.fic.corpuslab.modules.auth.api.dtos.UserInfo;
 import es.udc.fic.corpuslab.modules.auth.entities.User;
 import es.udc.fic.corpuslab.modules.auth.exceptions.EmailNotFoundException;
 import es.udc.fic.corpuslab.modules.auth.fixtures.UserTestBuilder;
-import es.udc.fic.corpuslab.modules.notification.services.EmailService;
-import es.udc.fic.corpuslab.modules.notification.services.NotificationService;
-import es.udc.fic.corpuslab.modules.project.api.ProjectApiService;
+import es.udc.fic.corpuslab.modules.email.api.EmailApiService;
+import es.udc.fic.corpuslab.modules.notification.api.NotificationApiService;
+import es.udc.fic.corpuslab.modules.researchgroup.api.ResearchGroupProjectCounter;
+import es.udc.fic.corpuslab.modules.researchgroup.api.events.ResearchGroupDeletionStarted;
+import es.udc.fic.corpuslab.modules.researchgroup.api.events.ResearchGroupMemberRemoved;
 import es.udc.fic.corpuslab.modules.researchgroup.dtos.ResearchGroupDetailDto;
 import es.udc.fic.corpuslab.modules.researchgroup.dtos.ResearchGroupInvitationDto;
 import es.udc.fic.corpuslab.modules.researchgroup.dtos.ResearchGroupMemberDto;
@@ -71,13 +76,16 @@ class ResearchGroupServiceImplTest {
         private ResearchGroupInvitationRepository invitationRepository;
 
         @Mock
-        private ProjectApiService projectApiService;
+        private ResearchGroupProjectCounter projectCounter;
 
         @Mock
-        private EmailService emailService;
+        private ApplicationEventPublisher eventPublisher;
 
         @Mock
-        private NotificationService notificationService;
+        private EmailApiService emailService;
+
+        @Mock
+        private NotificationApiService notificationService;
 
         @Mock
         private ResearchGroupEntityReferenceService entityReferenceService;
@@ -91,7 +99,8 @@ class ResearchGroupServiceImplTest {
                                 researchGroupRepository,
                                 memberRepository,
                                 invitationRepository,
-                                projectApiService,
+                                projectCounter,
+                                eventPublisher,
                                 notificationService,
                                 emailService,
                                 entityReferenceService,
@@ -741,7 +750,7 @@ class ResearchGroupServiceImplTest {
 
                 assertThat(targetMembership.getDeletedAt()).isNotNull();
                 verify(memberRepository).save(targetMembership);
-                verify(projectApiService).removeParticipantFromAllGroupProjects(10L, 2L);
+                verify(eventPublisher).publishEvent(new ResearchGroupMemberRemoved(10L, 2L));
         }
 
         @Test
@@ -848,10 +857,13 @@ class ResearchGroupServiceImplTest {
 
                 researchGroupService.deleteResearchGroup("owner@example.com", 10L);
 
-                verify(notificationService).deleteNotificationsByResearchGroupId(10L);
-                verify(invitationRepository).deleteByResearchGroupId(10L);
-                verify(memberRepository).deleteByResearchGroupId(10L);
-                verify(researchGroupRepository).delete(group);
+                InOrder inOrder = inOrder(eventPublisher, notificationService, invitationRepository, memberRepository,
+                                researchGroupRepository);
+                inOrder.verify(eventPublisher).publishEvent(new ResearchGroupDeletionStarted(10L));
+                inOrder.verify(notificationService).deleteNotificationsByResearchGroupId(10L);
+                inOrder.verify(invitationRepository).deleteByResearchGroupId(10L);
+                inOrder.verify(memberRepository).deleteByResearchGroupId(10L);
+                inOrder.verify(researchGroupRepository).delete(group);
         }
 
         @Test

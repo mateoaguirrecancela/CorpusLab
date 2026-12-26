@@ -9,7 +9,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import es.udc.fic.corpuslab.common.utils.StringUtils;
-import es.udc.fic.corpuslab.modules.project.metrics.dtos.ProjectMetricsDto;
 import es.udc.fic.corpuslab.modules.project.shared.entities.Annotation;
 import es.udc.fic.corpuslab.modules.project.shared.entities.DatasetItem;
 import es.udc.fic.corpuslab.modules.project.shared.entities.Project;
@@ -23,6 +22,7 @@ import es.udc.fic.corpuslab.modules.project.iaa.domain.model.IaaAnnotator;
 import es.udc.fic.corpuslab.modules.project.iaa.domain.model.IaaCalculationContext;
 import es.udc.fic.corpuslab.modules.project.iaa.domain.model.IaaDatasetItem;
 import es.udc.fic.corpuslab.modules.project.iaa.domain.model.IaaDatasetStep;
+import es.udc.fic.corpuslab.modules.project.iaa.domain.model.IaaResult;
 import es.udc.fic.corpuslab.modules.project.iaa.domain.transformers.xrr.XrrAnnotationDataTransformer;
 import es.udc.fic.corpuslab.modules.project.shared.repositories.AnnotationRepository;
 import es.udc.fic.corpuslab.modules.project.shared.repositories.DatasetItemRepository;
@@ -52,11 +52,11 @@ public class ProjectIaaMetricsAdapter {
     }
 
     @Transactional(readOnly = true)
-    public ProjectMetricsDto calculate(Long projectId) {
+    public List<IaaResult> calculate(Long projectId) {
         List<ProjectParticipant> participants = projectParticipantRepository
                 .findByProjectIdWithUserAndProject(projectId);
         if (participants.isEmpty()) {
-            return new ProjectMetricsDto(projectId, List.of());
+            return List.of();
         }
 
         Project project = participants.get(0).getProject();
@@ -73,9 +73,7 @@ public class ProjectIaaMetricsAdapter {
                 participants.stream().map(this::toIaaAnnotator).toList(),
                 buildMetadata(project, participants));
 
-        return new ProjectMetricsDto(
-                project.getId(),
-                calculateIaaMetricsUseCase.calculate(new CalculateIaaMetricsCommand(context)).metrics());
+        return calculateIaaMetricsUseCase.calculate(new CalculateIaaMetricsCommand(context)).metrics();
     }
 
     private IaaAnnotation toIaaAnnotation(Annotation annotation) {

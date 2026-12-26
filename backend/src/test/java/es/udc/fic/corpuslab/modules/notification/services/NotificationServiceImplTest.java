@@ -46,7 +46,7 @@ class NotificationServiceImplTest {
     @Mock
     private EntityManager entityManager;
 
-    private NotificationService notificationService;
+    private NotificationServiceImpl notificationService;
 
     @BeforeEach
     void setUp() {

@@ -11,7 +11,7 @@ import org.apache.tika.Tika;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
-import es.udc.fic.corpuslab.modules.project.shared.exceptions.InvalidProjectDatasetException;
+import es.udc.fic.corpuslab.common.exceptions.InvalidFileException;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -44,12 +44,12 @@ public final class FileSecurityUtil {
      */
     public static void validateFile(MultipartFile file) {
         if (file == null || file.isEmpty()) {
-            throw new InvalidProjectDatasetException("File is empty or null");
+            throw new InvalidFileException("File is empty or null");
         }
 
         String originalFilename = file.getOriginalFilename();
         if (originalFilename == null) {
-            throw new InvalidProjectDatasetException("Filename is missing");
+            throw new InvalidFileException("Filename is missing");
         }
 
         // 1. Anti-Path Traversal & Filename Sanitization
@@ -80,19 +80,19 @@ public final class FileSecurityUtil {
         String cleanName = StringUtils.cleanPath(filename);
         if (cleanName.contains("..")) {
             log.warn("Path traversal attempt detected in filename: {}", filename);
-            throw new InvalidProjectDatasetException("Invalid filename: potential path traversal");
+            throw new InvalidFileException("Invalid filename: potential path traversal");
         }
 
         String extension = StringUtils.getFilenameExtension(cleanName);
         if (extension == null || extension.isBlank()) {
             log.warn("File without extension: {}", filename);
-            throw new InvalidProjectDatasetException("File must have an extension");
+            throw new InvalidFileException("File must have an extension");
         }
 
         String lowExtension = extension.toLowerCase();
         if (!ALLOWED_EXTENSIONS.contains(lowExtension)) {
             log.warn("Extension not in allowed list: {}", lowExtension);
-            throw new InvalidProjectDatasetException("Unsupported file type: " + extension);
+            throw new InvalidFileException("Unsupported file type: " + extension);
         }
     }
 
@@ -113,14 +113,14 @@ public final class FileSecurityUtil {
                     detectedMimeType.equals("application/x-executable") ||
                     detectedMimeType.equals("application/x-sharedlib")) {
                 log.warn("Dangerous binary format detected: {}", detectedMimeType);
-                throw new InvalidProjectDatasetException("Binary/Executable files are not allowed");
+                throw new InvalidFileException("Binary/Executable files are not allowed");
             }
 
             // We could also check if detectedMimeType matches declaredMimeType if we want
             // to be stricter
         } catch (IOException e) {
             log.error("Error reading file for magic bytes validation", e);
-            throw new InvalidProjectDatasetException("Could not validate file content");
+            throw new InvalidFileException("Could not validate file content");
         }
     }
 
@@ -140,7 +140,7 @@ public final class FileSecurityUtil {
 
             return CsvUtils.printRecords(sanitizedRecords).getBytes(StandardCharsets.UTF_8);
         } catch (IllegalArgumentException ex) {
-            throw new InvalidProjectDatasetException("Invalid CSV content");
+            throw new InvalidFileException("Invalid CSV content");
         }
     }
 

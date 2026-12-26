@@ -26,7 +26,7 @@ import es.udc.fic.corpuslab.modules.auth.repositories.PasswordResetTokenReposito
 import es.udc.fic.corpuslab.modules.auth.repositories.UserRepository;
 import es.udc.fic.corpuslab.common.utils.EmailNormalizer;
 import es.udc.fic.corpuslab.modules.auth.utils.SecureTokenUtils;
-import es.udc.fic.corpuslab.modules.notification.services.EmailService;
+import es.udc.fic.corpuslab.modules.email.api.EmailApiService;
 import es.udc.fic.corpuslab.common.utils.StringUtils;
 
 @Service
@@ -35,7 +35,7 @@ public class AuthServiceImpl implements AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final PasswordResetTokenRepository passwordResetTokenRepository;
-    private final EmailService emailService;
+    private final EmailApiService emailService;
     private final es.udc.fic.corpuslab.common.security.JwtTokenService jwtTokenService;
     private final OAuthLoginCodeService oAuthLoginCodeService;
     private final String frontendBaseUrl;
@@ -45,7 +45,7 @@ public class AuthServiceImpl implements AuthService {
             UserRepository userRepository,
             PasswordEncoder passwordEncoder,
             PasswordResetTokenRepository passwordResetTokenRepository,
-            EmailService emailService,
+            EmailApiService emailService,
             es.udc.fic.corpuslab.common.security.JwtTokenService jwtTokenService,
             OAuthLoginCodeService oAuthLoginCodeService,
             @Value("${app.frontend.base-url:http://localhost:5173}") String frontendBaseUrl,

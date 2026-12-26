@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Locale;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,9 +14,11 @@ import org.springframework.transaction.annotation.Transactional;
 import es.udc.fic.corpuslab.common.utils.EmailNormalizer;
 import es.udc.fic.corpuslab.modules.auth.api.AuthApiService;
 import es.udc.fic.corpuslab.modules.auth.api.dtos.UserInfo;
-import es.udc.fic.corpuslab.modules.notification.services.EmailService;
-import es.udc.fic.corpuslab.modules.notification.services.NotificationService;
-import es.udc.fic.corpuslab.modules.project.api.ProjectApiService;
+import es.udc.fic.corpuslab.modules.email.api.EmailApiService;
+import es.udc.fic.corpuslab.modules.notification.api.NotificationApiService;
+import es.udc.fic.corpuslab.modules.researchgroup.api.ResearchGroupProjectCounter;
+import es.udc.fic.corpuslab.modules.researchgroup.api.events.ResearchGroupDeletionStarted;
+import es.udc.fic.corpuslab.modules.researchgroup.api.events.ResearchGroupMemberRemoved;
 import es.udc.fic.corpuslab.modules.researchgroup.dtos.CreateResearchGroupRequestDto;
 import es.udc.fic.corpuslab.modules.researchgroup.dtos.ResearchGroupInvitationDto;
 import es.udc.fic.corpuslab.modules.researchgroup.dtos.ResearchGroupDetailDto;
@@ -47,9 +50,10 @@ public class ResearchGroupServiceImpl implements ResearchGroupService {
     private final ResearchGroupRepository researchGroupRepository;
     private final ResearchGroupMemberRepository memberRepository;
     private final ResearchGroupInvitationRepository invitationRepository;
-    private final ProjectApiService projectApiService;
-    private final NotificationService notificationService;
-    private final EmailService emailService;
+    private final ResearchGroupProjectCounter projectCounter;
+    private final ApplicationEventPublisher eventPublisher;
+    private final NotificationApiService notificationService;
+    private final EmailApiService emailService;
     private final ResearchGroupEntityReferenceService entityReferenceService;
     private final String frontendBaseUrl;
     private final long invitationExpirationDays;
@@ -59,9 +63,10 @@ public class ResearchGroupServiceImpl implements ResearchGroupService {
             ResearchGroupRepository researchGroupRepository,
             ResearchGroupMemberRepository memberRepository,
             ResearchGroupInvitationRepository invitationRepository,
-            ProjectApiService projectApiService,
-            NotificationService notificationService,
-            EmailService emailService,
+            ResearchGroupProjectCounter projectCounter,
+            ApplicationEventPublisher eventPublisher,
+            NotificationApiService notificationService,
+            EmailApiService emailService,
             ResearchGroupEntityReferenceService entityReferenceService,
             @Value("${app.frontend.base-url:http://localhost:5173}") String frontendBaseUrl,
             @Value("${app.research-group.invitation-expiration-days:7}") long invitationExpirationDays) {
@@ -69,7 +74,8 @@ public class ResearchGroupServiceImpl implements ResearchGroupService {
         this.researchGroupRepository = researchGroupRepository;
         this.memberRepository = memberRepository;
         this.invitationRepository = invitationRepository;
-        this.projectApiService = projectApiService;
+        this.projectCounter = projectCounter;
+        this.eventPublisher = eventPublisher;
         this.notificationService = notificationService;
         this.emailService = emailService;
         this.entityReferenceService = entityReferenceService;
@@ -156,7 +162,7 @@ public class ResearchGroupServiceImpl implements ResearchGroupService {
         ResearchGroup group = researchGroupRepository.findById(groupId)
                 .orElseThrow(() -> new ResearchGroupNotFoundException(groupId));
 
-        projectApiService.deleteAllProjectsByResearchGroupId(groupId);
+        eventPublisher.publishEvent(new ResearchGroupDeletionStarted(groupId));
 
         notificationService.deleteNotificationsByResearchGroupId(groupId);
         invitationRepository.deleteByResearchGroupId(groupId);
@@ -381,7 +387,7 @@ public class ResearchGroupServiceImpl implements ResearchGroupService {
         targetMember.setDeletedAt(Instant.now());
         memberRepository.save(targetMember);
 
-        projectApiService.removeParticipantFromAllGroupProjects(groupId, memberUserId);
+        eventPublisher.publishEvent(new ResearchGroupMemberRemoved(groupId, memberUserId));
 
         if (!memberUserId.equals(requesterInfo.userId())) {
             ResearchGroup group = targetMember.getResearchGroup();
@@ -436,7 +442,7 @@ public class ResearchGroupServiceImpl implements ResearchGroupService {
 
     private ResearchGroupDetailDto toDetailDto(ResearchGroup group, ResearchGroupMember currentMember) {
         List<ResearchGroupMemberDto> members = memberRepository.findMembersByGroupId(group.getId());
-        long activeProjects = projectApiService.countProjectsByResearchGroupId(group.getId());
+        long activeProjects = projectCounter.countActiveProjects(group.getId());
         ResearchGroupMemberRole currentRole = currentMember.getRole();
         boolean isOwner = currentRole == ResearchGroupMemberRole.OWNER;
 

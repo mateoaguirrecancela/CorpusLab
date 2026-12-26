@@ -20,6 +20,8 @@ import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.web.authentication.AuthenticationFailureHandler;
+import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.http.HttpStatus;
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
@@ -33,8 +35,8 @@ public class SecurityConfig {
     SecurityFilterChain oauthSecurityFilterChain(
             HttpSecurity http,
             ObjectProvider<org.springframework.security.oauth2.client.registration.ClientRegistrationRepository> clientRegistrationRepositoryProvider,
-            ObjectProvider<OAuth2LoginSuccessHandler> oAuth2LoginSuccessHandlerProvider,
-            ObjectProvider<OAuth2LoginFailureHandler> oAuth2LoginFailureHandlerProvider) {
+            ObjectProvider<AuthenticationSuccessHandler> successHandlerProvider,
+            ObjectProvider<AuthenticationFailureHandler> failureHandlerProvider) {
         try {
             http.csrf(AbstractHttpConfigurer::disable)
                     .securityMatcher("/oauth2/**", "/login/oauth2/**")
@@ -44,8 +46,8 @@ public class SecurityConfig {
                     .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED));
 
             if (clientRegistrationRepositoryProvider.getIfAvailable() != null) {
-                OAuth2LoginSuccessHandler successHandler = oAuth2LoginSuccessHandlerProvider.getIfAvailable();
-                OAuth2LoginFailureHandler failureHandler = oAuth2LoginFailureHandlerProvider.getIfAvailable();
+                AuthenticationSuccessHandler successHandler = successHandlerProvider.getIfAvailable();
+                AuthenticationFailureHandler failureHandler = failureHandlerProvider.getIfAvailable();
 
                 if (successHandler != null && failureHandler != null) {
                     http.oauth2Login(oauth -> oauth

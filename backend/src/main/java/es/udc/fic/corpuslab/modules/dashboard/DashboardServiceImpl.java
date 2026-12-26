@@ -19,15 +19,9 @@ import es.udc.fic.corpuslab.modules.dashboard.dtos.DashboardAnnotationTrendsDto;
 import es.udc.fic.corpuslab.modules.dashboard.dtos.DashboardMetricsDto;
 import es.udc.fic.corpuslab.modules.dashboard.dtos.DashboardProjectDto;
 import es.udc.fic.corpuslab.modules.dashboard.dtos.DashboardProjectsDto;
-import es.udc.fic.corpuslab.modules.project.metrics.ProjectMetricsCacheService;
-import es.udc.fic.corpuslab.modules.project.shared.entities.DatasetItem;
-import es.udc.fic.corpuslab.modules.project.shared.entities.Project;
-import es.udc.fic.corpuslab.modules.project.shared.entities.ProjectParticipant;
-import es.udc.fic.corpuslab.modules.project.shared.repositories.AnnotationRepository;
-import es.udc.fic.corpuslab.modules.project.shared.repositories.AnnotationRepository.AnnotationTrendRow;
-import es.udc.fic.corpuslab.modules.project.shared.repositories.DatasetItemRepository;
-import es.udc.fic.corpuslab.modules.project.shared.repositories.ProjectParticipantRepository;
-import es.udc.fic.corpuslab.modules.project.shared.utils.ProjectDatasetUtils;
+import es.udc.fic.corpuslab.modules.project.api.ProjectApiService;
+import es.udc.fic.corpuslab.modules.project.api.dtos.DailyAnnotationCountInfo;
+import es.udc.fic.corpuslab.modules.project.api.dtos.UserProjectInfo;
 
 @Service
 public class DashboardServiceImpl implements DashboardService {
@@ -45,22 +39,13 @@ public class DashboardServiceImpl implements DashboardService {
     };
 
     private final AuthApiService authApiService;
-    private final ProjectParticipantRepository projectParticipantRepository;
-    private final DatasetItemRepository datasetItemRepository;
-    private final AnnotationRepository annotationRepository;
-    private final ProjectMetricsCacheService projectMetricsCacheService;
+    private final ProjectApiService projectApiService;
 
     public DashboardServiceImpl(
             AuthApiService authApiService,
-            ProjectParticipantRepository projectParticipantRepository,
-            DatasetItemRepository datasetItemRepository,
-            AnnotationRepository annotationRepository,
-            ProjectMetricsCacheService projectMetricsCacheService) {
+            ProjectApiService projectApiService) {
         this.authApiService = authApiService;
-        this.projectParticipantRepository = projectParticipantRepository;
-        this.datasetItemRepository = datasetItemRepository;
-        this.annotationRepository = annotationRepository;
-        this.projectMetricsCacheService = projectMetricsCacheService;
+        this.projectApiService = projectApiService;
     }
 
     @Override
@@ -69,7 +54,7 @@ public class DashboardServiceImpl implements DashboardService {
         UserInfo userInfo = authApiService.findUserByEmail(authenticatedEmail);
         Long userId = userInfo.userId();
 
-        List<ProjectParticipant> activeParticipants = findActiveParticipants(userId);
+        List<UserProjectInfo> activeProjects = projectApiService.findActiveProjectsByUserId(userId);
         LocalDate today = LocalDate.now(ZoneOffset.UTC);
         Instant todayStart = today.atStartOfDay(ZoneOffset.UTC).toInstant();
         Instant tomorrowStart = today.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();
@@ -77,33 +62,35 @@ public class DashboardServiceImpl implements DashboardService {
 
         long pendingAnnotations = 0L;
         long pendingProjects = 0L;
-        for (ProjectParticipant participant : activeParticipants) {
-            long projectPendingAnnotations = calculatePendingAnnotations(participant.getProject().getId(), userId);
+        for (UserProjectInfo project : activeProjects) {
+            long projectPendingAnnotations = projectApiService.countPendingAnnotations(
+                    project.projectId(),
+                    userId);
             pendingAnnotations += projectPendingAnnotations;
             if (projectPendingAnnotations > 0) {
                 pendingProjects++;
             }
         }
 
-        long annotationsToday = annotationRepository.countByUserIdAndUpdatedAtGreaterThanEqualAndUpdatedAtLessThan(
+        long annotationsToday = projectApiService.countAnnotationsUpdatedBetween(
                 userId,
                 todayStart,
                 tomorrowStart);
-        long annotationsYesterday = annotationRepository.countByUserIdAndUpdatedAtGreaterThanEqualAndUpdatedAtLessThan(
+        long annotationsYesterday = projectApiService.countAnnotationsUpdatedBetween(
                 userId,
                 yesterdayStart,
                 todayStart);
-        long activeResearchGroups = activeParticipants.stream()
-                .map(participant -> participant.getProject().getResearchGroup().getId())
+        long activeResearchGroups = activeProjects.stream()
+                .map(UserProjectInfo::researchGroupId)
                 .distinct()
                 .count();
-        long openAlerts = annotationRepository.countActiveWarningsByUserId(userId);
-        long alertsSinceYesterday = annotationRepository.countActiveWarningsByUserIdAndWarningMarkedAtGreaterThanEqual(
+        long openAlerts = projectApiService.countActiveWarnings(userId);
+        long alertsSinceYesterday = projectApiService.countActiveWarningsMarkedSince(
                 userId,
                 yesterdayStart);
 
         return new DashboardMetricsDto(
-                activeParticipants.size(),
+                activeProjects.size(),
                 activeResearchGroups,
                 annotationsToday,
                 annotationsYesterday,
@@ -123,7 +110,7 @@ public class DashboardServiceImpl implements DashboardService {
         Instant startInclusive = firstDay.atStartOfDay(ZoneOffset.UTC).toInstant();
         Instant endExclusive = today.plusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant();
 
-        List<AnnotationTrendRow> trendRows = annotationRepository.findDailyAnnotationTrendsByUserId(
+        List<DailyAnnotationCountInfo> dailyCounts = projectApiService.findDailyAnnotationCounts(
                 userInfo.userId(),
                 startInclusive,
                 endExclusive);
@@ -131,20 +118,20 @@ public class DashboardServiceImpl implements DashboardService {
         Map<String, DashboardAnnotationTrendSeriesDto> seriesByDataKey = new LinkedHashMap<>();
         Map<LocalDate, Map<String, Long>> valuesByDate = initializeTrendValues(firstDay);
 
-        for (AnnotationTrendRow row : trendRows) {
-            if (row.getIsoDate() == null || row.getResearchGroupId() == null) {
+        for (DailyAnnotationCountInfo row : dailyCounts) {
+            if (row.date() == null || row.researchGroupId() == null) {
                 continue;
             }
 
-            String dataKey = toResearchGroupDataKey(row.getResearchGroupId());
+            String dataKey = toResearchGroupDataKey(row.researchGroupId());
             seriesByDataKey.computeIfAbsent(dataKey, key -> new DashboardAnnotationTrendSeriesDto(
                     key,
-                    row.getResearchGroupName(),
+                    row.researchGroupName(),
                     TREND_SERIES_COLORS[seriesByDataKey.size() % TREND_SERIES_COLORS.length]));
 
-            Map<String, Long> dayValues = valuesByDate.get(row.getIsoDate());
+            Map<String, Long> dayValues = valuesByDate.get(row.date());
             if (dayValues != null) {
-                dayValues.put(dataKey, row.getAnnotationCount() == null ? 0L : row.getAnnotationCount());
+                dayValues.put(dataKey, row.annotationCount() == null ? 0L : row.annotationCount());
             }
         }
 
@@ -167,8 +154,8 @@ public class DashboardServiceImpl implements DashboardService {
         UserInfo userInfo = authApiService.findUserByEmail(authenticatedEmail);
         Long userId = userInfo.userId();
 
-        List<DashboardProjectDto> projects = findActiveParticipants(userId).stream()
-                .map(participant -> toDashboardProjectDto(participant, userId))
+        List<DashboardProjectDto> projects = projectApiService.findActiveProjectsByUserId(userId).stream()
+                .map(project -> toDashboardProjectDto(project, userId))
                 .toList();
 
         List<DashboardProjectDto> recentProjects = projects.stream()
@@ -185,10 +172,6 @@ public class DashboardServiceImpl implements DashboardService {
         return new DashboardProjectsDto(recentProjects, advancedProjects);
     }
 
-    private List<ProjectParticipant> findActiveParticipants(Long userId) {
-        return projectParticipantRepository.findActiveByUserIdWithProjectAndResearchGroup(userId);
-    }
-
     private Map<LocalDate, Map<String, Long>> initializeTrendValues(LocalDate firstDay) {
         Map<LocalDate, Map<String, Long>> valuesByDate = new LinkedHashMap<>();
         for (int dayOffset = 0; dayOffset < TREND_DAYS; dayOffset++) {
@@ -197,50 +180,16 @@ public class DashboardServiceImpl implements DashboardService {
         return valuesByDate;
     }
 
-    private DashboardProjectDto toDashboardProjectDto(ProjectParticipant participant, Long userId) {
-        Project project = participant.getProject();
-        Long projectId = project.getId();
-
+    private DashboardProjectDto toDashboardProjectDto(UserProjectInfo project, Long userId) {
         return new DashboardProjectDto(
-                projectId,
-                project.getName(),
-                project.getDescription(),
-                projectMetricsCacheService.getProjectCompletionPercentage(projectId),
-                calculatePendingAnnotations(projectId, userId),
-                participant.getRole(),
-                project.getResearchGroup().getName(),
-                resolveProjectActivityAt(project));
-    }
-
-    private Instant resolveProjectActivityAt(Project project) {
-        if (project.getLastActivityAt() != null) {
-            return project.getLastActivityAt();
-        }
-
-        if (project.getUpdatedAt() != null) {
-            return project.getUpdatedAt();
-        }
-
-        return project.getCreatedAt();
-    }
-
-    private long calculatePendingAnnotations(Long projectId, Long userId) {
-        long totalSteps = countProjectSteps(projectId);
-        long completedSteps = Math.min(
-                totalSteps,
-                annotationRepository.countByDatasetItemProjectIdAndUserId(projectId, userId));
-
-        return Math.max(0L, totalSteps - completedSteps);
-    }
-
-    private long countProjectSteps(Long projectId) {
-        return datasetItemRepository.findByProjectIdOrderByItemIndexAsc(projectId).stream()
-                .mapToLong(this::countDatasetItemSteps)
-                .sum();
-    }
-
-    private long countDatasetItemSteps(DatasetItem datasetItem) {
-        return ProjectDatasetUtils.resolveStepDefinition(datasetItem).totalSteps();
+                project.projectId(),
+                project.name(),
+                project.description(),
+                projectApiService.getProjectCompletionPercentage(project.projectId()),
+                projectApiService.countPendingAnnotations(project.projectId(), userId),
+                project.participantRole(),
+                project.researchGroupName(),
+                project.lastActivityAt());
     }
 
     private String toResearchGroupDataKey(Long researchGroupId) {

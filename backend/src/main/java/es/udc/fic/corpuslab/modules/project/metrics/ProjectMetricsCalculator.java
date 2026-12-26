@@ -15,6 +15,6 @@ public class ProjectMetricsCalculator {
     }
 
     public ProjectMetricsDto calculate(Long projectId) {
-        return projectIaaMetricsAdapter.calculate(projectId);
+        return new ProjectMetricsDto(projectId, projectIaaMetricsAdapter.calculate(projectId));
     }
 }

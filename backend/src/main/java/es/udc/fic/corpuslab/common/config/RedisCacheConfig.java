@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 import org.springframework.data.redis.cache.RedisCacheConfiguration;
 import org.springframework.data.redis.cache.RedisCacheManager;
+import org.springframework.data.redis.cache.RedisCacheWriter;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer;
 import org.springframework.data.redis.serializer.RedisSerializationContext.SerializationPair;
@@ -33,11 +34,16 @@ public class RedisCacheConfig {
     RedisCacheManager redisCacheManager(
             RedisConnectionFactory redisConnectionFactory,
             RedisCacheConfiguration redisCacheConfiguration) {
-        return RedisCacheManager.builder(redisConnectionFactory)
+        // Evictions are asynchronous by default, so a read right after a change could return the old value.
+        RedisCacheWriter cacheWriter = RedisCacheWriter.create(redisConnectionFactory,
+                writer -> writer.immediateWrites());
+        return RedisCacheManager.builder(cacheWriter)
                 .cacheDefaults(redisCacheConfiguration)
                 .withInitialCacheConfigurations(Map.of(
                         "projectMetrics", redisCacheConfiguration.entryTtl(PROJECT_METRICS_TTL),
                         "projectProgress", redisCacheConfiguration.entryTtl(PROJECT_PROGRESS_TTL)))
+                // Evicting before the commit would let a concurrent read cache the old value again.
+                .transactionAware()
                 .build();
     }
 

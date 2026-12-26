@@ -26,8 +26,8 @@ import es.udc.fic.corpuslab.modules.auth.dtos.ResetPasswordRequestDto;
 import es.udc.fic.corpuslab.modules.auth.dtos.ResetPasswordResponseDto;
 import es.udc.fic.corpuslab.modules.auth.services.AuthRateLimiter;
 import es.udc.fic.corpuslab.modules.auth.services.AuthService;
-import es.udc.fic.corpuslab.common.security.ratelimit.RateLimited;
-import es.udc.fic.corpuslab.common.security.ratelimit.RateLimitType;
+import es.udc.fic.corpuslab.modules.auth.security.ratelimit.RateLimited;
+import es.udc.fic.corpuslab.modules.auth.security.ratelimit.RateLimitType;
 
 @RestController
 @RequestMapping("/api/auth")

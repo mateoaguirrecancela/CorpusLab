@@ -11,7 +11,6 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import es.udc.fic.corpuslab.modules.project.progress.UserAnnotationCountDto;
 import es.udc.fic.corpuslab.modules.project.shared.entities.Annotation;
 
 public interface AnnotationRepository extends JpaRepository<Annotation, Long> {
@@ -35,7 +34,7 @@ public interface AnnotationRepository extends JpaRepository<Annotation, Long> {
                         @Param("userId") Long userId);
 
         @Query("""
-                        select new es.udc.fic.corpuslab.modules.project.progress.UserAnnotationCountDto(
+                        select new es.udc.fic.corpuslab.modules.project.shared.repositories.UserAnnotationCountDto(
                             a.user.id,
                             count(a)
                         )
