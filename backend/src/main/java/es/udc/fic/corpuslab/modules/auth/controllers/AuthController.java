@@ -24,6 +24,7 @@ import es.udc.fic.corpuslab.modules.auth.dtos.ForgotPasswordResponseDto;
 import es.udc.fic.corpuslab.modules.auth.dtos.OAuthExchangeRequestDto;
 import es.udc.fic.corpuslab.modules.auth.dtos.ResetPasswordRequestDto;
 import es.udc.fic.corpuslab.modules.auth.dtos.ResetPasswordResponseDto;
+import es.udc.fic.corpuslab.modules.auth.dtos.VerifyResetCodeRequestDto;
 import es.udc.fic.corpuslab.modules.auth.services.AuthRateLimiter;
 import es.udc.fic.corpuslab.modules.auth.services.AuthService;
 import es.udc.fic.corpuslab.modules.auth.security.ratelimit.RateLimited;
@@ -88,18 +89,25 @@ public class AuthController {
             @Valid @RequestBody ForgotPasswordRequestDto request) {
         authService.requestPasswordReset(request.email());
         String message = messageSource.getMessage(
-                "auth.info.reset.link.sent",
+                "auth.info.reset.code.sent",
                 null,
                 LocaleContextHolder.getLocale());
         return new ForgotPasswordResponseDto(message);
+    }
+
+    @PostMapping("/verify-reset-code")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @RateLimited(RateLimitType.VERIFY_RESET_CODE)
+    public void verifyResetCode(@Valid @RequestBody VerifyResetCodeRequestDto request) {
+        authService.verifyPasswordResetCode(request.email(), request.code());
     }
 
     @PostMapping("/reset-password")
     @RateLimited(RateLimitType.RESET_PASSWORD)
     public ResetPasswordResponseDto resetPassword(
             @Valid @RequestBody ResetPasswordRequestDto request) {
-        authService.resetPassword(request.token(), request.newPassword());
-        authRateLimiter.clearSuccessfulResetPassword(request.token());
+        authService.resetPassword(request.email(), request.code(), request.newPassword());
+        authRateLimiter.clearSuccessfulResetPassword(request.email());
         String message = messageSource.getMessage(
                 "auth.info.reset.password.done",
                 null,

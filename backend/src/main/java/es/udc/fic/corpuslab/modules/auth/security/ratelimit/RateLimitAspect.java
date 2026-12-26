@@ -13,6 +13,7 @@ import es.udc.fic.corpuslab.common.security.ClientIpResolver;
 import es.udc.fic.corpuslab.modules.auth.dtos.UserLoginRequestDto;
 import es.udc.fic.corpuslab.modules.auth.dtos.ForgotPasswordRequestDto;
 import es.udc.fic.corpuslab.modules.auth.dtos.ResetPasswordRequestDto;
+import es.udc.fic.corpuslab.modules.auth.dtos.VerifyResetCodeRequestDto;
 
 /**
  * Aspecto AOP que intercepta los controladores anotados con {@link RateLimited}
@@ -60,10 +61,17 @@ public class RateLimitAspect {
                     authRateLimiter.checkForgotPassword(dto.email(), ip);
                 }
             }
+            // Shares the counter with RESET_PASSWORD, because both check the same code.
+            case VERIFY_RESET_CODE -> {
+                VerifyResetCodeRequestDto dto = findArg(args, VerifyResetCodeRequestDto.class);
+                if (dto != null) {
+                    authRateLimiter.checkResetPassword(dto.email(), ip);
+                }
+            }
             case RESET_PASSWORD -> {
                 ResetPasswordRequestDto dto = findArg(args, ResetPasswordRequestDto.class);
                 if (dto != null) {
-                    authRateLimiter.checkResetPassword(dto.token(), ip);
+                    authRateLimiter.checkResetPassword(dto.email(), ip);
                 }
             }
         }

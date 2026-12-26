@@ -1,6 +1,9 @@
 import { type ForgotPasswordFormState } from '@/modules/auth/types/forgotPassword';
 import { type LoginFormState } from '@/modules/auth/types/login';
-import { type ResetPasswordPayload } from '@/modules/auth/types/resetPassword';
+import {
+  type ResetPasswordPayload,
+  type VerifyResetCodePayload,
+} from '@/modules/auth/types/resetPassword';
 import { type UpdateProfilePayload } from '@/modules/auth/types/profile';
 import { type RegisterFormState } from '@/modules/auth/types/signup';
 
@@ -25,7 +28,8 @@ type ForgotPasswordPayload = {
 };
 
 type ResetPasswordRequestPayload = {
-  token: string;
+  email: string;
+  code: string;
   newPassword: string;
 };
 
@@ -70,9 +74,17 @@ export function toForgotPasswordPayload(form: ForgotPasswordFormState): ForgotPa
   };
 }
 
+export function toVerifyResetCodePayload(payload: VerifyResetCodePayload): VerifyResetCodePayload {
+  return {
+    email: payload.email.trim(),
+    code: payload.code,
+  };
+}
+
 export function toResetPasswordPayload(payload: ResetPasswordPayload): ResetPasswordRequestPayload {
   return {
-    token: payload.token.trim(),
+    email: payload.email.trim(),
+    code: payload.code,
     newPassword: payload.newPassword,
   };
 }

@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 
+import es.udc.fic.corpuslab.common.validation.MaxBytes;
 import es.udc.fic.corpuslab.common.validation.MinAge;
 import es.udc.fic.corpuslab.modules.auth.enums.GenderType;
 
@@ -20,6 +21,6 @@ public record UserRegisterRequestDto(
         @NotNull GenderType gender,
         @NotBlank @Pattern(regexp = "^[A-Za-z]{2}$", message = "{validation.countryCode.invalid}") String countryCode,
         @NotBlank @Size(max = 128) String city,
-        @NotBlank @Size(min = 8, max = 255) String password
+        @NotBlank @Size(min = 8) @MaxBytes(72) String password
 ) {
 }

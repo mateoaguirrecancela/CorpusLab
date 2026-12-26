@@ -32,10 +32,15 @@ public class EmailServiceImpl implements EmailApiService {
     }
 
     @Override
-    public void sendPasswordResetEmail(String to, String resetUrl) {
+    public void sendPasswordResetEmail(String to, String code) {
         enqueue(to, "CorpusLab - Reset your password", templateRenderer.render("password-reset.html", Map.of(
-                "resetUrl", resetUrl,
+                "code", code,
                 "expirationMinutes", passwordResetTokenExpirationMinutes)));
+    }
+
+    @Override
+    public void sendPasswordChangedEmail(String to) {
+        enqueue(to, "CorpusLab - Your password was changed", templateRenderer.render("password-changed.html", Map.of()));
     }
 
     @Override

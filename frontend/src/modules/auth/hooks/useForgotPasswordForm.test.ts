@@ -5,6 +5,13 @@ import {
   getForgotPasswordErrorMessage,
   requestPasswordReset,
 } from '@/modules/auth/services/authService';
+import { usePasswordResetStore } from '@/modules/auth/stores/usePasswordResetStore';
+
+const navigateMock = vi.fn();
+
+vi.mock('react-router', () => ({
+  useNavigate: () => navigateMock,
+}));
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
@@ -20,11 +27,13 @@ function fakeEvent() {
 }
 
 beforeEach(() => {
+  navigateMock.mockClear();
+  usePasswordResetStore.setState({ email: '' });
   vi.mocked(requestPasswordReset).mockReset().mockResolvedValue({ message: 'check your email' });
 });
 
 describe('useForgotPasswordForm', () => {
-  it('requests a reset and surfaces the server success message', async () => {
+  it('requests a code and moves on to the code screen with the email', async () => {
     const { result } = renderHook(() => useForgotPasswordForm());
     act(() => result.current.updateField('email', 'a@b.com'));
     await waitFor(() => expect(result.current.canSubmit).toBe(true));
@@ -34,7 +43,8 @@ describe('useForgotPasswordForm', () => {
     });
 
     expect(requestPasswordReset).toHaveBeenCalledWith({ email: 'a@b.com' });
-    expect(result.current.successMessage).toBe('check your email');
+    expect(usePasswordResetStore.getState().email).toBe('a@b.com');
+    expect(navigateMock).toHaveBeenCalledWith('/auth/reset-password');
   });
 
   it('rejects an empty submission without calling the service', async () => {
@@ -60,5 +70,6 @@ describe('useForgotPasswordForm', () => {
 
     expect(getForgotPasswordErrorMessage).toHaveBeenCalled();
     expect(result.current.errorMessage).toBe('forgot-password-error');
+    expect(navigateMock).not.toHaveBeenCalled();
   });
 });

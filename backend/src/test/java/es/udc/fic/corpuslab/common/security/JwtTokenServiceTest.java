@@ -41,7 +41,7 @@ class JwtTokenServiceTest {
         when(jwtEncoder.encode(org.mockito.ArgumentMatchers.any(JwtEncoderParameters.class)))
                 .thenReturn(encodedJwt);
 
-        String token = tokenService.generateToken("annotator@example.com");
+        String token = tokenService.generateToken("annotator@example.com", 3);
 
         assertThat(token).isEqualTo("signed-token");
 
@@ -54,6 +54,7 @@ class JwtTokenServiceTest {
         assertThat(parameters.getClaims().getSubject()).isEqualTo("annotator@example.com");
         assertThat(parameters.getClaims().getClaimAsString("email")).isEqualTo("annotator@example.com");
         assertThat(parameters.getClaims().getClaimAsString("scope")).isEqualTo("ROLE_USER");
+        assertThat(parameters.getClaims().getClaims()).containsEntry("session_version", 3);
         assertThat(parameters.getClaims().getExpiresAt()).isAfter(parameters.getClaims().getIssuedAt());
     }
 
@@ -69,7 +70,7 @@ class JwtTokenServiceTest {
         when(jwtEncoder.encode(org.mockito.ArgumentMatchers.any(JwtEncoderParameters.class)))
                 .thenReturn(encodedJwt);
 
-        shortTokenService.generateToken("annotator@example.com");
+        shortTokenService.generateToken("annotator@example.com", 3);
 
         ArgumentCaptor<JwtEncoderParameters> captor = ArgumentCaptor.forClass(JwtEncoderParameters.class);
         verify(jwtEncoder).encode(captor.capture());

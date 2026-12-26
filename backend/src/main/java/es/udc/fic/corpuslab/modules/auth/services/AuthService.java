@@ -23,5 +23,10 @@ public interface AuthService {
 
     void requestPasswordReset(String email);
 
-    void resetPassword(String token, String newPassword);
+    /**
+     * Checks the code without using it up: {@link #resetPassword} needs it again.
+     */
+    void verifyPasswordResetCode(String email, String code);
+
+    void resetPassword(String email, String code, String newPassword);
 }

@@ -33,8 +33,9 @@ public class AuthRateLimiter {
     private final RateLimitRule loginEmailRule;
     private final RateLimitRule forgotPasswordIpRule;
     private final RateLimitRule forgotPasswordEmailRule;
+    private final RateLimitRule forgotPasswordEmailDailyRule;
     private final RateLimitRule resetPasswordIpRule;
-    private final RateLimitRule resetPasswordTokenRule;
+    private final RateLimitRule resetPasswordEmailRule;
 
     public AuthRateLimiter(
             StringRedisTemplate redisTemplate,
@@ -46,10 +47,12 @@ public class AuthRateLimiter {
             @Value("${app.rate-limit.auth.forgot-password.ip.window-seconds:900}") long forgotPasswordIpWindowSeconds,
             @Value("${app.rate-limit.auth.forgot-password.email.max-attempts:3}") int forgotPasswordEmailMaxAttempts,
             @Value("${app.rate-limit.auth.forgot-password.email.window-seconds:900}") long forgotPasswordEmailWindowSeconds,
+            @Value("${app.rate-limit.auth.forgot-password.email-daily.max-attempts:10}") int forgotPasswordEmailDailyMaxAttempts,
+            @Value("${app.rate-limit.auth.forgot-password.email-daily.window-seconds:86400}") long forgotPasswordEmailDailyWindowSeconds,
             @Value("${app.rate-limit.auth.reset-password.ip.max-attempts:60}") int resetPasswordIpMaxAttempts,
             @Value("${app.rate-limit.auth.reset-password.ip.window-seconds:900}") long resetPasswordIpWindowSeconds,
-            @Value("${app.rate-limit.auth.reset-password.token.max-attempts:10}") int resetPasswordTokenMaxAttempts,
-            @Value("${app.rate-limit.auth.reset-password.token.window-seconds:900}") long resetPasswordTokenWindowSeconds) {
+            @Value("${app.rate-limit.auth.reset-password.email.max-attempts:10}") int resetPasswordEmailMaxAttempts,
+            @Value("${app.rate-limit.auth.reset-password.email.window-seconds:900}") long resetPasswordEmailWindowSeconds) {
         this.redisTemplate = redisTemplate;
         this.loginIpRule = new RateLimitRule(loginIpMaxAttempts, Duration.ofSeconds(loginIpWindowSeconds));
         this.loginEmailRule = new RateLimitRule(loginEmailMaxAttempts, Duration.ofSeconds(loginEmailWindowSeconds));
@@ -57,10 +60,12 @@ public class AuthRateLimiter {
                 Duration.ofSeconds(forgotPasswordIpWindowSeconds));
         this.forgotPasswordEmailRule = new RateLimitRule(forgotPasswordEmailMaxAttempts,
                 Duration.ofSeconds(forgotPasswordEmailWindowSeconds));
+        this.forgotPasswordEmailDailyRule = new RateLimitRule(forgotPasswordEmailDailyMaxAttempts,
+                Duration.ofSeconds(forgotPasswordEmailDailyWindowSeconds));
         this.resetPasswordIpRule = new RateLimitRule(resetPasswordIpMaxAttempts,
                 Duration.ofSeconds(resetPasswordIpWindowSeconds));
-        this.resetPasswordTokenRule = new RateLimitRule(resetPasswordTokenMaxAttempts,
-                Duration.ofSeconds(resetPasswordTokenWindowSeconds));
+        this.resetPasswordEmailRule = new RateLimitRule(resetPasswordEmailMaxAttempts,
+                Duration.ofSeconds(resetPasswordEmailWindowSeconds));
     }
 
     public void checkLogin(String email, String clientIp) {
@@ -74,16 +79,18 @@ public class AuthRateLimiter {
 
     public void checkForgotPassword(String email, String clientIp) {
         check("forgot-password:ip:" + hash(clientIp), forgotPasswordIpRule);
-        check("forgot-password:email:" + hash(EmailNormalizer.canonicalizeGoogleEmail(email)), forgotPasswordEmailRule);
+        String emailHash = hash(EmailNormalizer.canonicalizeGoogleEmail(email));
+        check("forgot-password:email:" + emailHash, forgotPasswordEmailRule);
+        check("forgot-password:email-daily:" + emailHash, forgotPasswordEmailDailyRule);
     }
 
-    public void checkResetPassword(String token, String clientIp) {
+    public void checkResetPassword(String email, String clientIp) {
         check("reset-password:ip:" + hash(clientIp), resetPasswordIpRule);
-        check("reset-password:token:" + hash(token.trim()), resetPasswordTokenRule);
+        check("reset-password:email:" + hash(EmailNormalizer.canonicalizeGoogleEmail(email)), resetPasswordEmailRule);
     }
 
-    public void clearSuccessfulResetPassword(String token) {
-        delete("reset-password:token:" + hash(token.trim()));
+    public void clearSuccessfulResetPassword(String email) {
+        delete("reset-password:email:" + hash(EmailNormalizer.canonicalizeGoogleEmail(email)));
     }
 
     private void check(String keySuffix, RateLimitRule rule) {
@@ -123,8 +130,13 @@ public class AuthRateLimiter {
         }
     }
 
+    /**
+     * Folds the case through upper case, as the case-insensitive queries do. Otherwise, variants such as "admın"
+     * would find the account of "admin" but have their own counter.
+     */
     private String hash(String value) {
-        return SecureTokenUtils.sha256(value == null ? "" : value.toLowerCase(Locale.ROOT));
+        return SecureTokenUtils.sha256(
+                value == null ? "" : value.toUpperCase(Locale.ROOT).toLowerCase(Locale.ROOT));
     }
 
     private record RateLimitRule(int maxAttempts, Duration window) {

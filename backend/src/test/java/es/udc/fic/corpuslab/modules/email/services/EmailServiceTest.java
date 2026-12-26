@@ -14,8 +14,13 @@ public class EmailServiceTest implements EmailApiService {
     private static final Logger LOGGER = LoggerFactory.getLogger(EmailServiceTest.class);
 
     @Override
-    public void sendPasswordResetEmail(String to, String resetUrl) {
-        LOGGER.info("[TEST] Simulated email to {} with reset URL: {}", to, resetUrl);
+    public void sendPasswordResetEmail(String to, String code) {
+        LOGGER.info("[TEST] Simulated email to {} with reset code: {}", to, code);
+    }
+
+    @Override
+    public void sendPasswordChangedEmail(String to) {
+        LOGGER.info("[TEST] Simulated password changed email to {}", to);
     }
 
     @Override

@@ -50,6 +50,9 @@ public class User {
     @Column(name = "password_hash", nullable = false)
     private String passwordHash;
 
+    @Column(name = "session_version", nullable = false)
+    private int sessionVersion;
+
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
@@ -140,6 +143,15 @@ public class User {
 
     public void setPasswordHash(String passwordHash) {
         this.passwordHash = passwordHash;
+    }
+
+    public int getSessionVersion() {
+        return sessionVersion;
+    }
+
+    /** The tokens issued until now stop being valid. */
+    public void closeSessions() {
+        this.sessionVersion++;
     }
 
     public Instant getCreatedAt() {

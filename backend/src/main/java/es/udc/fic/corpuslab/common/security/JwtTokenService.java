@@ -12,6 +12,8 @@ import org.springframework.stereotype.Service;
 @Service
 public class JwtTokenService {
 
+    public static final String SESSION_VERSION_CLAIM = "session_version";
+
     private final JwtEncoder jwtEncoder;
     private final long expirationSeconds;
 
@@ -23,7 +25,7 @@ public class JwtTokenService {
         this.expirationSeconds = expirationSeconds;
     }
 
-    public String generateToken(String email) {
+    public String generateToken(String email, int sessionVersion) {
         Instant now = Instant.now();
         Instant expiresAt = now.plusSeconds(expirationSeconds);
 
@@ -34,6 +36,7 @@ public class JwtTokenService {
                 .subject(email)
                 .claim("email", email)
                 .claim("scope", "ROLE_USER")
+                .claim(SESSION_VERSION_CLAIM, sessionVersion)
                 .build();
 
         JwsHeader jwsHeader = JwsHeader.with(() -> "HS256").build();

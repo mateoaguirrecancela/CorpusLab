@@ -5,6 +5,7 @@ import {
   createLoginSchema,
   createResetPasswordSchema,
   createSignupSchema,
+  createVerifyResetCodeSchema,
 } from '@/modules/auth/schemas/authFormSchemas';
 
 const t = ((key: string) => key) as TFunction;
@@ -81,10 +82,9 @@ describe('createForgotPasswordSchema', () => {
 describe('createResetPasswordSchema', () => {
   const schema = createResetPasswordSchema(t);
 
-  it('accepts matching passwords with a token', () => {
+  it('accepts matching passwords', () => {
     expect(
       schema.safeParse({
-        token: 'a'.repeat(16),
         newPassword: 'password1',
         confirmPassword: 'password1',
       }).success,
@@ -93,7 +93,6 @@ describe('createResetPasswordSchema', () => {
 
   it('rejects mismatched passwords, attaching the error to confirmPassword', () => {
     const result = schema.safeParse({
-      token: 'a'.repeat(16),
       newPassword: 'password1',
       confirmPassword: 'password2',
     });
@@ -104,10 +103,38 @@ describe('createResetPasswordSchema', () => {
     }
   });
 
-  it('rejects a token shorter than 16 characters', () => {
-    expect(
-      schema.safeParse({ token: 'short', newPassword: 'password1', confirmPassword: 'password1' })
-        .success,
-    ).toBe(false);
+  it.each([
+    ['only spaces', ' '.repeat(8), 'auth.validation.passwordBlank'],
+    ['more than 72 bytes', 'ñ'.repeat(37), 'auth.validation.passwordMax'],
+  ])('rejects a password with %s, like the backend', (_, password, message) => {
+    const result = schema.safeParse({ newPassword: password, confirmPassword: password });
+
+    expect(result.error?.issues[0]).toMatchObject({ path: ['newPassword'], message });
+  });
+
+  it('accepts a password of exactly 72 bytes', () => {
+    const password = 'ñ'.repeat(36);
+
+    expect(schema.safeParse({ newPassword: password, confirmPassword: password }).success).toBe(
+      true,
+    );
+  });
+
+  it('rejects a password shorter than 8 characters', () => {
+    expect(schema.safeParse({ newPassword: 'short', confirmPassword: 'short' }).success).toBe(
+      false,
+    );
+  });
+});
+
+describe('createVerifyResetCodeSchema', () => {
+  const schema = createVerifyResetCodeSchema(t);
+
+  it('accepts exactly 6 digits', () => {
+    expect(schema.safeParse({ code: '012345' }).success).toBe(true);
+  });
+
+  it.each(['', '12345', '1234567', '12a456'])('rejects "%s"', (code) => {
+    expect(schema.safeParse({ code }).success).toBe(false);
   });
 });

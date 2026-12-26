@@ -4,14 +4,14 @@ import org.springframework.http.HttpStatus;
 
 import es.udc.fic.corpuslab.common.exceptions.TranslatableApiException;
 
-public class PasswordResetTokenNotFoundException extends RuntimeException implements TranslatableApiException {
-    public PasswordResetTokenNotFoundException() {
-        super("Password reset token not found or expired");
+public class InvalidPasswordResetCodeException extends RuntimeException implements TranslatableApiException {
+    public InvalidPasswordResetCodeException() {
+        super("Password reset code is not valid or has expired");
     }
 
     @Override
     public String getMessageKey() {
-        return "auth.error.reset.token.notfound";
+        return "auth.error.reset.code.invalid";
     }
 
     @Override
@@ -21,6 +21,6 @@ public class PasswordResetTokenNotFoundException extends RuntimeException implem
 
     @Override
     public HttpStatus getHttpStatus() {
-        return HttpStatus.NOT_FOUND;
+        return HttpStatus.BAD_REQUEST;
     }
 }

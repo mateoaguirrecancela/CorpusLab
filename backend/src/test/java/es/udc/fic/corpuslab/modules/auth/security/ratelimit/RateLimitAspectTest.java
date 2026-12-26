@@ -19,6 +19,7 @@ import es.udc.fic.corpuslab.common.security.ClientIpResolver;
 import es.udc.fic.corpuslab.modules.auth.dtos.ForgotPasswordRequestDto;
 import es.udc.fic.corpuslab.modules.auth.dtos.ResetPasswordRequestDto;
 import es.udc.fic.corpuslab.modules.auth.dtos.UserLoginRequestDto;
+import es.udc.fic.corpuslab.modules.auth.dtos.VerifyResetCodeRequestDto;
 import es.udc.fic.corpuslab.modules.auth.services.AuthRateLimiter;
 
 @ExtendWith(MockitoExtension.class)
@@ -80,11 +81,22 @@ class RateLimitAspectTest {
     void enforceRateLimitShouldApplyResetPasswordRuleWhenDtoExists() {
         RequestContextHolder.setRequestAttributes(new ServletRequestAttributes(new MockHttpServletRequest()));
         when(clientIpResolver.resolve(org.mockito.ArgumentMatchers.any())).thenReturn("203.0.113.12");
-        when(joinPoint.getArgs()).thenReturn(new Object[] { new ResetPasswordRequestDto("token-value-1234567890", "password123") });
+        when(joinPoint.getArgs()).thenReturn(new Object[] { new ResetPasswordRequestDto("user@example.com", "123456", "password123") });
 
         aspect.enforceRateLimit(joinPoint, annotationFor("resetPassword"));
 
-        verify(authRateLimiter).checkResetPassword("token-value-1234567890", "203.0.113.12");
+        verify(authRateLimiter).checkResetPassword("user@example.com", "203.0.113.12");
+    }
+
+    @Test
+    void enforceRateLimitShouldApplyResetPasswordRuleWhenVerifyingTheCode() {
+        RequestContextHolder.setRequestAttributes(new ServletRequestAttributes(new MockHttpServletRequest()));
+        when(clientIpResolver.resolve(org.mockito.ArgumentMatchers.any())).thenReturn("203.0.113.14");
+        when(joinPoint.getArgs()).thenReturn(new Object[] { new VerifyResetCodeRequestDto("user@example.com", "123456") });
+
+        aspect.enforceRateLimit(joinPoint, annotationFor("verifyResetCode"));
+
+        verify(authRateLimiter).checkResetPassword("user@example.com", "203.0.113.14");
     }
 
     @Test
@@ -114,6 +126,10 @@ class RateLimitAspectTest {
 
         @RateLimited(RateLimitType.FORGOT_PASSWORD)
         public void forgotPassword() {
+        }
+
+        @RateLimited(RateLimitType.VERIFY_RESET_CODE)
+        public void verifyResetCode() {
         }
 
         @RateLimited(RateLimitType.RESET_PASSWORD)

@@ -65,9 +65,12 @@ describe('toForgotPasswordPayload', () => {
 });
 
 describe('toResetPasswordPayload', () => {
-  it('trims the token but keeps the password intact', () => {
-    expect(toResetPasswordPayload({ token: ' tok ', newPassword: ' pw ' })).toEqual({
-      token: 'tok',
+  it('trims the email but keeps the password intact', () => {
+    expect(
+      toResetPasswordPayload({ email: ' a@b.com ', code: '012345', newPassword: ' pw ' }),
+    ).toEqual({
+      email: 'a@b.com',
+      code: '012345',
       newPassword: ' pw ',
     });
   });

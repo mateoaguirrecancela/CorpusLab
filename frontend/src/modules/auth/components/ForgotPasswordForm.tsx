@@ -12,7 +12,6 @@ type ForgotPasswordFormProps = {
   fieldErrors?: Partial<Record<keyof ForgotPasswordFormState, string>>;
   isSubmitting: boolean;
   errorMessage: string;
-  successMessage: string;
   onSubmit: FormEventHandler<HTMLFormElement>;
   onFieldChange: <K extends keyof ForgotPasswordFormState>(
     field: K,
@@ -26,13 +25,12 @@ export function ForgotPasswordForm({
   fieldErrors = {},
   isSubmitting,
   errorMessage,
-  successMessage,
   onSubmit,
   onFieldChange,
 }: Readonly<ForgotPasswordFormProps>) {
   const { t } = useTranslation();
 
-  useToastMessages({ errorMessage, successMessage });
+  useToastMessages({ errorMessage });
 
   return (
     <form className="mt-8 space-y-4" onSubmit={onSubmit}>
