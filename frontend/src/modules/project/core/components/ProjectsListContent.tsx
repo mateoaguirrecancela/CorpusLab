@@ -33,7 +33,7 @@ export function ProjectsListContent({
       {isLoading && (
         <div className="text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-2">
-            <Spinner aria-hidden className="size-4" />
+            <Spinner aria-hidden />
             {t('project.list.loading')}
           </span>
         </div>
@@ -79,7 +79,7 @@ export function ProjectsListContent({
                 type="button"
                 variant="text"
               >
-                {isFetchingNextPage && <Spinner aria-hidden className="size-4" />}
+                {isFetchingNextPage && <Spinner aria-hidden />}
                 {isFetchingNextPage ? t('project.list.loadingMore') : t('project.list.loadMore')}
               </Button>
             </div>

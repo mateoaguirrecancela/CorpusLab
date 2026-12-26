@@ -20,7 +20,7 @@ export function DialogActionButton({
     <Button disabled={disabled} onClick={onClick} size="wide" type="button">
       {isPending ? (
         <span className="inline-flex items-center gap-2">
-          <Spinner aria-hidden className="size-4" />
+          <Spinner aria-hidden />
           {loadingLabel}
         </span>
       ) : (

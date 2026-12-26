@@ -25,7 +25,7 @@ export function ProjectSetupFooterActions({
       <Button disabled={!canSaveSetup} onClick={onSave} size="wide" type="button">
         {isPreparingSetup ? (
           <span className="inline-flex items-center gap-2">
-            <Spinner aria-hidden className="size-4" />
+            <Spinner aria-hidden />
             {t('project.create.savingSetup')}
           </span>
         ) : (

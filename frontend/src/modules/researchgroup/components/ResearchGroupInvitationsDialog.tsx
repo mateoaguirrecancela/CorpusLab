@@ -41,7 +41,7 @@ export function ResearchGroupInvitationsDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger render={trigger as React.JSX.Element} />
 
-      <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
+      <DialogContent className="max-h-[85vh] overflow-y-auto" size="lg">
         <DialogHeader>
           <DialogTitle>{t('researchGroup.invitationsDialog.title')}</DialogTitle>
         </DialogHeader>

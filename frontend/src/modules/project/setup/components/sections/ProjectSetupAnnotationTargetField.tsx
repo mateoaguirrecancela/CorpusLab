@@ -28,7 +28,7 @@ export function ProjectSetupAnnotationTargetField({
   if (isLoadingCsvHeaders) {
     return (
       <p className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-        <Spinner aria-hidden className="size-4" />
+        <Spinner aria-hidden />
         {t('project.create.annotationTargetColumnLoading')}
       </p>
     );

@@ -45,12 +45,12 @@ export function AnnotationFooterActions({
 
         {isLastStep ? (
           <Button disabled={areStepActionsDisabled} onClick={onFinish} type="button">
-            {isSavingCurrentStep && <Spinner aria-hidden className="size-4" />}
+            {isSavingCurrentStep && <Spinner aria-hidden />}
             {t('project.annotationPage.finish')}
           </Button>
         ) : (
           <Button disabled={!canMoveNext || areStepActionsDisabled} onClick={onNext} type="button">
-            {isSavingCurrentStep && <Spinner aria-hidden className="size-4" />}
+            {isSavingCurrentStep && <Spinner aria-hidden />}
             {t('project.annotationPage.next')}
             <ArrowRight className="size-4" />
           </Button>

@@ -32,7 +32,7 @@ function ArchiveActionButton({
   let icon = <Archive className="size-4" />;
   let label = t('project.detail.archiveProject');
   if (isUpdating) {
-    icon = <Spinner aria-hidden className="size-4" />;
+    icon = <Spinner aria-hidden />;
     label = t('project.detail.updatingArchiveState');
   } else if (isArchived) {
     icon = <ArchiveRestore className="size-4" />;
@@ -105,10 +105,7 @@ export function ProjectDetailHeaderActions({
                   <MoreVertical className="size-4" />
                 </PopoverTrigger>
 
-                <PopoverContent
-                  align="end"
-                  className="w-64 rounded-xl border border-border bg-surface-base p-1.5"
-                >
+                <PopoverContent align="end" className="w-64 p-1.5">
                   <ArchiveActionButton
                     isArchived={project.archived}
                     isUpdating={isArchiveStateUpdating}

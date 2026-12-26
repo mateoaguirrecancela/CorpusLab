@@ -6,7 +6,6 @@ import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { cn } from '@/shared/utils/cn';
 
 type SelectOption = {
   label: string;
@@ -21,9 +20,6 @@ type BaseProps = {
   required?: boolean;
   message?: string;
   className?: string;
-  labelClassName?: string;
-  controlClassName?: string;
-  messageClassName?: string;
 };
 
 type InputControlProps = {
@@ -57,7 +53,7 @@ type SelectControlProps = {
 
 type CustomControlProps = {
   controlType: 'custom';
-  renderControl: (props: { id: string; className?: string }) => ReactNode;
+  renderControl: (props: { id: string }) => ReactNode;
 };
 
 type FormFieldControlProps =
@@ -68,23 +64,12 @@ type FormFieldControlProps =
 
 export function FormFieldControl(props: FormFieldControlProps) {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-  const {
-    className,
-    controlClassName,
-    icon,
-    id,
-    label,
-    labelClassName,
-    message,
-    messageClassName,
-    required,
-  } = props;
+  const { className, icon, id, label, message, required } = props;
 
   function renderControl() {
     if (props.controlType === 'textarea') {
       return (
         <Textarea
-          className={controlClassName}
           id={id}
           onChange={(event) => props.onValueChange(event.currentTarget.value)}
           value={props.value}
@@ -96,7 +81,6 @@ export function FormFieldControl(props: FormFieldControlProps) {
     if (props.controlType === 'select') {
       return (
         <Select
-          className={controlClassName}
           id={id}
           onChange={(event) => props.onValueChange(event.currentTarget.value)}
           value={props.value}
@@ -117,7 +101,7 @@ export function FormFieldControl(props: FormFieldControlProps) {
     }
 
     if (props.controlType === 'custom') {
-      return props.renderControl({ className: controlClassName, id });
+      return props.renderControl({ id });
     }
 
     const inputType = props.inputType ?? 'text';
@@ -130,7 +114,6 @@ export function FormFieldControl(props: FormFieldControlProps) {
       return (
         <div className="relative">
           <Input
-            className={controlClassName}
             id={id}
             onChange={(event) => props.onValueChange(event.currentTarget.value)}
             type={isPasswordVisible ? 'text' : 'password'}
@@ -153,7 +136,6 @@ export function FormFieldControl(props: FormFieldControlProps) {
 
     return (
       <Input
-        className={controlClassName}
         id={id}
         onChange={(event) => props.onValueChange(event.currentTarget.value)}
         type={inputType}
@@ -166,16 +148,14 @@ export function FormFieldControl(props: FormFieldControlProps) {
   return (
     <div className={className}>
       <Field>
-        <FieldLabel className={labelClassName} htmlFor={id}>
+        <FieldLabel htmlFor={id}>
           {icon}
           {required ? `${label} *` : label}
         </FieldLabel>
         {renderControl()}
       </Field>
 
-      {message ? (
-        <p className={cn('mt-2 text-xs text-destructive', messageClassName)}>{message}</p>
-      ) : null}
+      {message ? <p className="mt-2 text-xs text-destructive">{message}</p> : null}
     </div>
   );
 }

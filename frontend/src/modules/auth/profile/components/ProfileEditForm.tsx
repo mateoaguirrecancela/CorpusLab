@@ -55,7 +55,6 @@ function ProfileInputField({
 }: ProfileInputFieldProps) {
   return (
     <FormFieldControl
-      controlClassName="bg-surface-base"
       icon={icon}
       id={field}
       inputProps={{
@@ -83,7 +82,7 @@ function ProfileEditActions({ canSave, isSaving, onCancel, onSave }: ProfileEdit
       <Button disabled={!canSave} onClick={onSave} size="wide" type="button">
         {isSaving ? (
           <span className="inline-flex items-center gap-2">
-            <Spinner aria-hidden className="size-4" />
+            <Spinner aria-hidden />
             {t('common.actions.saving')}
           </span>
         ) : (

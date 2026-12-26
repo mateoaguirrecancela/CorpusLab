@@ -35,7 +35,7 @@ function ResearchGroupProjectsLoading() {
   return (
     <div className="rounded-md border border-border bg-surface-base px-4 py-6 text-sm text-muted-foreground">
       <span className="inline-flex items-center gap-2">
-        <Spinner aria-hidden className="size-4" />
+        <Spinner aria-hidden />
         {t('project.list.loading')}
       </span>
     </div>
@@ -89,7 +89,7 @@ function ResearchGroupProjectsGrid({
             type="button"
             variant="text"
           >
-            {isFetchingNextProjectsPage && <Spinner aria-hidden className="size-4" />}
+            {isFetchingNextProjectsPage && <Spinner aria-hidden />}
             {isFetchingNextProjectsPage
               ? t('project.list.loadingMore')
               : t('project.list.loadMore')}

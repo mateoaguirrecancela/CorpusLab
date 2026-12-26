@@ -79,21 +79,14 @@ export function ManageResearchGroupMemberDialog({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger render={trigger as React.JSX.Element} />
 
-      <PopoverContent
-        align="end"
-        className="w-64 rounded-xl border border-border bg-surface-base p-1.5"
-      >
+      <PopoverContent align="end" className="w-64 p-1.5">
         <button
           className="flex h-9 w-full items-center gap-2 rounded-md px-3 text-left text-sm font-medium text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
           disabled={isBusy}
           onClick={() => void handleUpdateRole(targetRole)}
           type="button"
         >
-          {isUpdatingRole ? (
-            <Spinner aria-hidden className="size-4" />
-          ) : (
-            <ShieldCheck className="size-4" />
-          )}
+          {isUpdatingRole ? <Spinner aria-hidden /> : <ShieldCheck className="size-4" />}
           {t('researchGroup.detail.manage.setRole', {
             role: t(`researchGroup.roles.${targetRole}`),
           })}

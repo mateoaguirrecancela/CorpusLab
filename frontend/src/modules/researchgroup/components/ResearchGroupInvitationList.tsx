@@ -33,7 +33,7 @@ function ResearchGroupInvitationsLoading() {
   return (
     <div className="rounded-lg border border-border bg-surface-base px-4 py-4 text-sm text-muted-foreground">
       <span className="inline-flex items-center gap-2">
-        <Spinner aria-hidden className="size-4" />
+        <Spinner aria-hidden />
         {t('researchGroup.invitationsDialog.loadingInvitations')}
       </span>
     </div>
@@ -86,7 +86,7 @@ function ResearchGroupInvitationCard({
           variant="outline"
         >
           {isAcceptingInvitation && isCurrentInvitationPending ? (
-            <Spinner aria-hidden className="size-4" />
+            <Spinner aria-hidden />
           ) : (
             <Check className="size-4" />
           )}
@@ -102,7 +102,7 @@ function ResearchGroupInvitationCard({
           variant="outline"
         >
           {isDecliningInvitation && isCurrentInvitationPending ? (
-            <Spinner aria-hidden className="size-4" />
+            <Spinner aria-hidden />
           ) : (
             <X className="size-4" />
           )}

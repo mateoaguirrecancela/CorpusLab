@@ -54,7 +54,7 @@ export function LabelEditorDialog({
 
   return (
     <Dialog onOpenChange={onOpenChange} open={isOpen}>
-      <DialogContent className="sm:max-w-xl">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>{mode === 'create' ? titleCreate : titleEdit}</DialogTitle>
         </DialogHeader>

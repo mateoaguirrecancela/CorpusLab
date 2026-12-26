@@ -51,7 +51,7 @@ export default function ProjectDetailPage() {
       {isLoading && (
         <div className="text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-2">
-            <Spinner aria-hidden className="size-4" />
+            <Spinner aria-hidden />
             {t('project.detail.loading')}
           </span>
         </div>

@@ -36,7 +36,7 @@ export function ConfirmDestructiveDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-xl" showCloseButton={!isConfirming}>
+      <DialogContent showCloseButton={!isConfirming}>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
         </DialogHeader>
@@ -62,7 +62,7 @@ export function ConfirmDestructiveDialog({
           >
             {isConfirming ? (
               <span className="inline-flex items-center gap-2">
-                <Spinner aria-hidden className="size-4" />
+                <Spinner aria-hidden />
                 {confirmingLabel ?? confirmLabel}
               </span>
             ) : (

@@ -11,7 +11,7 @@ export default function OAuthRedirectPage() {
   return (
     <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">
       <span className="inline-flex items-center gap-2">
-        <Spinner aria-hidden className="size-4" />
+        <Spinner aria-hidden />
         {t('auth.oauth.completing')}
       </span>
     </div>

@@ -82,7 +82,7 @@ function ChartLoadingState() {
   return (
     <div className="flex h-72 items-center justify-center rounded-lg border border-dashed border-border bg-background text-sm text-muted-foreground">
       <span className="inline-flex items-center gap-2">
-        <Spinner aria-hidden className="size-4" />
+        <Spinner aria-hidden />
         {t('home.dashboard.loading.trends')}
       </span>
     </div>

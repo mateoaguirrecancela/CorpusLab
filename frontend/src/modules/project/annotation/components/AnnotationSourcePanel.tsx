@@ -121,7 +121,7 @@ export function AnnotationSourcePanel({
         {isSourceLoading && (
           <div className="flex h-95 items-center justify-center text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-2">
-              <Spinner aria-hidden className="size-4" />
+              <Spinner aria-hidden />
               {t('project.annotationPage.sourceLoading')}
             </span>
           </div>

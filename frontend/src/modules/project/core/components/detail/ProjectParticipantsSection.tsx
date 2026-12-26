@@ -39,22 +39,16 @@ export function ProjectParticipantsSection({ project }: ProjectParticipantsSecti
       ) : (
         <div className="rounded-md border border-border bg-surface-base">
           <Table>
-            <TableHeader className="bg-muted/40">
-              <TableRow className="hover:bg-transparent">
-                <TableHead className="px-4 py-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                  {t('project.detail.participantsName')}
-                </TableHead>
-                <TableHead className="px-4 py-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                  {t('project.detail.participantsRole')}
-                </TableHead>
-                <TableHead className="px-4 py-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                  {t('project.detail.participantsGroup')}
-                </TableHead>
-                <TableHead className="px-4 py-3 text-right text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t('project.detail.participantsName')}</TableHead>
+                <TableHead>{t('project.detail.participantsRole')}</TableHead>
+                <TableHead>{t('project.detail.participantsGroup')}</TableHead>
+                <TableHead className="text-right">
                   {t('project.detail.participantsCompletion')}
                 </TableHead>
                 {project.canManageProject && (
-                  <TableHead className="px-4 py-3 text-right text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                  <TableHead className="text-right">
                     {t('project.detail.participantsActions')}
                   </TableHead>
                 )}
@@ -68,8 +62,8 @@ export function ProjectParticipantsSection({ project }: ProjectParticipantsSecti
                 );
 
                 return (
-                  <TableRow className="hover:bg-transparent" key={participant.userId}>
-                    <TableCell className="px-4 py-3">
+                  <TableRow key={participant.userId}>
+                    <TableCell>
                       <div className="flex items-center gap-3">
                         <div className="flex size-8 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
                           {getPersonInitials(participant.firstName, participant.lastName)}
@@ -83,14 +77,14 @@ export function ProjectParticipantsSection({ project }: ProjectParticipantsSecti
                       </div>
                     </TableCell>
 
-                    <TableCell className="px-4 py-3">
+                    <TableCell>
                       <RoleBadge
                         label={t(participantRoleI18nKey(participant.role))}
                         role={participant.role}
                       />
                     </TableCell>
 
-                    <TableCell className="px-4 py-3">
+                    <TableCell>
                       {participant.iaaGroup ? (
                         <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-primary/10 px-2.5 text-xs font-bold text-link dark:bg-primary/25">
                           {participant.iaaGroup === 'GROUP_A' ? 'A' : 'B'}
@@ -100,12 +94,12 @@ export function ProjectParticipantsSection({ project }: ProjectParticipantsSecti
                       )}
                     </TableCell>
 
-                    <TableCell className="px-4 py-3 text-right text-sm font-semibold text-muted-foreground tabular-nums">
+                    <TableCell className="text-right" variant="numeric">
                       {participantCompletion}%
                     </TableCell>
 
                     {project.canManageProject && (
-                      <TableCell className="px-4 py-3 text-right">
+                      <TableCell className="text-right">
                         {participant.role === 'PARTICIPANT' && canOpenAnnotationWorkspace ? (
                           <Link
                             className={cn(buttonVariants({ size: 'sm', variant: 'outline' }))}

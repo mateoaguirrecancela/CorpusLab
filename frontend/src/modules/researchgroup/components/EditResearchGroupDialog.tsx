@@ -131,7 +131,7 @@ export function EditResearchGroupDialog({
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogTrigger render={trigger as React.JSX.Element} />
 
-        <DialogContent className="sm:max-w-xl">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>{t('researchGroup.edit.title')}</DialogTitle>
           </DialogHeader>

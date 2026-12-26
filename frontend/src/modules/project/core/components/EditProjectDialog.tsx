@@ -80,7 +80,7 @@ export function EditProjectDialog({
       <Dialog open={open} onOpenChange={handleOpenChange}>
         {trigger ? <DialogTrigger render={trigger as ReactElement} /> : undefined}
 
-        <DialogContent className="flex max-h-[85dvh] flex-col sm:max-w-2xl">
+        <DialogContent className="flex max-h-[85dvh] flex-col" size="lg">
           <DialogHeader>
             <DialogTitle>{t('project.edit.title')}</DialogTitle>
           </DialogHeader>
@@ -152,7 +152,7 @@ export function EditProjectDialog({
             >
               {isUpdating ? (
                 <span className="inline-flex items-center gap-2">
-                  <Spinner aria-hidden className="size-4" />
+                  <Spinner aria-hidden />
                   {t('common.actions.saving')}
                 </span>
               ) : (

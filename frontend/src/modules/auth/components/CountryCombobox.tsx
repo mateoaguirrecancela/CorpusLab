@@ -60,7 +60,7 @@ export function CountryCombobox({
         </span>
       </PopoverTrigger>
 
-      <PopoverContent align="start" className="w-[var(--anchor-width)] p-0" sideOffset={6}>
+      <PopoverContent align="start" className="w-[var(--anchor-width)]" sideOffset={6}>
         <Command>
           <CommandInput placeholder={placeholder} />
           <CommandList id={`${id}-options`}>

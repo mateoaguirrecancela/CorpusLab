@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { SubmitButtonWithSpinner } from '@/components/ui/submit-button-with-spinner';
+import { SubmitButtonWithSpinner } from '@/components/common/SubmitButtonWithSpinner';
 
 type AuthSubmitButtonProps = {
   canSubmit: boolean;

@@ -104,10 +104,7 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppTopbarProp
             </div>
           </PopoverTrigger>
 
-          <PopoverContent
-            align="end"
-            className="w-44 rounded-xl border border-border bg-surface-base p-1.5"
-          >
+          <PopoverContent align="end" className="w-44 p-1.5">
             <Link
               className="flex h-9 w-full items-center rounded-md px-3 text-left text-sm font-medium text-foreground transition hover:bg-accent"
               to="/home/profile"

@@ -49,7 +49,7 @@ export default function ProjectCreatePage() {
       return (
         <div className="mt-8 rounded-md border border-border bg-background px-4 py-6 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-2">
-            <Spinner aria-hidden className="size-4" />
+            <Spinner aria-hidden />
             {t('project.create.loadingGroups')}
           </span>
         </div>

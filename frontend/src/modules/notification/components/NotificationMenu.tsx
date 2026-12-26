@@ -39,10 +39,7 @@ export function NotificationMenu() {
         <NotificationUnreadIndicator unreadCount={unreadCount} />
       </PopoverTrigger>
 
-      <PopoverContent
-        align="end"
-        className="w-90 rounded-xl border border-border bg-surface-base p-0"
-      >
+      <PopoverContent align="end" className="w-90">
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <h3 className="text-sm font-semibold text-foreground">{t('notification.title')}</h3>
           <Button
