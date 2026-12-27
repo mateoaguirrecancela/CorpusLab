@@ -74,7 +74,7 @@ export function VerifyResetCodeForm(props: Readonly<VerifyResetCodeFormProps>) {
         <div className="flex items-center justify-end gap-1.5 text-xs text-muted-foreground">
           <span>{t('auth.resetPassword.codeNotReceived')}</span>
           <Button
-            className="h-auto p-0 text-xs"
+            className="h-auto p-0 text-xs disabled:text-muted-foreground disabled:opacity-100"
             disabled={isResending || isSubmitting || resendCooldown > 0}
             onClick={handleResend}
             size="sm"

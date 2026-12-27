@@ -9,7 +9,6 @@ import { type ForgotPasswordFormState } from '@/modules/auth/types/forgotPasswor
 type ForgotPasswordFormProps = {
   form: ForgotPasswordFormState;
   canSubmit: boolean;
-  fieldErrors?: Partial<Record<keyof ForgotPasswordFormState, string>>;
   isSubmitting: boolean;
   errorMessage: string;
   onSubmit: FormEventHandler<HTMLFormElement>;
@@ -22,7 +21,6 @@ type ForgotPasswordFormProps = {
 export function ForgotPasswordForm({
   form,
   canSubmit,
-  fieldErrors = {},
   isSubmitting,
   errorMessage,
   onSubmit,
@@ -41,7 +39,6 @@ export function ForgotPasswordForm({
           inputProps={{ placeholder: 'example@email.com' }}
           inputType="email"
           label={t('auth.forgotPassword.email')}
-          message={fieldErrors.email}
           onValueChange={(value) => onFieldChange('email', value)}
           required
           value={form.email}

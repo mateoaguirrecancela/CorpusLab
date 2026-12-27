@@ -145,7 +145,6 @@ export function InviteResearchGroupMemberDialog({
             }}
             inputType="email"
             label={t('researchGroup.invite.emailLabel')}
-            message={errors.email?.message}
             onValueChange={(nextEmail) =>
               setValue('email', nextEmail, DIRTY_VALIDATED_FIELD_OPTIONS)
             }

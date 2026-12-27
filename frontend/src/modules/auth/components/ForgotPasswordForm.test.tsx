@@ -16,7 +16,6 @@ function baseProps(overrides: Partial<Parameters<typeof ForgotPasswordForm>[0]> 
   return {
     form: { email: '' },
     canSubmit: false,
-    fieldErrors: {},
     isSubmitting: false,
     errorMessage: '',
     onSubmit: vi.fn(),
@@ -50,14 +49,6 @@ describe('ForgotPasswordForm', () => {
     await user.click(screen.getByRole('button', { name: 'auth.forgotPassword.submit' }));
 
     expect(onSubmit).toHaveBeenCalled();
-  });
-
-  it('shows a field-level error', () => {
-    renderWithRouter(
-      <ForgotPasswordForm {...baseProps({ fieldErrors: { email: 'auth.login.invalidEmail' } })} />,
-    );
-
-    expect(screen.getByText('auth.login.invalidEmail')).toBeInTheDocument();
   });
 
   it('shows the submitting label while in flight', () => {

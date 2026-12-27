@@ -83,6 +83,17 @@ describe('InviteResearchGroupMemberDialog', () => {
     );
   });
 
+  it('keeps submit disabled without marking the email while it is incomplete', async () => {
+    const user = await openDialog();
+    const email = screen.getByLabelText('researchGroup.invite.emailLabel');
+
+    await user.type(email, 'a');
+
+    expect(screen.getByRole('button', { name: 'researchGroup.invite.submit' })).toBeDisabled();
+    expect(email).toHaveAttribute('aria-invalid', 'false');
+    expect(screen.queryByText('researchGroup.invite.invalidEmail')).not.toBeInTheDocument();
+  });
+
   it('copies the invitation code and shows a success toast', async () => {
     const user = await openDialog();
 
