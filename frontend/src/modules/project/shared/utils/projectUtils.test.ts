@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  completionBadgeClassName,
   completionColor,
   formatDate,
   isNerCompatibleDataset,
@@ -30,19 +29,11 @@ describe('normalizeCompletionPercentage', () => {
   });
 });
 
-describe('completionBadgeClassName', () => {
-  it('picks the tier matching the percentage', () => {
-    expect(completionBadgeClassName(100)).toContain('emerald');
-    expect(completionBadgeClassName(50)).toContain('amber');
-    expect(completionBadgeClassName(10)).toContain('sky');
-  });
-});
-
 describe('completionColor', () => {
   it('picks the tier matching the percentage', () => {
-    expect(completionColor(100).bar).toContain('emerald');
-    expect(completionColor(75).bar).toContain('amber');
-    expect(completionColor(0).bar).toContain('sky');
+    expect(completionColor(100).bar).toContain('success');
+    expect(completionColor(75).bar).toContain('warning');
+    expect(completionColor(0).bar).toContain('info');
   });
 });
 

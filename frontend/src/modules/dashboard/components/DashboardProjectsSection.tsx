@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { EntitySummaryCard } from '@/components/common/EntitySummaryCard';
 import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/common/EmptyState';
 import { DashboardPanel } from '@/modules/dashboard/components/DashboardPanel';
 import { type DashboardProject } from '@/modules/dashboard/types/dashboard';
 import { participantRoleI18nKey } from '@/modules/project/shared/utils/projectDisplayUtils';
@@ -24,11 +25,7 @@ function ProjectGrid({ emptyLabel, projects, onOpenProject }: ProjectGridProps) 
   const { t } = useTranslation();
 
   if (projects.length === 0) {
-    return (
-      <p className="rounded-lg border border-dashed border-border bg-background px-4 py-5 text-sm text-muted-foreground">
-        {emptyLabel}
-      </p>
-    );
+    return <EmptyState>{emptyLabel}</EmptyState>;
   }
 
   return (
@@ -57,16 +54,6 @@ function ProjectGrid({ emptyLabel, projects, onOpenProject }: ProjectGridProps) 
   );
 }
 
-function ProjectSectionLoading() {
-  const { t } = useTranslation();
-
-  return (
-    <div className="rounded-xl border border-border bg-surface-base px-4 py-5 text-sm text-muted-foreground">
-      {t('home.dashboard.loading.projects')}
-    </div>
-  );
-}
-
 export function DashboardProjectsSection({
   advancedProjects,
   errorMessage,
@@ -78,22 +65,18 @@ export function DashboardProjectsSection({
   const { t } = useTranslation();
 
   if (isLoading) {
-    return <ProjectSectionLoading />;
+    return <EmptyState status="loading">{t('home.dashboard.loading.projects')}</EmptyState>;
   }
 
   if (errorMessage.length > 0) {
-    return (
-      <div className="rounded-xl border border-danger-border bg-danger-soft px-4 py-5 text-sm font-medium text-destructive">
-        {errorMessage}
-      </div>
-    );
+    return <EmptyState status="error">{errorMessage}</EmptyState>;
   }
 
   return (
     <div className="space-y-4">
       <DashboardPanel
         action={
-          <Button onClick={onOpenProjects} size="text" type="button" variant="link">
+          <Button onClick={onOpenProjects} size="sm" type="button" variant="link">
             {t('home.dashboard.projects.viewAll')}
           </Button>
         }

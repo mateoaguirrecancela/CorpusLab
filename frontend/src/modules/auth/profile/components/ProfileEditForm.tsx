@@ -3,7 +3,7 @@ import { type ComponentProps, type ReactNode, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FormFieldControl } from '@/components/common/FormFieldControl';
 import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
+import { LoadingButton } from '@/components/common/LoadingButton';
 import { buildCountryOptions } from '@/shared/constants/countries';
 import { getResolvedLanguage } from '@/app/config/i18n';
 import { CountryCombobox } from '@/modules/auth/components/CountryCombobox';
@@ -76,19 +76,17 @@ function ProfileEditActions({ canSave, isSaving, onCancel, onSave }: ProfileEdit
 
   return (
     <div className="mt-5 flex flex-wrap justify-center gap-3">
-      <Button onClick={onCancel} size="wide" type="button" variant="outline">
+      <Button onClick={onCancel} type="button" variant="outline">
         {t('common.actions.cancel')}
       </Button>
-      <Button disabled={!canSave} onClick={onSave} size="wide" type="button">
-        {isSaving ? (
-          <span className="inline-flex items-center gap-2">
-            <Spinner aria-hidden />
-            {t('common.actions.saving')}
-          </span>
-        ) : (
-          t('common.actions.saveChanges')
-        )}
-      </Button>
+      <LoadingButton
+        disabled={!canSave}
+        onClick={onSave}
+        isLoading={isSaving}
+        loadingLabel={t('common.actions.saving')}
+      >
+        {t('common.actions.saveChanges')}
+      </LoadingButton>
     </div>
   );
 }
@@ -158,9 +156,9 @@ export function ProfileEditForm({
           id="countryCode"
           label={t('home.profile.country')}
           message={fieldErrors.countryCode}
-          renderControl={({ id }) => (
+          renderControl={(controlProps) => (
             <CountryCombobox
-              id={id}
+              {...controlProps}
               options={countryOptions}
               placeholder={t('home.profile.searchCountry')}
               value={form.countryCode}

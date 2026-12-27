@@ -94,12 +94,15 @@ una asociada; en ese caso omítelo, no inventes uno.
   mantén el estilo del fichero y del módulo en los que trabajes.
 - **Frontend.** TypeScript con Prettier y ESLint. Ejecuta `npm run format` antes
   de hacer _commit_; `npm run lint` comprueba las dos cosas.
-- **Componentes de interfaz.** Los de `frontend/src/components/ui` parten de shadcn
-  y ya incluyen el diseño de CorpusLab. Úsalos sin `className` y, si necesitas otro
-  aspecto, elige una `variant` o un `size`. Deja `className` para colocar el
-  componente (márgenes, ancho, posición), no para cambiar su color, tipografía,
-  borde o relleno. Si ninguna variante encaja, cambia el componente en vez de la
-  pantalla; una excepción puntual se justifica en la _pull request_.
+- **Componentes de interfaz.** Los de `frontend/src/components/ui` son los de shadcn
+  casi sin cambios, para poder actualizarlos. Si algo no encaja, sigue este orden:
+  1. **Tema** (`index.css`): los colores, incluidos los de estado (`success`,
+     `warning`, `info`, `destructive`), con su versión oscura. No uses colores
+     sueltos de Tailwind ni `dark:` en las pantallas.
+  2. **Componente:** elige una `variant` o un `size` y cambia el fichero solo si lo
+     necesita toda la aplicación.
+  3. **Pantalla:** deja `className` para colocar el componente (márgenes, ancho,
+     posición). Una excepción puntual se justifica en la _pull request_.
 
 ## Pruebas
 

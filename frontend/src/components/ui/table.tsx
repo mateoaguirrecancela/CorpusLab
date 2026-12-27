@@ -1,5 +1,4 @@
 import * as React from 'react';
-
 import { cn } from '@/shared/utils/cn';
 
 function Table({ className, ...props }: React.ComponentProps<'table'>) {
@@ -18,7 +17,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<'thead'>) {
   return (
     <thead
       data-slot="table-header"
-      className={cn('bg-muted/40 [&_tr]:border-b', className)}
+      className={cn('bg-muted/50 [&_tr]:border-b', className)}
       {...props}
     />
   );
@@ -62,7 +61,7 @@ function TableHead({ className, ...props }: React.ComponentProps<'th'>) {
     <th
       data-slot="table-head"
       className={cn(
-        'h-10 px-4 py-3 text-left align-middle text-xs font-semibold tracking-wide whitespace-nowrap text-muted-foreground uppercase [&:has([role=checkbox])]:pr-0',
+        'h-10 px-4 text-left align-middle text-label whitespace-nowrap [&:has([role=checkbox])]:pr-0',
         className,
       )}
       {...props}
@@ -70,17 +69,12 @@ function TableHead({ className, ...props }: React.ComponentProps<'th'>) {
   );
 }
 
-function TableCell({
-  className,
-  variant = 'default',
-  ...props
-}: React.ComponentProps<'td'> & { variant?: 'default' | 'numeric' }) {
+function TableCell({ className, ...props }: React.ComponentProps<'td'>) {
   return (
     <td
       data-slot="table-cell"
-      data-variant={variant}
       className={cn(
-        'px-4 py-3 align-middle whitespace-nowrap data-[variant=numeric]:font-semibold data-[variant=numeric]:text-muted-foreground data-[variant=numeric]:tabular-nums [&:has([role=checkbox])]:pr-0',
+        'px-4 py-3 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0',
         className,
       )}
       {...props}

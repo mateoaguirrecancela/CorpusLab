@@ -26,7 +26,7 @@ export function AnnotationGuidelineContent({
   if (guidelinePdfUrl != null) {
     return (
       <iframe
-        className="h-120 w-full rounded-md border border-border bg-background"
+        className="h-120 w-full rounded-lg border border-border bg-background"
         src={guidelinePdfUrl}
         title={t('project.annotationPage.guidelineTitle')}
       />

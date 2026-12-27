@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
+import { EmptyState } from '@/components/common/EmptyState';
 import { PageContainer } from '@/components/common/PageContainer';
-import { Spinner } from '@/components/ui/spinner';
 import { ProjectDatasetSection } from '@/modules/project/core/components/detail/ProjectDatasetSection';
 import { ProjectDetailHeaderActions } from '@/modules/project/core/components/detail/ProjectDetailHeaderActions';
 import { ProjectGuidelineSection } from '@/modules/project/core/components/detail/ProjectGuidelineSection';
@@ -48,14 +48,7 @@ export default function ProjectDetailPage() {
         projectActionsOpen={projectActionsOpen}
       />
 
-      {isLoading && (
-        <div className="text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-2">
-            <Spinner aria-hidden />
-            {t('project.detail.loading')}
-          </span>
-        </div>
-      )}
+      {isLoading && <EmptyState status="loading">{t('project.detail.loading')}</EmptyState>}
 
       {!isLoading && !detailErrorMessage && project && (
         <div className="space-y-4">

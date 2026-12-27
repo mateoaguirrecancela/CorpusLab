@@ -16,11 +16,9 @@ type ProfileRowProps = Readonly<{
 
 function ProfileRow({ label, value }: ProfileRowProps) {
   return (
-    <div className="rounded-lg border border-border bg-surface-soft px-4 py-3">
-      <p className="text-[0.68rem] font-bold tracking-[0.12em] text-muted-foreground uppercase">
-        {label}
-      </p>
-      <p className="mt-1 text-sm font-medium text-foreground">{value}</p>
+    <div className="rounded-lg border px-4 py-3">
+      <p className="text-label">{label}</p>
+      <p className="text-sm">{value}</p>
     </div>
   );
 }
@@ -36,7 +34,7 @@ export function ProfileDetailsView({ profile, onEdit }: ProfileDetailsViewProps)
 
   return (
     <div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <ProfileRow
           label={t('home.profile.firstName')}
           value={formatProfileValue(profile.firstName)}
@@ -61,7 +59,7 @@ export function ProfileDetailsView({ profile, onEdit }: ProfileDetailsViewProps)
       </div>
 
       <div className="mt-5 flex justify-center">
-        <Button onClick={onEdit} size="wide" type="button">
+        <Button onClick={onEdit} type="button">
           {t('common.actions.editProfile')}
         </Button>
       </div>

@@ -6,6 +6,7 @@ import {
   TextCursorInput,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { cn } from '@/shared/utils/cn';
 import { type ProjectType } from '@/modules/project/shared/types/project';
 
 interface ProjectTypeOption {
@@ -65,43 +66,30 @@ export function ProjectTypeSelector({
         return (
           <button
             key={option.type}
-            className={`
-              relative flex items-center gap-4 rounded-xl border-2 p-5 text-left transition-all duration-200 group
-              ${
-                isSelected
-                  ? 'border-primary bg-background shadow-[0_0_0_1px_var(--color-primary)]'
-                  : 'border-border bg-surface-base hover:border-primary/40 hover:bg-background'
-              }
-              ${isDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}
-            `}
+            className={cn(
+              'flex items-center gap-4 rounded-lg border-2 p-4 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+              isSelected ? 'border-primary bg-primary/5' : 'enabled:hover:bg-muted/50',
+            )}
             disabled={isDisabled}
             onClick={() => !isDisabled && onChange(option.type)}
             type="button"
           >
             <div
-              className={`
-              flex size-11 shrink-0 items-center justify-center rounded-xl border-2 transition-all duration-200
-              ${
+              className={cn(
+                'flex size-10 shrink-0 items-center justify-center rounded-lg',
                 isSelected
-                  ? 'bg-primary text-primary-foreground border-primary shadow-md'
-                  : 'bg-muted/50 text-muted-foreground border-border group-hover:border-primary/30 group-hover:bg-primary/5'
-              }
-            `}
+                  ? 'bg-primary text-primary-foreground'
+                  : 'bg-muted text-muted-foreground',
+              )}
             >
-              <Icon
-                className={`size-5 transition-transform duration-200 ${isSelected ? 'scale-110' : 'group-hover:scale-110'}`}
-              />
+              <Icon className="size-5" />
             </div>
 
             <div className="flex flex-col gap-0.5">
-              <span
-                className={`text-[15px] font-bold tracking-tight transition-colors ${
-                  isSelected ? 'text-primary' : 'text-foreground'
-                }`}
-              >
+              <span className={cn('text-sm font-bold', isSelected && 'text-primary')}>
                 {t(option.titleKey)}
               </span>
-              <span className="text-xs leading-relaxed text-muted-foreground/90 line-clamp-2">
+              <span className="line-clamp-2 text-xs text-muted-foreground">
                 {t(option.descriptionKey)}
               </span>
             </div>

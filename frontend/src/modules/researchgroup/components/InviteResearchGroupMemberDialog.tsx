@@ -14,7 +14,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { DialogActionButton } from '@/modules/researchgroup/components/DialogActionButton';
+import { LoadingButton } from '@/components/common/LoadingButton';
 import { useInviteResearchGroupMemberMutation } from '@/modules/researchgroup/hooks/useResearchGroupQueries';
 import {
   createInviteResearchGroupMemberSchema,
@@ -116,7 +116,7 @@ export function InviteResearchGroupMemberDialog({
           <DialogTitle>{t('researchGroup.invite.title')}</DialogTitle>
         </DialogHeader>
 
-        <div className="my-8 space-y-4">
+        <div className="space-y-4">
           <FormFieldControl
             controlType="custom"
             id="invite-member-code"
@@ -142,7 +142,6 @@ export function InviteResearchGroupMemberDialog({
               maxLength: 254,
               placeholder: t('researchGroup.invite.emailPlaceholder'),
               required: true,
-              'aria-invalid': Boolean(errors.email),
             }}
             inputType="email"
             label={t('researchGroup.invite.emailLabel')}
@@ -157,6 +156,7 @@ export function InviteResearchGroupMemberDialog({
             controlType="select"
             id="invite-member-role"
             label={t('researchGroup.invite.roleLabel')}
+            message={errors.role?.message}
             onValueChange={(value) =>
               setValue(
                 'role',
@@ -168,19 +168,19 @@ export function InviteResearchGroupMemberDialog({
               label: t(`researchGroup.roles.${roleOption}`),
               value: roleOption,
             }))}
-            selectProps={{ 'aria-invalid': Boolean(errors.role) }}
             value={role}
           />
         </div>
 
         <DialogFooter>
-          <DialogActionButton
+          <LoadingButton
             disabled={!canSave}
-            isPending={isSaving}
-            label={t('researchGroup.invite.submit')}
+            isLoading={isSaving}
             loadingLabel={t('common.actions.saving')}
             onClick={() => void handleSubmit(submitForm)()}
-          />
+          >
+            {t('researchGroup.invite.submit')}
+          </LoadingButton>
         </DialogFooter>
       </DialogContent>
     </Dialog>

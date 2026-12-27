@@ -36,7 +36,7 @@ export function AnnotationWorkspaceHeader({
   return (
     <>
       {isReviewMode && (
-        <h1 className="text-3xl font-black tracking-tight text-primary sm:text-4xl">
+        <h1 className="text-title">
           {reviewedParticipantLabel ?? String(reviewedParticipantUserId)}
         </h1>
       )}
@@ -49,7 +49,7 @@ export function AnnotationWorkspaceHeader({
         />
         {shouldShowHeaderProgress && (
           <div className="w-full max-w-64 space-y-2">
-            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <div className="flex items-center justify-between text-label">
               <span className="text-xs text-muted-foreground">
                 {annotationCompletedSteps}/{annotationTotalSteps}
               </span>

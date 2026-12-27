@@ -26,9 +26,9 @@ export default function ProjectsPage() {
       <Button
         aria-pressed={showArchived}
         onClick={toggleArchived}
-        size="text"
+        size="sm"
         type="button"
-        variant="text"
+        variant="ghost"
       >
         {showArchived ? t('project.list.viewActive') : t('project.list.viewArchived')}
       </Button>

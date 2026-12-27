@@ -22,6 +22,9 @@
     "loading": {
       "profile": "Cargando perfil..."
     },
+    "validation": {
+      "required": "Este campo es obligatorio."
+    },
     "notFound": {
       "documentTitle": "Pagina no encontrada | CorpusLab",
       "code": "Error 404",

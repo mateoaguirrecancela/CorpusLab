@@ -1,6 +1,7 @@
-import { FileText, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { FileRow } from '@/modules/project/shared/components/FileRow';
 import {
   UploadDropzone,
   type UploadDropzoneAccept,
@@ -41,9 +42,7 @@ export function ProjectCreateDatasetStep({
 
   return (
     <div className="mt-8 space-y-3">
-      <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-        {t('project.create.steps.dataset')} *
-      </p>
+      <p className="text-label">{t('project.create.steps.dataset')} *</p>
 
       <UploadDropzone
         accept={DATASET_ACCEPT}
@@ -57,31 +56,21 @@ export function ProjectCreateDatasetStep({
       {selectedFiles.length > 0 && (
         <div className="space-y-3">
           {selectedFiles.map((file, index) => (
-            <div
-              className="flex items-center justify-between gap-4 rounded-lg border border-border bg-surface-base p-4"
+            <FileRow
+              details={`${file.type || 'application/octet-stream'} - ${formatFileSize(file.size)}`}
               key={`${file.name}-${file.size}-${index}`}
+              name={file.name}
             >
-              <div className="flex min-w-0 items-center gap-3">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-danger-soft text-danger-border">
-                  <FileText className="size-5 text-red-600 dark:text-red-400" />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-foreground">{file.name}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {file.type || 'application/octet-stream'} - {formatFileSize(file.size)}
-                  </p>
-                </div>
-              </div>
               <Button
                 aria-label={t('project.create.removeFile')}
                 onClick={() => onRemoveFile(file.name, index)}
-                size="icon-lg"
+                size="icon"
                 type="button"
                 variant="ghost"
               >
                 <X className="size-4" />
               </Button>
-            </div>
+            </FileRow>
           ))}
         </div>
       )}
@@ -90,7 +79,7 @@ export function ProjectCreateDatasetStep({
         <Button onClick={onBack} type="button" variant="outline">
           {t('project.create.previousStepSimple')}
         </Button>
-        <Button disabled={!canContinue} onClick={onContinue} size="wide" type="button">
+        <Button disabled={!canContinue} onClick={onContinue} type="button">
           {t('project.create.nextStepSimple')}
         </Button>
       </div>

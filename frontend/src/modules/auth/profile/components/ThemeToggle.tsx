@@ -30,7 +30,7 @@ export function ThemeToggle() {
     <Button
       aria-label={label}
       onClick={toggleTheme}
-      size="icon-xl"
+      size="icon"
       title={label}
       type="button"
       variant="outline"

@@ -20,8 +20,8 @@ export function LabelRow({
   removeLabelText,
 }: LabelRowProps) {
   return (
-    <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-surface-base/60 px-4 py-3">
-      <p className="min-w-0 flex-1 truncate text-sm font-semibold text-primary">{label.name}</p>
+    <div className="flex items-center justify-between gap-3 rounded-lg border p-3">
+      <p className="min-w-0 flex-1 truncate text-sm font-medium">{label.name}</p>
 
       <div className="ml-3 inline-flex items-center gap-2">
         {isNerProjectType && label.color ? (
@@ -42,7 +42,7 @@ export function LabelRow({
           <Button
             aria-label={editLabelText}
             onClick={onEdit}
-            size="icon"
+            size="icon-sm"
             type="button"
             variant="ghost"
           >
@@ -51,7 +51,7 @@ export function LabelRow({
           <Button
             aria-label={removeLabelText}
             onClick={onRemove}
-            size="icon"
+            size="icon-sm"
             type="button"
             variant="ghost"
           >

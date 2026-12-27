@@ -22,7 +22,7 @@ export function ProjectCreateProgress({ currentStep, totalSteps = 4 }: ProjectCr
             <div
               className={[
                 'size-4 rounded-full border-2 transition-colors duration-500 z-10',
-                isCompleted ? 'border-primary bg-primary' : 'border-border bg-surface-base',
+                isCompleted ? 'border-primary bg-primary' : 'border-border bg-card',
               ].join(' ')}
               key={step}
             />

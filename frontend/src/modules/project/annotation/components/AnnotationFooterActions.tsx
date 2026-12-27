@@ -29,7 +29,7 @@ export function AnnotationFooterActions({
   const { t } = useTranslation();
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface-base/95 backdrop-blur-sm">
+    <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-card/95 backdrop-blur-sm">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-end gap-2 px-4 py-3 sm:px-6">
         {!isFirstStep && (
           <Button
@@ -45,12 +45,12 @@ export function AnnotationFooterActions({
 
         {isLastStep ? (
           <Button disabled={areStepActionsDisabled} onClick={onFinish} type="button">
-            {isSavingCurrentStep && <Spinner aria-hidden />}
+            {isSavingCurrentStep && <Spinner aria-hidden data-icon="inline-start" />}
             {t('project.annotationPage.finish')}
           </Button>
         ) : (
           <Button disabled={!canMoveNext || areStepActionsDisabled} onClick={onNext} type="button">
-            {isSavingCurrentStep && <Spinner aria-hidden />}
+            {isSavingCurrentStep && <Spinner aria-hidden data-icon="inline-start" />}
             {t('project.annotationPage.next')}
             <ArrowRight className="size-4" />
           </Button>

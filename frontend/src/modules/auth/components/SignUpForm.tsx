@@ -127,9 +127,9 @@ export function SignUpForm({
           id="countryCode"
           label={t('auth.signup.country')}
           message={fieldErrors.countryCode}
-          renderControl={({ id }) => (
+          renderControl={(controlProps) => (
             <CountryCombobox
-              id={id}
+              {...controlProps}
               options={countryOptions}
               placeholder={t('auth.signup.searchCountry')}
               value={form.countryCode}

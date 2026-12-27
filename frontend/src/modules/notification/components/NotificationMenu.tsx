@@ -14,7 +14,9 @@ function NotificationUnreadIndicator({ unreadCount }: NotificationUnreadIndicato
     return null;
   }
 
-  return <span aria-hidden className="absolute right-1 top-1 size-1.5 rounded-full bg-primary" />;
+  return (
+    <span aria-hidden className="absolute right-1 top-1 size-1.5 rounded-full bg-foreground" />
+  );
 }
 
 export function NotificationMenu() {
@@ -33,14 +35,14 @@ export function NotificationMenu() {
     <Popover>
       <PopoverTrigger
         aria-label={t('notification.aria.openMenu')}
-        render={<Button className="relative" size="icon-lg" variant="ghost" />}
+        render={<Button className="relative" size="icon" variant="ghost" />}
       >
         <Bell className="size-5" />
         <NotificationUnreadIndicator unreadCount={unreadCount} />
       </PopoverTrigger>
 
       <PopoverContent align="end" className="w-90">
-        <div className="flex items-center justify-between border-b border-border px-4 py-3">
+        <div className="flex items-center justify-between">
           <h3 className="text-sm font-semibold text-foreground">{t('notification.title')}</h3>
           <Button
             disabled={!canMarkAllAsRead}
@@ -53,7 +55,7 @@ export function NotificationMenu() {
           </Button>
         </div>
 
-        <div className="max-h-90 overflow-y-auto p-2">
+        <div className="max-h-90 overflow-y-auto">
           <NotificationList
             locale={locale}
             notifications={notifications}

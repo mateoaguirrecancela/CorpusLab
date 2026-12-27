@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Spinner } from '@/components/ui/spinner';
+import { LoadingButton } from '@/components/common/LoadingButton';
 
 type ConfirmDestructiveDialogProps = {
   open: boolean;
@@ -53,22 +53,15 @@ export function ConfirmDestructiveDialog({
             {t('common.actions.cancel')}
           </Button>
 
-          <Button
+          <LoadingButton
             disabled={isConfirming}
             onClick={() => void onConfirm()}
-            size="wide"
-            type="button"
             variant="destructive"
+            isLoading={isConfirming}
+            loadingLabel={confirmingLabel ?? confirmLabel}
           >
-            {isConfirming ? (
-              <span className="inline-flex items-center gap-2">
-                <Spinner aria-hidden />
-                {confirmingLabel ?? confirmLabel}
-              </span>
-            ) : (
-              confirmLabel
-            )}
-          </Button>
+            {confirmLabel}
+          </LoadingButton>
         </DialogFooter>
       </DialogContent>
     </Dialog>

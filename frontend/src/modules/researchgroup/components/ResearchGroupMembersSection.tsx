@@ -48,7 +48,7 @@ function ResearchGroupMemberActions({
       trigger={
         <Button
           aria-label={t('researchGroup.detail.memberActions')}
-          size="icon"
+          size="icon-sm"
           type="button"
           variant="ghost"
         >
@@ -86,7 +86,7 @@ function ResearchGroupMemberRow({
         <RoleBadge label={t(`researchGroup.roles.${member.role}`)} role={member.role} />
       </TableCell>
 
-      <TableCell variant="numeric">{member.activeProjectsCount}</TableCell>
+      <TableCell>{member.activeProjectsCount}</TableCell>
 
       <TableCell className="text-right">
         <ResearchGroupMemberActions
@@ -107,8 +107,8 @@ export function ResearchGroupMembersSection({
 
   return (
     <section>
-      <div className="mb-5 flex items-center justify-between gap-3">
-        <h2 className="inline-flex items-center gap-4 text-3xl font-black tracking-tight text-primary">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="flex items-center gap-2 text-heading">
           <Users className="size-7" />
           {t('researchGroup.detail.researchers')}
         </h2>
@@ -125,7 +125,7 @@ export function ResearchGroupMembersSection({
         />
       </div>
 
-      <div className="rounded-md border border-border bg-surface-base">
+      <div className="overflow-hidden rounded-xl border bg-card">
         <Table>
           <TableHeader>
             <TableRow>

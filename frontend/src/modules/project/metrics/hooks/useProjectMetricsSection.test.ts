@@ -183,10 +183,10 @@ describe('metricItems ordering and formatting', () => {
 
     const [kappa, fleiss, xrr, span] = result.current.metricItems;
     expect(kappa.valueText).toBe('0.800');
-    expect(kappa.valueToneClassName).toBe('text-emerald-700');
-    expect(fleiss.valueToneClassName).toBe('text-sky-700');
-    expect(xrr.valueToneClassName).toBe('text-amber-700');
-    expect(span.valueToneClassName).toBe('text-rose-700');
+    expect(kappa.valueToneClassName).toBe('text-success');
+    expect(fleiss.valueToneClassName).toBe('text-info');
+    expect(xrr.valueToneClassName).toBe('text-warning');
+    expect(span.valueToneClassName).toBe('text-destructive');
   });
 
   it('shows not-available and a reason for a non-calculable metric', () => {

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { PageContainer } from '@/components/common/PageContainer';
-import { Spinner } from '@/components/ui/spinner';
+import { EmptyState } from '@/components/common/EmptyState';
 import { AnnotationCsvSourceContent } from '@/modules/project/annotation/components/AnnotationCsvSourceContent';
 import { AnnotationEditorSidebar } from '@/modules/project/annotation/components/AnnotationEditorSidebar';
 import { AnnotationFooterActions } from '@/modules/project/annotation/components/AnnotationFooterActions';
@@ -89,22 +89,13 @@ export default function ProjectAnnotationPage() {
       />
 
       {(isProjectLoading || isAnnotationWorkspaceLoading) && (
-        <div className="text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-2">
-            <Spinner aria-hidden />
-            {t('project.annotationPage.loading')}
-          </span>
-        </div>
+        <EmptyState status="loading">{t('project.annotationPage.loading')}</EmptyState>
       )}
 
       {canRenderWorkspace && (
         <div className="space-y-4">
           {currentStep == null ? (
-            <section className="rounded-xl border border-border bg-surface-base p-6">
-              <p className="text-sm text-muted-foreground">
-                {t('project.annotationPage.emptySteps')}
-              </p>
-            </section>
+            <EmptyState>{t('project.annotationPage.emptySteps')}</EmptyState>
           ) : (
             <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
               <div className="min-w-0 space-y-4">

@@ -13,7 +13,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { DialogActionButton } from '@/modules/researchgroup/components/DialogActionButton';
+import { LoadingButton } from '@/components/common/LoadingButton';
 import { ResearchGroupFormFields } from '@/modules/researchgroup/components/ResearchGroupFormFields';
 import {
   useDeleteResearchGroupMutation,
@@ -160,20 +160,20 @@ export function EditResearchGroupDialog({
                   setOpen(false);
                   setConfirmDeleteOpen(true);
                 }}
-                size="wide"
                 type="button"
                 variant="destructive"
               >
                 {t('researchGroup.edit.delete')}
               </Button>
             ) : undefined}
-            <DialogActionButton
+            <LoadingButton
               disabled={!canSave}
-              isPending={isSaving}
-              label={t('researchGroup.edit.submit')}
+              isLoading={isSaving}
               loadingLabel={t('common.actions.saving')}
               onClick={() => void handleSubmit(submitForm)()}
-            />
+            >
+              {t('researchGroup.edit.submit')}
+            </LoadingButton>
           </DialogFooter>
         </DialogContent>
       </Dialog>

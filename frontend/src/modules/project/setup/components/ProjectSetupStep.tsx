@@ -50,9 +50,7 @@ export function ProjectSetupStep({ datasetFiles, onBack, onCompleted }: ProjectS
   return (
     <div className="mt-8 space-y-6">
       <section className="space-y-3">
-        <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-          {t('project.create.projectTypeLabel')} *
-        </p>
+        <p className="text-label">{t('project.create.projectTypeLabel')} *</p>
 
         <ProjectTypeSelector
           disabledTypes={isNerDatasetCompatible === false ? ['NER'] : []}

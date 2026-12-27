@@ -3,7 +3,7 @@ import { Eye, EyeOff } from 'lucide-react';
 
 import { OptionSelect, type SelectOption } from '@/components/common/OptionSelect';
 import { Button } from '@/components/ui/button';
-import { Field, FieldLabel } from '@/components/ui/field';
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
@@ -23,7 +23,7 @@ type InputControlProps = {
   onValueChange: (value: string) => void;
   inputProps?: Omit<
     React.ComponentProps<'input'>,
-    'id' | 'value' | 'onChange' | 'type' | 'className'
+    'id' | 'value' | 'onChange' | 'type' | 'className' | 'aria-invalid'
   >;
   showPasswordLabel?: string;
   hidePasswordLabel?: string;
@@ -33,7 +33,10 @@ type TextareaControlProps = {
   controlType: 'textarea';
   value: string;
   onValueChange: (value: string) => void;
-  textareaProps?: Omit<React.ComponentProps<'textarea'>, 'id' | 'value' | 'onChange' | 'className'>;
+  textareaProps?: Omit<
+    React.ComponentProps<'textarea'>,
+    'id' | 'value' | 'onChange' | 'className' | 'aria-invalid'
+  >;
 };
 
 type SelectControlProps = {
@@ -43,13 +46,13 @@ type SelectControlProps = {
   options: SelectOption[];
   selectProps?: Omit<
     React.ComponentProps<typeof OptionSelect>,
-    'id' | 'options' | 'value' | 'onValueChange'
+    'id' | 'options' | 'value' | 'onValueChange' | 'aria-invalid'
   >;
 };
 
 type CustomControlProps = {
   controlType: 'custom';
-  renderControl: (props: { id: string }) => ReactNode;
+  renderControl: (props: { 'aria-invalid': boolean; id: string }) => ReactNode;
 };
 
 type FormFieldControlProps =
@@ -61,11 +64,13 @@ type FormFieldControlProps =
 export function FormFieldControl(props: FormFieldControlProps) {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const { className, icon, id, label, message, required } = props;
+  const isInvalid = Boolean(message);
 
   function renderControl() {
     if (props.controlType === 'textarea') {
       return (
         <Textarea
+          aria-invalid={isInvalid}
           id={id}
           onChange={(event) => props.onValueChange(event.currentTarget.value)}
           value={props.value}
@@ -77,6 +82,7 @@ export function FormFieldControl(props: FormFieldControlProps) {
     if (props.controlType === 'select') {
       return (
         <OptionSelect
+          aria-invalid={isInvalid}
           id={id}
           onValueChange={props.onValueChange}
           options={props.options}
@@ -87,7 +93,7 @@ export function FormFieldControl(props: FormFieldControlProps) {
     }
 
     if (props.controlType === 'custom') {
-      return props.renderControl({ id });
+      return props.renderControl({ 'aria-invalid': isInvalid, id });
     }
 
     const inputType = props.inputType ?? 'text';
@@ -100,6 +106,7 @@ export function FormFieldControl(props: FormFieldControlProps) {
       return (
         <div className="relative">
           <Input
+            aria-invalid={isInvalid}
             id={id}
             onChange={(event) => props.onValueChange(event.currentTarget.value)}
             type={isPasswordVisible ? 'text' : 'password'}
@@ -122,6 +129,7 @@ export function FormFieldControl(props: FormFieldControlProps) {
 
     return (
       <Input
+        aria-invalid={isInvalid}
         id={id}
         onChange={(event) => props.onValueChange(event.currentTarget.value)}
         type={inputType}
@@ -132,16 +140,13 @@ export function FormFieldControl(props: FormFieldControlProps) {
   }
 
   return (
-    <div className={className}>
-      <Field>
-        <FieldLabel htmlFor={id}>
-          {icon}
-          {required ? `${label} *` : label}
-        </FieldLabel>
-        {renderControl()}
-      </Field>
-
-      {message ? <p className="mt-2 text-xs text-destructive">{message}</p> : null}
-    </div>
+    <Field className={className} data-invalid={isInvalid}>
+      <FieldLabel htmlFor={id}>
+        {icon}
+        {required ? `${label} *` : label}
+      </FieldLabel>
+      {renderControl()}
+      <FieldError>{message}</FieldError>
+    </Field>
   );
 }

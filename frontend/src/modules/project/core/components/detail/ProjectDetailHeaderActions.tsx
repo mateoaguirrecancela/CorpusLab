@@ -96,12 +96,12 @@ export function ProjectDetailHeaderActions({
               <DropdownMenu open={projectActionsOpen} onOpenChange={onProjectActionsOpenChange}>
                 <DropdownMenuTrigger
                   aria-label={t('project.detail.projectActions')}
-                  render={<Button size="icon-xl" variant="outline" />}
+                  render={<Button size="icon" variant="outline" />}
                 >
                   <MoreVertical />
                 </DropdownMenuTrigger>
 
-                <DropdownMenuContent align="end">
+                <DropdownMenuContent align="end" className="w-48">
                   <ArchiveMenuItem
                     isArchived={project.archived}
                     isUpdating={isArchiveStateUpdating}

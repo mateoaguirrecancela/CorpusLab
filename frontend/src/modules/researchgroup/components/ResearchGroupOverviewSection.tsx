@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { Card, CardContent } from '@/components/ui/card';
 import { type ResearchGroupDetail } from '@/modules/researchgroup/types/researchGroup';
 
 type ResearchGroupOverviewSectionProps = Readonly<{
@@ -9,37 +10,31 @@ export function ResearchGroupOverviewSection({ group }: ResearchGroupOverviewSec
   const { t } = useTranslation();
 
   return (
-    <section className="rounded-md border border-border bg-surface-base p-6 sm:p-7">
-      <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+    <Card>
+      <CardContent className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
         <div>
-          <h1 className="text-4xl font-black tracking-tight text-primary">{group.name}</h1>
+          <h1 className="text-title">{group.name}</h1>
           {group.description && (
-            <p className="mt-2 max-w-3xl text-lg leading-tight text-muted-foreground">
-              {group.description}
-            </p>
+            <p className="mt-2 max-w-3xl text-base text-muted-foreground">{group.description}</p>
           )}
         </div>
 
-        <div className="flex lg:justify-end gap-4">
-          <div className="rounded-md bg-background p-4 text-center w-30 h-30">
-            <p className="text-xs font-bold tracking-widest text-muted-foreground uppercase">
-              {t('researchGroup.detail.activeProjects')}
-            </p>
-            <p className="mt-2 text-4xl font-black leading-none text-primary">
+        <div className="flex shrink-0 gap-4">
+          <div className="flex-1 rounded-lg bg-muted/50 p-4 text-center lg:size-30 lg:flex-none">
+            <p className="text-label">{t('researchGroup.detail.activeProjects')}</p>
+            <p className="mt-2 text-4xl leading-none font-black text-primary">
               {group.activeProjects}
             </p>
           </div>
 
-          <div className="rounded-md bg-background p-4 text-center w-30 h-30">
-            <p className="text-xs font-bold tracking-widest text-muted-foreground uppercase">
-              {t('researchGroup.detail.totalMembers')}
-            </p>
-            <p className="mt-2 text-4xl font-black leading-none text-primary">
+          <div className="flex-1 rounded-lg bg-muted/50 p-4 text-center lg:size-30 lg:flex-none">
+            <p className="text-label">{t('researchGroup.detail.totalMembers')}</p>
+            <p className="mt-2 text-4xl leading-none font-black text-primary">
               {group.totalMembers}
             </p>
           </div>
         </div>
-      </div>
-    </section>
+      </CardContent>
+    </Card>
   );
 }

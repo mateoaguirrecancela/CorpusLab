@@ -2,6 +2,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 type AnnotationGuidelinePanelProps = Readonly<{
   children: ReactNode;
@@ -17,32 +18,30 @@ export function AnnotationGuidelinePanel({
   const { t } = useTranslation();
 
   return (
-    <section className="rounded-xl border border-border bg-surface-base p-5 sm:p-6">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-sm font-bold tracking-[0.12em] text-muted-foreground uppercase">
-          {t('project.annotationPage.guidelineTitle')}
-        </h2>
-        <Button
-          aria-controls="annotation-guideline-content"
-          aria-expanded={!isCollapsed}
-          size="icon"
-          onClick={onToggleCollapsed}
-          type="button"
-          variant="ghost"
-        >
-          {isCollapsed ? (
-            <ChevronDown aria-hidden className="size-4" />
-          ) : (
-            <ChevronUp aria-hidden className="size-4" />
-          )}
-        </Button>
-      </div>
+    <Card>
+      <CardHeader>
+        <CardTitle>
+          <h2>{t('project.annotationPage.guidelineTitle')}</h2>
+        </CardTitle>
+        <CardAction>
+          <Button
+            aria-controls="annotation-guideline-content"
+            aria-expanded={!isCollapsed}
+            size="icon-sm"
+            onClick={onToggleCollapsed}
+            type="button"
+            variant="ghost"
+          >
+            {isCollapsed ? (
+              <ChevronDown aria-hidden className="size-4" />
+            ) : (
+              <ChevronUp aria-hidden className="size-4" />
+            )}
+          </Button>
+        </CardAction>
+      </CardHeader>
 
-      {!isCollapsed && (
-        <div className="mt-3 border-t pt-3 bg-surface-soft" id="annotation-guideline-content">
-          {children}
-        </div>
-      )}
-    </section>
+      {!isCollapsed && <CardContent id="annotation-guideline-content">{children}</CardContent>}
+    </Card>
   );
 }

@@ -12,18 +12,14 @@ export function ProfileUserCard({ profile, userInitials }: ProfileUserCardProps)
   const { t } = useTranslation();
 
   return (
-    <div className="mb-4 flex items-center gap-4 rounded-xl border border-border bg-surface-base px-4 py-3">
+    <div className="mb-4 flex items-center gap-4 rounded-lg border px-4 py-3">
       <Avatar size="xl">
         <AvatarFallback>{userInitials}</AvatarFallback>
       </Avatar>
 
       <div>
-        <p className="text-xs font-bold tracking-[0.1em] text-muted-foreground uppercase">
-          {t('common.user')}
-        </p>
-        <p className="mt-1 text-lg font-semibold text-primary">
-          {formatProfileValue(profile.email)}
-        </p>
+        <p className="text-label">{t('common.user')}</p>
+        <p className="text-lg font-semibold text-primary">{formatProfileValue(profile.email)}</p>
       </div>
     </div>
   );

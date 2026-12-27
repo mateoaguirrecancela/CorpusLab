@@ -60,7 +60,6 @@ export function ProjectSetupAnnotationTargetField({
       label={t('project.create.annotationTargetColumnLabel')}
       onValueChange={onChange}
       inputProps={{
-        'aria-invalid': Boolean(errorMessage),
         placeholder: t('project.create.annotationTargetColumnPlaceholder'),
         required: true,
       }}

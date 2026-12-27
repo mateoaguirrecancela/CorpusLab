@@ -10,7 +10,7 @@ import {
 } from 'recharts';
 import { useTranslation } from 'react-i18next';
 import { OptionSelect } from '@/components/common/OptionSelect';
-import { Spinner } from '@/components/ui/spinner';
+import { EmptyState } from '@/components/common/EmptyState';
 import { DashboardPanel } from '@/modules/dashboard/components/DashboardPanel';
 import {
   type AnnotationTrendDatum,
@@ -55,9 +55,9 @@ function AnnotationTrendTooltip({ active, label, payload }: AnnotationTrendToolt
   }, 0);
 
   return (
-    <div className="min-w-48 rounded-lg border border-border bg-surface-base px-3 py-2 shadow-[var(--shadow-elevated-card)]">
-      <p className="text-xs font-bold tracking-[0.1em] text-muted-foreground uppercase">{label}</p>
-      <p className="mt-1 text-sm font-black text-primary">{total} anotaciones</p>
+    <div className="min-w-48 rounded-lg border bg-popover px-3 py-2 shadow-md">
+      <p className="text-label">{label}</p>
+      <p className="mt-1 text-sm font-semibold text-primary">{total} anotaciones</p>
       <div className="mt-2 space-y-1">
         {payload.map((item) => (
           <div className="flex items-center justify-between gap-4 text-xs" key={item.name}>
@@ -76,27 +76,6 @@ function AnnotationTrendTooltip({ active, label, payload }: AnnotationTrendToolt
   );
 }
 
-function ChartLoadingState() {
-  const { t } = useTranslation();
-
-  return (
-    <div className="flex h-72 items-center justify-center rounded-lg border border-dashed border-border bg-background text-sm text-muted-foreground">
-      <span className="inline-flex items-center gap-2">
-        <Spinner aria-hidden />
-        {t('home.dashboard.loading.trends')}
-      </span>
-    </div>
-  );
-}
-
-function ChartEmptyState({ message }: Readonly<{ message: string }>) {
-  return (
-    <div className="flex h-72 items-center justify-center rounded-lg border border-dashed border-border bg-background px-4 text-center text-sm text-muted-foreground">
-      <span className="inline-flex items-center gap-2">{message}</span>
-    </div>
-  );
-}
-
 function ResearchGroupFilter({
   options,
   value,
@@ -109,7 +88,7 @@ function ResearchGroupFilter({
   const { t } = useTranslation();
 
   return (
-    <div className="w-full lg:w-64">
+    <div className="w-40 sm:w-64">
       <label className="sr-only" htmlFor="annotation-trends-group-filter">
         {t('home.dashboard.trends.filterLabel')}
       </label>
@@ -195,18 +174,30 @@ export function AnnotationTrendsChart({
 
   function renderChartContent() {
     if (isLoading) {
-      return <ChartLoadingState />;
+      return (
+        <EmptyState boxed className="h-72" status="loading">
+          {t('home.dashboard.loading.trends')}
+        </EmptyState>
+      );
     }
 
     if (errorMessage.length > 0) {
-      return <ChartEmptyState message={errorMessage} />;
+      return (
+        <EmptyState boxed className="h-72" status="error">
+          {errorMessage}
+        </EmptyState>
+      );
     }
 
     if (hasChartData) {
       return <AnnotationTrendLineChart data={data} series={series} />;
     }
 
-    return <ChartEmptyState message={t('home.dashboard.empty.trends')} />;
+    return (
+      <EmptyState boxed className="h-72">
+        {t('home.dashboard.empty.trends')}
+      </EmptyState>
+    );
   }
 
   return (
