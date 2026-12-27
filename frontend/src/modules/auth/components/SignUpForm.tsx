@@ -47,7 +47,7 @@ export function SignUpForm({
   useToastMessages({ errorMessage, successMessage });
 
   return (
-    <form className="mt-8 space-y-3" onSubmit={onSubmit}>
+    <form className="space-y-4" onSubmit={onSubmit}>
       <div className="grid gap-4 sm:grid-cols-2">
         <FormFieldControl
           icon={<User className="size-4" />}

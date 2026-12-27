@@ -23,7 +23,7 @@ export function ResetPasswordForm({
   useToastMessages({ errorMessage });
 
   return (
-    <form className="mt-8 space-y-4" onSubmit={handleSubmit}>
+    <form className="space-y-4" onSubmit={handleSubmit}>
       <FormFieldControl
         hidePasswordLabel={t('common.aria.hidePassword')}
         icon={<Lock className="size-4" />}

@@ -31,7 +31,7 @@ export function ForgotPasswordForm({
   useToastMessages({ errorMessage });
 
   return (
-    <form className="mt-8 space-y-4" onSubmit={onSubmit}>
+    <form className="space-y-4" onSubmit={onSubmit}>
       <div className="space-y-4">
         <FormFieldControl
           icon={<Mail className="size-4" />}

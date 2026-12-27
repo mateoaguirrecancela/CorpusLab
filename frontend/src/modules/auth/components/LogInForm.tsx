@@ -39,7 +39,7 @@ export function LogInForm({
   useToastMessages({ errorMessage, successMessage });
 
   return (
-    <form className="mt-8 space-y-4" onSubmit={onSubmit}>
+    <form className="space-y-4" onSubmit={onSubmit}>
       <FormFieldControl
         icon={<Mail className="size-4" />}
         id="email"

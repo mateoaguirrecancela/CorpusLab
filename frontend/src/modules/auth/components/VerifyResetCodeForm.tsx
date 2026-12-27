@@ -41,7 +41,7 @@ export function VerifyResetCodeForm(props: Readonly<VerifyResetCodeFormProps>) {
   }
 
   return (
-    <form className="mt-8 space-y-4" onSubmit={handleSubmit}>
+    <form className="space-y-4" onSubmit={handleSubmit}>
       <p className="text-sm text-muted-foreground">{t('auth.resetPassword.codeSent', { email })}</p>
 
       <div className="space-y-1.5">
@@ -72,9 +72,9 @@ export function VerifyResetCodeForm(props: Readonly<VerifyResetCodeFormProps>) {
         />
 
         <div className="flex items-center justify-end gap-1.5 text-xs text-muted-foreground">
-          <span>{t('auth.resetPassword.codeNotReceived')}</span>
+          <span className="font-semibold">{t('auth.resetPassword.codeNotReceived')}</span>
           <Button
-            className="h-auto p-0 text-xs disabled:text-muted-foreground disabled:opacity-100"
+            className="h-auto p-0 text-xs hover:no-underline"
             disabled={isResending || isSubmitting || resendCooldown > 0}
             onClick={handleResend}
             size="sm"
