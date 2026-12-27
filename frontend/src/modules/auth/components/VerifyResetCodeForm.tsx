@@ -21,7 +21,6 @@ export function VerifyResetCodeForm(props: Readonly<VerifyResetCodeFormProps>) {
   const {
     form,
     canSubmit,
-    fieldErrors,
     isSubmitting,
     isResending,
     resendCooldown,
@@ -51,7 +50,6 @@ export function VerifyResetCodeForm(props: Readonly<VerifyResetCodeFormProps>) {
           icon={<KeyRound className="size-4" />}
           id="code"
           label={t('auth.resetPassword.code')}
-          message={fieldErrors.code}
           renderControl={(controlProps) => (
             <InputOTP
               {...controlProps}
@@ -65,12 +63,7 @@ export function VerifyResetCodeForm(props: Readonly<VerifyResetCodeFormProps>) {
             >
               <InputOTPGroup className="w-full">
                 {Array.from({ length: PASSWORD_RESET_CODE_LENGTH }, (_, index) => (
-                  <InputOTPSlot
-                    aria-invalid={controlProps['aria-invalid']}
-                    className="h-10 flex-1 text-base"
-                    index={index}
-                    key={index}
-                  />
+                  <InputOTPSlot className="h-10 flex-1 text-base" index={index} key={index} />
                 ))}
               </InputOTPGroup>
             </InputOTP>
@@ -78,9 +71,10 @@ export function VerifyResetCodeForm(props: Readonly<VerifyResetCodeFormProps>) {
           required
         />
 
-        <div className="flex items-center justify-end text-sm text-muted-foreground">
+        <div className="flex items-center justify-end gap-1.5 text-xs text-muted-foreground">
           <span>{t('auth.resetPassword.codeNotReceived')}</span>
           <Button
+            className="h-auto p-0 text-xs"
             disabled={isResending || isSubmitting || resendCooldown > 0}
             onClick={handleResend}
             size="sm"

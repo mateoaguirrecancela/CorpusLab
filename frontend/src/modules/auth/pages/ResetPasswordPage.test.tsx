@@ -152,6 +152,16 @@ describe('ResetPasswordPage', () => {
     expect(usePasswordResetStore.getState().email).toBe('');
   });
 
+  it('keeps the button disabled without marking an error while the code is incomplete', async () => {
+    const user = renderPage();
+
+    await user.type(codeInput(), '012');
+
+    expect(button('auth.resetPassword.verify')).toBeDisabled();
+    expect(codeInput()).toHaveAttribute('aria-invalid', 'false');
+    expect(screen.queryByText('auth.resetPassword.invalidCode')).not.toBeInTheDocument();
+  });
+
   it('returns to an empty code step with the error when the code expires meanwhile', async () => {
     vi.mocked(resetPassword).mockRejectedValue({ response: { status: 400 } });
     const user = renderPage();

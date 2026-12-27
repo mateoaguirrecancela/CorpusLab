@@ -16,7 +16,6 @@ import { type LoginFormState } from '@/modules/auth/types/login';
 type LogInFormProps = {
   form: LoginFormState;
   canSubmit: boolean;
-  fieldErrors?: Partial<Record<keyof LoginFormState, string>>;
   isSubmitting: boolean;
   errorMessage: string;
   successMessage: string;
@@ -28,7 +27,6 @@ type LogInFormProps = {
 export function LogInForm({
   form,
   canSubmit,
-  fieldErrors = {},
   isSubmitting,
   errorMessage,
   successMessage,
@@ -48,7 +46,6 @@ export function LogInForm({
         inputProps={{ placeholder: 'example@email.com' }}
         inputType="email"
         label={t('auth.login.email')}
-        message={fieldErrors.email}
         onValueChange={(value) => onFieldChange('email', value)}
         required
         value={form.email}
@@ -62,7 +59,6 @@ export function LogInForm({
           inputProps={{ minLength: 8, placeholder: '********' }}
           inputType="password"
           label={t('auth.login.password')}
-          message={fieldErrors.password}
           onValueChange={(value) => onFieldChange('password', value)}
           required
           showPasswordLabel={t('common.aria.showPassword')}

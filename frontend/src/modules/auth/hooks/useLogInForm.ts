@@ -20,7 +20,6 @@ export function useLogInForm() {
   const {
     form,
     canSubmit,
-    fieldErrors,
     isSubmitting,
     errorMessage,
     successMessage,
@@ -56,7 +55,6 @@ export function useLogInForm() {
   return {
     form: loginValues,
     canSubmit,
-    fieldErrors,
     isSubmitting,
     errorMessage,
     successMessage,
