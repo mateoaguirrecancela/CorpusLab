@@ -1,6 +1,7 @@
 import { type FormEventHandler, useMemo } from 'react';
 import { CalendarDays, Globe, Lock, Mail, MapPin, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { DatePicker } from '@/components/common/DatePicker';
 import { FormFieldControl } from '@/components/common/FormFieldControl';
 import { useToastMessages } from '@/shared/hooks/useToastMessages';
 import { getResolvedLanguage } from '@/app/config/i18n';
@@ -98,14 +99,20 @@ export function SignUpForm({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <FormFieldControl
+          controlType="custom"
           icon={<CalendarDays className="size-4" />}
           id="birth"
-          inputType="date"
           label={t('auth.signup.dateOfBirth')}
           message={fieldErrors.birth}
-          onValueChange={(value) => onFieldChange('birth', value)}
+          renderControl={(controlProps) => (
+            <DatePicker
+              {...controlProps}
+              maxDate={new Date()}
+              onValueChange={(value) => onFieldChange('birth', value)}
+              value={form.birth}
+            />
+          )}
           required
-          value={form.birth}
         />
         <FormFieldControl
           controlType="select"

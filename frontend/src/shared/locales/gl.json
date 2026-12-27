@@ -3,6 +3,7 @@
     "appName": "CorpusLab",
     "user": "Usuario",
     "actions": {
+      "selectDate": "Seleccionar data",
       "cancel": "Cancelar",
       "saveChanges": "Gardar cambios",
       "saving": "Gardando...",

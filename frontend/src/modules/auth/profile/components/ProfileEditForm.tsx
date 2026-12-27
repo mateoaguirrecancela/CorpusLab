@@ -1,6 +1,7 @@
 import { CalendarDays, Globe, MapPin, UserRound } from 'lucide-react';
-import { type ComponentProps, type ReactNode, useMemo } from 'react';
+import { type ReactNode, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { DatePicker } from '@/components/common/DatePicker';
 import { FormFieldControl } from '@/components/common/FormFieldControl';
 import { Button } from '@/components/ui/button';
 import { LoadingButton } from '@/components/common/LoadingButton';
@@ -31,7 +32,6 @@ type ProfileInputFieldProps = Readonly<{
   icon: ReactNode;
   label: string;
   message?: string;
-  inputType?: ComponentProps<'input'>['type'];
   placeholder?: string;
   onFieldChange: ProfileFieldChangeHandler;
 }>;
@@ -47,7 +47,6 @@ function ProfileInputField({
   field,
   form,
   icon,
-  inputType,
   label,
   message,
   placeholder,
@@ -61,7 +60,6 @@ function ProfileInputField({
         autoComplete: 'off',
         placeholder,
       }}
-      inputType={inputType}
       label={label}
       message={message}
       onValueChange={(value) => onFieldChange(field, value)}
@@ -128,14 +126,21 @@ export function ProfileEditForm({
           onFieldChange={onFieldChange}
         />
 
-        <ProfileInputField
-          field="birth"
-          form={form}
+        <FormFieldControl
+          controlType="custom"
           icon={<CalendarDays className="size-4" />}
-          inputType="date"
+          id="birth"
           label={t('home.profile.birthDate')}
           message={fieldErrors.birth}
-          onFieldChange={onFieldChange}
+          renderControl={(controlProps) => (
+            <DatePicker
+              {...controlProps}
+              maxDate={new Date()}
+              onValueChange={(value) => onFieldChange('birth', value)}
+              value={form.birth}
+            />
+          )}
+          required
         />
 
         <FormFieldControl
