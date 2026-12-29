@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { SubmitButtonWithSpinner } from '@/components/ui/submit-button-with-spinner';
+import { LoadingButton } from '@/components/common/LoadingButton';
 
 type AuthSubmitButtonProps = {
   canSubmit: boolean;
@@ -26,22 +26,22 @@ export function AuthSubmitButton({
   submittingLabel,
 }: Readonly<AuthSubmitButtonProps>) {
   return (
-    <SubmitButtonWithSpinner
+    <LoadingButton
+      className="w-full"
       disabled={!canSubmit}
-      idleLabel={idleLabel}
-      isSubmitting={isSubmitting}
-      size="auth"
-      submittingLabel={submittingLabel}
-      variant="primaryAction"
-    />
+      isLoading={isSubmitting}
+      loadingLabel={submittingLabel}
+      size="lg"
+      type="submit"
+    >
+      {idleLabel}
+    </LoadingButton>
   );
 }
 
 export function AuthDivider({ label, className = 'my-8' }: Readonly<AuthDividerProps>) {
   return (
-    <div
-      className={`${className} flex items-center gap-3 text-[0.67rem] font-bold tracking-[0.12em] text-muted-foreground uppercase`}
-    >
+    <div className={`${className} flex items-center gap-3 text-label`}>
       <span className="h-px flex-1 bg-border" />
       <span>{label}</span>
       <span className="h-px flex-1 bg-border" />

@@ -3,6 +3,7 @@
     "appName": "CorpusLab",
     "user": "Usuario",
     "actions": {
+      "selectDate": "Seleccionar data",
       "cancel": "Cancelar",
       "saveChanges": "Gardar cambios",
       "saving": "Gardando...",
@@ -21,6 +22,9 @@
     },
     "loading": {
       "profile": "Cargando perfil..."
+    },
+    "validation": {
+      "required": "Este campo é obrigatorio."
     },
     "notFound": {
       "documentTitle": "Paxina non atopada | CorpusLab",

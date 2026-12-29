@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Spinner } from '@/components/ui/spinner';
+import { EmptyState } from '@/components/common/EmptyState';
+import { cn } from '@/shared/utils/cn';
 import { type NotificationItem } from '@/modules/notification/types/notification';
 import {
   formatNotificationDate,
@@ -24,28 +25,13 @@ type NotificationListItemProps = Readonly<{
 function NotificationLoadingState() {
   const { t } = useTranslation();
 
-  return (
-    <div className="px-3 py-4 text-sm text-muted-foreground">
-      <span className="inline-flex items-center gap-2">
-        <Spinner aria-hidden className="size-4" />
-        {t('notification.loading')}
-      </span>
-    </div>
-  );
+  return <EmptyState status="loading">{t('notification.loading')}</EmptyState>;
 }
 
 function NotificationEmptyState() {
   const { t } = useTranslation();
 
-  return <p className="py-4 text-sm text-muted-foreground">{t('notification.empty')}</p>;
-}
-
-function getNotificationCardClassName(isRead: boolean): string {
-  const toneClassName = isRead
-    ? 'border-transparent bg-surface-base hover:bg-accent'
-    : 'border-notification-unread-border bg-notification-unread-bg hover:bg-accent';
-
-  return `rounded-lg border px-3 py-2 transition ${toneClassName}`;
+  return <EmptyState>{t('notification.empty')}</EmptyState>;
 }
 
 function NotificationListItem({ locale, notification, onClick }: NotificationListItemProps) {
@@ -53,21 +39,22 @@ function NotificationListItem({ locale, notification, onClick }: NotificationLis
 
   return (
     <button
-      className="block w-full rounded-lg text-left"
+      className={cn(
+        'block w-full rounded-lg border px-3 py-2 text-left transition-colors hover:bg-accent',
+        notification.read ? 'border-transparent' : 'border-primary/30 bg-accent/50',
+      )}
       onClick={() => onClick(notification)}
       type="button"
     >
-      <article className={getNotificationCardClassName(notification.read)}>
-        <p className="text-sm font-semibold text-foreground">
-          {getNotificationTitle(notification, t)}
-        </p>
-        <p className="mt-0.5 text-sm text-muted-foreground">
-          {getNotificationDescription(notification, t)}
-        </p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          {formatNotificationDate(notification.createdAt, locale)}
-        </p>
-      </article>
+      <p className="text-sm font-semibold text-foreground">
+        {getNotificationTitle(notification, t)}
+      </p>
+      <p className="mt-0.5 text-sm text-muted-foreground">
+        {getNotificationDescription(notification, t)}
+      </p>
+      <p className="mt-1 text-xs text-muted-foreground">
+        {formatNotificationDate(notification.createdAt, locale)}
+      </p>
     </button>
   );
 }

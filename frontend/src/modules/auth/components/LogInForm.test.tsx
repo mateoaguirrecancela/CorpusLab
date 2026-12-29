@@ -16,7 +16,6 @@ function baseProps(overrides: Partial<Parameters<typeof LogInForm>[0]> = {}) {
   return {
     form: { email: '', password: '' },
     canSubmit: false,
-    fieldErrors: {},
     isSubmitting: false,
     errorMessage: '',
     successMessage: '',
@@ -58,14 +57,6 @@ describe('LogInForm', () => {
     renderWithRouter(<LogInForm {...baseProps({ canSubmit: true, isSubmitting: true })} />);
 
     expect(screen.getByRole('button', { name: 'auth.login.submitting' })).toBeDisabled();
-  });
-
-  it('shows field-level errors', () => {
-    renderWithRouter(
-      <LogInForm {...baseProps({ fieldErrors: { email: 'auth.login.invalidEmail' } })} />,
-    );
-
-    expect(screen.getByText('auth.login.invalidEmail')).toBeInTheDocument();
   });
 
   it('disables the OAuth buttons while submitting', () => {

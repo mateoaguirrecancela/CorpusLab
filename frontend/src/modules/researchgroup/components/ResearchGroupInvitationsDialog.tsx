@@ -41,12 +41,12 @@ export function ResearchGroupInvitationsDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger render={trigger as React.JSX.Element} />
 
-      <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
+      <DialogContent className="max-h-[85dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{t('researchGroup.invitationsDialog.title')}</DialogTitle>
         </DialogHeader>
 
-        <div className="my-6 space-y-6">
+        <div className="space-y-6">
           <JoinResearchGroupByCodeForm
             canJoinByCode={canJoinByCode}
             errors={joinByCodeErrors}
@@ -57,9 +57,7 @@ export function ResearchGroupInvitationsDialog({
           />
 
           <div className="space-y-3">
-            <h3 className="text-muted-foreground text-sm font-bold tracking-[0.08em] uppercase">
-              {t('researchGroup.invitationsDialog.myInvitations')}
-            </h3>
+            <h3 className="text-label">{t('researchGroup.invitationsDialog.myInvitations')}</h3>
 
             <ResearchGroupInvitationList
               invitations={invitations}

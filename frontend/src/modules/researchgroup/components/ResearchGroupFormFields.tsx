@@ -30,7 +30,7 @@ export function ResearchGroupFormFields({
   onNameChange,
 }: ResearchGroupFormFieldsProps) {
   return (
-    <div className="my-8 space-y-4">
+    <div className="space-y-4">
       <FormFieldControl
         id={nameId}
         inputProps={{
@@ -38,7 +38,6 @@ export function ResearchGroupFormFields({
           maxLength: 256,
           placeholder: namePlaceholder,
           required: true,
-          'aria-invalid': Boolean(errors.name),
         }}
         label={nameLabel}
         message={errors.name?.message}
@@ -56,7 +55,6 @@ export function ResearchGroupFormFields({
         textareaProps={{
           maxLength: 2048,
           placeholder: descriptionPlaceholder,
-          'aria-invalid': Boolean(errors.description),
         }}
         value={description}
       />

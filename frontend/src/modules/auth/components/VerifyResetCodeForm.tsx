@@ -21,7 +21,6 @@ export function VerifyResetCodeForm(props: Readonly<VerifyResetCodeFormProps>) {
   const {
     form,
     canSubmit,
-    fieldErrors,
     isSubmitting,
     isResending,
     resendCooldown,
@@ -42,22 +41,20 @@ export function VerifyResetCodeForm(props: Readonly<VerifyResetCodeFormProps>) {
   }
 
   return (
-    <form className="mt-8 space-y-4" onSubmit={handleSubmit}>
+    <form className="space-y-4" onSubmit={handleSubmit}>
       <p className="text-sm text-muted-foreground">{t('auth.resetPassword.codeSent', { email })}</p>
 
       <div className="space-y-1.5">
         <FormFieldControl
           controlType="custom"
-          icon={<KeyRound className="size-3.5" />}
+          icon={<KeyRound className="size-4" />}
           id="code"
           label={t('auth.resetPassword.code')}
-          message={fieldErrors.code}
-          renderControl={({ id }) => (
+          renderControl={(controlProps) => (
             <InputOTP
-              aria-invalid={Boolean(fieldErrors.code)}
+              {...controlProps}
               autoFocus
               autoComplete="one-time-code"
-              id={id}
               maxLength={PASSWORD_RESET_CODE_LENGTH}
               onChange={(value) => updateField('code', value)}
               pasteTransformer={(pasted) => pasted.replaceAll(/\D/g, '')}
@@ -66,25 +63,21 @@ export function VerifyResetCodeForm(props: Readonly<VerifyResetCodeFormProps>) {
             >
               <InputOTPGroup className="w-full">
                 {Array.from({ length: PASSWORD_RESET_CODE_LENGTH }, (_, index) => (
-                  <InputOTPSlot
-                    aria-invalid={Boolean(fieldErrors.code)}
-                    className="h-11 flex-1 text-base"
-                    index={index}
-                    key={index}
-                  />
+                  <InputOTPSlot className="h-10 flex-1 text-base" index={index} key={index} />
                 ))}
               </InputOTPGroup>
             </InputOTP>
           )}
+          required
         />
 
         <div className="flex items-center justify-end gap-1.5 text-xs text-muted-foreground">
-          <span>{t('auth.resetPassword.codeNotReceived')}</span>
+          <span className="font-semibold">{t('auth.resetPassword.codeNotReceived')}</span>
           <Button
-            className="text-xs"
+            className="h-auto p-0 text-xs hover:no-underline"
             disabled={isResending || isSubmitting || resendCooldown > 0}
             onClick={handleResend}
-            size="text"
+            size="sm"
             type="button"
             variant="link"
           >

@@ -1,6 +1,7 @@
-import { FileText, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { FileRow } from '@/modules/project/shared/components/FileRow';
 import {
   UploadDropzone,
   type UploadDropzoneAccept,
@@ -41,9 +42,7 @@ export function ProjectCreateDatasetStep({
 
   return (
     <div className="mt-8 space-y-3">
-      <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-        {t('project.create.steps.dataset')} *
-      </p>
+      <p className="text-label">{t('project.create.steps.dataset')} *</p>
 
       <UploadDropzone
         accept={DATASET_ACCEPT}
@@ -57,45 +56,30 @@ export function ProjectCreateDatasetStep({
       {selectedFiles.length > 0 && (
         <div className="space-y-3">
           {selectedFiles.map((file, index) => (
-            <div
-              className="flex items-center justify-between gap-4 rounded-lg border border-border bg-surface-base p-4"
+            <FileRow
+              details={`${file.type || 'application/octet-stream'} - ${formatFileSize(file.size)}`}
               key={`${file.name}-${file.size}-${index}`}
+              name={file.name}
             >
-              <div className="flex min-w-0 items-center gap-3">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-danger-soft text-danger-border">
-                  <FileText className="size-5 text-red-600 dark:text-red-400" />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-foreground">{file.name}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {file.type || 'application/octet-stream'} - {formatFileSize(file.size)}
-                  </p>
-                </div>
-              </div>
-              <button
+              <Button
                 aria-label={t('project.create.removeFile')}
-                className="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-surface-soft hover:text-primary cursor-pointer"
                 onClick={() => onRemoveFile(file.name, index)}
+                size="icon"
                 type="button"
+                variant="ghost"
               >
                 <X className="size-4" />
-              </button>
-            </div>
+              </Button>
+            </FileRow>
           ))}
         </div>
       )}
 
       <div className="flex justify-end gap-3">
-        <Button onClick={onBack} size="action" type="button" variant="secondaryAction">
+        <Button onClick={onBack} type="button" variant="outline">
           {t('project.create.previousStepSimple')}
         </Button>
-        <Button
-          disabled={!canContinue}
-          onClick={onContinue}
-          size="action-wide"
-          type="button"
-          variant="primaryAction"
-        >
+        <Button disabled={!canContinue} onClick={onContinue} type="button">
           {t('project.create.nextStepSimple')}
         </Button>
       </div>

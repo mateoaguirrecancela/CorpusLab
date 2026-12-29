@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { BackButton } from '@/components/common/BackButton';
 import { PageContainer } from '@/components/common/PageContainer';
-import { Spinner } from '@/components/ui/spinner';
+import { EmptyState } from '@/components/common/EmptyState';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ProjectCreateDatasetStep } from '@/modules/project/setup/components/ProjectCreateDatasetStep';
 import { ProjectCreateInfoStep } from '@/modules/project/setup/components/ProjectCreateInfoStep';
 import { ProjectCreateProgress } from '@/modules/project/setup/components/ProjectCreateProgress';
@@ -46,22 +47,11 @@ export default function ProjectCreatePage() {
 
   const mainStepContent = (() => {
     if (isLoadingGroups) {
-      return (
-        <div className="mt-8 rounded-md border border-border bg-background px-4 py-6 text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-2">
-            <Spinner aria-hidden className="size-4" />
-            {t('project.create.loadingGroups')}
-          </span>
-        </div>
-      );
+      return <EmptyState status="loading">{t('project.create.loadingGroups')}</EmptyState>;
     }
 
     if (manageableGroups.length === 0) {
-      return (
-        <p className="mt-8 rounded-md border border-dashed border-border bg-background px-4 py-5 text-sm text-muted-foreground">
-          {t('project.create.noGroups')}
-        </p>
-      );
+      return <EmptyState>{t('project.create.noGroups')}</EmptyState>;
     }
 
     if (currentStep === 1) {
@@ -129,17 +119,16 @@ export default function ProjectCreatePage() {
           <BackButton fallbackTo={backFallbackPath} />
         </div>
 
-        <section className="rounded-md border border-border bg-surface-base p-6 sm:p-7">
-          <h1 className="text-3xl font-black tracking-tight text-primary sm:text-4xl">
-            {t('project.create.pageTitle')}
-          </h1>
-
-          <div className="mt-8">
+        <Card>
+          <CardHeader>
+            <h1 className="text-title">{t('project.create.pageTitle')}</h1>
+          </CardHeader>
+          <CardContent>
             <ProjectCreateProgress currentStep={currentStep} />
 
             {mainStepContent}
-          </div>
-        </section>
+          </CardContent>
+        </Card>
       </div>
     </PageContainer>
   );

@@ -3,7 +3,12 @@ import { ShieldCheck, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { ConfirmDestructiveDialog } from '@/components/common/ConfirmDestructiveDialog';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Spinner } from '@/components/ui/spinner';
 import {
   useRemoveResearchGroupMemberMutation,
@@ -21,7 +26,7 @@ import {
 type ManageResearchGroupMemberDialogProps = {
   groupId: number;
   member: ResearchGroupMember;
-  trigger: React.ReactNode;
+  trigger: React.JSX.Element;
 };
 
 export function ManageResearchGroupMemberDialog({
@@ -76,42 +81,32 @@ export function ManageResearchGroupMemberDialog({
   };
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger render={trigger as React.JSX.Element} />
+    <>
+      <DropdownMenu open={open} onOpenChange={setOpen}>
+        <DropdownMenuTrigger render={trigger} />
 
-      <PopoverContent
-        align="end"
-        className="w-64 rounded-xl border border-border bg-surface-base p-1.5"
-      >
-        <button
-          className="flex h-9 w-full items-center gap-2 rounded-md px-3 text-left text-sm font-medium text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
-          disabled={isBusy}
-          onClick={() => void handleUpdateRole(targetRole)}
-          type="button"
-        >
-          {isUpdatingRole ? (
-            <Spinner aria-hidden className="size-4" />
-          ) : (
-            <ShieldCheck className="size-4" />
-          )}
-          {t('researchGroup.detail.manage.setRole', {
-            role: t(`researchGroup.roles.${targetRole}`),
-          })}
-        </button>
+        <DropdownMenuContent align="end" className="w-48">
+          <DropdownMenuItem
+            closeOnClick={false}
+            disabled={isBusy}
+            onClick={() => void handleUpdateRole(targetRole)}
+          >
+            {isUpdatingRole ? <Spinner aria-hidden /> : <ShieldCheck />}
+            {t('researchGroup.detail.manage.setRole', {
+              role: t(`researchGroup.roles.${targetRole}`),
+            })}
+          </DropdownMenuItem>
 
-        <button
-          className="flex h-9 w-full items-center gap-2 rounded-md px-3 text-left text-sm font-medium text-destructive transition-colors hover:bg-danger-soft disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
-          disabled={isBusy}
-          onClick={() => {
-            setOpen(false);
-            setConfirmRemoveOpen(true);
-          }}
-          type="button"
-        >
-          <Trash2 className="size-4" />
-          {t('researchGroup.detail.manage.remove')}
-        </button>
-      </PopoverContent>
+          <DropdownMenuItem
+            disabled={isBusy}
+            onClick={() => setConfirmRemoveOpen(true)}
+            variant="destructive"
+          >
+            <Trash2 />
+            {t('researchGroup.detail.manage.remove')}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
 
       <ConfirmDestructiveDialog
         confirmLabel={t('researchGroup.detail.manage.remove')}
@@ -125,6 +120,6 @@ export function ManageResearchGroupMemberDialog({
         open={confirmRemoveOpen}
         title={t('researchGroup.detail.manage.confirmRemoveTitle')}
       />
-    </Popover>
+    </>
   );
 }

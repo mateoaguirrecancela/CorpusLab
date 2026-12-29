@@ -11,7 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { DialogActionButton } from '@/modules/researchgroup/components/DialogActionButton';
+import { LoadingButton } from '@/components/common/LoadingButton';
 import { ResearchGroupFormFields } from '@/modules/researchgroup/components/ResearchGroupFormFields';
 import { useCreateResearchGroupMutation } from '@/modules/researchgroup/hooks/useResearchGroupQueries';
 import {
@@ -84,7 +84,7 @@ export function CreateResearchGroupDialog({ trigger }: Readonly<CreateResearchGr
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger render={trigger as React.JSX.Element} />
 
-      <DialogContent className="sm:max-w-xl">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>{t('researchGroup.create.title')}</DialogTitle>
         </DialogHeader>
@@ -106,13 +106,14 @@ export function CreateResearchGroupDialog({ trigger }: Readonly<CreateResearchGr
         />
 
         <DialogFooter>
-          <DialogActionButton
+          <LoadingButton
             disabled={!canSave}
-            isPending={isSaving}
-            label={t('researchGroup.create.submit')}
+            isLoading={isSaving}
             loadingLabel={t('common.actions.saving')}
             onClick={() => void handleSubmit(submitForm)()}
-          />
+          >
+            {t('researchGroup.create.submit')}
+          </LoadingButton>
         </DialogFooter>
       </DialogContent>
     </Dialog>

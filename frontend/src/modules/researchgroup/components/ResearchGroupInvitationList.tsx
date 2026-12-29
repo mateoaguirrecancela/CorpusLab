@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { RoleBadge } from '@/components/common/RoleBadge';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
+import { EmptyState } from '@/components/common/EmptyState';
 import { type ResearchGroupInvitation } from '@/modules/researchgroup/types/researchGroup';
 import { type ResearchGroupInvitationListStatus } from '@/modules/researchgroup/utils/researchGroupInvitations';
 
@@ -31,23 +32,16 @@ function ResearchGroupInvitationsLoading() {
   const { t } = useTranslation();
 
   return (
-    <div className="rounded-lg border border-border bg-surface-base px-4 py-4 text-sm text-muted-foreground">
-      <span className="inline-flex items-center gap-2">
-        <Spinner aria-hidden className="size-4" />
-        {t('researchGroup.invitationsDialog.loadingInvitations')}
-      </span>
-    </div>
+    <EmptyState status="loading">
+      {t('researchGroup.invitationsDialog.loadingInvitations')}
+    </EmptyState>
   );
 }
 
 function ResearchGroupInvitationsEmpty() {
   const { t } = useTranslation();
 
-  return (
-    <div className="rounded-lg border border-border bg-surface-base px-4 py-4 text-sm text-muted-foreground">
-      {t('researchGroup.invitationsDialog.noInvitations')}
-    </div>
-  );
+  return <EmptyState>{t('researchGroup.invitationsDialog.noInvitations')}</EmptyState>;
 }
 
 function ResearchGroupInvitationCard({
@@ -63,7 +57,7 @@ function ResearchGroupInvitationCard({
   const isCurrentInvitationPending = pendingInvitationId === invitation.id;
 
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-border bg-surface-base px-4 py-3">
+    <div className="flex items-center gap-2 rounded-lg border p-3">
       <p className="min-w-0 flex flex-1 items-center gap-8 overflow-hidden text-sm text-muted-foreground">
         <span className="shrink-0 font-semibold text-primary">{invitation.researchGroupName}</span>
         <span className="inline-flex min-w-0 items-center gap-2">
@@ -78,15 +72,15 @@ function ResearchGroupInvitationCard({
       <div className="flex shrink-0 items-center gap-2">
         <Button
           aria-label={t('researchGroup.invitationsDialog.acceptAria')}
-          className="cursor-pointer rounded-full border-success bg-surface-base text-success hover:bg-success hover:text-white dark:border-success dark:bg-surface-base dark:hover:bg-success dark:hover:text-background"
+          className="text-success"
           disabled={isInvitationActionPending}
           onClick={() => onAcceptInvitation(invitation.id)}
-          size="icon"
+          size="icon-sm"
           type="button"
           variant="outline"
         >
           {isAcceptingInvitation && isCurrentInvitationPending ? (
-            <Spinner aria-hidden className="size-4" />
+            <Spinner aria-hidden />
           ) : (
             <Check className="size-4" />
           )}
@@ -94,15 +88,14 @@ function ResearchGroupInvitationCard({
 
         <Button
           aria-label={t('researchGroup.invitationsDialog.declineAria')}
-          className="cursor-pointer rounded-full border-destructive bg-surface-base text-destructive hover:bg-destructive hover:text-white dark:border-destructive dark:bg-surface-base dark:hover:bg-destructive dark:hover:text-background"
           disabled={isInvitationActionPending}
           onClick={() => onDeclineInvitation(invitation.id)}
-          size="icon"
+          size="icon-sm"
           type="button"
-          variant="outline"
+          variant="destructive"
         >
           {isDecliningInvitation && isCurrentInvitationPending ? (
-            <Spinner aria-hidden className="size-4" />
+            <Spinner aria-hidden />
           ) : (
             <X className="size-4" />
           )}

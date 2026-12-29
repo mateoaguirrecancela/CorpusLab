@@ -3,6 +3,7 @@
     "appName": "CorpusLab",
     "user": "User",
     "actions": {
+      "selectDate": "Select date",
       "cancel": "Cancel",
       "saveChanges": "Save changes",
       "saving": "Saving...",
@@ -21,6 +22,9 @@
     },
     "loading": {
       "profile": "Loading profile..."
+    },
+    "validation": {
+      "required": "This field is required."
     },
     "notFound": {
       "documentTitle": "Page not found | CorpusLab",

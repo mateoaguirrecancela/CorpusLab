@@ -45,10 +45,10 @@ export function UploadDropzone({
   const rootProps = getRootProps({
     'aria-label': title,
     className: cn(
-      'block cursor-pointer rounded-md border border-dashed border-border bg-background p-6 text-center transition-colors',
-      isDragAccept ? 'border-primary bg-accent/40' : 'hover:bg-accent/30',
+      'block cursor-pointer rounded-lg border border-dashed border-border bg-background p-6 text-center transition-colors',
+      isDragAccept ? 'border-primary bg-accent/50' : 'hover:bg-accent/50',
       isDragReject ? 'border-destructive bg-destructive/10' : '',
-      isDragActive && !isDragAccept && !isDragReject ? 'border-primary bg-accent/40' : '',
+      isDragActive && !isDragAccept && !isDragReject ? 'border-primary bg-accent/50' : '',
       isFocused ? 'outline-none ring-2 ring-ring/50' : '',
     ),
     role: 'button',

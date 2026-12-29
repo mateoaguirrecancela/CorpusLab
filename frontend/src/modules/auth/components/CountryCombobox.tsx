@@ -9,9 +9,11 @@ import {
   CommandList,
 } from '@/components/ui/command';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { cn } from '@/shared/utils/cn';
 import { type CountryOption } from '@/modules/auth/types/signup';
 
 type CountryComboboxProps = Readonly<{
+  'aria-invalid'?: boolean;
   id: string;
   value: string;
   options: CountryOption[];
@@ -25,6 +27,7 @@ export function CountryCombobox({
   options,
   placeholder = 'Select an option',
   onChange,
+  'aria-invalid': isInvalid,
 }: CountryComboboxProps) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -43,7 +46,7 @@ export function CountryCombobox({
       <PopoverTrigger
         render={
           <button
-            className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-surface-base px-3 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex h-10 w-full items-center justify-between rounded-lg border border-input bg-transparent px-2.5 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 dark:bg-input/30 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40"
             type="button"
           />
         }
@@ -51,16 +54,19 @@ export function CountryCombobox({
         <span
           aria-controls={`${id}-options`}
           aria-expanded={isOpen}
+          aria-invalid={isInvalid}
           className="flex w-full items-center justify-between"
           id={id}
           role="combobox"
         >
-          <span className="truncate text-left">{selectedOption?.label ?? placeholder}</span>
+          <span className={cn('truncate text-left', !selectedOption && 'text-muted-foreground')}>
+            {selectedOption?.label ?? placeholder}
+          </span>
           <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-60" />
         </span>
       </PopoverTrigger>
 
-      <PopoverContent align="start" className="w-[var(--anchor-width)] p-0" sideOffset={6}>
+      <PopoverContent align="start" className="w-(--anchor-width) p-0" sideOffset={6}>
         <Command>
           <CommandInput placeholder={placeholder} />
           <CommandList id={`${id}-options`}>

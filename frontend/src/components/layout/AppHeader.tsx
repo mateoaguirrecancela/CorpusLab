@@ -5,7 +5,15 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import corpusLabLogo from '@/assets/corpuslab.webp';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { getUserInitials } from '@/shared/utils/user';
 import { useProfileQuery } from '@/modules/auth/hooks/useProfileQuery';
 import { getLogoutErrorMessage, logout } from '@/modules/auth/services/authService';
@@ -56,12 +64,12 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppTopbarProp
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex h-18 items-center border-b border-border bg-surface-header px-4 sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-50 flex h-18 items-center border-b border-border bg-sidebar px-4 sm:px-6">
       <div className="flex items-center gap-3">
         <Link className="inline-flex items-center gap-2" to="/home">
           <img
             alt="CorpusLab"
-            className="h-10 w-10 rounded-sm object-cover dark:hue-rotate-180 dark:invert"
+            className="size-10 rounded-sm object-cover dark:hue-rotate-180 dark:invert"
             src={corpusLabLogo}
           />
           <span className="text-lg font-semibold tracking-tight text-foreground">
@@ -69,20 +77,21 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppTopbarProp
           </span>
         </Link>
 
-        <button
+        <Button
           aria-label={
             isSidebarCollapsed ? t('common.aria.expandSidebar') : t('common.aria.collapseSidebar')
           }
-          className="inline-flex items-center justify-center rounded-md border border-transparent p-2 text-primary transition hover:border-border hover:bg-accent cursor-pointer"
           onClick={onToggleSidebar}
+          size="icon"
           type="button"
+          variant="ghost"
         >
           {isSidebarCollapsed ? (
             <PanelLeftOpen className="size-5" />
           ) : (
             <PanelLeftClose className="size-5" />
           )}
-        </button>
+        </Button>
       </div>
 
       <div className="ml-auto flex items-center justify-end gap-5">
@@ -90,41 +99,33 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppTopbarProp
 
         <div className="h-8 w-px bg-border" />
 
-        <Popover>
-          <PopoverTrigger className="group flex items-center gap-3 rounded-lg px-1 py-1 cursor-pointer">
-            <div className="hidden text-right leading-tight sm:block">
-              <p className="text-sm font-semibold text-primary group-hover:underline">
-                {userLabel}
-              </p>
-            </div>
-            <div className="flex size-10 items-center justify-center rounded-full border border-border bg-accent text-sm font-bold text-primary group-hover:border-primary">
-              {userInitials}
-            </div>
-          </PopoverTrigger>
+        <DropdownMenu>
+          <DropdownMenuTrigger className="group flex cursor-pointer items-center gap-3 rounded-lg px-1 py-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+            <span className="hidden text-right text-sm leading-tight font-semibold text-primary group-hover:underline sm:block">
+              {userLabel}
+            </span>
+            <Avatar size="lg">
+              <AvatarFallback>{userInitials}</AvatarFallback>
+            </Avatar>
+          </DropdownMenuTrigger>
 
-          <PopoverContent
-            align="end"
-            className="w-44 rounded-xl border border-border bg-surface-base p-1.5"
-          >
-            <Link
-              className="flex h-9 w-full items-center rounded-md px-3 text-left text-sm font-medium text-foreground transition hover:bg-accent"
-              to="/home/profile"
-            >
+          <DropdownMenuContent align="end" className="w-44">
+            <DropdownMenuItem render={<Link to="/home/profile" />}>
               {t('common.actions.viewProfile')}
-            </Link>
+            </DropdownMenuItem>
 
-            <hr />
+            <DropdownMenuSeparator />
 
-            <button
-              className="flex h-9 w-full items-center rounded-md px-3 text-left text-sm font-medium text-destructive transition hover:bg-danger-soft disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
+            <DropdownMenuItem
+              closeOnClick={false}
               disabled={isLoggingOut}
               onClick={handleLogout}
-              type="button"
+              variant="destructive"
             >
               {isLoggingOut ? t('common.actions.loggingOut') : t('common.actions.logout')}
-            </button>
-          </PopoverContent>
-        </Popover>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </header>
   );

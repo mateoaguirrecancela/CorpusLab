@@ -1,7 +1,18 @@
 import { AlertTriangle, CheckCircle2, CircleDashed } from 'lucide-react';
 import { type RefObject, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Spinner } from '@/components/ui/spinner';
+import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/common/EmptyState';
+import { Badge } from '@/components/ui/badge';
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { cn } from '@/shared/utils/cn';
 import { AnnotationNerTextSegments } from '@/modules/project/annotation/components/AnnotationNerTextSegments';
 import { type AnnotationStep, type ProjectType } from '@/modules/project/shared/types/project';
 import {
@@ -57,68 +68,54 @@ export function AnnotationSourcePanel({
   const canToggleWarning = isReviewMode || currentStep.warning;
 
   return (
-    <section className="min-w-0 rounded-xl border border-border bg-surface-base p-5 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-        <div>
-          <h2 className="text-sm font-bold tracking-[0.12em] text-muted-foreground uppercase">
-            {t('project.annotationPage.sourceTitle')}
-          </h2>
-          <p className="mt-1 text-sm font-medium text-primary">
-            {sourceFileName ?? currentStep.sourceName}
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
+    <Card className="min-w-0">
+      <CardHeader>
+        <CardTitle>
+          <h2>{t('project.annotationPage.sourceTitle')}</h2>
+        </CardTitle>
+        <CardDescription>{sourceFileName ?? currentStep.sourceName}</CardDescription>
+        <CardAction className="flex items-center gap-2">
           {currentStep.completed && (isReviewMode || currentStep.warning) && (
-            <button
+            <Button
               aria-label={t('project.annotationPage.warningToggleLabel')}
-              className={[
-                'inline-flex items-center justify-center transition-colors',
-                currentStep.warning ? 'text-red-500' : 'text-muted-foreground/40',
-                canToggleWarning ? 'cursor-pointer hover:text-red-400' : 'cursor-default',
-              ].join(' ')}
+              className={cn(
+                // In review mode it is a read-only indicator, so it keeps its colour and tooltip.
+                'disabled:pointer-events-auto disabled:cursor-default disabled:bg-transparent disabled:opacity-100',
+                currentStep.warning
+                  ? 'text-destructive hover:text-destructive'
+                  : 'text-muted-foreground/40 disabled:hover:text-muted-foreground/40',
+              )}
               disabled={!canToggleWarning || isWarningUpdating}
               onClick={onToggleWarning}
+              size="icon-sm"
               title={t(
                 isReviewMode
                   ? 'project.annotationPage.warningTooltip'
                   : 'project.annotationPage.warningResolveTooltip',
               )}
               type="button"
+              variant="ghost"
             >
               <AlertTriangle aria-hidden className="size-5" />
-            </button>
+            </Button>
           )}
-          <span className="inline-flex items-center px-2 py-1 text-xs font-semibold text-muted-foreground">
+          <span className="text-xs text-muted-foreground">
             {currentGlobalStepIndex}/{totalSteps}
           </span>
-          <span
-            className={[
-              'inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold',
-              currentStep.completed
-                ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300'
-                : 'bg-amber-100 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300',
-            ].join(' ')}
-          >
-            {currentStep.completed ? (
-              <CheckCircle2 aria-hidden className="size-3.5" />
-            ) : (
-              <CircleDashed aria-hidden className="size-3.5" />
-            )}
+          <Badge variant={currentStep.completed ? 'success' : 'warning'}>
+            {currentStep.completed ? <CheckCircle2 aria-hidden /> : <CircleDashed aria-hidden />}
             {currentStep.completed
               ? t('project.annotationPage.status.completed')
               : t('project.annotationPage.status.pending')}
-          </span>
-        </div>
-      </div>
+          </Badge>
+        </CardAction>
+      </CardHeader>
 
-      <div className="mt-4 xl:min-h-64 min-w-0">
+      <CardContent className="min-w-0 xl:min-h-64">
         {isSourceLoading && (
-          <div className="flex h-95 items-center justify-center text-sm text-muted-foreground">
-            <span className="inline-flex items-center gap-2">
-              <Spinner aria-hidden className="size-4" />
-              {t('project.annotationPage.sourceLoading')}
-            </span>
-          </div>
+          <EmptyState boxed className="h-95" status="loading">
+            {t('project.annotationPage.sourceLoading')}
+          </EmptyState>
         )}
 
         {!isSourceLoading && sourceLoadError.length > 0 && (
@@ -147,7 +144,7 @@ export function AnnotationSourcePanel({
             <div className="flex h-full min-h-95 items-center justify-center overflow-auto">
               <img
                 alt={t('project.annotationPage.sourceImageAlt')}
-                className="max-h-130 w-auto rounded-md"
+                className="max-h-130 w-auto rounded-lg"
                 src={sourceUrl}
               />
             </div>
@@ -158,7 +155,7 @@ export function AnnotationSourcePanel({
           sourceUrl != null &&
           sourceMimeType.toLowerCase().includes('pdf') && (
             <iframe
-              className="h-140 w-full rounded-md border border-border bg-background"
+              className="h-140 w-full rounded-lg border border-border bg-background"
               src={sourceUrl}
               title={sourceFileName ?? currentStep.sourceName}
             />
@@ -191,12 +188,12 @@ export function AnnotationSourcePanel({
               <p className="text-sm text-muted-foreground">
                 {t('project.annotationPage.sourceNotSupported')}
               </p>
-              <p className="rounded-md border border-border bg-background p-3 text-sm text-foreground/90 wrap-break-word">
+              <p className="rounded-lg border border-border bg-background p-3 text-sm text-foreground/90 wrap-break-word">
                 {currentStep.preview}
               </p>
             </div>
           )}
-      </div>
-    </section>
+      </CardContent>
+    </Card>
   );
 }

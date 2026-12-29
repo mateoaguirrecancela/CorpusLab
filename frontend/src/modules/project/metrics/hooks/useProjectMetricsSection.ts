@@ -89,25 +89,24 @@ function metricValue(metric: ProjectMetric): number | null {
   return Number.isFinite(numericValue) ? numericValue : null;
 }
 
-// Each tone needs its dark counterpart in DARK_VALUE_TONES (ProjectMetricsSection).
 function valueTone(value: number | null, calculable: boolean): string {
   if (!calculable || value == null) {
     return 'text-muted-foreground';
   }
 
   if (value >= 0.67) {
-    return 'text-emerald-700';
+    return 'text-success';
   }
 
   if (value >= 0.33) {
-    return 'text-sky-700';
+    return 'text-info';
   }
 
   if (value >= 0) {
-    return 'text-amber-700';
+    return 'text-warning';
   }
 
-  return 'text-rose-700';
+  return 'text-destructive';
 }
 
 function metricCoverage(metrics: ProjectMetric[]): ProjectMetricCoverage | null {

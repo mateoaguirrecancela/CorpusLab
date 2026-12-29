@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Spinner } from '@/components/ui/spinner';
+import { LoadingButton } from '@/components/common/LoadingButton';
 
 type ConfirmDestructiveDialogProps = {
   open: boolean;
@@ -36,7 +36,7 @@ export function ConfirmDestructiveDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-xl" showCloseButton={!isConfirming}>
+      <DialogContent showCloseButton={!isConfirming}>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
         </DialogHeader>
@@ -47,29 +47,21 @@ export function ConfirmDestructiveDialog({
           <Button
             disabled={isConfirming}
             onClick={() => onOpenChange(false)}
-            size="action"
             type="button"
-            variant="secondaryAction"
+            variant="outline"
           >
             {t('common.actions.cancel')}
           </Button>
 
-          <Button
+          <LoadingButton
             disabled={isConfirming}
             onClick={() => void onConfirm()}
-            size="action-md"
-            type="button"
-            variant="danger"
+            variant="destructive"
+            isLoading={isConfirming}
+            loadingLabel={confirmingLabel ?? confirmLabel}
           >
-            {isConfirming ? (
-              <span className="inline-flex items-center gap-2">
-                <Spinner aria-hidden className="size-4" />
-                {confirmingLabel ?? confirmLabel}
-              </span>
-            ) : (
-              confirmLabel
-            )}
-          </Button>
+            {confirmLabel}
+          </LoadingButton>
         </DialogFooter>
       </DialogContent>
     </Dialog>

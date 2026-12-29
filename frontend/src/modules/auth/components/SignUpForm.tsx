@@ -1,6 +1,7 @@
 import { type FormEventHandler, useMemo } from 'react';
 import { CalendarDays, Globe, Lock, Mail, MapPin, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { DatePicker } from '@/components/common/DatePicker';
 import { FormFieldControl } from '@/components/common/FormFieldControl';
 import { useToastMessages } from '@/shared/hooks/useToastMessages';
 import { getResolvedLanguage } from '@/app/config/i18n';
@@ -46,7 +47,7 @@ export function SignUpForm({
   useToastMessages({ errorMessage, successMessage });
 
   return (
-    <form className="mt-8 space-y-3" onSubmit={onSubmit}>
+    <form className="space-y-4" onSubmit={onSubmit}>
       <div className="grid gap-4 sm:grid-cols-2">
         <FormFieldControl
           icon={<User className="size-4" />}
@@ -98,14 +99,20 @@ export function SignUpForm({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <FormFieldControl
+          controlType="custom"
           icon={<CalendarDays className="size-4" />}
           id="birth"
-          inputType="date"
           label={t('auth.signup.dateOfBirth')}
           message={fieldErrors.birth}
-          onValueChange={(value) => onFieldChange('birth', value)}
+          renderControl={(controlProps) => (
+            <DatePicker
+              {...controlProps}
+              maxDate={new Date()}
+              onValueChange={(value) => onFieldChange('birth', value)}
+              value={form.birth}
+            />
+          )}
           required
-          value={form.birth}
         />
         <FormFieldControl
           controlType="select"
@@ -127,9 +134,9 @@ export function SignUpForm({
           id="countryCode"
           label={t('auth.signup.country')}
           message={fieldErrors.countryCode}
-          renderControl={({ id }) => (
+          renderControl={(controlProps) => (
             <CountryCombobox
-              id={id}
+              {...controlProps}
               options={countryOptions}
               placeholder={t('auth.signup.searchCountry')}
               value={form.countryCode}

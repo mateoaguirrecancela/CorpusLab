@@ -1,35 +1,20 @@
-import { cn } from '@/shared/utils/cn';
+import { Badge } from '@/components/ui/badge';
 
 export type RoleBadgeRole = 'ANNOTATOR' | 'PARTICIPANT' | 'ADMIN' | 'CREATOR' | 'OWNER';
 
-function roleBadgeColorClassName(role: RoleBadgeRole): string {
-  if (role === 'ADMIN') {
-    return 'bg-accent text-link';
-  }
-
-  if (role === 'CREATOR' || role === 'OWNER') {
-    return 'bg-primary text-primary-foreground';
-  }
-
-  return 'bg-muted text-muted-foreground';
-}
+const ROLE_VARIANTS = {
+  ADMIN: 'secondary',
+  ANNOTATOR: 'outline',
+  CREATOR: 'default',
+  OWNER: 'default',
+  PARTICIPANT: 'outline',
+} as const;
 
 type RoleBadgeProps = Readonly<{
   label: string;
   role: RoleBadgeRole;
-  className?: string;
 }>;
 
-export function RoleBadge({ label, role, className }: RoleBadgeProps) {
-  return (
-    <span
-      className={cn(
-        'inline-flex items-center rounded-md px-2.5 py-1 text-xs font-semibold',
-        roleBadgeColorClassName(role),
-        className,
-      )}
-    >
-      {label}
-    </span>
-  );
+export function RoleBadge({ label, role }: RoleBadgeProps) {
+  return <Badge variant={ROLE_VARIANTS[role]}>{label}</Badge>;
 }

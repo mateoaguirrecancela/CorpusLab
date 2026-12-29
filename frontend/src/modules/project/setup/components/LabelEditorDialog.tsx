@@ -54,12 +54,12 @@ export function LabelEditorDialog({
 
   return (
     <Dialog onOpenChange={onOpenChange} open={isOpen}>
-      <DialogContent className="sm:max-w-xl">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>{mode === 'create' ? titleCreate : titleEdit}</DialogTitle>
         </DialogHeader>
 
-        <div className="my-8 space-y-4">
+        <div className="space-y-4">
           {usesLabelNameOptions ? (
             <FormFieldControl
               controlType="select"
@@ -96,9 +96,7 @@ export function LabelEditorDialog({
 
           {isNerProjectType && (
             <div className="space-y-3">
-              <p className="text-xs font-bold tracking-widest uppercase text-muted-foreground">
-                {colorLabel} *
-              </p>
+              <p className="text-label">{colorLabel} *</p>
 
               <div className="flex flex-wrap gap-2.5">
                 {LABEL_COLOR_PALETTE.map((color) => {
@@ -124,13 +122,7 @@ export function LabelEditorDialog({
         </div>
 
         <DialogFooter>
-          <Button
-            disabled={isSaveDisabled}
-            onClick={onSave}
-            size="action-sm"
-            type="button"
-            variant="primaryAction"
-          >
+          <Button disabled={isSaveDisabled} onClick={onSave} type="button">
             {mode === 'create' ? saveCreateText : saveEditText}
           </Button>
         </DialogFooter>

@@ -1,5 +1,5 @@
+import { EmptyState } from '@/components/common/EmptyState';
 import { PageContainer } from '@/components/common/PageContainer';
-import { Spinner } from '@/components/ui/spinner';
 import { ResearchGroupDetailToolbar } from '@/modules/researchgroup/components/ResearchGroupDetailToolbar';
 import { ResearchGroupMembersSection } from '@/modules/researchgroup/components/ResearchGroupMembersSection';
 import { ResearchGroupOverviewSection } from '@/modules/researchgroup/components/ResearchGroupOverviewSection';
@@ -32,14 +32,7 @@ type ResearchGroupDetailContentProps = Readonly<{
 function ResearchGroupDetailLoading() {
   const { t } = useTranslation();
 
-  return (
-    <div className="text-sm text-muted-foreground">
-      <span className="inline-flex items-center gap-2">
-        <Spinner aria-hidden className="size-4" />
-        {t('researchGroup.detail.loading')}
-      </span>
-    </div>
-  );
+  return <EmptyState status="loading">{t('researchGroup.detail.loading')}</EmptyState>;
 }
 
 function ResearchGroupDetailContent({

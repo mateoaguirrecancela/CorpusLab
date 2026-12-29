@@ -5,7 +5,7 @@ import { useForgotPasswordForm } from '@/modules/auth/hooks/useForgotPasswordFor
 
 export default function ForgotPasswordPage() {
   const { t } = useTranslation();
-  const { form, canSubmit, fieldErrors, isSubmitting, errorMessage, updateField, handleSubmit } =
+  const { form, canSubmit, isSubmitting, errorMessage, updateField, handleSubmit } =
     useForgotPasswordForm();
 
   return (
@@ -13,7 +13,6 @@ export default function ForgotPasswordPage() {
       <ForgotPasswordForm
         canSubmit={canSubmit}
         errorMessage={errorMessage}
-        fieldErrors={fieldErrors}
         form={form}
         isSubmitting={isSubmitting}
         onFieldChange={updateField}

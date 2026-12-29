@@ -1,4 +1,6 @@
+import { useTranslation } from 'react-i18next';
 import { BackButton } from '@/components/common/BackButton';
+import { Progress } from '@/components/ui/progress';
 
 type AnnotationWorkspaceHeaderProps = Readonly<{
   annotationCompletedSteps: number;
@@ -29,10 +31,12 @@ export function AnnotationWorkspaceHeader({
   shouldShowHeaderProgress,
   onBeforeNavigate,
 }: AnnotationWorkspaceHeaderProps) {
+  const { t } = useTranslation();
+
   return (
     <>
       {isReviewMode && (
-        <h1 className="text-3xl font-black tracking-tight text-primary sm:text-4xl">
+        <h1 className="text-title">
           {reviewedParticipantLabel ?? String(reviewedParticipantUserId)}
         </h1>
       )}
@@ -45,18 +49,17 @@ export function AnnotationWorkspaceHeader({
         />
         {shouldShowHeaderProgress && (
           <div className="w-full max-w-64 space-y-2">
-            <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <div className="flex items-center justify-between text-label">
               <span className="text-xs text-muted-foreground">
                 {annotationCompletedSteps}/{annotationTotalSteps}
               </span>
               <span className={completionTextClassName}>{completionPercentage}%</span>
             </div>
-            <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted/60">
-              <div
-                className={`h-full rounded-full transition-all duration-500 ${completionBarClassName}`}
-                style={{ width: `${completionPercentage}%` }}
-              />
-            </div>
+            <Progress
+              aria-label={t('project.detail.cards.completion')}
+              indicatorClassName={completionBarClassName}
+              value={completionPercentage}
+            />
           </div>
         )}
       </div>

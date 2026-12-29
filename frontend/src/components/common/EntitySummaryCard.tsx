@@ -1,7 +1,9 @@
 import { ArrowRight, FolderKanban, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { type RoleBadgeRole, RoleBadge } from '@/components/common/RoleBadge';
-import { cn } from '@/shared/utils/cn';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 
 type EntityFooterMeta = Readonly<{
   kind: 'research-group' | 'members';
@@ -27,16 +29,12 @@ function normalizeCompletionPercentage(value: number): number {
   return Math.min(100, Math.max(0, Math.round(value)));
 }
 
-function completionBadgeClassName(completionPercentage: number): string {
+function completionBadgeVariant(completionPercentage: number): 'success' | 'warning' | 'info' {
   if (completionPercentage >= 100) {
-    return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300';
+    return 'success';
   }
 
-  if (completionPercentage >= 50) {
-    return 'bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300';
-  }
-
-  return 'bg-sky-100 text-sky-800 dark:bg-sky-400/15 dark:text-sky-300';
+  return completionPercentage >= 50 ? 'warning' : 'info';
 }
 
 export function EntitySummaryCard({
@@ -57,84 +55,45 @@ export function EntitySummaryCard({
       ? normalizeCompletionPercentage(completionPercentage)
       : undefined;
 
-  const computedTopLeft = roleLabel ? (
-    <RoleBadge
-      className="text-[11px] font-bold tracking-wider uppercase"
-      label={roleLabel}
-      role={role ?? 'PARTICIPANT'}
-    />
-  ) : null;
-
-  const computedTopRight =
-    typeof normalizedCompletion === 'number' ? (
-      <span
-        className={cn(
-          'inline-flex items-center rounded-md px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase',
-          completionBadgeClassName(normalizedCompletion),
-        )}
-      >
-        {normalizedCompletion} %
-      </span>
-    ) : null;
-
-  const computedFooterInfo = footerMeta ? (
-    <p className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-      {footerMeta.kind === 'research-group' ? (
-        <FolderKanban className="size-3.5" />
-      ) : (
-        <Users className="size-3.5" />
-      )}
-      {footerMeta.text}
-    </p>
-  ) : null;
-
-  const hasTopRow = Boolean(computedTopLeft) || Boolean(computedTopRight);
-
   return (
-    <article className="flex h-full flex-col justify-between rounded-2xl border border-border bg-surface-base p-5 hover:border-primary/30 hover:shadow-(--shadow-card-hover)">
-      <div>
-        {hasTopRow && (
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            {computedTopLeft ? (
-              <div className="inline-flex min-w-0 items-center">{computedTopLeft}</div>
-            ) : (
-              <div />
+    <Card className="h-full">
+      <CardHeader>
+        {(roleLabel || normalizedCompletion !== undefined) && (
+          <div className="mb-2 flex flex-wrap items-center gap-2">
+            {roleLabel && <RoleBadge label={roleLabel} role={role ?? 'PARTICIPANT'} />}
+            {normalizedCompletion !== undefined && (
+              <Badge className="ml-auto" variant={completionBadgeVariant(normalizedCompletion)}>
+                {normalizedCompletion} %
+              </Badge>
             )}
-            {computedTopRight && <div className="inline-flex items-center">{computedTopRight}</div>}
           </div>
         )}
 
-        <h3 className={cn('text-lg font-black leading-tight text-primary', hasTopRow && 'mt-4')}>
-          {title}
-        </h3>
+        <CardTitle>
+          <h3>{title}</h3>
+        </CardTitle>
+        <CardDescription className="line-clamp-2">
+          {hasDescription ? description : t('project.list.noDescription')}
+        </CardDescription>
+      </CardHeader>
 
-        {hasDescription ? (
-          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-            {description}
-          </p>
-        ) : (
-          <p className="mt-2 text-sm italic text-muted-foreground">
-            {t('project.list.noDescription')}
+      <CardFooter className="mt-auto justify-between gap-3">
+        {footerMeta && (
+          <p className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+            {footerMeta.kind === 'research-group' ? (
+              <FolderKanban className="size-3.5 shrink-0" />
+            ) : (
+              <Users className="size-3.5 shrink-0" />
+            )}
+            <span className="truncate">{footerMeta.text}</span>
           </p>
         )}
-      </div>
 
-      <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
-        {computedFooterInfo ? (
-          <div className="min-w-0 flex-1">{computedFooterInfo}</div>
-        ) : (
-          <div className="flex-1" />
-        )}
-
-        <button
-          className="group ml-auto inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-link transition-colors hover:text-link-strong"
-          onClick={onAction}
-          type="button"
-        >
+        <Button className="ml-auto" onClick={onAction} size="sm" type="button" variant="link">
           {actionLabel}
-          <ArrowRight className="size-3.5" />
-        </button>
-      </div>
-    </article>
+          <ArrowRight />
+        </Button>
+      </CardFooter>
+    </Card>
   );
 }

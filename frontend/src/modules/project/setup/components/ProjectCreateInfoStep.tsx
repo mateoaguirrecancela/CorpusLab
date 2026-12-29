@@ -53,7 +53,6 @@ export function ProjectCreateInfoStep({
         }))}
         required
         selectProps={{
-          'aria-invalid': Boolean(selectedGroupErrorMessage),
           disabled: isGroupLocked,
           required: true,
         }}
@@ -67,7 +66,6 @@ export function ProjectCreateInfoStep({
           maxLength: 256,
           placeholder: t('project.create.namePlaceholder'),
           required: true,
-          'aria-invalid': Boolean(nameErrorMessage),
         }}
         label={t('project.create.nameLabel')}
         message={nameErrorMessage}
@@ -84,20 +82,13 @@ export function ProjectCreateInfoStep({
         textareaProps={{
           maxLength: 2048,
           placeholder: t('project.create.descriptionPlaceholder'),
-          'aria-invalid': Boolean(descriptionErrorMessage),
         }}
         value={description}
         message={descriptionErrorMessage}
       />
 
       <div className="flex justify-end gap-3">
-        <Button
-          disabled={!canContinue}
-          onClick={onContinue}
-          size="action-wide"
-          type="button"
-          variant="primaryAction"
-        >
+        <Button disabled={!canContinue} onClick={onContinue} type="button">
           {t('project.create.nextStepSimple')}
         </Button>
       </div>

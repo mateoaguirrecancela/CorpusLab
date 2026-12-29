@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react';
 import { Activity, AlertCircle, CircleDashed } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Spinner } from '@/components/ui/spinner';
 import { cn } from '@/shared/utils/cn';
 import {
@@ -42,9 +43,7 @@ function ProjectMetricsHeader({
       <div className="min-w-0">
         <div className="flex min-w-0 items-center gap-2">
           <Activity className="size-4 shrink-0 text-primary" />
-          <p className="truncate text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-            {t('project.detail.metrics.title')}
-          </p>
+          <p className="truncate text-label">{t('project.detail.metrics.title')}</p>
         </div>
         {coverage && showCoverage && (
           <p className="mt-2 text-sm font-medium text-muted-foreground">
@@ -71,10 +70,10 @@ function ProjectMetricsSkeleton({ gridClassName, metricTypes }: ProjectMetricsSk
   return (
     <div className={cn('grid gap-x-6 gap-y-4', gridClassName)}>
       {metricTypes.map((metricType) => (
-        <div className="min-w-0 animate-pulse" key={metricType}>
-          <div className="mb-2 h-3 w-24 rounded-full bg-muted" />
-          <div className="mb-2 h-7 w-16 rounded-full bg-muted" />
-          <div className="h-3 w-28 rounded-full bg-muted" />
+        <div className="min-w-0" key={metricType}>
+          <Skeleton className="mb-2 h-3 w-24" />
+          <Skeleton className="mb-2 h-7 w-16" />
+          <Skeleton className="h-3 w-28" />
         </div>
       ))}
     </div>
@@ -90,7 +89,7 @@ function ProjectMetricsEmptyState({ isError, message }: ProjectMetricsEmptyState
   return (
     <div className="flex items-center gap-2 text-sm text-muted-foreground">
       {isError ? (
-        <AlertCircle className="size-4 shrink-0 text-amber-600 dark:text-amber-400" />
+        <AlertCircle className="size-4 shrink-0 text-warning" />
       ) : (
         <CircleDashed className="size-4 shrink-0 text-primary" />
       )}
@@ -98,13 +97,6 @@ function ProjectMetricsEmptyState({ isError, message }: ProjectMetricsEmptyState
     </div>
   );
 }
-
-const DARK_VALUE_TONES: Record<string, string> = {
-  'text-emerald-700': 'dark:text-emerald-300',
-  'text-sky-700': 'dark:text-sky-300',
-  'text-amber-700': 'dark:text-amber-300',
-  'text-rose-700': 'dark:text-rose-300',
-};
 
 type ProjectMetricItemProps = Readonly<{
   item: ProjectMetricDisplayItem;
@@ -115,16 +107,8 @@ function ProjectMetricItem({ item }: ProjectMetricItemProps) {
 
   return (
     <div className="min-w-0">
-      <dt className="mb-1 truncate text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-        {t(item.labelKey)}
-      </dt>
-      <dd
-        className={cn(
-          'text-2xl font-black leading-none tabular-nums',
-          item.valueToneClassName,
-          DARK_VALUE_TONES[item.valueToneClassName],
-        )}
-      >
+      <dt className="mb-1 truncate text-label">{t(item.labelKey)}</dt>
+      <dd className={cn('text-2xl font-black leading-none tabular-nums', item.valueToneClassName)}>
         {item.valueText}
       </dd>
       {!item.calculable && item.nonCalculableMessage != null && (

@@ -1,17 +1,11 @@
 import { type ReactNode, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 
-import { Field, FieldLabel } from '@/components/ui/field';
+import { OptionSelect, type SelectOption } from '@/components/common/OptionSelect';
+import { Button } from '@/components/ui/button';
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { cn } from '@/shared/utils/cn';
-
-type SelectOption = {
-  label: string;
-  value: string;
-  disabled?: boolean;
-};
 
 type BaseProps = {
   id: string;
@@ -20,9 +14,6 @@ type BaseProps = {
   required?: boolean;
   message?: string;
   className?: string;
-  labelClassName?: string;
-  controlClassName?: string;
-  messageClassName?: string;
 };
 
 type InputControlProps = {
@@ -32,7 +23,7 @@ type InputControlProps = {
   onValueChange: (value: string) => void;
   inputProps?: Omit<
     React.ComponentProps<'input'>,
-    'id' | 'value' | 'onChange' | 'type' | 'className'
+    'id' | 'value' | 'onChange' | 'type' | 'className' | 'aria-invalid'
   >;
   showPasswordLabel?: string;
   hidePasswordLabel?: string;
@@ -42,21 +33,26 @@ type TextareaControlProps = {
   controlType: 'textarea';
   value: string;
   onValueChange: (value: string) => void;
-  textareaProps?: Omit<React.ComponentProps<'textarea'>, 'id' | 'value' | 'onChange' | 'className'>;
+  textareaProps?: Omit<
+    React.ComponentProps<'textarea'>,
+    'id' | 'value' | 'onChange' | 'className' | 'aria-invalid'
+  >;
 };
 
 type SelectControlProps = {
   controlType: 'select';
   value: string;
   onValueChange: (value: string) => void;
-  options?: SelectOption[];
-  children?: ReactNode;
-  selectProps?: Omit<React.ComponentProps<'select'>, 'id' | 'value' | 'onChange' | 'className'>;
+  options: SelectOption[];
+  selectProps?: Omit<
+    React.ComponentProps<typeof OptionSelect>,
+    'id' | 'options' | 'value' | 'onValueChange' | 'aria-invalid'
+  >;
 };
 
 type CustomControlProps = {
   controlType: 'custom';
-  renderControl: (props: { id: string; className?: string }) => ReactNode;
+  renderControl: (props: { 'aria-invalid': boolean; id: string }) => ReactNode;
 };
 
 type FormFieldControlProps =
@@ -67,23 +63,14 @@ type FormFieldControlProps =
 
 export function FormFieldControl(props: FormFieldControlProps) {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-  const {
-    className,
-    controlClassName,
-    icon,
-    id,
-    label,
-    labelClassName,
-    message,
-    messageClassName,
-    required,
-  } = props;
+  const { className, icon, id, label, message, required } = props;
+  const isInvalid = Boolean(message);
 
   function renderControl() {
     if (props.controlType === 'textarea') {
       return (
         <Textarea
-          className={controlClassName}
+          aria-invalid={isInvalid}
           id={id}
           onChange={(event) => props.onValueChange(event.currentTarget.value)}
           value={props.value}
@@ -94,29 +81,19 @@ export function FormFieldControl(props: FormFieldControlProps) {
 
     if (props.controlType === 'select') {
       return (
-        <Select
-          className={controlClassName}
+        <OptionSelect
+          aria-invalid={isInvalid}
           id={id}
-          onChange={(event) => props.onValueChange(event.currentTarget.value)}
+          onValueChange={props.onValueChange}
+          options={props.options}
           value={props.value}
           {...props.selectProps}
-        >
-          {props.options?.map((option) => (
-            <option
-              disabled={option.disabled}
-              key={`${option.value}-${option.label}`}
-              value={option.value}
-            >
-              {option.label}
-            </option>
-          ))}
-          {props.children}
-        </Select>
+        />
       );
     }
 
     if (props.controlType === 'custom') {
-      return props.renderControl({ className: controlClassName, id });
+      return props.renderControl({ 'aria-invalid': isInvalid, id });
     }
 
     const inputType = props.inputType ?? 'text';
@@ -129,28 +106,30 @@ export function FormFieldControl(props: FormFieldControlProps) {
       return (
         <div className="relative">
           <Input
-            className={controlClassName}
+            aria-invalid={isInvalid}
             id={id}
             onChange={(event) => props.onValueChange(event.currentTarget.value)}
             type={isPasswordVisible ? 'text' : 'password'}
             value={props.value}
             {...props.inputProps}
           />
-          <button
+          <Button
             aria-label={toggleAriaLabel}
-            className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground transition hover:text-primary"
+            className="absolute inset-y-0 right-1.5 my-auto"
             onClick={() => setIsPasswordVisible((current) => !current)}
+            size="icon-sm"
             type="button"
+            variant="ghost"
           >
             {isPasswordVisible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-          </button>
+          </Button>
         </div>
       );
     }
 
     return (
       <Input
-        className={controlClassName}
+        aria-invalid={isInvalid}
         id={id}
         onChange={(event) => props.onValueChange(event.currentTarget.value)}
         type={inputType}
@@ -161,18 +140,13 @@ export function FormFieldControl(props: FormFieldControlProps) {
   }
 
   return (
-    <div className={className}>
-      <Field>
-        <FieldLabel className={labelClassName} htmlFor={id}>
-          {icon}
-          {required ? `${label} *` : label}
-        </FieldLabel>
-        {renderControl()}
-      </Field>
-
-      {message ? (
-        <p className={cn('mt-2 text-xs text-destructive', messageClassName)}>{message}</p>
-      ) : null}
-    </div>
+    <Field className={className} data-invalid={isInvalid}>
+      <FieldLabel htmlFor={id}>
+        {icon}
+        {required ? `${label} *` : label}
+      </FieldLabel>
+      {renderControl()}
+      <FieldError>{message}</FieldError>
+    </Field>
   );
 }

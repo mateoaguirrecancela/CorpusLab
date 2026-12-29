@@ -14,7 +14,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { DialogActionButton } from '@/modules/researchgroup/components/DialogActionButton';
+import { LoadingButton } from '@/components/common/LoadingButton';
 import { useInviteResearchGroupMemberMutation } from '@/modules/researchgroup/hooks/useResearchGroupQueries';
 import {
   createInviteResearchGroupMemberSchema,
@@ -111,12 +111,12 @@ export function InviteResearchGroupMemberDialog({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger render={trigger as React.JSX.Element} />
 
-      <DialogContent className="sm:max-w-xl">
+      <DialogContent>
         <DialogHeader>
           <DialogTitle>{t('researchGroup.invite.title')}</DialogTitle>
         </DialogHeader>
 
-        <div className="my-8 space-y-4">
+        <div className="space-y-4">
           <FormFieldControl
             controlType="custom"
             id="invite-member-code"
@@ -124,7 +124,8 @@ export function InviteResearchGroupMemberDialog({
             renderControl={() => (
               <Button
                 aria-label={t('researchGroup.detail.copyCode')}
-                className="h-10 w-full justify-between rounded-md border-dashed border-border bg-background px-4 text-sm font-semibold text-muted-foreground cursor-pointer"
+                className="w-full justify-between border-dashed"
+                variant="outline"
                 onClick={() => void handleCopyInvitationCode()}
                 type="button"
               >
@@ -141,11 +142,9 @@ export function InviteResearchGroupMemberDialog({
               maxLength: 254,
               placeholder: t('researchGroup.invite.emailPlaceholder'),
               required: true,
-              'aria-invalid': Boolean(errors.email),
             }}
             inputType="email"
             label={t('researchGroup.invite.emailLabel')}
-            message={errors.email?.message}
             onValueChange={(nextEmail) =>
               setValue('email', nextEmail, DIRTY_VALIDATED_FIELD_OPTIONS)
             }
@@ -156,6 +155,7 @@ export function InviteResearchGroupMemberDialog({
             controlType="select"
             id="invite-member-role"
             label={t('researchGroup.invite.roleLabel')}
+            message={errors.role?.message}
             onValueChange={(value) =>
               setValue(
                 'role',
@@ -163,25 +163,23 @@ export function InviteResearchGroupMemberDialog({
                 DIRTY_VALIDATED_FIELD_OPTIONS,
               )
             }
-            selectProps={{ 'aria-invalid': Boolean(errors.role) }}
+            options={INVITABLE_ROLES.map((roleOption) => ({
+              label: t(`researchGroup.roles.${roleOption}`),
+              value: roleOption,
+            }))}
             value={role}
-          >
-            {INVITABLE_ROLES.map((roleOption) => (
-              <option key={roleOption} value={roleOption}>
-                {t(`researchGroup.roles.${roleOption}`)}
-              </option>
-            ))}
-          </FormFieldControl>
+          />
         </div>
 
         <DialogFooter>
-          <DialogActionButton
+          <LoadingButton
             disabled={!canSave}
-            isPending={isSaving}
-            label={t('researchGroup.invite.submit')}
+            isLoading={isSaving}
             loadingLabel={t('common.actions.saving')}
             onClick={() => void handleSubmit(submitForm)()}
-          />
+          >
+            {t('researchGroup.invite.submit')}
+          </LoadingButton>
         </DialogFooter>
       </DialogContent>
     </Dialog>

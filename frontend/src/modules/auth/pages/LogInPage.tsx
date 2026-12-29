@@ -8,7 +8,6 @@ export default function LogInPage() {
   const {
     form,
     canSubmit,
-    fieldErrors,
     isSubmitting,
     errorMessage,
     successMessage,
@@ -22,7 +21,6 @@ export default function LogInPage() {
       <LogInForm
         canSubmit={canSubmit}
         errorMessage={errorMessage}
-        fieldErrors={fieldErrors}
         form={form}
         isSubmitting={isSubmitting}
         successMessage={successMessage}

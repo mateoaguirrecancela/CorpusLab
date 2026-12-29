@@ -1,6 +1,9 @@
 import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { FieldError } from '@/components/ui/field';
+import { EmptyState } from '@/components/common/EmptyState';
 import { LabelRow } from '@/modules/project/setup/components/LabelRow';
 import { type ProjectSetupLabel } from '@/modules/project/shared/types/project';
 
@@ -38,38 +41,32 @@ export function ProjectSetupLabelsSection({
     <section>
       <div className="space-y-3">
         <div className="flex items-end justify-between gap-3">
-          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-            {t('project.create.labelsSectionTitle')} *
-          </p>
+          <p className="text-label">{t('project.create.labelsSectionTitle')} *</p>
 
-          <Button onClick={onAddLabel} size="action" type="button" variant="primaryAction">
-            <Plus className="mr-1 size-4" />
+          <Button onClick={onAddLabel} type="button">
+            <Plus />
             {t('project.create.addLabel')}
           </Button>
         </div>
 
         {canUseCsvColumnsAsLabels && (
           <label
-            className="flex cursor-pointer items-start gap-3 rounded-md border border-border bg-surface-base px-4 py-5 text-sm text-primary"
+            className="flex cursor-pointer items-center gap-3 rounded-lg border p-3 text-sm font-medium"
             htmlFor="create-project-use-csv-columns-as-labels"
           >
-            <input
+            <Checkbox
               checked={useCsvColumnsAsLabels}
-              className="mt-0.5 size-4 rounded border-border accent-primary"
               id="create-project-use-csv-columns-as-labels"
-              onChange={(event) => onUseCsvColumnsAsLabelsChange(event.currentTarget.checked)}
-              type="checkbox"
+              onCheckedChange={onUseCsvColumnsAsLabelsChange}
             />
-            <span className="block font-semibold">{t('project.create.useCsvColumnsAsLabels')}</span>
+            {t('project.create.useCsvColumnsAsLabels')}
           </label>
         )}
       </div>
 
       <div className="mt-4">
         {labels.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-border bg-background px-4 py-5 text-sm text-muted-foreground">
-            {t('project.create.labelsEmptyState')}
-          </p>
+          <EmptyState>{t('project.create.labelsEmptyState')}</EmptyState>
         ) : (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {labels.map((label, index) => (
@@ -87,9 +84,7 @@ export function ProjectSetupLabelsSection({
         )}
       </div>
 
-      {visibleErrorMessage ? (
-        <p className="mt-2 text-sm font-medium text-destructive">{visibleErrorMessage}</p>
-      ) : null}
+      <FieldError className="mt-2">{visibleErrorMessage}</FieldError>
     </section>
   );
 }

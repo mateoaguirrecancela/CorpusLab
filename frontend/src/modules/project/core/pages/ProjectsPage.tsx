@@ -26,14 +26,14 @@ export default function ProjectsPage() {
       <Button
         aria-pressed={showArchived}
         onClick={toggleArchived}
-        size="text"
+        size="sm"
         type="button"
-        variant="text"
+        variant="ghost"
       >
         {showArchived ? t('project.list.viewActive') : t('project.list.viewArchived')}
       </Button>
 
-      <Button onClick={openCreateProject} size="action" type="button" variant="primaryAction">
+      <Button onClick={openCreateProject} type="button">
         <Plus className="size-4" />
         {t('project.list.newProject')}
       </Button>

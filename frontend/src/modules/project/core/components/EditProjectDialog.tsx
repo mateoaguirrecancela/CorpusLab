@@ -11,7 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { Spinner } from '@/components/ui/spinner';
+import { LoadingButton } from '@/components/common/LoadingButton';
 import { ProjectAssignmentMembersList } from '@/modules/project/participants/components/ProjectAssignmentMembersList';
 import { useEditProjectDialog } from '@/modules/project/core/hooks/useEditProjectDialog';
 import { type ProjectParticipantAssignment } from '@/modules/project/shared/types/project';
@@ -80,16 +80,15 @@ export function EditProjectDialog({
       <Dialog open={open} onOpenChange={handleOpenChange}>
         {trigger ? <DialogTrigger render={trigger as ReactElement} /> : undefined}
 
-        <DialogContent className="flex max-h-[85dvh] flex-col sm:max-w-2xl">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle>{t('project.edit.title')}</DialogTitle>
           </DialogHeader>
 
-          <div className="my-6 -mx-2 min-h-0 flex-1 space-y-5 overflow-y-auto p-2">
+          <div className="-mx-(--dialog-spacing) max-h-[65dvh] space-y-4 overflow-y-auto px-(--dialog-spacing) py-1">
             <FormFieldControl
               id="edit-project-name"
               inputProps={{
-                'aria-invalid': Boolean(errors.name),
                 autoFocus: true,
                 maxLength: 256,
                 placeholder: t('project.edit.namePlaceholder'),
@@ -109,7 +108,6 @@ export function EditProjectDialog({
               message={errors.description?.message}
               onValueChange={setDescription}
               textareaProps={{
-                'aria-invalid': Boolean(errors.description),
                 maxLength: 2048,
                 placeholder: t('project.edit.descriptionPlaceholder'),
               }}
@@ -117,9 +115,7 @@ export function EditProjectDialog({
             />
 
             <div className="space-y-3">
-              <p className="text-xs font-bold tracking-widest text-muted-foreground uppercase">
-                {t('project.edit.participantsLabel')}
-              </p>
+              <p className="text-label">{t('project.edit.participantsLabel')}</p>
 
               <ProjectAssignmentMembersList
                 assignmentByUserId={assignmentByUserId}
@@ -127,7 +123,6 @@ export function EditProjectDialog({
                 isLoading={isLoadingMembers}
                 members={members}
                 onToggleSelection={toggleSelection}
-                selectionButtonClassName="rounded-md border p-4 text-left transition-all cursor-pointer"
               />
             </div>
           </div>
@@ -137,29 +132,20 @@ export function EditProjectDialog({
               <Button
                 disabled={isBusy}
                 onClick={handleDeleteRequest}
-                size="action-md"
                 type="button"
-                variant="danger"
+                variant="destructive"
               >
                 {t('project.edit.delete')}
               </Button>
             ) : undefined}
-            <Button
+            <LoadingButton
               disabled={!canSave}
               onClick={() => void handleUpdateProject()}
-              size="action-md"
-              type="button"
-              variant="primaryAction"
+              isLoading={isUpdating}
+              loadingLabel={t('common.actions.saving')}
             >
-              {isUpdating ? (
-                <span className="inline-flex items-center gap-2">
-                  <Spinner aria-hidden className="size-4" />
-                  {t('common.actions.saving')}
-                </span>
-              ) : (
-                t('project.edit.submit')
-              )}
-            </Button>
+              {t('project.edit.submit')}
+            </LoadingButton>
           </DialogFooter>
         </DialogContent>
       </Dialog>

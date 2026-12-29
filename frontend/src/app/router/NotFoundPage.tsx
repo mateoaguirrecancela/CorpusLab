@@ -15,12 +15,12 @@ export default function NotFoundPage({ embedded = false }: Readonly<NotFoundPage
   return (
     <div className="bg-background text-foreground">
       {!embedded && (
-        <header className="border-b border-border bg-surface-soft">
+        <header className="border-b border-border bg-card">
           <div className="mx-auto flex h-18 w-full max-w-7xl items-center px-6 sm:px-8">
             <Link className="inline-flex items-center gap-2" to="/home">
               <img
                 alt={t('common.appName')}
-                className="h-10 w-10 rounded-sm object-cover dark:hue-rotate-180 dark:invert"
+                className="size-10 rounded-sm object-cover dark:hue-rotate-180 dark:invert"
                 src={corpusLabLogo}
               />
               <span className="text-lg font-semibold tracking-tight text-foreground">
@@ -41,10 +41,7 @@ export default function NotFoundPage({ embedded = false }: Readonly<NotFoundPage
             {t('common.notFound.name')}
           </h1>
 
-          <Link
-            className={cn(buttonVariants({ variant: 'primaryAction', size: 'action' }), 'mt-8')}
-            to="/home"
-          >
+          <Link className={cn(buttonVariants(), 'mt-8')} to="/home">
             {t('common.notFound.primaryAction')}
           </Link>
         </div>

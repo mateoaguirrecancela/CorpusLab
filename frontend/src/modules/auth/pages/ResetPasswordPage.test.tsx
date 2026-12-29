@@ -40,19 +40,19 @@ function renderPage() {
   return userEvent.setup();
 }
 
-const codeInput = () => screen.getByLabelText('auth.resetPassword.code');
-const passwordInput = () => screen.getByLabelText('auth.resetPassword.newPassword');
+const codeInput = () => screen.getByLabelText('auth.resetPassword.code *');
+const passwordInput = () => screen.getByLabelText('auth.resetPassword.newPassword *');
 const button = (name: string) => screen.getByRole('button', { name });
 
 async function goToPasswordStep(user: ReturnType<typeof userEvent.setup>) {
   await user.type(codeInput(), '012345');
   await user.click(button('auth.resetPassword.verify'));
-  await screen.findByLabelText('auth.resetPassword.newPassword');
+  await screen.findByLabelText('auth.resetPassword.newPassword *');
 }
 
 async function submitPassword(user: ReturnType<typeof userEvent.setup>) {
   await user.type(passwordInput(), 'password1');
-  await user.type(screen.getByLabelText('auth.resetPassword.confirmPassword'), 'password1');
+  await user.type(screen.getByLabelText('auth.resetPassword.confirmPassword *'), 'password1');
   await user.click(button('auth.resetPassword.submit'));
 }
 
@@ -152,6 +152,16 @@ describe('ResetPasswordPage', () => {
     expect(usePasswordResetStore.getState().email).toBe('');
   });
 
+  it('keeps the button disabled without marking an error while the code is incomplete', async () => {
+    const user = renderPage();
+
+    await user.type(codeInput(), '012');
+
+    expect(button('auth.resetPassword.verify')).toBeDisabled();
+    expect(codeInput()).toHaveAttribute('aria-invalid', 'false');
+    expect(screen.queryByText('auth.resetPassword.invalidCode')).not.toBeInTheDocument();
+  });
+
   it('returns to an empty code step with the error when the code expires meanwhile', async () => {
     vi.mocked(resetPassword).mockRejectedValue({ response: { status: 400 } });
     const user = renderPage();
@@ -159,7 +169,7 @@ describe('ResetPasswordPage', () => {
     await goToPasswordStep(user);
     await submitPassword(user);
 
-    expect(await screen.findByLabelText('auth.resetPassword.code')).toHaveValue('');
+    expect(await screen.findByLabelText('auth.resetPassword.code *')).toHaveValue('');
     expect(toast.error).toHaveBeenCalledWith('reset-password-error', { id: 'reset-code-error' });
   });
 
@@ -168,7 +178,7 @@ describe('ResetPasswordPage', () => {
 
     await goToPasswordStep(user);
     await user.type(passwordInput(), 'password1');
-    await user.type(screen.getByLabelText('auth.resetPassword.confirmPassword'), 'password2');
+    await user.type(screen.getByLabelText('auth.resetPassword.confirmPassword *'), 'password2');
 
     expect(await screen.findByText('auth.resetPassword.passwordMismatch')).toBeInTheDocument();
     expect(button('auth.resetPassword.submit')).toBeDisabled();
@@ -181,7 +191,7 @@ describe('ResetPasswordPage', () => {
     await user.click(screen.getAllByRole('button', { name: 'common.aria.showPassword' })[0]);
 
     expect(passwordInput()).toHaveAttribute('type', 'text');
-    expect(screen.getByLabelText('auth.resetPassword.confirmPassword')).toHaveAttribute(
+    expect(screen.getByLabelText('auth.resetPassword.confirmPassword *')).toHaveAttribute(
       'type',
       'password',
     );

@@ -1,7 +1,7 @@
 import { type FieldErrors } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { FormFieldControl } from '@/components/common/FormFieldControl';
-import { DialogActionButton } from '@/modules/researchgroup/components/DialogActionButton';
+import { LoadingButton } from '@/components/common/LoadingButton';
 import { type JoinResearchGroupByCodeFormValues } from '@/modules/researchgroup/schemas/researchGroupFormSchemas';
 
 type JoinResearchGroupByCodeFormProps = Readonly<{
@@ -33,7 +33,6 @@ export function JoinResearchGroupByCodeForm({
             autoComplete: 'off',
             maxLength: 64,
             placeholder: t('researchGroup.invitationsDialog.codePlaceholder'),
-            'aria-invalid': Boolean(errors.invitationCode),
           }}
           label={t('researchGroup.invitationsDialog.codeLabel')}
           message={errors.invitationCode?.message}
@@ -41,13 +40,14 @@ export function JoinResearchGroupByCodeForm({
           value={invitationCode}
         />
 
-        <DialogActionButton
+        <LoadingButton
           disabled={!canJoinByCode}
-          isPending={isJoiningByCode}
-          label={t('researchGroup.invitationsDialog.joinSubmit')}
+          isLoading={isJoiningByCode}
           loadingLabel={t('researchGroup.invitationsDialog.joining')}
           onClick={onSubmit}
-        />
+        >
+          {t('researchGroup.invitationsDialog.joinSubmit')}
+        </LoadingButton>
       </div>
     </div>
   );

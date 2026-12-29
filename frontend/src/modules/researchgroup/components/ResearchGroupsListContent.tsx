@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
+import { EmptyState } from '@/components/common/EmptyState';
 import { EntitySummaryCard } from '@/components/common/EntitySummaryCard';
-import { Spinner } from '@/components/ui/spinner';
 import { type ResearchGroupSummary } from '@/modules/researchgroup/types/researchGroup';
 
 type ResearchGroupsListContentProps = Readonly<{
@@ -20,12 +20,9 @@ export function ResearchGroupsListContent({
 
   if (isLoading) {
     return (
-      <div className="mt-6 text-sm text-muted-foreground">
-        <span className="inline-flex items-center gap-2">
-          <Spinner aria-hidden className="size-4" />
-          {t('researchGroup.loading')}
-        </span>
-      </div>
+      <EmptyState className="mt-6" status="loading">
+        {t('researchGroup.loading')}
+      </EmptyState>
     );
   }
 
@@ -34,7 +31,7 @@ export function ResearchGroupsListContent({
   }
 
   if (groups.length === 0) {
-    return <div className="mt-6 text-sm text-muted-foreground">{t('researchGroup.noGroups')}</div>;
+    return <EmptyState className="mt-6">{t('researchGroup.noGroups')}</EmptyState>;
   }
 
   return (

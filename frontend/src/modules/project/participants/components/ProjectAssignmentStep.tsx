@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
+import { LoadingButton } from '@/components/common/LoadingButton';
 import { ProjectAssignmentMembersList } from '@/modules/project/participants/components/ProjectAssignmentMembersList';
 import { useProjectAssignmentStep } from '@/modules/project/participants/hooks/useProjectAssignmentStep';
 import { type ProjectParticipantAssignment } from '@/modules/project/shared/types/project';
@@ -31,9 +31,7 @@ export function ProjectAssignmentStep({
 
   return (
     <div className="mt-8 space-y-3">
-      <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-        {t('project.create.steps.assignment')} *
-      </p>
+      <p className="text-label">{t('project.create.steps.assignment')} *</p>
 
       <ProjectAssignmentMembersList
         assignmentByUserId={assignmentByUserId}
@@ -41,29 +39,20 @@ export function ProjectAssignmentStep({
         isLoading={isLoading}
         members={members}
         onToggleSelection={toggleSelection}
-        selectionButtonClassName="rounded-md border p-4 text-left transition-all"
       />
 
       <div className="flex justify-end gap-3">
-        <Button onClick={onBack} size="action" type="button" variant="secondaryAction">
+        <Button onClick={onBack} type="button" variant="outline">
           {t('project.create.previousStepSimple')}
         </Button>
-        <Button
+        <LoadingButton
           disabled={isSubmitting || isLoading || isError}
           onClick={() => void handleAssign()}
-          size="action-xl"
-          type="button"
-          variant="primaryAction"
+          isLoading={isSubmitting}
+          loadingLabel={t('project.create.finishingCreateProject')}
         >
-          {isSubmitting ? (
-            <span className="inline-flex items-center gap-2">
-              <Spinner aria-hidden className="size-4" />
-              {t('project.create.finishingCreateProject')}
-            </span>
-          ) : (
-            t('project.create.finishCreateProject')
-          )}
-        </Button>
+          {t('project.create.finishCreateProject')}
+        </LoadingButton>
       </div>
     </div>
   );

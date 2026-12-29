@@ -35,15 +35,11 @@ function CsvLabelColumnContent({ csvLabelColumnValues }: CsvLabelColumnContentPr
 
   return (
     <div className="mt-4 border-t border-border pt-6">
-      <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
-        {t('project.annotationPage.csvLabelOptionsTitle')}
-      </h3>
+      <h3 className="text-label">{t('project.annotationPage.csvLabelOptionsTitle')}</h3>
       <div className="mt-3 space-y-4">
         {csvLabelColumnValues.map((columnValue) => (
           <div key={columnValue.name}>
-            <p className="truncate text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              {columnValue.name}
-            </p>
+            <p className="truncate text-label">{columnValue.name}</p>
             <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
               {columnValue.value}
             </p>
@@ -147,9 +143,7 @@ export function AnnotationCsvSourceContent({
   }
 
   const columnHeader = annotationTargetColumn ? (
-    <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
-      {annotationTargetColumn}
-    </h3>
+    <h3 className="text-label">{annotationTargetColumn}</h3>
   ) : null;
 
   if (annotationProjectType === 'NER') {

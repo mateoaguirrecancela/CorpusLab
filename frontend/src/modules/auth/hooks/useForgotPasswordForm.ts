@@ -23,20 +23,12 @@ export function useForgotPasswordForm() {
   const navigate = useNavigate();
   const registerCodeSent = usePasswordResetStore((state) => state.registerCodeSent);
   const forgotPasswordSchema = useMemo(() => createForgotPasswordSchema(t), [t]);
-  const {
-    form,
-    canSubmit,
-    fieldErrors,
-    isSubmitting,
-    errorMessage,
-    setErrorMessage,
-    submitForm,
-    updateField,
-  } = useAuthFormController<ForgotPasswordFormValues>({
-    defaultValues: INITIAL_FORGOT_PASSWORD_STATE,
-    fieldNames: FORGOT_PASSWORD_FIELDS,
-    schema: forgotPasswordSchema,
-  });
+  const { form, canSubmit, isSubmitting, errorMessage, setErrorMessage, submitForm, updateField } =
+    useAuthFormController<ForgotPasswordFormValues>({
+      defaultValues: INITIAL_FORGOT_PASSWORD_STATE,
+      fieldNames: FORGOT_PASSWORD_FIELDS,
+      schema: forgotPasswordSchema,
+    });
 
   const forgotPasswordValues: ForgotPasswordFormState = form;
 
@@ -56,7 +48,6 @@ export function useForgotPasswordForm() {
   return {
     form: forgotPasswordValues,
     canSubmit,
-    fieldErrors,
     isSubmitting,
     errorMessage,
     updateField,

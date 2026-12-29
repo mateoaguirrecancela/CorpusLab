@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
+import { LoadingButton } from '@/components/common/LoadingButton';
 
 type ProjectSetupFooterActionsProps = Readonly<{
   canSaveSetup: boolean;
@@ -19,25 +19,17 @@ export function ProjectSetupFooterActions({
 
   return (
     <div className="flex justify-end gap-3">
-      <Button onClick={onBack} size="action" type="button" variant="secondaryAction">
+      <Button onClick={onBack} type="button" variant="outline">
         {t('project.create.previousStepSimple')}
       </Button>
-      <Button
+      <LoadingButton
         disabled={!canSaveSetup}
         onClick={onSave}
-        size="action-xl"
-        type="button"
-        variant="primaryAction"
+        isLoading={isPreparingSetup}
+        loadingLabel={t('project.create.savingSetup')}
       >
-        {isPreparingSetup ? (
-          <span className="inline-flex items-center gap-2">
-            <Spinner aria-hidden className="size-4" />
-            {t('project.create.savingSetup')}
-          </span>
-        ) : (
-          t('project.create.nextStepSimple')
-        )}
-      </Button>
+        {t('project.create.nextStepSimple')}
+      </LoadingButton>
     </div>
   );
 }

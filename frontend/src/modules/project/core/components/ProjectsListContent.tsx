@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
+import { EmptyState } from '@/components/common/EmptyState';
 import { EntitySummaryCard } from '@/components/common/EntitySummaryCard';
-import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
+import { LoadingButton } from '@/components/common/LoadingButton';
 import { type ProjectAssignedSummary } from '@/modules/project/shared/types/project';
 import { participantRoleI18nKey } from '@/modules/project/shared/utils/projectDisplayUtils';
 
@@ -30,19 +30,12 @@ export function ProjectsListContent({
 
   return (
     <div className="mt-6">
-      {isLoading && (
-        <div className="text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-2">
-            <Spinner aria-hidden className="size-4" />
-            {t('project.list.loading')}
-          </span>
-        </div>
-      )}
+      {isLoading && <EmptyState status="loading">{t('project.list.loading')}</EmptyState>}
 
       {!isLoading && errorMessage.length === 0 && projects.length === 0 && (
-        <div className="text-sm text-muted-foreground">
+        <EmptyState>
           {showArchived ? t('project.list.emptyArchived') : t('project.list.empty')}
-        </div>
+        </EmptyState>
       )}
 
       {!isLoading && projects.length > 0 && (
@@ -72,16 +65,15 @@ export function ProjectsListContent({
 
           {hasNextPage && (
             <div className="mt-6 flex justify-center">
-              <Button
-                disabled={isFetchingNextPage}
+              <LoadingButton
+                isLoading={isFetchingNextPage}
+                loadingLabel={t('project.list.loadingMore')}
                 onClick={onLoadMore}
-                size="text"
-                type="button"
-                variant="text"
+                size="sm"
+                variant="ghost"
               >
-                {isFetchingNextPage && <Spinner aria-hidden className="size-4" />}
-                {isFetchingNextPage ? t('project.list.loadingMore') : t('project.list.loadMore')}
-              </Button>
+                {t('project.list.loadMore')}
+              </LoadingButton>
             </div>
           )}
         </>

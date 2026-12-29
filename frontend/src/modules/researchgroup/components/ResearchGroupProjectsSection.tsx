@@ -2,7 +2,8 @@ import { FlaskConical, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { EntitySummaryCard } from '@/components/common/EntitySummaryCard';
 import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
+import { LoadingButton } from '@/components/common/LoadingButton';
+import { EmptyState } from '@/components/common/EmptyState';
 import { type ResearchGroupAssignedProjectSummary } from '@/modules/researchgroup/types/researchGroup';
 import { researchGroupProjectParticipantRoleI18nKey } from '@/modules/researchgroup/utils/researchGroupUtils';
 
@@ -32,14 +33,7 @@ type ResearchGroupProjectsContentProps = Readonly<{
 function ResearchGroupProjectsLoading() {
   const { t } = useTranslation();
 
-  return (
-    <div className="rounded-md border border-border bg-surface-base px-4 py-6 text-sm text-muted-foreground">
-      <span className="inline-flex items-center gap-2">
-        <Spinner aria-hidden className="size-4" />
-        {t('project.list.loading')}
-      </span>
-    </div>
-  );
+  return <EmptyState status="loading">{t('project.list.loading')}</EmptyState>;
 }
 
 function ResearchGroupProjectsEmpty({
@@ -48,9 +42,9 @@ function ResearchGroupProjectsEmpty({
   const { t } = useTranslation();
 
   return (
-    <p className="rounded-md border border-dashed border-border bg-surface-base px-4 py-5 text-sm text-muted-foreground">
+    <EmptyState>
       {showArchivedProjects ? t('project.list.emptyArchived') : t('project.list.empty')}
-    </p>
+    </EmptyState>
   );
 }
 
@@ -82,18 +76,15 @@ function ResearchGroupProjectsGrid({
 
       {hasNextProjectsPage && (
         <div className="mt-6 flex justify-center">
-          <Button
-            disabled={isFetchingNextProjectsPage}
+          <LoadingButton
+            isLoading={isFetchingNextProjectsPage}
+            loadingLabel={t('project.list.loadingMore')}
             onClick={onLoadMoreProjects}
-            size="text"
-            type="button"
-            variant="text"
+            size="sm"
+            variant="ghost"
           >
-            {isFetchingNextProjectsPage && <Spinner aria-hidden className="size-4" />}
-            {isFetchingNextProjectsPage
-              ? t('project.list.loadingMore')
-              : t('project.list.loadMore')}
-          </Button>
+            {t('project.list.loadMore')}
+          </LoadingButton>
         </div>
       )}
     </>
@@ -144,8 +135,8 @@ export function ResearchGroupProjectsSection({
 
   return (
     <section>
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="inline-flex items-center gap-4 text-3xl font-black tracking-tight text-primary">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="flex items-center gap-2 text-heading">
           <FlaskConical className="size-7" />
           {t('researchGroup.detail.projects')}
         </h2>
@@ -154,15 +145,15 @@ export function ResearchGroupProjectsSection({
           <Button
             aria-pressed={showArchivedProjects}
             onClick={onToggleArchivedProjects}
-            size="text"
+            size="sm"
             type="button"
-            variant="text"
+            variant="ghost"
           >
             {showArchivedProjects ? t('project.list.viewActive') : t('project.list.viewArchived')}
           </Button>
 
           {canCreateProjects && (
-            <Button onClick={onCreateProject} size="action" type="button" variant="primaryAction">
+            <Button onClick={onCreateProject} type="button">
               <Plus className="size-4" />
               {t('researchGroup.detail.newProject')}
             </Button>

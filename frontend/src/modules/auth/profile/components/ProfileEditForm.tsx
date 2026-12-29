@@ -1,9 +1,10 @@
 import { CalendarDays, Globe, MapPin, UserRound } from 'lucide-react';
-import { type ComponentProps, type ReactNode, useMemo } from 'react';
+import { type ReactNode, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { DatePicker } from '@/components/common/DatePicker';
 import { FormFieldControl } from '@/components/common/FormFieldControl';
 import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
+import { LoadingButton } from '@/components/common/LoadingButton';
 import { buildCountryOptions } from '@/shared/constants/countries';
 import { getResolvedLanguage } from '@/app/config/i18n';
 import { CountryCombobox } from '@/modules/auth/components/CountryCombobox';
@@ -31,7 +32,6 @@ type ProfileInputFieldProps = Readonly<{
   icon: ReactNode;
   label: string;
   message?: string;
-  inputType?: ComponentProps<'input'>['type'];
   placeholder?: string;
   onFieldChange: ProfileFieldChangeHandler;
 }>;
@@ -47,7 +47,6 @@ function ProfileInputField({
   field,
   form,
   icon,
-  inputType,
   label,
   message,
   placeholder,
@@ -55,14 +54,12 @@ function ProfileInputField({
 }: ProfileInputFieldProps) {
   return (
     <FormFieldControl
-      controlClassName="bg-surface-base"
       icon={icon}
       id={field}
       inputProps={{
         autoComplete: 'off',
         placeholder,
       }}
-      inputType={inputType}
       label={label}
       message={message}
       onValueChange={(value) => onFieldChange(field, value)}
@@ -77,25 +74,17 @@ function ProfileEditActions({ canSave, isSaving, onCancel, onSave }: ProfileEdit
 
   return (
     <div className="mt-5 flex flex-wrap justify-center gap-3">
-      <Button onClick={onCancel} size="action-md" type="button" variant="secondaryAction">
+      <Button onClick={onCancel} type="button" variant="outline">
         {t('common.actions.cancel')}
       </Button>
-      <Button
+      <LoadingButton
         disabled={!canSave}
         onClick={onSave}
-        size="action-md"
-        type="button"
-        variant="primaryAction"
+        isLoading={isSaving}
+        loadingLabel={t('common.actions.saving')}
       >
-        {isSaving ? (
-          <span className="inline-flex items-center gap-2">
-            <Spinner aria-hidden className="size-4" />
-            {t('common.actions.saving')}
-          </span>
-        ) : (
-          t('common.actions.saveChanges')
-        )}
-      </Button>
+        {t('common.actions.saveChanges')}
+      </LoadingButton>
     </div>
   );
 }
@@ -137,14 +126,21 @@ export function ProfileEditForm({
           onFieldChange={onFieldChange}
         />
 
-        <ProfileInputField
-          field="birth"
-          form={form}
+        <FormFieldControl
+          controlType="custom"
           icon={<CalendarDays className="size-4" />}
-          inputType="date"
+          id="birth"
           label={t('home.profile.birthDate')}
           message={fieldErrors.birth}
-          onFieldChange={onFieldChange}
+          renderControl={(controlProps) => (
+            <DatePicker
+              {...controlProps}
+              maxDate={new Date()}
+              onValueChange={(value) => onFieldChange('birth', value)}
+              value={form.birth}
+            />
+          )}
+          required
         />
 
         <FormFieldControl
@@ -165,9 +161,9 @@ export function ProfileEditForm({
           id="countryCode"
           label={t('home.profile.country')}
           message={fieldErrors.countryCode}
-          renderControl={({ id }) => (
+          renderControl={(controlProps) => (
             <CountryCombobox
-              id={id}
+              {...controlProps}
               options={countryOptions}
               placeholder={t('home.profile.searchCountry')}
               value={form.countryCode}
