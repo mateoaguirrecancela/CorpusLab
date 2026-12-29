@@ -1,202 +1,158 @@
+import { useState } from 'react';
 import { act, renderHook } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
+import { LABEL_COLOR_PALETTE } from '@/modules/project/setup/constants/labelColorPalette';
 import { useProjectSetupLabelEditor } from '@/modules/project/setup/hooks/useProjectSetupLabelEditor';
 import { type ProjectSetupLabel } from '@/modules/project/shared/types/project';
 
-function baseParams(overrides: Partial<Parameters<typeof useProjectSetupLabelEditor>[0]> = {}) {
-  return {
-    annotationTargetColumn: 'text',
-    csvHeaderOptions: ['text', 'label', 'sentiment'],
-    isCsvLabelModeEnabled: false,
-    isNerProjectType: false,
-    labels: [] as ProjectSetupLabel[],
-    onDuplicateLabel: vi.fn(),
-    setLabelsValue: vi.fn(),
-    ...overrides,
-  };
+function renderEditor({
+  initialLabels = [],
+  isNerProjectType = false,
+}: { initialLabels?: ProjectSetupLabel[]; isNerProjectType?: boolean } = {}) {
+  return renderHook(() => {
+    const [labels, setLabelsValue] = useState(initialLabels);
+    const editor = useProjectSetupLabelEditor({
+      annotationTargetColumn: 'text',
+      csvHeaderOptions: ['text', 'label', 'sentiment'],
+      isNerProjectType,
+      labels,
+      setLabelsValue,
+    });
+    return { editor, labels };
+  }).result;
 }
 
-describe('dialog open/close', () => {
-  it('opens the create dialog with a blank draft', () => {
-    const params = baseParams({ labels: [{ name: 'Positive', color: null }] });
-    const { result } = renderHook(() => useProjectSetupLabelEditor(params));
+const POSITIVE = { name: 'Positive', color: null };
+const NEGATIVE = { name: 'Negative', color: null };
 
-    act(() => result.current.openCreateLabelDialog());
-
-    expect(result.current.isLabelEditorOpen).toBe(true);
-    expect(result.current.labelDialogMode).toBe('create');
-    expect(result.current.draftLabelName).toBe('');
-  });
-
-  it('opens the edit dialog pre-filled with the target label', () => {
-    const params = baseParams({ labels: [{ name: 'Positive', color: '#ff0000' }] });
-    const { result } = renderHook(() => useProjectSetupLabelEditor(params));
-
-    act(() => result.current.openEditLabelDialog(0));
-
-    expect(result.current.labelDialogMode).toBe('edit');
-    expect(result.current.draftLabelName).toBe('Positive');
-    expect(result.current.draftLabelColor).toBe('#ff0000');
-  });
-
-  it('does nothing when editing an out-of-range index', () => {
-    const params = baseParams();
-    const { result } = renderHook(() => useProjectSetupLabelEditor(params));
-
-    act(() => result.current.openEditLabelDialog(5));
-
-    expect(result.current.isLabelEditorOpen).toBe(false);
-  });
-
-  it('resetLabelEditor clears the draft and closes the dialog', () => {
-    const params = baseParams();
-    const { result } = renderHook(() => useProjectSetupLabelEditor(params));
-    act(() => result.current.openCreateLabelDialog());
-    act(() => result.current.setDraftLabelName('draft'));
-
-    act(() => result.current.resetLabelEditor());
-
-    expect(result.current.isLabelEditorOpen).toBe(false);
-    expect(result.current.draftLabelName).toBe('');
-  });
-});
-
-describe('isLabelDialogSaveDisabled', () => {
-  it('is disabled with a blank name', () => {
-    const params = baseParams();
-    const { result } = renderHook(() => useProjectSetupLabelEditor(params));
-
-    expect(result.current.isLabelDialogSaveDisabled).toBe(true);
-  });
-
-  it('is enabled with a name for non-NER projects', () => {
-    const params = baseParams();
-    const { result } = renderHook(() => useProjectSetupLabelEditor(params));
-    act(() => result.current.setDraftLabelName('Positive'));
-
-    expect(result.current.isLabelDialogSaveDisabled).toBe(false);
-  });
-
-  it('requires a color for NER projects', () => {
-    const params = baseParams({ isNerProjectType: true });
-    const { result } = renderHook(() => useProjectSetupLabelEditor(params));
-    act(() => result.current.setDraftLabelName('Person'));
-    act(() => result.current.setDraftLabelColor(''));
-
-    expect(result.current.isLabelDialogSaveDisabled).toBe(true);
-  });
-});
-
-describe('saveLabelFromDialog', () => {
+describe('addLabel', () => {
   it('adds a new label and clears the draft name', () => {
-    const params = baseParams();
-    const { result } = renderHook(() => useProjectSetupLabelEditor(params));
-    act(() => result.current.openCreateLabelDialog());
-    act(() => result.current.setDraftLabelName('Positive'));
+    const result = renderEditor();
+    expect(result.current.editor.canAddLabel).toBe(false);
 
-    act(() => result.current.saveLabelFromDialog());
+    act(() => result.current.editor.setDraftLabelName(' Positive '));
+    expect(result.current.editor.canAddLabel).toBe(true);
+    act(() => result.current.editor.addLabel());
 
-    expect(params.setLabelsValue).toHaveBeenCalledWith(expect.any(Function));
-    const updater = vi.mocked(params.setLabelsValue).mock.calls[0][0] as (
-      l: ProjectSetupLabel[],
-    ) => ProjectSetupLabel[];
-    expect(updater([])).toEqual([{ color: null, name: 'Positive' }]);
-    expect(result.current.isLabelEditorOpen).toBe(false);
+    expect(result.current.labels).toEqual([POSITIVE]);
+    expect(result.current.editor.draftLabelName).toBe('');
   });
 
   it('does nothing when the draft name is blank', () => {
-    const params = baseParams();
-    const { result } = renderHook(() => useProjectSetupLabelEditor(params));
+    const result = renderEditor();
+    act(() => result.current.editor.setDraftLabelName('   '));
 
-    act(() => result.current.saveLabelFromDialog());
+    expect(result.current.editor.canAddLabel).toBe(false);
+    act(() => result.current.editor.addLabel());
 
-    expect(params.setLabelsValue).not.toHaveBeenCalled();
+    expect(result.current.labels).toEqual([]);
   });
 
-  it('reports a duplicate name instead of saving', () => {
-    const params = baseParams({ labels: [{ name: 'Positive', color: null }] });
-    const { result } = renderHook(() => useProjectSetupLabelEditor(params));
-    act(() => result.current.openCreateLabelDialog());
-    act(() => result.current.setDraftLabelName('positive'));
+  it('reports a duplicate name instead of saving, until the name changes', () => {
+    const result = renderEditor({ initialLabels: [POSITIVE] });
+    act(() => result.current.editor.setDraftLabelName('positive'));
+    expect(result.current.editor.hasDuplicatedLabels).toBe(false);
 
-    act(() => result.current.saveLabelFromDialog());
+    act(() => result.current.editor.addLabel());
+    expect(result.current.labels).toEqual([POSITIVE]);
+    expect(result.current.editor.hasDuplicatedLabels).toBe(true);
+    expect(result.current.editor.hasValidLabelNames).toBe(true);
 
-    expect(params.onDuplicateLabel).toHaveBeenCalled();
-    expect(params.setLabelsValue).not.toHaveBeenCalled();
+    act(() => result.current.editor.setDraftLabelName('positives'));
+    expect(result.current.editor.hasDuplicatedLabels).toBe(false);
   });
 
-  it('rejects a name outside the available csv headers in csv label mode', () => {
-    const params = baseParams({ isCsvLabelModeEnabled: true });
-    const { result } = renderHook(() => useProjectSetupLabelEditor(params));
-    act(() => result.current.openCreateLabelDialog());
-    act(() => result.current.setDraftLabelName('not-a-header'));
+  it('gives each NER label a different color', () => {
+    const result = renderEditor({ isNerProjectType: true });
 
-    act(() => result.current.saveLabelFromDialog());
+    for (const name of ['Person', 'Place']) {
+      act(() => result.current.editor.setDraftLabelName(name));
+      act(() => result.current.editor.addLabel());
+    }
 
-    expect(params.setLabelsValue).not.toHaveBeenCalled();
+    expect(result.current.labels).toEqual([
+      { color: LABEL_COLOR_PALETTE[0], name: 'Person' },
+      { color: LABEL_COLOR_PALETTE[1], name: 'Place' },
+    ]);
   });
 
-  it('replaces the label at the editing index when saving an edit', () => {
-    const params = baseParams({
-      labels: [
-        { name: 'Positive', color: null },
-        { name: 'Negative', color: null },
+  it('clearDraft clears the draft and its error', () => {
+    const result = renderEditor({ initialLabels: [POSITIVE] });
+    act(() => result.current.editor.setDraftLabelName('Positive'));
+    act(() => result.current.editor.addLabel());
+
+    act(() => result.current.editor.clearDraft());
+
+    expect(result.current.editor.draftLabelName).toBe('');
+    expect(result.current.editor.hasDuplicatedLabels).toBe(false);
+  });
+});
+
+describe('changeLabelAt', () => {
+  it('replaces only the label at the given index', () => {
+    const result = renderEditor({ initialLabels: [POSITIVE, NEGATIVE] });
+
+    act(() => result.current.editor.changeLabelAt(0, { name: 'Great' }));
+    act(() => result.current.editor.changeLabelAt(1, { color: '#ff0000' }));
+
+    expect(result.current.labels).toEqual([
+      { color: null, name: 'Great' },
+      { color: '#ff0000', name: 'Negative' },
+    ]);
+  });
+
+  it('does nothing for an out-of-range index', () => {
+    const result = renderEditor({ initialLabels: [POSITIVE] });
+
+    act(() => result.current.editor.changeLabelAt(5, { name: 'Great' }));
+
+    expect(result.current.labels).toEqual([POSITIVE]);
+  });
+
+  it('reports a name that another label already has', () => {
+    const result = renderEditor({ initialLabels: [POSITIVE, NEGATIVE] });
+
+    act(() => result.current.editor.changeLabelAt(1, { name: 'positive' }));
+
+    expect(result.current.editor.hasDuplicatedLabels).toBe(true);
+    expect(result.current.editor.hasValidLabelNames).toBe(false);
+  });
+
+  it('does not accept a blank name, but it is not a duplicate', () => {
+    const result = renderEditor({
+      initialLabels: [
+        { name: '', color: null },
+        { name: '', color: null },
       ],
     });
-    const { result } = renderHook(() => useProjectSetupLabelEditor(params));
-    act(() => result.current.openEditLabelDialog(0));
-    act(() => result.current.setDraftLabelName('Great'));
 
-    act(() => result.current.saveLabelFromDialog());
-
-    const updater = vi.mocked(params.setLabelsValue).mock.calls[0][0] as (
-      l: ProjectSetupLabel[],
-    ) => ProjectSetupLabel[];
-    expect(updater(params.labels)).toEqual([
-      { color: null, name: 'Great' },
-      { name: 'Negative', color: null },
-    ]);
+    expect(result.current.editor.hasDuplicatedLabels).toBe(false);
+    expect(result.current.editor.hasValidLabelNames).toBe(false);
   });
 });
 
 describe('removeLabelAt', () => {
   it('removes the label at the given index', () => {
-    const params = baseParams({
-      labels: [
-        { name: 'A', color: null },
-        { name: 'B', color: null },
-      ],
-    });
-    const { result } = renderHook(() => useProjectSetupLabelEditor(params));
+    const result = renderEditor({ initialLabels: [POSITIVE, NEGATIVE] });
 
-    act(() => result.current.removeLabelAt(0));
+    act(() => result.current.editor.removeLabelAt(0));
 
-    const updater = vi.mocked(params.setLabelsValue).mock.calls[0][0] as (
-      l: ProjectSetupLabel[],
-    ) => ProjectSetupLabel[];
-    expect(updater(params.labels)).toEqual([{ name: 'B', color: null }]);
+    expect(result.current.labels).toEqual([NEGATIVE]);
   });
 });
 
-describe('availableCsvLabelOptions', () => {
-  it('excludes the target column and already-used labels', () => {
-    const params = baseParams({ labels: [{ name: 'label', color: null }] });
-    const { result } = renderHook(() => useProjectSetupLabelEditor(params));
-
-    expect(result.current.availableCsvLabelOptions).toEqual([
-      { label: 'sentiment', value: 'sentiment' },
-    ]);
+describe('csv columns', () => {
+  it('offers all the columns but the one to annotate', () => {
+    expect(renderEditor().current.editor.csvColumns).toEqual(['label', 'sentiment']);
   });
 
-  it('exposes csvLabelNameOptions only when csv label mode is enabled', () => {
-    const enabled = renderHook(() =>
-      useProjectSetupLabelEditor(baseParams({ isCsvLabelModeEnabled: true })),
-    );
-    expect(enabled.result.current.csvLabelNameOptions).toBeDefined();
+  it('adds and removes a column as a label', () => {
+    const result = renderEditor();
 
-    const disabled = renderHook(() =>
-      useProjectSetupLabelEditor(baseParams({ isCsvLabelModeEnabled: false })),
-    );
-    expect(disabled.result.current.csvLabelNameOptions).toBeUndefined();
+    act(() => result.current.editor.toggleCsvColumn('label'));
+    act(() => result.current.editor.toggleCsvColumn('sentiment'));
+    act(() => result.current.editor.toggleCsvColumn('label'));
+
+    expect(result.current.labels).toEqual([{ color: null, name: 'sentiment' }]);
   });
 });

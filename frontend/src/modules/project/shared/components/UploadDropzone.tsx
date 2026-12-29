@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { FileUp } from 'lucide-react';
+import { Upload } from 'lucide-react';
 import { useDropzone, type Accept, type FileRejection } from 'react-dropzone';
 import { cn } from '@/shared/utils/cn';
 
@@ -8,7 +8,8 @@ export type UploadDropzoneFileRejection = FileRejection;
 
 type UploadDropzoneProps = Readonly<{
   accept: Accept;
-  description: string;
+  /** For adding more files when there are some already. */
+  isCompact?: boolean;
   multiple?: boolean;
   onFilesChange: (files: File[]) => void;
   onFilesRejected?: (fileRejections: FileRejection[]) => void;
@@ -17,7 +18,7 @@ type UploadDropzoneProps = Readonly<{
 
 export function UploadDropzone({
   accept,
-  description,
+  isCompact = false,
   multiple = false,
   onFilesChange,
   onFilesRejected,
@@ -45,11 +46,12 @@ export function UploadDropzone({
   const rootProps = getRootProps({
     'aria-label': title,
     className: cn(
-      'block cursor-pointer rounded-lg border border-dashed border-border bg-background p-6 text-center transition-colors',
-      isDragAccept ? 'border-primary bg-accent/50' : 'hover:bg-accent/50',
+      'flex cursor-pointer items-center justify-center gap-3.5 rounded-xl border border-dashed border-input bg-card/60 p-6 text-center transition-colors outline-none',
+      isCompact ? 'min-h-16 py-3' : 'min-h-52 flex-col',
+      isDragAccept ? 'border-primary bg-accent' : 'hover:bg-accent',
       isDragReject ? 'border-destructive bg-destructive/10' : '',
-      isDragActive && !isDragAccept && !isDragReject ? 'border-primary bg-accent/50' : '',
-      isFocused ? 'outline-none ring-2 ring-ring/50' : '',
+      isDragActive && !isDragAccept && !isDragReject ? 'border-primary bg-accent' : '',
+      isFocused ? 'ring-3 ring-ring/50' : '',
     ),
     role: 'button',
   });
@@ -60,9 +62,10 @@ export function UploadDropzone({
 
   return (
     <div {...rootProps}>
-      <FileUp className="mx-auto size-8 text-primary" />
-      <p className="mt-3 text-sm font-semibold text-primary">{title}</p>
-      <p className="mt-1 text-xs text-muted-foreground">{description}</p>
+      <span className="grid size-9 shrink-0 place-items-center rounded-md bg-card shadow-outline">
+        <Upload aria-hidden className="size-4.5" />
+      </span>
+      <p className="text-sm font-medium">{title}</p>
       <input {...inputProps} />
     </div>
   );

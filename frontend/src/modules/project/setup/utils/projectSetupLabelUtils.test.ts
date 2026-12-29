@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { LABEL_COLOR_PALETTE } from '@/modules/project/setup/constants/labelColorPalette';
 import {
   createLabelCandidate,
-  getAvailableCsvLabelOptions,
+  getCsvLabelColumns,
   hasDuplicateLabelName,
+  nextLabelColor,
   normalizeLabelsForProjectType,
   removeLabelMatchingName,
 } from '@/modules/project/setup/utils/projectSetupLabelUtils';
@@ -39,15 +41,15 @@ describe('hasDuplicateLabelName', () => {
   ];
 
   it('detects a case-insensitive duplicate when creating', () => {
-    expect(hasDuplicateLabelName(labels, 'positive', 'create', null)).toBe(true);
+    expect(hasDuplicateLabelName(labels, 'positive')).toBe(true);
   });
 
   it('ignores the label currently being edited', () => {
-    expect(hasDuplicateLabelName(labels, 'positive', 'edit', 0)).toBe(false);
+    expect(hasDuplicateLabelName(labels, 'positive', 0)).toBe(false);
   });
 
   it('still flags a duplicate against a different label while editing', () => {
-    expect(hasDuplicateLabelName(labels, 'negative', 'edit', 0)).toBe(true);
+    expect(hasDuplicateLabelName(labels, 'negative', 0)).toBe(true);
   });
 });
 
@@ -84,26 +86,29 @@ describe('removeLabelMatchingName', () => {
   });
 });
 
-describe('getAvailableCsvLabelOptions', () => {
-  it('excludes the target column and already-selected labels', () => {
-    const options = getAvailableCsvLabelOptions({
-      annotationTargetColumn: 'text',
-      csvHeaderOptions: ['text', 'label', 'sentiment'],
-      editingLabelName: '',
-      labels: [{ name: 'label', color: null }],
-    });
+describe('getCsvLabelColumns', () => {
+  it('excludes the target column and the blank ones', () => {
+    expect(getCsvLabelColumns(['text', ' ', 'label', 'sentiment'], ' Text ')).toEqual([
+      'label',
+      'sentiment',
+    ]);
+  });
+});
 
-    expect(options).toEqual([{ label: 'sentiment', value: 'sentiment' }]);
+describe('nextLabelColor', () => {
+  it('returns the first color that is not in use', () => {
+    expect(nextLabelColor([])).toBe(LABEL_COLOR_PALETTE[0]);
+    expect(
+      nextLabelColor([
+        { name: 'a', color: LABEL_COLOR_PALETTE[0] },
+        { name: 'b', color: LABEL_COLOR_PALETTE[2] },
+      ]),
+    ).toBe(LABEL_COLOR_PALETTE[1]);
   });
 
-  it('keeps the header being edited even if it matches a selected label', () => {
-    const options = getAvailableCsvLabelOptions({
-      annotationTargetColumn: 'text',
-      csvHeaderOptions: ['text', 'label'],
-      editingLabelName: 'label',
-      labels: [{ name: 'label', color: null }],
-    });
+  it('starts again when all the colors are in use', () => {
+    const labels = LABEL_COLOR_PALETTE.map((color) => ({ color, name: color }));
 
-    expect(options).toEqual([{ label: 'label', value: 'label' }]);
+    expect(nextLabelColor(labels)).toBe(LABEL_COLOR_PALETTE[0]);
   });
 });

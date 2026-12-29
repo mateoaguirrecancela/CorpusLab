@@ -41,12 +41,10 @@ function pdfFile(name = 'guide.pdf', sizeBytes = 10): File {
 }
 
 async function addTwoLabels(result: { current: ReturnType<typeof useProjectSetupStep> }) {
-  act(() => result.current.labelEditor.openCreateLabelDialog());
   act(() => result.current.labelEditor.setDraftLabelName('Positive'));
-  act(() => result.current.labelEditor.saveLabelFromDialog());
-  act(() => result.current.labelEditor.openCreateLabelDialog());
+  act(() => result.current.labelEditor.addLabel());
   act(() => result.current.labelEditor.setDraftLabelName('Negative'));
-  act(() => result.current.labelEditor.saveLabelFromDialog());
+  act(() => result.current.labelEditor.addLabel());
   await waitFor(() => expect(result.current.labels).toHaveLength(2));
 }
 
@@ -67,12 +65,10 @@ describe('useProjectSetupStep with a plain text dataset', () => {
     await waitFor(() => expect(result.current.guidelineText).toBe('Follow these rules'));
     expect(result.current.canSaveSetup).toBe(false);
 
-    act(() => result.current.labelEditor.openCreateLabelDialog());
     act(() => result.current.labelEditor.setDraftLabelName('Positive'));
-    act(() => result.current.labelEditor.saveLabelFromDialog());
-    act(() => result.current.labelEditor.openCreateLabelDialog());
+    act(() => result.current.labelEditor.addLabel());
     act(() => result.current.labelEditor.setDraftLabelName('Negative'));
-    act(() => result.current.labelEditor.saveLabelFromDialog());
+    act(() => result.current.labelEditor.addLabel());
 
     await waitFor(() => expect(result.current.labels).toHaveLength(2));
     expect(result.current.canSaveSetup).toBe(true);
@@ -121,12 +117,10 @@ describe('useProjectSetupStep with a plain text dataset', () => {
     const { result } = renderHook(() => useProjectSetupStep({ datasetFiles, onCompleted }));
 
     act(() => result.current.handleGuidelineTextChange('  Follow these rules  '));
-    act(() => result.current.labelEditor.openCreateLabelDialog());
     act(() => result.current.labelEditor.setDraftLabelName('Positive'));
-    act(() => result.current.labelEditor.saveLabelFromDialog());
-    act(() => result.current.labelEditor.openCreateLabelDialog());
+    act(() => result.current.labelEditor.addLabel());
     act(() => result.current.labelEditor.setDraftLabelName('Negative'));
-    act(() => result.current.labelEditor.saveLabelFromDialog());
+    act(() => result.current.labelEditor.addLabel());
     await waitFor(() => expect(result.current.canSaveSetup).toBe(true));
 
     await act(async () => {
@@ -176,12 +170,10 @@ describe('useProjectSetupStep with a csv dataset', () => {
     await waitFor(() => expect(result.current.annotationTargetColumn).toBe('text'));
 
     act(() => result.current.handleGuidelineTextChange('Follow these rules'));
-    act(() => result.current.labelEditor.openCreateLabelDialog());
     act(() => result.current.labelEditor.setDraftLabelName('Positive'));
-    act(() => result.current.labelEditor.saveLabelFromDialog());
-    act(() => result.current.labelEditor.openCreateLabelDialog());
+    act(() => result.current.labelEditor.addLabel());
     act(() => result.current.labelEditor.setDraftLabelName('Negative'));
-    act(() => result.current.labelEditor.saveLabelFromDialog());
+    act(() => result.current.labelEditor.addLabel());
     await waitFor(() => expect(result.current.canSaveSetup).toBe(true));
 
     await act(async () => {
@@ -320,9 +312,7 @@ describe('useProjectSetupStep csv-columns-as-labels toggle', () => {
     act(() => result.current.handleUseCsvColumnsAsLabelsChange(true));
     await waitFor(() => expect(result.current.isCsvLabelModeEnabled).toBe(true));
 
-    act(() => result.current.labelEditor.openCreateLabelDialog());
-    act(() => result.current.labelEditor.setDraftLabelName('sentiment'));
-    act(() => result.current.labelEditor.saveLabelFromDialog());
+    act(() => result.current.labelEditor.toggleCsvColumn('sentiment'));
     await waitFor(() =>
       expect(result.current.labels).toEqual([{ name: 'sentiment', color: null }]),
     );
@@ -370,10 +360,9 @@ describe('useProjectSetupStep schema-level validation guard', () => {
     await waitFor(() => expect(result.current.projectType).toBe('NER'));
     act(() => result.current.handleGuidelineTextChange('Follow these rules'));
 
-    act(() => result.current.labelEditor.openCreateLabelDialog());
     act(() => result.current.labelEditor.setDraftLabelName('Person'));
-    act(() => result.current.labelEditor.setDraftLabelColor(''));
-    act(() => result.current.labelEditor.saveLabelFromDialog());
+    act(() => result.current.labelEditor.addLabel());
+    act(() => result.current.labelEditor.changeLabelAt(0, { color: '' }));
     await waitFor(() => expect(result.current.labels).toHaveLength(1));
     // The hook's own optimistic canSaveSetup only checks label *count*, not
     // color validity, so it can be true even though the zod schema (checked
@@ -385,5 +374,70 @@ describe('useProjectSetupStep schema-level validation guard', () => {
     });
 
     expect(onCompleted).not.toHaveBeenCalled();
+  });
+});
+
+describe('useProjectSetupStep when the files change after choosing the task', () => {
+  function renderSetup(initialFiles: File[]) {
+    return renderHook(
+      ({ datasetFiles }) => useProjectSetupStep({ datasetFiles, onCompleted: vi.fn() }),
+      { initialProps: { datasetFiles: initialFiles } },
+    );
+  }
+
+  it('keeps the task and the guideline when the new files still fit', async () => {
+    const { rerender, result } = renderSetup([txtFile()]);
+    act(() => result.current.handleProjectTypeChange('NER'));
+    act(() => result.current.handleGuidelineTextChange('Follow these rules'));
+
+    rerender({ datasetFiles: [txtFile('b.txt')] });
+
+    await waitFor(() => expect(result.current.projectType).toBe('NER'));
+    expect(result.current.guidelineText).toBe('Follow these rules');
+  });
+
+  it('leaves NER when the new files cannot be used with it', async () => {
+    const { rerender, result } = renderSetup([txtFile()]);
+    act(() => result.current.handleProjectTypeChange('NER'));
+    await waitFor(() => expect(result.current.projectType).toBe('NER'));
+
+    rerender({ datasetFiles: [new File(['x'], 'a.png', { type: 'image/png' })] });
+
+    await waitFor(() => expect(result.current.projectType).toBe('TEXT_CLASSIFICATION_SIMPLE'));
+  });
+
+  it('drops the labels that were columns of the previous csv', async () => {
+    vi.mocked(extractCsvHeadersFromFile).mockResolvedValue(['text', 'label', 'sentiment']);
+    const { rerender, result } = renderSetup([csvFile()]);
+    await waitFor(() => expect(result.current.canUseCsvColumnsAsLabels).toBe(true));
+    act(() => result.current.handleUseCsvColumnsAsLabelsChange(true));
+    act(() => result.current.labelEditor.toggleCsvColumn('label'));
+    act(() => result.current.labelEditor.toggleCsvColumn('sentiment'));
+    await waitFor(() => expect(result.current.labels).toHaveLength(2));
+
+    vi.mocked(extractCsvHeadersFromFile).mockResolvedValue(['text', 'label', 'other']);
+    rerender({ datasetFiles: [csvFile('b.csv')] });
+    await waitFor(() => expect(result.current.labels).toEqual([{ name: 'label', color: null }]));
+
+    rerender({ datasetFiles: [txtFile()] });
+    await waitFor(() => expect(result.current.labels).toEqual([]));
+  });
+});
+
+describe('useProjectSetupStep label names', () => {
+  it('cannot continue with repeated or blank label names', async () => {
+    const datasetFiles = [txtFile()];
+    const { result } = renderHook(() =>
+      useProjectSetupStep({ datasetFiles, onCompleted: vi.fn() }),
+    );
+    await addTwoLabels(result);
+    expect(result.current.isTaskReady).toBe(true);
+
+    act(() => result.current.labelEditor.changeLabelAt(1, { name: ' positive ' }));
+    await waitFor(() => expect(result.current.isTaskReady).toBe(false));
+
+    act(() => result.current.labelEditor.changeLabelAt(1, { name: ' ' }));
+    await waitFor(() => expect(result.current.labels[1].name).toBe(' '));
+    expect(result.current.isTaskReady).toBe(false);
   });
 });

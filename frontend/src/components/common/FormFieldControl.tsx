@@ -38,7 +38,7 @@ type TextareaControlProps = {
   onValueChange: (value: string) => void;
   textareaProps?: Omit<
     React.ComponentProps<'textarea'>,
-    'id' | 'value' | 'onChange' | 'className' | 'aria-invalid'
+    'id' | 'value' | 'onChange' | 'aria-invalid'
   >;
 };
 

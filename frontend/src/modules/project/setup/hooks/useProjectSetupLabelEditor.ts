@@ -1,151 +1,109 @@
 import { useMemo, useState } from 'react';
-import { LABEL_COLOR_PALETTE } from '@/modules/project/setup/constants/labelColorPalette';
 import { type ProjectSetupLabel } from '@/modules/project/shared/types/project';
 import {
   createLabelCandidate,
-  getAvailableCsvLabelOptions,
+  getCsvLabelColumns,
   hasDuplicateLabelName,
-  type LabelDialogMode,
-  type LabelNameOption,
+  nextLabelColor,
   type SetProjectSetupLabels,
 } from '@/modules/project/setup/utils/projectSetupLabelUtils';
 
 type UseProjectSetupLabelEditorParams = Readonly<{
   annotationTargetColumn: string;
   csvHeaderOptions: string[];
-  isCsvLabelModeEnabled: boolean;
   isNerProjectType: boolean;
   labels: ProjectSetupLabel[];
-  onDuplicateLabel: () => void;
   setLabelsValue: SetProjectSetupLabels;
 }>;
 
-type UseProjectSetupLabelEditorResult = Readonly<{
-  availableCsvLabelOptions: LabelNameOption[];
-  csvLabelNameOptions: LabelNameOption[] | undefined;
-  draftLabelColor: string;
+export type ProjectSetupLabelEditor = Readonly<{
+  canAddLabel: boolean;
+  /** Columns that can be labels: all of them but the one to annotate. */
+  csvColumns: string[];
   draftLabelName: string;
-  isLabelDialogSaveDisabled: boolean;
-  isLabelEditorOpen: boolean;
-  labelDialogMode: LabelDialogMode;
-  openCreateLabelDialog: () => void;
-  openEditLabelDialog: (index: number) => void;
+  /** Two labels share the name, or the one being added already exists. */
+  hasDuplicatedLabels: boolean;
+  /** Every label has a name of its own. */
+  hasValidLabelNames: boolean;
+  addLabel: () => void;
+  changeLabelAt: (index: number, changes: Partial<ProjectSetupLabel>) => void;
+  clearDraft: () => void;
   removeLabelAt: (index: number) => void;
-  resetLabelEditor: () => void;
-  saveLabelFromDialog: () => void;
-  setDraftLabelColor: (nextColor: string) => void;
-  setDraftLabelName: (nextName: string | ((currentValue: string) => string)) => void;
-  setIsLabelEditorOpen: (isOpen: boolean) => void;
+  setDraftLabelName: (nextName: string) => void;
+  toggleCsvColumn: (column: string) => void;
 }>;
 
 export function useProjectSetupLabelEditor({
   annotationTargetColumn,
   csvHeaderOptions,
-  isCsvLabelModeEnabled,
   isNerProjectType,
   labels,
-  onDuplicateLabel,
   setLabelsValue,
-}: UseProjectSetupLabelEditorParams): UseProjectSetupLabelEditorResult {
-  const [isLabelEditorOpen, setIsLabelEditorOpen] = useState(false);
-  const [labelDialogMode, setLabelDialogMode] = useState<LabelDialogMode>('create');
-  const [editingLabelIndex, setEditingLabelIndex] = useState<number | null>(null);
-  const [draftLabelName, setDraftLabelName] = useState('');
-  const [draftLabelColor, setDraftLabelColor] = useState(LABEL_COLOR_PALETTE[0]);
-  const editingLabelName =
-    editingLabelIndex !== null ? (labels[editingLabelIndex]?.name.trim().toLowerCase() ?? '') : '';
-  const availableCsvLabelOptions = useMemo(
-    () =>
-      getAvailableCsvLabelOptions({
-        annotationTargetColumn,
-        csvHeaderOptions,
-        editingLabelName,
-        labels,
-      }),
-    [annotationTargetColumn, csvHeaderOptions, editingLabelName, labels],
+}: UseProjectSetupLabelEditorParams): ProjectSetupLabelEditor {
+  const [draftLabelName, setDraftName] = useState('');
+  const [isDraftRejected, setIsDraftRejected] = useState(false);
+  const csvColumns = useMemo(
+    () => getCsvLabelColumns(csvHeaderOptions, annotationTargetColumn),
+    [annotationTargetColumn, csvHeaderOptions],
   );
-  const isLabelNameValid = draftLabelName.trim().length > 0;
-  const isLabelColorValid = !isNerProjectType || draftLabelColor.trim().length > 0;
-  const csvLabelNameOptions = isCsvLabelModeEnabled ? availableCsvLabelOptions : undefined;
+  const hasBlankLabels = labels.some((label) => label.name.trim().length === 0);
+  const hasRepeatedLabels = labels.some(
+    (label, index) => label.name.trim() !== '' && hasDuplicateLabelName(labels, label.name, index),
+  );
 
-  const resetLabelEditor = () => {
-    setDraftLabelName('');
-    setEditingLabelIndex(null);
-    setIsLabelEditorOpen(false);
+  const setDraftLabelName = (nextName: string) => {
+    setDraftName(nextName);
+    setIsDraftRejected(false);
   };
 
-  const openCreateLabelDialog = () => {
-    setLabelDialogMode('create');
-    setEditingLabelIndex(null);
-    setDraftLabelName('');
-    setDraftLabelColor(LABEL_COLOR_PALETTE[0]);
-    setIsLabelEditorOpen(true);
+  const appendLabel = (name: string) => {
+    setLabelsValue((previousLabels) => [
+      ...previousLabels,
+      createLabelCandidate(name, nextLabelColor(previousLabels), isNerProjectType),
+    ]);
   };
 
-  const openEditLabelDialog = (index: number) => {
-    const target = labels[index];
-    if (!target) {
-      return;
-    }
-
-    setLabelDialogMode('edit');
-    setEditingLabelIndex(index);
-    setDraftLabelName(target.name);
-    setDraftLabelColor(target.color ?? LABEL_COLOR_PALETTE[0]);
-    setIsLabelEditorOpen(true);
-  };
-
-  const removeLabelAt = (index: number) => {
-    setLabelsValue((prev) => prev.filter((_, idx) => idx !== index));
-  };
-
-  const saveLabelFromDialog = () => {
+  const addLabel = () => {
     const normalizedName = draftLabelName.trim();
     if (normalizedName.length === 0) {
       return;
     }
 
-    if (
-      isCsvLabelModeEnabled &&
-      !availableCsvLabelOptions.some((option) => option.value === normalizedName)
-    ) {
+    if (hasDuplicateLabelName(labels, normalizedName)) {
+      setIsDraftRejected(true);
       return;
     }
 
-    if (hasDuplicateLabelName(labels, normalizedName, labelDialogMode, editingLabelIndex)) {
-      onDuplicateLabel();
-      return;
-    }
-
-    const candidate = createLabelCandidate(normalizedName, draftLabelColor, isNerProjectType);
-
-    if (labelDialogMode === 'create') {
-      setLabelsValue((prev) => [...prev, candidate]);
-      setDraftLabelName('');
-    } else if (editingLabelIndex !== null) {
-      setLabelsValue((prev) =>
-        prev.map((label, index) => (index === editingLabelIndex ? candidate : label)),
-      );
-    }
-
-    setIsLabelEditorOpen(false);
+    appendLabel(normalizedName);
+    setDraftLabelName('');
   };
 
   return {
-    availableCsvLabelOptions,
-    csvLabelNameOptions,
-    draftLabelColor,
+    canAddLabel: draftLabelName.trim().length > 0,
+    csvColumns,
     draftLabelName,
-    isLabelDialogSaveDisabled: !isLabelNameValid || !isLabelColorValid,
-    isLabelEditorOpen,
-    labelDialogMode,
-    openCreateLabelDialog,
-    openEditLabelDialog,
-    removeLabelAt,
-    resetLabelEditor,
-    saveLabelFromDialog,
-    setDraftLabelColor,
+    hasDuplicatedLabels: isDraftRejected || hasRepeatedLabels,
+    hasValidLabelNames: !hasBlankLabels && !hasRepeatedLabels,
+    addLabel,
+    changeLabelAt: (index, changes) =>
+      setLabelsValue((previousLabels) =>
+        previousLabels.map((label, labelIndex) =>
+          labelIndex === index ? { ...label, ...changes } : label,
+        ),
+      ),
+    clearDraft: () => setDraftLabelName(''),
+    removeLabelAt: (index) =>
+      setLabelsValue((previousLabels) =>
+        previousLabels.filter((_, labelIndex) => labelIndex !== index),
+      ),
     setDraftLabelName,
-    setIsLabelEditorOpen,
+    toggleCsvColumn: (column) => {
+      if (labels.some((label) => label.name === column)) {
+        setLabelsValue((previousLabels) => previousLabels.filter((label) => label.name !== column));
+        return;
+      }
+
+      appendLabel(column);
+    },
   };
 }

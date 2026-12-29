@@ -32,7 +32,7 @@ function membersSelectionCardClassName(
     return 'bg-success/10 ring-2 ring-success ring-inset';
   }
 
-  return 'shadow-outline hover:bg-muted';
+  return 'bg-card shadow-outline hover:bg-muted';
 }
 
 export function ProjectAssignmentMembersList({

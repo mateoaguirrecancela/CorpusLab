@@ -1,8 +1,6 @@
 import { LABEL_COLOR_PALETTE } from '@/modules/project/setup/constants/labelColorPalette';
 import { type ProjectSetupLabel, type ProjectType } from '@/modules/project/shared/types/project';
 
-export type LabelDialogMode = 'create' | 'edit';
-export type LabelNameOption = { label: string; value: string };
 export type ProjectSetupLabelsUpdate =
   ProjectSetupLabel[] | ((currentLabels: ProjectSetupLabel[]) => ProjectSetupLabel[]);
 export type SetProjectSetupLabels = (nextLabels: ProjectSetupLabelsUpdate) => void;
@@ -20,9 +18,9 @@ export function normalizeLabelsForProjectType(
   }
 
   if (nextType === 'NER') {
-    return labels.map((label) => ({
+    return labels.map((label, index) => ({
       ...label,
-      color: label.color ?? LABEL_COLOR_PALETTE[0],
+      color: label.color ?? LABEL_COLOR_PALETTE[index % LABEL_COLOR_PALETTE.length],
     }));
   }
 
@@ -32,16 +30,12 @@ export function normalizeLabelsForProjectType(
 export function hasDuplicateLabelName(
   labels: ProjectSetupLabel[],
   normalizedName: string,
-  mode: LabelDialogMode,
-  editingLabelIndex: number | null,
+  ownIndex?: number,
 ): boolean {
-  return labels.some((label, index) => {
-    if (mode === 'edit' && editingLabelIndex === index) {
-      return false;
-    }
-
-    return normalizeLabelName(label.name) === normalizeLabelName(normalizedName);
-  });
+  return labels.some(
+    (label, index) =>
+      index !== ownIndex && normalizeLabelName(label.name) === normalizeLabelName(normalizedName),
+  );
 }
 
 export function createLabelCandidate(
@@ -67,34 +61,23 @@ export function removeLabelMatchingName(
   return labels.filter((label) => normalizeLabelName(label.name) !== normalizedTargetName);
 }
 
-type GetAvailableCsvLabelOptionsParams = Readonly<{
-  annotationTargetColumn: string;
-  csvHeaderOptions: string[];
-  editingLabelName: string;
-  labels: ProjectSetupLabel[];
-}>;
-
-export function getAvailableCsvLabelOptions({
-  annotationTargetColumn,
-  csvHeaderOptions,
-  editingLabelName,
-  labels,
-}: GetAvailableCsvLabelOptionsParams): LabelNameOption[] {
+/** Columns of the CSV that can be used as labels. */
+export function getCsvLabelColumns(
+  csvHeaderOptions: string[],
+  annotationTargetColumn: string,
+): string[] {
   const normalizedTargetColumn = normalizeLabelName(annotationTargetColumn);
-  const normalizedEditingLabelName = normalizeLabelName(editingLabelName);
-  const selectedLabelNames = new Set(labels.map((label) => normalizeLabelName(label.name)));
 
-  return csvHeaderOptions
-    .filter((header) => {
-      const normalizedHeader = normalizeLabelName(header);
+  return csvHeaderOptions.filter((header) => {
+    const normalizedHeader = normalizeLabelName(header);
+    return normalizedHeader.length > 0 && normalizedHeader !== normalizedTargetColumn;
+  });
+}
 
-      if (normalizedHeader.length === 0 || normalizedHeader === normalizedTargetColumn) {
-        return false;
-      }
-
-      return (
-        normalizedHeader === normalizedEditingLabelName || !selectedLabelNames.has(normalizedHeader)
-      );
-    })
-    .map((header) => ({ label: header, value: header }));
+/** First colour of the palette that no label has yet. */
+export function nextLabelColor(labels: ProjectSetupLabel[]): string {
+  return (
+    LABEL_COLOR_PALETTE.find((color) => !labels.some((label) => label.color === color)) ??
+    LABEL_COLOR_PALETTE[labels.length % LABEL_COLOR_PALETTE.length]
+  );
 }

@@ -1,13 +1,13 @@
-import { X } from 'lucide-react';
+import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/button';
-import { FileRow } from '@/modules/project/shared/components/FileRow';
+import { Card } from '@/components/ui/card';
+import { ProjectCreateStepLayout } from '@/modules/project/setup/components/ProjectCreateStepLayout';
+import { SelectedFileRow } from '@/modules/project/setup/components/SelectedFileRow';
 import {
   UploadDropzone,
   type UploadDropzoneAccept,
   type UploadDropzoneFileRejection,
 } from '@/modules/project/shared/components/UploadDropzone';
-import { formatFileSize } from '@/modules/project/shared/utils/projectDisplayUtils';
 
 const DATASET_ACCEPT: UploadDropzoneAccept = {
   'text/plain': ['.txt'],
@@ -20,8 +20,10 @@ const DATASET_ACCEPT: UploadDropzoneAccept = {
 };
 
 type ProjectCreateDatasetStepProps = Readonly<{
+  annotationTargetField: ReactNode;
   selectedFiles: File[];
   canContinue: boolean;
+  hasCsvFile: boolean;
   onBack: () => void;
   onContinue: () => void;
   onFilesRejected: (fileRejections: UploadDropzoneFileRejection[]) => void;
@@ -30,8 +32,10 @@ type ProjectCreateDatasetStepProps = Readonly<{
 }>;
 
 export function ProjectCreateDatasetStep({
+  annotationTargetField,
   selectedFiles,
   canContinue,
+  hasCsvFile,
   onBack,
   onContinue,
   onFilesRejected,
@@ -40,49 +44,46 @@ export function ProjectCreateDatasetStep({
 }: ProjectCreateDatasetStepProps) {
   const { t } = useTranslation();
 
+  // A CSV has to be the only file of the dataset.
+  const canAddFiles = !hasCsvFile;
+
   return (
-    <div className="mt-8 space-y-3">
-      <p className="text-label">{t('project.create.steps.dataset')} *</p>
+    <ProjectCreateStepLayout
+      canContinue={canContinue}
+      onBack={onBack}
+      onContinue={onContinue}
+      title={t('project.create.steps.dataset')}
+    >
+      <div className="space-y-3">
+        {canAddFiles && (
+          <UploadDropzone
+            accept={DATASET_ACCEPT}
+            isCompact={selectedFiles.length > 0}
+            multiple
+            onFilesChange={onFilesSelected}
+            onFilesRejected={onFilesRejected}
+            title={t(
+              selectedFiles.length > 0
+                ? 'project.create.selectMoreFiles'
+                : 'project.create.selectFiles',
+            )}
+          />
+        )}
 
-      <UploadDropzone
-        accept={DATASET_ACCEPT}
-        description={t('project.create.selectFilesHint')}
-        multiple
-        onFilesChange={onFilesSelected}
-        onFilesRejected={onFilesRejected}
-        title={t('project.create.selectFiles')}
-      />
+        {selectedFiles.length > 0 && (
+          <Card className="gap-0 divide-y py-1">
+            {selectedFiles.map((file, index) => (
+              <SelectedFileRow
+                file={file}
+                key={`${file.name}-${file.size}-${index}`}
+                onRemove={() => onRemoveFile(file.name, index)}
+              />
+            ))}
+          </Card>
+        )}
 
-      {selectedFiles.length > 0 && (
-        <div className="space-y-3">
-          {selectedFiles.map((file, index) => (
-            <FileRow
-              details={`${file.type || 'application/octet-stream'} - ${formatFileSize(file.size)}`}
-              key={`${file.name}-${file.size}-${index}`}
-              name={file.name}
-            >
-              <Button
-                aria-label={t('project.create.removeFile')}
-                onClick={() => onRemoveFile(file.name, index)}
-                size="icon"
-                type="button"
-                variant="ghost"
-              >
-                <X className="size-4" />
-              </Button>
-            </FileRow>
-          ))}
-        </div>
-      )}
-
-      <div className="flex justify-end gap-3">
-        <Button onClick={onBack} type="button" variant="outline">
-          {t('project.create.previousStepSimple')}
-        </Button>
-        <Button disabled={!canContinue} onClick={onContinue} type="button">
-          {t('project.create.nextStepSimple')}
-        </Button>
+        {annotationTargetField}
       </div>
-    </div>
+    </ProjectCreateStepLayout>
   );
 }

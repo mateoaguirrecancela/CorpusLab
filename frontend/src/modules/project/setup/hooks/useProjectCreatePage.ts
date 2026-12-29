@@ -24,7 +24,7 @@ import {
 import { useProjectSetupResearchGroupsQuery } from '@/modules/project/setup/hooks/useProjectSetupResearchGroupsQuery';
 import { type ProjectSetupResearchGroupSummary } from '@/modules/project/setup/types/projectSetup';
 
-export type WizardStep = 1 | 2 | 3 | 4;
+export type WizardStep = 1 | 2 | 3 | 4 | 5;
 
 type ProjectCreatePageState = Readonly<{
   backFallbackPath: string;
@@ -190,7 +190,7 @@ export function useProjectCreatePage(): ProjectCreatePageState {
 
   const setupCompleted = async (payload: ConfigureProjectSetupPayload) => {
     setProjectSetupPayload(payload);
-    setCurrentStep(4);
+    setCurrentStep(5);
   };
 
   const finalizeProject = async (participantAssignments: ProjectParticipantAssignment[]) => {

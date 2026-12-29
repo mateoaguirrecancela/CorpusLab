@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/button';
-import { LoadingButton } from '@/components/common/LoadingButton';
+import { ProjectCreateStepLayout } from '@/modules/project/setup/components/ProjectCreateStepLayout';
 import { ProjectAssignmentMembersList } from '@/modules/project/participants/components/ProjectAssignmentMembersList';
 import { useProjectAssignmentStep } from '@/modules/project/participants/hooks/useProjectAssignmentStep';
 import { type ProjectParticipantAssignment } from '@/modules/project/shared/types/project';
@@ -30,9 +29,15 @@ export function ProjectAssignmentStep({
   } = useProjectAssignmentStep({ groupId, onCompleted });
 
   return (
-    <div className="mt-8 space-y-3">
-      <p className="text-label">{t('project.create.steps.assignment')} *</p>
-
+    <ProjectCreateStepLayout
+      canContinue={!isLoading && !isError}
+      continueLabel={t('project.create.finishCreateProject')}
+      isSaving={isSubmitting}
+      onBack={onBack}
+      onContinue={() => void handleAssign()}
+      savingLabel={t('project.create.finishingCreateProject')}
+      title={t('project.create.steps.assignment')}
+    >
       <ProjectAssignmentMembersList
         assignmentByUserId={assignmentByUserId}
         creatorUserId={creatorUserId}
@@ -40,20 +45,6 @@ export function ProjectAssignmentStep({
         members={members}
         onToggleSelection={toggleSelection}
       />
-
-      <div className="flex justify-end gap-3">
-        <Button onClick={onBack} type="button" variant="outline">
-          {t('project.create.previousStepSimple')}
-        </Button>
-        <LoadingButton
-          disabled={isSubmitting || isLoading || isError}
-          onClick={() => void handleAssign()}
-          isLoading={isSubmitting}
-          loadingLabel={t('project.create.finishingCreateProject')}
-        >
-          {t('project.create.finishCreateProject')}
-        </LoadingButton>
-      </div>
-    </div>
+    </ProjectCreateStepLayout>
   );
 }

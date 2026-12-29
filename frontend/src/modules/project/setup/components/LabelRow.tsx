@@ -1,64 +1,47 @@
-import { Pencil, Trash2 } from 'lucide-react';
+import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { LabelColorPicker } from '@/modules/project/setup/components/LabelColorPicker';
 import { type ProjectSetupLabel } from '@/modules/project/shared/types/project';
 
 type LabelRowProps = Readonly<{
-  editLabelText: string;
-  isNerProjectType: boolean;
   label: ProjectSetupLabel;
-  onEdit: () => void;
+  onChange: (changes: Partial<ProjectSetupLabel>) => void;
   onRemove: () => void;
-  removeLabelText: string;
 }>;
 
-export function LabelRow({
-  editLabelText,
-  isNerProjectType,
-  label,
-  onEdit,
-  onRemove,
-  removeLabelText,
-}: LabelRowProps) {
+/** Label that is edited in place. */
+export function LabelRow({ label, onChange, onRemove }: LabelRowProps) {
+  const { t } = useTranslation();
+
   return (
-    <div className="flex items-center justify-between gap-3 rounded-lg border p-3">
-      <p className="min-w-0 flex-1 truncate text-sm font-medium">{label.name}</p>
-
-      <div className="ml-3 inline-flex items-center gap-2">
-        {isNerProjectType && label.color ? (
-          <div className="inline-flex items-center gap-2 rounded-full border border-border px-2 py-1">
-            <span
-              className="size-3 rounded-full border border-border"
-              style={{ backgroundColor: label.color }}
-            />
-            <span className="hidden text-xs font-medium text-muted-foreground lg:inline">
-              {label.color}
-            </span>
-          </div>
-        ) : (
-          <span className="text-xs text-muted-foreground">-</span>
-        )}
-
-        <div className="inline-flex items-center gap-1">
-          <Button
-            aria-label={editLabelText}
-            onClick={onEdit}
-            size="icon-sm"
-            type="button"
-            variant="ghost"
-          >
-            <Pencil className="size-4" />
-          </Button>
-          <Button
-            aria-label={removeLabelText}
-            onClick={onRemove}
-            size="icon-sm"
-            type="button"
-            variant="ghost"
-          >
-            <Trash2 className="size-4" />
-          </Button>
-        </div>
-      </div>
-    </div>
+    <li className="flex h-11 items-center rounded-lg bg-card pr-1 shadow-outline has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-link has-[input:focus-visible]:ring-inset">
+      {label.color !== null && (
+        <span className="-mr-2 pl-1">
+          <LabelColorPicker
+            color={label.color}
+            labelName={label.name}
+            onColorChange={(color) => onChange({ color })}
+          />
+        </span>
+      )}
+      <input
+        aria-label={t('project.create.labelName')}
+        className="h-full min-w-0 flex-1 bg-transparent px-3 text-base font-medium outline-none md:text-sm"
+        maxLength={128}
+        onChange={(event) => onChange({ name: event.currentTarget.value })}
+        value={label.name}
+      />
+      <Button
+        aria-label={t('project.create.removeLabelNamed', { name: label.name })}
+        onClick={onRemove}
+        size="icon-sm"
+        title={t('project.create.removeLabel')}
+        type="button"
+        variant="ghost"
+      >
+        <X className="size-4" />
+      </Button>
+    </li>
   );
 }
