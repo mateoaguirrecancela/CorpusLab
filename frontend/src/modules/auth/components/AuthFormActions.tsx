@@ -10,7 +10,6 @@ type AuthSubmitButtonProps = {
 
 type AuthDividerProps = {
   label: string;
-  className?: string;
 };
 
 type AuthLinkPromptProps = {
@@ -27,7 +26,7 @@ export function AuthSubmitButton({
 }: Readonly<AuthSubmitButtonProps>) {
   return (
     <LoadingButton
-      className="w-full"
+      className="mt-2 w-full"
       disabled={!canSubmit}
       isLoading={isSubmitting}
       loadingLabel={submittingLabel}
@@ -39,9 +38,9 @@ export function AuthSubmitButton({
   );
 }
 
-export function AuthDivider({ label, className = 'my-8' }: Readonly<AuthDividerProps>) {
+export function AuthDivider({ label }: Readonly<AuthDividerProps>) {
   return (
-    <div className={`${className} flex items-center gap-3 text-label`}>
+    <div className="flex items-center gap-3 pt-2 text-[0.8125rem] text-muted-foreground">
       <span className="h-px flex-1 bg-border" />
       <span>{label}</span>
       <span className="h-px flex-1 bg-border" />
@@ -51,9 +50,9 @@ export function AuthDivider({ label, className = 'my-8' }: Readonly<AuthDividerP
 
 export function AuthLinkPrompt({ message, linkLabel, to }: Readonly<AuthLinkPromptProps>) {
   return (
-    <p className="mt-8 text-center text-sm text-muted-foreground">
+    <p className="pt-2 text-center text-sm text-muted-foreground">
       {message}{' '}
-      <Link className="font-semibold text-link hover:underline" to={to}>
+      <Link className="font-medium text-link hover:underline" to={to}>
         {linkLabel}
       </Link>
     </p>

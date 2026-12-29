@@ -1,5 +1,4 @@
 import { type FormEventHandler, useMemo } from 'react';
-import { CalendarDays, Globe, Lock, Mail, MapPin, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { DatePicker } from '@/components/common/DatePicker';
 import { FormFieldControl } from '@/components/common/FormFieldControl';
@@ -48,11 +47,10 @@ export function SignUpForm({
 
   return (
     <form className="space-y-4" onSubmit={onSubmit}>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-4">
         <FormFieldControl
-          icon={<User className="size-4" />}
           id="firstName"
-          inputProps={{ name: 'firstName', placeholder: 'David' }}
+          inputProps={{ autoComplete: 'given-name', name: 'firstName' }}
           label={t('auth.signup.firstName')}
           message={fieldErrors.firstName}
           onValueChange={(value) => onFieldChange('firstName', value)}
@@ -60,9 +58,8 @@ export function SignUpForm({
           value={form.firstName}
         />
         <FormFieldControl
-          icon={<User aria-hidden className="size-4" />}
           id="lastName"
-          inputProps={{ name: 'lastName', placeholder: 'García Fernández' }}
+          inputProps={{ autoComplete: 'family-name', name: 'lastName' }}
           label={t('auth.signup.lastName')}
           message={fieldErrors.lastName}
           onValueChange={(value) => onFieldChange('lastName', value)}
@@ -72,9 +69,8 @@ export function SignUpForm({
       </div>
 
       <FormFieldControl
-        icon={<Mail className="size-4" />}
         id="email"
-        inputProps={{ placeholder: 'example@email.com' }}
+        inputProps={{ autoComplete: 'email' }}
         inputType="email"
         label={t('auth.signup.email')}
         message={fieldErrors.email}
@@ -85,9 +81,8 @@ export function SignUpForm({
 
       <FormFieldControl
         hidePasswordLabel={t('common.aria.hidePassword')}
-        icon={<Lock className="size-4" />}
         id="password"
-        inputProps={{ minLength: 8, placeholder: '********' }}
+        inputProps={{ autoComplete: 'new-password', minLength: 8 }}
         inputType="password"
         label={t('auth.signup.password')}
         message={fieldErrors.password}
@@ -97,10 +92,9 @@ export function SignUpForm({
         value={form.password}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-4">
         <FormFieldControl
           controlType="custom"
-          icon={<CalendarDays className="size-4" />}
           id="birth"
           label={t('auth.signup.dateOfBirth')}
           message={fieldErrors.birth}
@@ -116,7 +110,6 @@ export function SignUpForm({
         />
         <FormFieldControl
           controlType="select"
-          icon={<User className="size-4" />}
           id="gender"
           label={t('auth.signup.gender')}
           message={fieldErrors.gender}
@@ -127,10 +120,9 @@ export function SignUpForm({
         />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-4">
         <FormFieldControl
           controlType="custom"
-          icon={<Globe className="size-4" />}
           id="countryCode"
           label={t('auth.signup.country')}
           message={fieldErrors.countryCode}
@@ -147,9 +139,7 @@ export function SignUpForm({
         />
 
         <FormFieldControl
-          icon={<MapPin className="size-4" />}
           id="city"
-          inputProps={{ placeholder: 'Madrid' }}
           label={t('auth.signup.city')}
           message={fieldErrors.city}
           onValueChange={(value) => onFieldChange('city', value)}

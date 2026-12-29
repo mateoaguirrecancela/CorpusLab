@@ -1,9 +1,5 @@
 {
   "auth": {
-    "header": {
-      "login": "Iniciar Sesión",
-      "signup": "Crear Conta"
-    },
     "gender": {
       "select": "Selecciona xénero",
       "male": "Home",
@@ -18,21 +14,21 @@
       "nameMax": "O nome non pode superar 128 caracteres."
     },
     "login": {
-      "title": "Iniciar Sesión",
+      "title": "Iniciar sesión",
       "email": "Correo electrónico",
       "password": "Contrasinal",
       "forgotPassword": "Esqueciches o contrasinal?",
-      "submit": "Iniciar Sesión",
-      "submitting": "Iniciando Sesión...",
+      "submit": "Iniciar sesión",
+      "submitting": "Iniciando sesión...",
       "invalidEmail": "Introduce un correo electrónico valido.",
-      "orContinueWith": "Ou continua con",
+      "orContinueWith": "Ou continúa con",
       "newToLab": "Novo en CorpusLab?",
       "createAccount": "Crear unha conta",
       "required": "Completa correo e contrasinal antes de continuar.",
       "welcome": "Benvido de novo, {{name}}. Sesion iniciada correctamente."
     },
     "signup": {
-      "title": "Crear Conta",
+      "title": "Crear conta",
       "firstName": "Nome",
       "lastName": "Apelidos",
       "email": "Correo electrónico",
@@ -47,9 +43,9 @@
       "passwordLength": "O contrasinal debe ter polo menos 8 caracteres.",
       "underAge": "Debes ter polo menos 16 anos.",
       "required": "Completa todos os campos obrigatorios antes de continuar.",
-      "orContinueWith": "Ou continua con",
-      "alreadyInLab": "Xa formas parte de CorpusLab?",
-      "goToLogin": "Inicia sesión",
+      "orContinueWith": "Ou continúa con",
+      "alreadyInLab": "Xa tes conta?",
+      "goToLogin": "Iniciar sesión",
       "success": "Conta creada para {{name}}.",
       "searchCountry": "Buscar país"
     },
@@ -58,29 +54,28 @@
       "email": "Correo electrónico",
       "submit": "Enviar código",
       "submitting": "Enviando código...",
-      "remembered": "Lembraches o contrasinal?",
-      "backToLogin": "Volver a iniciar sesión",
+      "remembered": "Xa a lembraches?",
+      "backToLogin": "Iniciar sesión",
       "required": "Introduce un correo electrónico válido antes de continuar."
     },
     "resetPassword": {
-      "title": "Restablecer Contrasinal",
+      "title": "Novo contrasinal",
       "newPassword": "Novo contrasinal",
       "confirmPassword": "Confirmar contrasinal",
       "submit": "Restablecer contrasinal",
       "submitting": "Actualizando contrasinal...",
-      "alreadyUpdated": "Contrasinal xa actualizado?",
-      "goToLogin": "Ir a iniciar sesión",
-      "codeSent": "Se existe unha conta para {{email}}, enviámoslle un código de 6 díxitos.",
+      "codeSent": "Enviamos un código de 6 díxitos a",
       "code": "Código de verificación",
       "codeNotReceived": "Non recibiches o código?",
-      "resend": "Enviar outro",
-      "resendIn": "Enviar outro en {{seconds}} s",
+      "resend": "Volver enviar",
+      "resendIn": "Volver enviar en {{seconds}} s",
       "resending": "Enviando...",
       "invalidCode": "Introduce os 6 díxitos do código.",
       "verify": "Continuar",
       "verifying": "Comprobando código...",
       "passwordMismatch": "A confirmación do contrasinal non coincide.",
-      "required": "Completa todos os campos obrigatorios antes de continuar."
+      "required": "Completa todos os campos obrigatorios antes de continuar.",
+      "codeTitle": "Introduce o código"
     },
     "oauth": {
       "providerFallback": "OAuth",

@@ -9,11 +9,11 @@ export default function OAuthRedirectPage() {
   useOAuthRedirect(searchParams);
 
   return (
-    <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">
-      <span className="inline-flex items-center gap-2">
-        <Spinner aria-hidden />
+    <div className="flex min-h-dvh items-center justify-center bg-card p-4">
+      <p className="flex items-center gap-3 text-lg font-semibold tracking-tight" role="status">
+        <Spinner aria-hidden className="size-5 text-link" />
         {t('auth.oauth.completing')}
-      </span>
+      </p>
     </div>
   );
 }

@@ -1,9 +1,5 @@
 {
   "auth": {
-    "header": {
-      "login": "Log In",
-      "signup": "Sign Up"
-    },
     "gender": {
       "select": "Select gender",
       "male": "Male",
@@ -18,11 +14,11 @@
       "nameMax": "Name cannot exceed 128 characters."
     },
     "login": {
-      "title": "Log In",
+      "title": "Log in",
       "email": "Email",
       "password": "Password",
       "forgotPassword": "Forgot password?",
-      "submit": "Log In",
+      "submit": "Log in",
       "submitting": "Logging in...",
       "invalidEmail": "Enter a valid email address.",
       "orContinueWith": "Or continue with",
@@ -32,7 +28,7 @@
       "welcome": "Welcome back, {{name}}. Session started successfully."
     },
     "signup": {
-      "title": "Sign Up",
+      "title": "Create account",
       "firstName": "First Name",
       "lastName": "Last Name",
       "email": "Email",
@@ -48,7 +44,7 @@
       "underAge": "You must be at least 16 years old.",
       "required": "Please complete all required fields before continuing.",
       "orContinueWith": "Or continue with",
-      "alreadyInLab": "Already part of CorpusLab?",
+      "alreadyInLab": "Already have an account?",
       "goToLogin": "Log in",
       "success": "Account created for {{name}}.",
       "searchCountry": "Search country"
@@ -58,29 +54,28 @@
       "email": "Email",
       "submit": "Send code",
       "submitting": "Sending code...",
-      "remembered": "Remembered your password?",
-      "backToLogin": "Back to log in",
+      "remembered": "Remembered it?",
+      "backToLogin": "Log in",
       "required": "Please enter a valid email before continuing."
     },
     "resetPassword": {
-      "title": "Reset Password",
+      "title": "New password",
       "newPassword": "New Password",
       "confirmPassword": "Confirm Password",
       "submit": "Reset password",
       "submitting": "Updating password...",
-      "alreadyUpdated": "Password already updated?",
-      "goToLogin": "Go to log in",
-      "codeSent": "If there is an account for {{email}}, we have sent it a 6-digit code.",
+      "codeSent": "We have sent a 6-digit code to",
       "code": "Verification code",
       "codeNotReceived": "Didn't get the code?",
-      "resend": "Send another",
-      "resendIn": "Send another in {{seconds}} s",
+      "resend": "Send again",
+      "resendIn": "Send again in {{seconds}} s",
       "resending": "Sending...",
       "invalidCode": "Enter the 6 digits of the code.",
       "verify": "Continue",
       "verifying": "Checking code...",
       "passwordMismatch": "Password confirmation does not match.",
-      "required": "Please complete all required fields before continuing."
+      "required": "Please complete all required fields before continuing.",
+      "codeTitle": "Enter the code"
     },
     "oauth": {
       "providerFallback": "OAuth",

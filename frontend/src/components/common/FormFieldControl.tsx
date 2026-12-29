@@ -11,7 +11,6 @@ import { Textarea } from '@/components/ui/textarea';
 type BaseProps = {
   id: string;
   label: string;
-  icon?: ReactNode;
   /** Tells apart the few fields that can be left empty. */
   optional?: boolean;
   required?: boolean;
@@ -66,7 +65,7 @@ type FormFieldControlProps =
 
 export function FormFieldControl(props: FormFieldControlProps) {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-  const { className, icon, id, label, message, optional, required } = props;
+  const { className, id, label, message, optional, required } = props;
   const { t } = useTranslation();
   const isInvalid = Boolean(message);
 
@@ -146,7 +145,6 @@ export function FormFieldControl(props: FormFieldControlProps) {
   return (
     <Field className={className} data-invalid={isInvalid}>
       <FieldLabel htmlFor={id}>
-        {icon}
         <span>
           {label}
           {required && <span className="sr-only"> *</span>}

@@ -18,7 +18,7 @@ export default function SignUpPage() {
   } = useSignUpForm();
 
   return (
-    <AuthCard title={t('auth.signup.title')}>
+    <AuthCard isWide title={t('auth.signup.title')}>
       <SignUpForm
         canSubmit={canSubmit}
         errorMessage={errorMessage}

@@ -1,5 +1,4 @@
 import { type FormEventHandler } from 'react';
-import { Lock, Mail } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { FormFieldControl } from '@/components/common/FormFieldControl';
@@ -41,9 +40,8 @@ export function LogInForm({
   return (
     <form className="space-y-4" onSubmit={onSubmit}>
       <FormFieldControl
-        icon={<Mail className="size-4" />}
         id="email"
-        inputProps={{ placeholder: 'example@email.com' }}
+        inputProps={{ autoComplete: 'email' }}
         inputType="email"
         label={t('auth.login.email')}
         onValueChange={(value) => onFieldChange('email', value)}
@@ -51,12 +49,11 @@ export function LogInForm({
         value={form.email}
       />
 
-      <div className="space-y-1.5">
+      <div className="relative">
         <FormFieldControl
           hidePasswordLabel={t('common.aria.hidePassword')}
-          icon={<Lock className="size-4" />}
           id="password"
-          inputProps={{ minLength: 8, placeholder: '********' }}
+          inputProps={{ autoComplete: 'current-password', minLength: 8 }}
           inputType="password"
           label={t('auth.login.password')}
           onValueChange={(value) => onFieldChange('password', value)}
@@ -65,14 +62,12 @@ export function LogInForm({
           value={form.password}
         />
 
-        <div className="flex items-end justify-end">
-          <Link
-            className="text-xs font-semibold text-muted-foreground hover:text-primary"
-            to="/auth/forgot-password"
-          >
-            {t('auth.login.forgotPassword')}
-          </Link>
-        </div>
+        <Link
+          className="absolute top-0 right-0 text-sm leading-snug font-medium text-link outline-none hover:underline focus-visible:underline"
+          to="/auth/forgot-password"
+        >
+          {t('auth.login.forgotPassword')}
+        </Link>
       </div>
 
       <AuthSubmitButton
@@ -82,7 +77,7 @@ export function LogInForm({
         submittingLabel={t('auth.login.submitting')}
       />
 
-      <AuthDivider className="my-7" label={t('auth.login.orContinueWith')} />
+      <AuthDivider label={t('auth.login.orContinueWith')} />
 
       <OAuthButtons disabled={isSubmitting} onProviderClick={onOAuthClick} />
 

@@ -23,7 +23,7 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <AuthCard title={t('auth.resetPassword.title')}>
+    <AuthCard title={t(verifiedCode ? 'auth.resetPassword.title' : 'auth.resetPassword.codeTitle')}>
       {verifiedCode ? (
         <ResetPasswordForm code={verifiedCode} email={email} onCodeRejected={handleCodeRejected} />
       ) : (

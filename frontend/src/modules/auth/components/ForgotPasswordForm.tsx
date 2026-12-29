@@ -1,5 +1,4 @@
 import { type FormEventHandler } from 'react';
-import { Mail } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { FormFieldControl } from '@/components/common/FormFieldControl';
 import { useToastMessages } from '@/shared/hooks/useToastMessages';
@@ -32,18 +31,15 @@ export function ForgotPasswordForm({
 
   return (
     <form className="space-y-4" onSubmit={onSubmit}>
-      <div className="space-y-4">
-        <FormFieldControl
-          icon={<Mail className="size-4" />}
-          id="email"
-          inputProps={{ placeholder: 'example@email.com' }}
-          inputType="email"
-          label={t('auth.forgotPassword.email')}
-          onValueChange={(value) => onFieldChange('email', value)}
-          required
-          value={form.email}
-        />
-      </div>
+      <FormFieldControl
+        id="email"
+        inputProps={{ autoComplete: 'email' }}
+        inputType="email"
+        label={t('auth.forgotPassword.email')}
+        onValueChange={(value) => onFieldChange('email', value)}
+        required
+        value={form.email}
+      />
 
       <AuthSubmitButton
         canSubmit={canSubmit}
