@@ -3,6 +3,7 @@
     "nav": {
       "dashboard": "Dashboard",
       "researchGroups": "Research Groups",
+      "researchGroupsShort": "Groups",
       "projects": "Projects",
       "laboratories": "Laboratories",
       "settings": "Settings"
@@ -87,8 +88,6 @@
       "searchCountry": "Search country",
       "requiredFields": "Please complete all required fields.",
       "updated": "Profile updated successfully.",
-      "switchToDark": "Switch to dark mode",
-      "switchToLight": "Switch to light mode",
       "validation": {
         "cityMax": "City cannot exceed 128 characters.",
         "nameMax": "Name cannot exceed 128 characters."

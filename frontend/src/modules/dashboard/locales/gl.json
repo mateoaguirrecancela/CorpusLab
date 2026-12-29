@@ -3,6 +3,7 @@
     "nav": {
       "dashboard": "Panel",
       "researchGroups": "Grupos de Investigación",
+      "researchGroupsShort": "Grupos",
       "projects": "Proxectos",
       "laboratories": "Laboratorios",
       "settings": "Configuración"
@@ -87,8 +88,6 @@
       "searchCountry": "Buscar país",
       "requiredFields": "Completa todos os campos obrigatorios.",
       "updated": "Perfil actualizado correctamente.",
-      "switchToDark": "Cambiar a modo escuro",
-      "switchToLight": "Cambiar a modo claro",
       "validation": {
         "cityMax": "A cidade non pode superar 128 caracteres.",
         "nameMax": "O nome non pode superar 128 caracteres."

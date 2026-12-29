@@ -6,7 +6,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import { ProfileDetailsView } from '@/modules/auth/profile/components/ProfileDetailsView';
 import { ProfileEditForm } from '@/modules/auth/profile/components/ProfileEditForm';
 import { ProfileUserCard } from '@/modules/auth/profile/components/ProfileUserCard';
-import { ThemeToggle } from '@/modules/auth/profile/components/ThemeToggle';
 import { useProfilePage } from '@/modules/auth/profile/hooks/useProfilePage';
 import { type ProfileFormState, type ProfileResponse } from '@/modules/auth/types/profile';
 
@@ -93,7 +92,7 @@ export default function ProfilePage() {
 
   return (
     <PageContainer>
-      <PageHeader actions={<ThemeToggle />} title={t('home.profile.title')} />
+      <PageHeader title={t('home.profile.title')} />
 
       <Card>
         <CardContent>

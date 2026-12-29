@@ -2,14 +2,15 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ThemeProvider } from 'next-themes';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ThemeToggle } from '@/modules/auth/profile/components/ThemeToggle';
+import { ThemeMenuItem } from '@/components/layout/ThemeMenuItem';
+import { DropdownMenu, DropdownMenuContent } from '@/components/ui/dropdown-menu';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
-const SWITCH_TO_DARK = 'home.profile.switchToDark';
-const SWITCH_TO_LIGHT = 'home.profile.switchToLight';
+const SWITCH_TO_DARK = 'common.actions.darkMode';
+const SWITCH_TO_LIGHT = 'common.actions.lightMode';
 
 // jsdom does not implement matchMedia, which next-themes needs to read the system theme.
 function stubSystemTheme(theme: 'light' | 'dark', reducedMotion = false) {
@@ -26,12 +27,16 @@ function stubSystemTheme(theme: 'light' | 'dark', reducedMotion = false) {
 function renderToggle() {
   return render(
     <ThemeProvider attribute="class" defaultTheme="system">
-      <ThemeToggle />
+      <DropdownMenu open>
+        <DropdownMenuContent>
+          <ThemeMenuItem />
+        </DropdownMenuContent>
+      </DropdownMenu>
     </ThemeProvider>,
   );
 }
 
-describe('ThemeToggle', () => {
+describe('ThemeMenuItem', () => {
   beforeEach(() => {
     localStorage.clear();
     document.documentElement.className = '';
@@ -49,7 +54,7 @@ describe('ThemeToggle', () => {
     stubSystemTheme(systemTheme);
     renderToggle();
 
-    expect(screen.getByRole('button', { name: buttonName })).toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: buttonName })).toBeInTheDocument();
     expect(document.documentElement).toHaveClass(systemTheme);
   });
 
@@ -58,10 +63,10 @@ describe('ThemeToggle', () => {
     stubSystemTheme('light');
     renderToggle();
 
-    await user.click(screen.getByRole('button', { name: SWITCH_TO_DARK }));
+    await user.click(screen.getByRole('menuitem', { name: SWITCH_TO_DARK }));
     expect(document.documentElement).toHaveClass('dark');
 
-    await user.click(screen.getByRole('button', { name: SWITCH_TO_LIGHT }));
+    await user.click(screen.getByRole('menuitem', { name: SWITCH_TO_LIGHT }));
     expect(document.documentElement).toHaveClass('light');
     expect(document.documentElement).not.toHaveClass('dark');
   });
@@ -70,13 +75,13 @@ describe('ThemeToggle', () => {
     const user = userEvent.setup();
     stubSystemTheme('light');
     const { unmount } = renderToggle();
-    await user.click(screen.getByRole('button', { name: SWITCH_TO_DARK }));
+    await user.click(screen.getByRole('menuitem', { name: SWITCH_TO_DARK }));
     unmount();
     document.documentElement.className = '';
 
     renderToggle();
 
-    expect(screen.getByRole('button', { name: SWITCH_TO_LIGHT })).toBeInTheDocument();
+    expect(screen.getByRole('menuitem', { name: SWITCH_TO_LIGHT })).toBeInTheDocument();
     expect(document.documentElement).toHaveClass('dark');
   });
 
@@ -85,8 +90,8 @@ describe('ThemeToggle', () => {
     stubSystemTheme('light');
     renderToggle();
 
-    await user.tab();
-    expect(screen.getByRole('button', { name: SWITCH_TO_DARK })).toHaveFocus();
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('menuitem', { name: SWITCH_TO_DARK })).toHaveFocus();
     await user.keyboard('{Enter}');
 
     expect(document.documentElement).toHaveClass('dark');
@@ -103,7 +108,7 @@ describe('ThemeToggle', () => {
     Object.assign(document, { startViewTransition });
     renderToggle();
 
-    await user.click(screen.getByRole('button', { name: SWITCH_TO_DARK }));
+    await user.click(screen.getByRole('menuitem', { name: SWITCH_TO_DARK }));
 
     expect(startViewTransition).toHaveBeenCalledOnce();
     expect(isDarkInsideTransition).toBe(true);
@@ -116,7 +121,7 @@ describe('ThemeToggle', () => {
     Object.assign(document, { startViewTransition });
     renderToggle();
 
-    await user.click(screen.getByRole('button', { name: SWITCH_TO_DARK }));
+    await user.click(screen.getByRole('menuitem', { name: SWITCH_TO_DARK }));
 
     expect(startViewTransition).not.toHaveBeenCalled();
     expect(document.documentElement).toHaveClass('dark');

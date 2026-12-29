@@ -69,7 +69,7 @@ describe('AppHeader user menu', () => {
     renderHeader();
     await openMenuWithKeyboard(user);
 
-    await user.keyboard('{ArrowDown}{Enter}');
+    await user.keyboard('{ArrowDown}{ArrowDown}{Enter}');
 
     expect(
       await screen.findByRole('menuitem', { name: 'common.actions.loggingOut' }),

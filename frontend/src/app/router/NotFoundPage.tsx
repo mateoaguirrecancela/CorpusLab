@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import corpusLabLogo from '@/assets/corpuslab.webp';
 import notFoundIllustration from '@/assets/404.svg';
+import { Logo } from '@/components/common/Logo';
 import { buttonVariants } from '@/components/ui/buttonVariants';
 import { cn } from '@/shared/utils/cn';
 
@@ -13,16 +13,12 @@ export default function NotFoundPage({ embedded = false }: Readonly<NotFoundPage
   const { t } = useTranslation();
 
   return (
-    <div className="bg-background text-foreground">
+    <div className="text-foreground">
       {!embedded && (
-        <header className="border-b border-border bg-card">
+        <header>
           <div className="mx-auto flex h-18 w-full max-w-7xl items-center px-6 sm:px-8">
             <Link className="inline-flex items-center gap-2" to="/home">
-              <img
-                alt={t('common.appName')}
-                className="size-10 rounded-sm object-cover dark:hue-rotate-180 dark:invert"
-                src={corpusLabLogo}
-              />
+              <Logo />
               <span className="text-lg font-semibold tracking-tight text-foreground">
                 {t('common.appName')}
               </span>

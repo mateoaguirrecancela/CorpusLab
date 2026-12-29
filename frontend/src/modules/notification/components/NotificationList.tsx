@@ -1,3 +1,4 @@
+import { Check, Folder, TriangleAlert, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/common/EmptyState';
 import { cn } from '@/shared/utils/cn';
@@ -22,6 +23,22 @@ type NotificationListItemProps = Readonly<{
   onClick: (notification: NotificationItem) => void;
 }>;
 
+function NotificationIcon({ type }: Readonly<{ type: NotificationItem['type'] }>) {
+  if (type === 'ANNOTATION_WARNING_MARKED') {
+    return <TriangleAlert aria-hidden />;
+  }
+
+  if (type.startsWith('RESEARCH_GROUP')) {
+    return <Users aria-hidden />;
+  }
+
+  if (type.startsWith('ANNOTATION') || type === 'PROJECT_ANNOTATION_COMPLETED') {
+    return <Check aria-hidden />;
+  }
+
+  return <Folder aria-hidden />;
+}
+
 function NotificationLoadingState() {
   const { t } = useTranslation();
 
@@ -36,25 +53,40 @@ function NotificationEmptyState() {
 
 function NotificationListItem({ locale, notification, onClick }: NotificationListItemProps) {
   const { t } = useTranslation();
+  const isWarning = notification.type === 'ANNOTATION_WARNING_MARKED';
 
   return (
     <button
       className={cn(
-        'block w-full rounded-lg border px-3 py-2 text-left transition-colors hover:bg-accent',
-        notification.read ? 'border-transparent' : 'border-primary/30 bg-accent/50',
+        'relative flex w-full cursor-pointer gap-2.5 rounded-lg px-1 py-2.5 pr-6 text-left outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset',
       )}
       onClick={() => onClick(notification)}
       type="button"
     >
-      <p className="text-sm font-semibold text-foreground">
-        {getNotificationTitle(notification, t)}
-      </p>
-      <p className="mt-0.5 text-sm text-muted-foreground">
-        {getNotificationDescription(notification, t)}
-      </p>
-      <p className="mt-1 text-xs text-muted-foreground">
-        {formatNotificationDate(notification.createdAt, locale)}
-      </p>
+      <span
+        className={cn(
+          'grid size-8 shrink-0 place-items-center rounded-full [&_svg]:size-4',
+          isWarning ? 'bg-warning/10 text-warning' : 'bg-muted text-muted-foreground',
+        )}
+      >
+        <NotificationIcon type={notification.type} />
+      </span>
+      <span className="min-w-0 text-[0.8125rem] leading-snug text-muted-foreground">
+        <span className="block text-sm font-semibold text-foreground">
+          {getNotificationTitle(notification, t)}
+        </span>
+        <span className="mt-0.5 block wrap-anywhere">
+          {getNotificationDescription(notification, t)}
+        </span>
+        <span className="mt-1 block text-xs">
+          {formatNotificationDate(notification.createdAt, locale)}
+        </span>
+      </span>
+      {!notification.read && (
+        <span className="absolute top-4 right-1.5 size-2 rounded-full bg-link">
+          <span className="sr-only">{t('notification.unread')}</span>
+        </span>
+      )}
     </button>
   );
 }

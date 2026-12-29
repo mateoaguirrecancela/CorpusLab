@@ -2,10 +2,12 @@
   "notification": {
     "title": "Notificaciones",
     "empty": "No tienes notificaciones",
+    "unread": "Sin leer",
     "markAllRead": "Leer todo",
     "loading": "Cargando notificaciones...",
     "aria": {
-      "openMenu": "Abrir menu de notificaciones"
+      "openMenu": "Abrir menu de notificaciones",
+      "openMenuUnread": "Notificaciones, {{unread}} sin leer"
     },
     "errors": {
       "loadFailed": "No se pudieron cargar las notificaciones.",

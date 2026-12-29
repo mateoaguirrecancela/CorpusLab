@@ -204,6 +204,13 @@
       radial-gradient(420px 460px at 0 0, var(--tint-start), transparent 72%),
       radial-gradient(440px 480px at 0 100%, var(--tint-end), transparent 72%);
   }
+  @media (width < 48rem) {
+    body::before {
+      background:
+        radial-gradient(300px 260px at 0 0, var(--tint-start), transparent 72%),
+        radial-gradient(300px 260px at 100% 0, var(--tint-end), transparent 72%);
+    }
+  }
   html {
     @apply font-sans;
   }

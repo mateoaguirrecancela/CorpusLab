@@ -10,13 +10,15 @@
       "goBack": "Volver",
       "editProfile": "Editar perfil",
       "viewProfile": "Ver perfil",
+      "darkMode": "Modo oscuro",
+      "lightMode": "Modo claro",
       "logout": "Cerrar sesión",
       "loggingOut": "Cerrando sesión..."
     },
     "aria": {
       "expandSidebar": "Expandir barra lateral",
       "collapseSidebar": "Colapsar barra lateral",
-      "closeSidebar": "Cerrar barra lateral",
+      "mainNavigation": "Principal",
       "showPassword": "Mostrar contraseña",
       "hidePassword": "Ocultar contraseña"
     },

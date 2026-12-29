@@ -1,38 +1,27 @@
-import { useTranslation } from 'react-i18next';
 import { Outlet } from 'react-router';
-import { AppSidebar } from '@/components/layout/AppSidebar';
 import { AppHeader } from '@/components/layout/AppHeader';
+import { MobileNavigation } from '@/components/layout/AppNavigation';
 import { useAppShellStore } from '@/components/layout/useAppShellStore';
+import { cn } from '@/shared/utils/cn';
 
 export default function AppShell() {
-  const { t } = useTranslation();
-  const { closeSidebar, isSidebarCollapsed, toggleSidebar } = useAppShellStore();
+  const { isMobileNavigationHidden, isSidebarCollapsed, toggleSidebar } = useAppShellStore();
 
   return (
-    <div className="min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <AppHeader isSidebarCollapsed={isSidebarCollapsed} onToggleSidebar={toggleSidebar} />
 
-      <AppSidebar isCollapsed={isSidebarCollapsed} />
-
-      {!isSidebarCollapsed && (
-        <button
-          aria-label={t('common.aria.closeSidebar')}
-          className="fixed inset-0 top-18 z-20 bg-black/20 dark:bg-black/60 md:hidden"
-          onClick={closeSidebar}
-          type="button"
-        />
-      )}
-
-      <div
-        className={[
-          'flex min-h-screen flex-col pt-18 transition-[margin] duration-200',
-          isSidebarCollapsed ? 'md:ml-21' : 'md:ml-65',
-        ].join(' ')}
+      <main
+        className={cn(
+          'min-w-0 flex-1 md:pb-0 md:transition-[margin] md:duration-200',
+          isSidebarCollapsed ? 'md:ml-17.5' : 'md:ml-63.5',
+          !isMobileNavigationHidden && 'pb-[calc(6rem+env(safe-area-inset-bottom))]',
+        )}
       >
-        <main className="flex-1 overflow-auto">
-          <Outlet />
-        </main>
-      </div>
+        <Outlet />
+      </main>
+
+      {!isMobileNavigationHidden && <MobileNavigation />}
     </div>
   );
 }

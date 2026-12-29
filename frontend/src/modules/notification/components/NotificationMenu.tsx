@@ -1,25 +1,42 @@
 import { Bell } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { SIDEBAR_ITEM_CLASS_NAME } from '@/components/layout/navigationStyles';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { NotificationList } from '@/modules/notification/components/NotificationList';
+import { cn } from '@/shared/utils/cn';
 import { useNotificationMenu } from '@/modules/notification/hooks/useNotificationMenu';
 
+type NotificationMenuProps = Readonly<{
+  isCollapsed: boolean;
+}>;
+
 type NotificationUnreadIndicatorProps = Readonly<{
+  isCollapsed: boolean;
   unreadCount: number;
 }>;
 
-function NotificationUnreadIndicator({ unreadCount }: NotificationUnreadIndicatorProps) {
+function NotificationUnreadIndicator({
+  isCollapsed,
+  unreadCount,
+}: NotificationUnreadIndicatorProps) {
   if (unreadCount <= 0) {
     return null;
   }
 
   return (
-    <span aria-hidden className="absolute right-1 top-1 size-1.5 rounded-full bg-foreground" />
+    <span
+      className={cn(
+        'min-w-4.5 rounded-full bg-primary px-1.25 text-center text-[0.6875rem] leading-4.5 font-semibold text-primary-foreground max-md:absolute max-md:top-1 max-md:right-0.5 md:ml-auto',
+        isCollapsed && 'md:absolute md:top-0 md:-right-0.5',
+      )}
+    >
+      {unreadCount}
+    </span>
   );
 }
 
-export function NotificationMenu() {
+export function NotificationMenu({ isCollapsed }: NotificationMenuProps) {
   const {
     canMarkAllAsRead,
     listStatus,
@@ -30,20 +47,37 @@ export function NotificationMenu() {
     unreadCount,
   } = useNotificationMenu();
   const { t } = useTranslation();
+  const triggerLabel =
+    unreadCount > 0
+      ? t('notification.aria.openMenuUnread', { unread: unreadCount })
+      : t('notification.aria.openMenu');
 
   return (
     <Popover>
       <PopoverTrigger
-        aria-label={t('notification.aria.openMenu')}
-        render={<Button className="relative" size="icon" variant="ghost" />}
+        aria-label={triggerLabel}
+        className={cn(
+          SIDEBAR_ITEM_CLASS_NAME,
+          'max-md:size-11 max-md:justify-center max-md:rounded-full max-md:p-0 max-md:[&_svg]:size-5.5',
+        )}
+        title={isCollapsed ? t('notification.title') : undefined}
       >
-        <Bell className="size-5" />
-        <NotificationUnreadIndicator unreadCount={unreadCount} />
+        <Bell aria-hidden />
+        <span className={cn('truncate max-md:sr-only', isCollapsed && 'md:sr-only')}>
+          {t('notification.title')}
+        </span>
+        <NotificationUnreadIndicator isCollapsed={isCollapsed} unreadCount={unreadCount} />
       </PopoverTrigger>
 
-      <PopoverContent align="end" className="w-90">
+      <PopoverContent
+        align="end"
+        className="p-4 md:w-100"
+        isSheetOnMobile
+        side="right"
+        sideOffset={16}
+      >
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-foreground">{t('notification.title')}</h3>
+          <h2 className="text-heading">{t('notification.title')}</h2>
           <Button
             disabled={!canMarkAllAsRead}
             onClick={markAllNotificationsAsRead}
@@ -55,7 +89,7 @@ export function NotificationMenu() {
           </Button>
         </div>
 
-        <div className="max-h-90 overflow-y-auto">
+        <div className="max-h-[min(28rem,65dvh)] overflow-y-auto">
           <NotificationList
             locale={locale}
             notifications={notifications}

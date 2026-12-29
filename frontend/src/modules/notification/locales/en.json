@@ -2,10 +2,12 @@
   "notification": {
     "title": "Notifications",
     "empty": "You do not have notifications",
+    "unread": "Unread",
     "markAllRead": "Read all",
     "loading": "Loading notifications...",
     "aria": {
-      "openMenu": "Open notifications menu"
+      "openMenu": "Open notifications menu",
+      "openMenuUnread": "Notifications, {{unread}} unread"
     },
     "errors": {
       "loadFailed": "Notifications could not be loaded.",

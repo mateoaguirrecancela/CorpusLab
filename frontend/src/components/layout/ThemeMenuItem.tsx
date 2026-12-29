@@ -2,13 +2,12 @@ import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { flushSync } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/button';
+import { DropdownMenuItem } from '@/components/ui/dropdown-menu';
 
-export function ThemeToggle() {
+export function ThemeMenuItem() {
   const { t } = useTranslation();
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
-  const label = isDark ? t('home.profile.switchToLight') : t('home.profile.switchToDark');
 
   const toggleTheme = () => {
     const applyTheme = () => setTheme(isDark ? 'light' : 'dark');
@@ -27,15 +26,9 @@ export function ThemeToggle() {
   };
 
   return (
-    <Button
-      aria-label={label}
-      onClick={toggleTheme}
-      size="icon"
-      title={label}
-      type="button"
-      variant="outline"
-    >
-      {isDark ? <Sun aria-hidden className="size-5" /> : <Moon aria-hidden className="size-5" />}
-    </Button>
+    <DropdownMenuItem closeOnClick={false} onClick={toggleTheme}>
+      {isDark ? <Sun aria-hidden /> : <Moon aria-hidden />}
+      {isDark ? t('common.actions.lightMode') : t('common.actions.darkMode')}
+    </DropdownMenuItem>
   );
 }

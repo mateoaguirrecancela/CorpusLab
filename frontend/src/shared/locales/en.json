@@ -10,13 +10,15 @@
       "goBack": "Go back",
       "editProfile": "Edit profile",
       "viewProfile": "View Profile",
+      "darkMode": "Dark mode",
+      "lightMode": "Light mode",
       "logout": "Log out",
       "loggingOut": "Logging out..."
     },
     "aria": {
       "expandSidebar": "Expand sidebar",
       "collapseSidebar": "Collapse sidebar",
-      "closeSidebar": "Close sidebar",
+      "mainNavigation": "Main",
       "showPassword": "Show password",
       "hidePassword": "Hide password"
     },
