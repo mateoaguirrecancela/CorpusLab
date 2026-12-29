@@ -9,7 +9,7 @@ export default function AppShell() {
   const { closeSidebar, isSidebarCollapsed, toggleSidebar } = useAppShellStore();
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
       <AppHeader isSidebarCollapsed={isSidebarCollapsed} onToggleSidebar={toggleSidebar} />
 
       <AppSidebar isCollapsed={isSidebarCollapsed} />
