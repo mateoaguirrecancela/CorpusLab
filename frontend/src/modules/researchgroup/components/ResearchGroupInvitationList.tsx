@@ -1,4 +1,4 @@
-import { Check, UserRound, X } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { RoleBadge } from '@/components/common/RoleBadge';
 import { Button } from '@/components/ui/button';
@@ -57,47 +57,44 @@ function ResearchGroupInvitationCard({
   const isCurrentInvitationPending = pendingInvitationId === invitation.id;
 
   return (
-    <div className="flex items-center gap-2 rounded-lg border p-3">
-      <p className="min-w-0 flex flex-1 items-center gap-8 overflow-hidden text-sm text-muted-foreground">
-        <span className="shrink-0 font-semibold text-primary">{invitation.researchGroupName}</span>
-        <span className="inline-flex min-w-0 items-center gap-2">
-          <UserRound className="size-3.5 shrink-0" />
-          <span className="truncate">{invitation.inviterFullName}</span>
-        </span>
-        <span className="inline-flex shrink-0 items-center gap-2">
-          <RoleBadge label={t(`researchGroup.roles.${invitation.role}`)} />
-        </span>
-      </p>
+    <div className="flex items-center gap-3">
+      <span
+        aria-hidden
+        className="grid size-9 shrink-0 place-items-center rounded-md bg-secondary text-[0.8125rem] font-semibold text-secondary-foreground"
+      >
+        {invitation.researchGroupName.trim().slice(0, 2)}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-semibold">{invitation.researchGroupName}</p>
+        <p className="truncate text-[0.8125rem] text-muted-foreground">
+          {invitation.inviterFullName}
+        </p>
+      </div>
+      <RoleBadge label={t(`researchGroup.roles.${invitation.role}`)} />
 
-      <div className="flex shrink-0 items-center gap-2">
-        <Button
-          aria-label={t('researchGroup.invitationsDialog.acceptAria')}
-          className="text-success"
-          disabled={isInvitationActionPending}
-          onClick={() => onAcceptInvitation(invitation.id)}
-          size="icon-sm"
-          type="button"
-          variant="outline"
-        >
-          {isAcceptingInvitation && isCurrentInvitationPending ? (
-            <Spinner aria-hidden />
-          ) : (
-            <Check className="size-4" />
-          )}
-        </Button>
-
+      <div className="flex shrink-0 items-center gap-1.5">
         <Button
           aria-label={t('researchGroup.invitationsDialog.declineAria')}
           disabled={isInvitationActionPending}
           onClick={() => onDeclineInvitation(invitation.id)}
-          size="icon-sm"
+          size="icon"
           type="button"
-          variant="destructive"
+          variant="outline"
         >
-          {isDecliningInvitation && isCurrentInvitationPending ? (
+          {isDecliningInvitation && isCurrentInvitationPending ? <Spinner aria-hidden /> : <X />}
+        </Button>
+
+        <Button
+          aria-label={t('researchGroup.invitationsDialog.acceptAria')}
+          disabled={isInvitationActionPending}
+          onClick={() => onAcceptInvitation(invitation.id)}
+          size="icon"
+          type="button"
+        >
+          {isAcceptingInvitation && isCurrentInvitationPending ? (
             <Spinner aria-hidden />
           ) : (
-            <X className="size-4" />
+            <Check />
           )}
         </Button>
       </div>
@@ -128,7 +125,7 @@ export function ResearchGroupInvitationList({
   }
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-3">
       {invitations.map((invitation) => (
         <ResearchGroupInvitationCard
           invitation={invitation}

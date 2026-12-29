@@ -6,6 +6,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import { Separator } from '@/components/ui/separator';
 import { JoinResearchGroupByCodeForm } from '@/modules/researchgroup/components/JoinResearchGroupByCodeForm';
 import { ResearchGroupInvitationList } from '@/modules/researchgroup/components/ResearchGroupInvitationList';
 import { useResearchGroupInvitationsDialog } from '@/modules/researchgroup/hooks/useResearchGroupInvitationsDialog';
@@ -41,12 +42,12 @@ export function ResearchGroupInvitationsDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger render={trigger as React.JSX.Element} />
 
-      <DialogContent className="max-h-[85dvh] overflow-y-auto">
+      <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{t('researchGroup.invitationsDialog.title')}</DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-5">
           <JoinResearchGroupByCodeForm
             canJoinByCode={canJoinByCode}
             errors={joinByCodeErrors}
@@ -56,9 +57,9 @@ export function ResearchGroupInvitationsDialog({
             onSubmit={submitJoinByCode}
           />
 
-          <div className="space-y-3">
-            <h3 className="text-label">{t('researchGroup.invitationsDialog.myInvitations')}</h3>
+          <Separator />
 
+          <section aria-label={t('researchGroup.invitationsDialog.myInvitations')}>
             <ResearchGroupInvitationList
               invitations={invitations}
               isAcceptingInvitation={isAcceptingInvitation}
@@ -69,7 +70,7 @@ export function ResearchGroupInvitationsDialog({
               onAcceptInvitation={(invitationId) => void acceptInvitation(invitationId)}
               onDeclineInvitation={(invitationId) => void declineInvitation(invitationId)}
             />
-          </div>
+          </section>
         </div>
       </DialogContent>
     </Dialog>

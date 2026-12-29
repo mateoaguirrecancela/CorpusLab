@@ -5,6 +5,8 @@ import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { FormFieldControl } from '@/components/common/FormFieldControl';
+import { SegmentedControl } from '@/components/common/SegmentedControl';
+import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -50,7 +52,7 @@ export function InviteResearchGroupMemberDialog({
   });
   const {
     control,
-    formState: { errors, isValid },
+    formState: { isValid },
     handleSubmit,
     reset,
     setValue,
@@ -111,7 +113,7 @@ export function InviteResearchGroupMemberDialog({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger render={trigger as React.JSX.Element} />
 
-      <DialogContent>
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t('researchGroup.invite.title')}</DialogTitle>
         </DialogHeader>
@@ -124,7 +126,7 @@ export function InviteResearchGroupMemberDialog({
             renderControl={() => (
               <Button
                 aria-label={t('researchGroup.detail.copyCode')}
-                className="w-full justify-between border-dashed"
+                className="w-full justify-between rounded-md border border-dashed border-input bg-muted px-3 shadow-none dark:bg-muted"
                 variant="outline"
                 onClick={() => void handleCopyInvitationCode()}
                 type="button"
@@ -135,12 +137,13 @@ export function InviteResearchGroupMemberDialog({
             )}
           />
 
+          <Separator />
+
           <FormFieldControl
             id="invite-member-email"
             inputProps={{
               autoFocus: true,
               maxLength: 254,
-              placeholder: t('researchGroup.invite.emailPlaceholder'),
               required: true,
             }}
             inputType="email"
@@ -151,27 +154,22 @@ export function InviteResearchGroupMemberDialog({
             value={email}
           />
 
-          <FormFieldControl
-            controlType="select"
-            id="invite-member-role"
-            label={t('researchGroup.invite.roleLabel')}
-            message={errors.role?.message}
-            onValueChange={(value) =>
-              setValue(
-                'role',
-                value as InviteResearchGroupMemberFormValues['role'],
-                DIRTY_VALIDATED_FIELD_OPTIONS,
-              )
-            }
-            options={INVITABLE_ROLES.map((roleOption) => ({
-              label: t(`researchGroup.roles.${roleOption}`),
-              value: roleOption,
-            }))}
-            value={role}
-          />
+          <div className="space-y-2">
+            <p className="text-sm font-medium">{t('researchGroup.invite.roleLabel')}</p>
+            <SegmentedControl
+              className="flex w-full"
+              label={t('researchGroup.invite.roleLabel')}
+              onValueChange={(value) => setValue('role', value, DIRTY_VALIDATED_FIELD_OPTIONS)}
+              options={INVITABLE_ROLES.map((roleOption) => ({
+                label: t(`researchGroup.roles.${roleOption}`),
+                value: roleOption,
+              })).reverse()}
+              value={role}
+            />
+          </div>
         </div>
 
-        <DialogFooter>
+        <DialogFooter className="sm:*:flex-1">
           <LoadingButton
             disabled={!canSave}
             isLoading={isSaving}

@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import { Activity, AlertCircle, CircleDashed } from 'lucide-react';
+import { AlertCircle, CircleDashed } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Spinner } from '@/components/ui/spinner';
@@ -23,6 +23,8 @@ type ProjectMetricsSectionProps = Readonly<{
   projectType: ProjectType;
 }>;
 
+const METRICS_CLASS_NAME = 'grid grid-cols-2 gap-x-6 gap-y-4 md:flex md:flex-wrap md:gap-x-12';
+
 type ProjectMetricsHeaderProps = Readonly<{
   coverage: ProjectMetricCoverage | null;
   metricsSupported: boolean;
@@ -39,20 +41,15 @@ function ProjectMetricsHeader({
   const { t } = useTranslation();
 
   return (
-    <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-      <div className="min-w-0">
-        <div className="flex min-w-0 items-center gap-2">
-          <Activity className="size-4 shrink-0 text-primary" />
-          <p className="truncate text-label">{t('project.detail.metrics.title')}</p>
-        </div>
-        {coverage && showCoverage && (
-          <p className="mt-2 text-sm font-medium text-muted-foreground">
-            {t('project.detail.metrics.sample', coverage)}
-          </p>
-        )}
-      </div>
+    <div className="mb-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+      <h2 className="text-heading">{t('project.detail.metrics.title')}</h2>
+      {coverage && showCoverage && (
+        <p className="text-[0.8125rem] text-muted-foreground">
+          {t('project.detail.metrics.sample', coverage)}
+        </p>
+      )}
       {showLoading && metricsSupported && (
-        <span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
+        <span className="inline-flex items-center gap-2 text-[0.8125rem] text-muted-foreground">
           <Spinner aria-hidden className="size-3.5" />
           {t('project.detail.metrics.loading')}
         </span>
@@ -62,13 +59,12 @@ function ProjectMetricsHeader({
 }
 
 type ProjectMetricsSkeletonProps = Readonly<{
-  gridClassName: string;
   metricTypes: ProjectMetricType[];
 }>;
 
-function ProjectMetricsSkeleton({ gridClassName, metricTypes }: ProjectMetricsSkeletonProps) {
+function ProjectMetricsSkeleton({ metricTypes }: ProjectMetricsSkeletonProps) {
   return (
-    <div className={cn('grid gap-x-6 gap-y-4', gridClassName)}>
+    <div className={METRICS_CLASS_NAME}>
       {metricTypes.map((metricType) => (
         <div className="min-w-0" key={metricType}>
           <Skeleton className="mb-2 h-3 w-24" />
@@ -107,18 +103,18 @@ function ProjectMetricItem({ item }: ProjectMetricItemProps) {
 
   return (
     <div className="min-w-0">
-      <dt className="mb-1 truncate text-label">{t(item.labelKey)}</dt>
-      <dd className={cn('text-2xl font-black leading-none tabular-nums', item.valueToneClassName)}>
+      <dt className="text-label">{t(item.labelKey)}</dt>
+      <dd
+        className={cn(
+          'text-xl font-semibold tabular-nums',
+          !item.calculable && 'text-muted-foreground',
+        )}
+      >
         {item.valueText}
       </dd>
       {!item.calculable && item.nonCalculableMessage != null && (
-        <p className="mt-2 truncate text-xs leading-snug text-muted-foreground">
+        <p className="mt-0.5 text-xs text-muted-foreground md:max-w-44">
           {item.nonCalculableMessage}
-        </p>
-      )}
-      {item.provisionalMessage != null && (
-        <p className="mt-2 truncate text-xs leading-snug text-muted-foreground">
-          {item.provisionalMessage}
         </p>
       )}
     </div>
@@ -126,13 +122,12 @@ function ProjectMetricItem({ item }: ProjectMetricItemProps) {
 }
 
 type ProjectMetricsListProps = Readonly<{
-  gridClassName: string;
   items: ProjectMetricDisplayItem[];
 }>;
 
-function ProjectMetricsList({ gridClassName, items }: ProjectMetricsListProps) {
+function ProjectMetricsList({ items }: ProjectMetricsListProps) {
   return (
-    <dl className={cn('grid gap-x-6 gap-y-4', gridClassName)}>
+    <dl className={METRICS_CLASS_NAME}>
       {items.map((item) => (
         <ProjectMetricItem item={item} key={item.metricType} />
       ))}
@@ -151,7 +146,6 @@ export function ProjectMetricsSection({
     coverage,
     emptyMessage,
     metricItems,
-    metricsGridClassName,
     metricsSupported,
     showLoading,
     skeletonMetricTypes,
@@ -169,16 +163,11 @@ export function ProjectMetricsSection({
 
   let content: ReactNode;
   if (showLoading) {
-    content = (
-      <ProjectMetricsSkeleton
-        gridClassName={metricsGridClassName}
-        metricTypes={skeletonMetricTypes}
-      />
-    );
+    content = <ProjectMetricsSkeleton metricTypes={skeletonMetricTypes} />;
   } else if (emptyMessage.length > 0) {
     content = <ProjectMetricsEmptyState isError={isError} message={emptyMessage} />;
   } else {
-    content = <ProjectMetricsList gridClassName={metricsGridClassName} items={metricItems} />;
+    content = <ProjectMetricsList items={metricItems} />;
   }
 
   return (

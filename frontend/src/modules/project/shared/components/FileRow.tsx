@@ -1,5 +1,6 @@
 import { type ReactNode } from 'react';
-import { FileText } from 'lucide-react';
+import { File } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 type FileRowProps = Readonly<{
   children: ReactNode;
@@ -7,18 +8,41 @@ type FileRowProps = Readonly<{
   name: string;
 }>;
 
+type FileActionProps = Readonly<{
+  icon: ReactNode;
+  label: string;
+  onClick: () => void;
+}>;
+
 /** File name and details, with its actions as children. */
 export function FileRow({ children, details, name }: FileRowProps) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-lg border p-3">
+    <div className="flex items-center justify-between gap-3">
       <div className="flex min-w-0 items-center gap-3">
-        <FileText className="size-5 shrink-0 text-destructive" />
+        <span className="grid size-9 shrink-0 place-items-center rounded-md bg-muted text-muted-foreground">
+          <File aria-hidden className="size-4" />
+        </span>
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{name}</p>
-          <p className="text-xs text-muted-foreground">{details}</p>
+          <p className="text-[0.8125rem] text-muted-foreground">{details}</p>
         </div>
       </div>
-      <div className="flex shrink-0 items-center gap-2">{children}</div>
+      <div className="flex shrink-0 items-center">{children}</div>
     </div>
+  );
+}
+
+export function FileAction({ icon, label, onClick }: FileActionProps) {
+  return (
+    <Button
+      aria-label={label}
+      onClick={onClick}
+      size="icon"
+      title={label}
+      type="button"
+      variant="ghost"
+    >
+      {icon}
+    </Button>
   );
 }

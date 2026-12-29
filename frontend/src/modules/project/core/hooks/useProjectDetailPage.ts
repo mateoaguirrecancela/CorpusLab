@@ -24,13 +24,8 @@ import {
 } from '@/modules/project/shared/types/project';
 import { triggerBlobDownload } from '@/modules/project/shared/utils/fileDownloadUtils';
 import { formatFileSize } from '@/modules/project/shared/utils/projectDisplayUtils';
-import {
-  completionColor,
-  normalizeCompletionPercentage,
-} from '@/modules/project/shared/utils/projectUtils';
+import { normalizeCompletionPercentage } from '@/modules/project/shared/utils/projectUtils';
 import { isPositiveId } from '@/modules/project/shared/utils/projectFormUtils';
-
-type CompletionColors = ReturnType<typeof completionColor>;
 
 function openBlobInNewTab(blob: Blob): void {
   const blobUrl = URL.createObjectURL(blob);
@@ -46,7 +41,6 @@ function getDownloadFileName(file: ProjectDatasetItemContent, fallbackFileName: 
 }
 
 type ProjectDetailPageState = Readonly<{
-  colors: CompletionColors;
   completionPercentage: number;
   detailErrorMessage: string;
   editProjectOpen: boolean;
@@ -102,7 +96,6 @@ export function useProjectDetailPage(): ProjectDetailPageState {
   }, [detailErrorMessage]);
 
   const completionPercentage = normalizeCompletionPercentage(project?.completionPercentage ?? 0);
-  const colors = completionColor(completionPercentage);
 
   let guidelinePdfMetadata = '';
   if (project?.guidelinePdfAvailable) {
@@ -221,7 +214,6 @@ export function useProjectDetailPage(): ProjectDetailPageState {
   };
 
   return {
-    colors,
     completionPercentage,
     detailErrorMessage,
     editProjectOpen,

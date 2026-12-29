@@ -37,19 +37,15 @@
       "nameRequired": "O nome e obrigatorio."
     },
     "create": {
-      "title": "Novo Grupo de Investigación",
+      "title": "Novo grupo de investigación",
       "nameLabel": "Nome",
-      "namePlaceholder": "Nome do Grupo de Investigación",
       "descriptionLabel": "Descrición",
-      "descriptionPlaceholder": "Describe brevemente o propósito do grupo...",
-      "submit": "Crear Grupo de Investigación"
+      "submit": "Crear grupo"
     },
     "edit": {
-      "title": "Editar Grupo de Investigación",
+      "title": "Editar grupo",
       "nameLabel": "Nome",
-      "namePlaceholder": "Nome do Grupo de Investigación",
       "descriptionLabel": "Descrición",
-      "descriptionPlaceholder": "Describe brevemente o propósito do grupo...",
       "submit": "Gardar cambios",
       "delete": "Eliminar grupo",
       "deleting": "Eliminando...",
@@ -60,22 +56,20 @@
     "invite": {
       "title": "Convidar investigador",
       "emailLabel": "Email",
-      "emailPlaceholder": "usuario@exemplo.com",
       "invalidEmail": "O email non ten un formato válido.",
       "roleLabel": "Rol",
       "submit": "Enviar invitación",
       "success": "Invitación enviada correctamente."
     },
     "invitationsDialog": {
-      "title": "Invitacións e unión por código",
+      "title": "Invitacións",
       "myInvitations": "As miñas invitacións",
       "loadingInvitations": "Cargando invitacións...",
       "noInvitations": "Non tes invitacións pendentes.",
       "invitedBy": "Convidado por {{name}}",
       "expiresAt": "Expira: {{date}}",
       "joinByCode": "Unirse mediante código",
-      "codeLabel": "Código de invitación",
-      "codePlaceholder": "Introduce o código de invitación",
+      "codeLabel": "Unirse cun código",
       "joinSubmit": "Unirme",
       "joining": "Uníndome...",
       "joinSuccess": "Unícheste ao grupo correctamente.",
@@ -87,14 +81,12 @@
     "detail": {
       "backToGroups": "Volver a grupos",
       "loading": "Cargando detalle do grupo...",
-      "totalMembers": "Total Membros",
-      "activeProjects": "Proxectos Activos",
       "projects": "Proxectos",
-      "newProject": "Novo Proxecto",
+      "newProject": "Novo proxecto",
       "projectsListPending": "A visualización completa de proxectos integrarase no seguinte paso do epic.",
       "researchers": "Investigadores",
       "editGroup": "Editar grupo",
-      "inviteMember": "Convidar Membro",
+      "inviteMember": "Convidar",
       "invitationCode": "Código de invitación",
       "copyCode": "Copiar código",
       "copied": "Copiado",
@@ -113,14 +105,11 @@
         "confirmRemoveTitle": "Eliminar investigador",
         "confirmRemove": "Seguro que queres eliminar a {{name}} do grupo?"
       },
-      "columns": {
-        "name": "Nome",
-        "role": "Rol",
-        "projects": "Proxectos",
-        "action": "Acción"
-      },
       "activeCount_one": "{{count}} activo",
-      "activeCount_other": "{{count}} activos"
+      "activeCount_other": "{{count}} activos",
+      "groupActions": "Accións do grupo",
+      "memberProjects_one": "{{count}} proxecto activo",
+      "memberProjects_other": "{{count}} proxectos activos"
     }
   }
 }

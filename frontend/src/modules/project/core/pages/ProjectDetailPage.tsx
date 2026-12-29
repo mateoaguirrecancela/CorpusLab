@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/common/EmptyState';
 import { PageContainer } from '@/components/common/PageContainer';
+import { Card, CardContent } from '@/components/ui/card';
 import { ProjectDatasetSection } from '@/modules/project/core/components/detail/ProjectDatasetSection';
 import { ProjectDetailHeaderActions } from '@/modules/project/core/components/detail/ProjectDetailHeaderActions';
 import { ProjectGuidelineSection } from '@/modules/project/core/components/detail/ProjectGuidelineSection';
@@ -12,13 +13,11 @@ import { useProjectDetailPage } from '@/modules/project/core/hooks/useProjectDet
 export default function ProjectDetailPage() {
   const { t } = useTranslation();
   const {
-    colors,
     completionPercentage,
     detailErrorMessage,
     downloadDatasetFile,
     downloadGuidelinePdf,
     editProjectOpen,
-    guidelinePdfMetadata,
     handleArchiveAction,
     handleExportAction,
     isArchiveStateUpdating,
@@ -52,30 +51,29 @@ export default function ProjectDetailPage() {
 
       {!isLoading && !detailErrorMessage && project && (
         <div className="space-y-4">
-          <ProjectOverviewSection
-            colors={colors}
-            completionPercentage={completionPercentage}
-            project={project}
-          />
+          <ProjectOverviewSection completionPercentage={completionPercentage} project={project} />
 
           <ProjectParticipantsSection project={project} />
 
-          <ProjectDatasetSection
-            onDownloadDatasetFile={(datasetItemId, fallbackFileName) =>
-              void downloadDatasetFile(datasetItemId, fallbackFileName)
-            }
-            onOpenDatasetFile={(datasetItemId) => void openDatasetFile(datasetItemId)}
-            project={project}
-          />
+          <Card>
+            <CardContent className="grid gap-6 md:grid-cols-2 md:gap-8">
+              <ProjectGuidelineSection
+                onDownloadGuidelinePdf={downloadGuidelinePdf}
+                onOpenGuidelinePdf={openGuidelinePdf}
+                project={project}
+              />
 
-          <ProjectLabelsSection project={project} />
+              <ProjectDatasetSection
+                onDownloadDatasetFile={(datasetItemId, fallbackFileName) =>
+                  void downloadDatasetFile(datasetItemId, fallbackFileName)
+                }
+                onOpenDatasetFile={(datasetItemId) => void openDatasetFile(datasetItemId)}
+                project={project}
+              />
+            </CardContent>
+          </Card>
 
-          <ProjectGuidelineSection
-            guidelinePdfMetadata={guidelinePdfMetadata}
-            onDownloadGuidelinePdf={downloadGuidelinePdf}
-            onOpenGuidelinePdf={openGuidelinePdf}
-            project={project}
-          />
+          {project.projectType !== 'SEQ2SEQ' && <ProjectLabelsSection project={project} />}
         </div>
       )}
     </PageContainer>

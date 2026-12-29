@@ -34,6 +34,7 @@
       "name": "Not Found",
       "primaryAction": "Back to home",
       "imageAlt": "404 not found illustration"
-    }
+    },
+    "optional": "(optional)"
   }
 }

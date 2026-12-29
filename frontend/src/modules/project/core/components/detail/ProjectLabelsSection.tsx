@@ -1,4 +1,3 @@
-import { Tags } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { type ProjectDetail } from '@/modules/project/shared/types/project';
@@ -14,41 +13,29 @@ export function ProjectLabelsSection({ project }: ProjectLabelsSectionProps) {
     <Card>
       <CardHeader>
         <CardTitle>
-          <h2 className="flex items-center gap-2">
-            <Tags className="size-5" />
-            {t('project.detail.labelsTitle')}
-          </h2>
+          <h2>{t('project.detail.labelsTitle')}</h2>
         </CardTitle>
       </CardHeader>
       <CardContent>
         {project.labels.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t('project.detail.noLabels')}</p>
         ) : (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <ul className="flex flex-wrap gap-2">
             {project.labels.map((label) => (
-              <div
-                className="flex items-center gap-3 rounded-lg border p-3"
+              <li
+                className="flex min-h-9 max-w-full items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium wrap-anywhere shadow-outline"
                 key={`${label.name}-${label.color ?? 'none'}`}
-                style={{
-                  backgroundColor: label.color ? `${label.color}0A` : undefined,
-                  borderColor: label.color ? `${label.color}40` : undefined,
-                }}
               >
                 {label.color && (
                   <span
-                    className="inline-block size-3 shrink-0 rounded-full"
+                    className="size-2.5 shrink-0 rounded-full"
                     style={{ backgroundColor: label.color }}
                   />
                 )}
-                <span
-                  className="truncate text-sm font-semibold dark:text-foreground!"
-                  style={{ color: label.color ?? undefined }}
-                >
-                  {label.name}
-                </span>
-              </div>
+                {label.name}
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </CardContent>
     </Card>

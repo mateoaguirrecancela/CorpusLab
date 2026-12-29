@@ -1,10 +1,10 @@
 import { type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ConfirmDestructiveDialog } from '@/components/common/ConfirmDestructiveDialog';
 import { FormFieldControl } from '@/components/common/FormFieldControl';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogFooter,
   DialogHeader,
@@ -23,8 +23,6 @@ type EditProjectDialogProps = Readonly<{
   initialDescription: string | null;
   initialParticipantAssignments: ProjectParticipantAssignment[];
   trigger?: ReactNode;
-  showDeleteButton?: boolean;
-  onDeleted?: () => void;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }>;
@@ -36,8 +34,6 @@ export function EditProjectDialog({
   initialDescription,
   initialParticipantAssignments,
   trigger,
-  showDeleteButton = false,
-  onDeleted,
   open: controlledOpen,
   onOpenChange,
 }: EditProjectDialogProps) {
@@ -45,22 +41,16 @@ export function EditProjectDialog({
   const {
     assignmentByUserId,
     canSave,
-    confirmDeleteOpen,
     creatorUserId,
     description,
     errors,
-    handleDeleteProject,
-    handleDeleteRequest,
     handleOpenChange,
     handleUpdateProject,
-    isBusy,
-    isDeleting,
     isLoadingMembers,
     isUpdating,
     members,
     name,
     open,
-    setConfirmDeleteOpen,
     setDescription,
     setName,
     toggleSelection,
@@ -70,96 +60,74 @@ export function EditProjectDialog({
     initialDescription,
     initialName,
     initialParticipantAssignments,
-    onDeleted,
     onOpenChange,
     projectId,
   });
 
   return (
-    <>
-      <Dialog open={open} onOpenChange={handleOpenChange}>
-        {trigger ? <DialogTrigger render={trigger as ReactElement} /> : undefined}
+    <Dialog open={open} onOpenChange={handleOpenChange}>
+      {trigger ? <DialogTrigger render={trigger as ReactElement} /> : undefined}
 
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t('project.edit.title')}</DialogTitle>
-          </DialogHeader>
+      <DialogContent className="sm:max-w-2xl">
+        <DialogHeader>
+          <DialogTitle>{t('project.edit.title')}</DialogTitle>
+        </DialogHeader>
 
-          <div className="-mx-(--dialog-spacing) max-h-[65dvh] space-y-4 overflow-y-auto px-(--dialog-spacing) py-1">
-            <FormFieldControl
-              id="edit-project-name"
-              inputProps={{
-                autoFocus: true,
-                maxLength: 256,
-                placeholder: t('project.edit.namePlaceholder'),
-                required: true,
-              }}
-              label={t('project.edit.nameLabel')}
-              message={errors.name?.message}
-              onValueChange={setName}
-              required
-              value={name}
+        <div className="-mx-(--dialog-spacing) max-h-[65dvh] space-y-4 overflow-y-auto px-(--dialog-spacing) py-1">
+          <FormFieldControl
+            id="edit-project-name"
+            inputProps={{
+              autoFocus: true,
+              maxLength: 256,
+              required: true,
+            }}
+            label={t('project.edit.nameLabel')}
+            message={errors.name?.message}
+            onValueChange={setName}
+            required
+            value={name}
+          />
+
+          <FormFieldControl
+            controlType="textarea"
+            id="edit-project-description"
+            optional
+            label={t('project.edit.descriptionLabel')}
+            message={errors.description?.message}
+            onValueChange={setDescription}
+            textareaProps={{
+              maxLength: 2048,
+            }}
+            value={description}
+          />
+
+          <div className="space-y-3">
+            <p className="text-sm font-medium">{t('project.edit.participantsLabel')}</p>
+
+            <ProjectAssignmentMembersList
+              assignmentByUserId={assignmentByUserId}
+              creatorUserId={creatorUserId}
+              isLoading={isLoadingMembers}
+              members={members}
+              onToggleSelection={toggleSelection}
             />
-
-            <FormFieldControl
-              controlType="textarea"
-              id="edit-project-description"
-              label={t('project.edit.descriptionLabel')}
-              message={errors.description?.message}
-              onValueChange={setDescription}
-              textareaProps={{
-                maxLength: 2048,
-                placeholder: t('project.edit.descriptionPlaceholder'),
-              }}
-              value={description}
-            />
-
-            <div className="space-y-3">
-              <p className="text-label">{t('project.edit.participantsLabel')}</p>
-
-              <ProjectAssignmentMembersList
-                assignmentByUserId={assignmentByUserId}
-                creatorUserId={creatorUserId}
-                isLoading={isLoadingMembers}
-                members={members}
-                onToggleSelection={toggleSelection}
-              />
-            </div>
           </div>
+        </div>
 
-          <DialogFooter>
-            {showDeleteButton ? (
-              <Button
-                disabled={isBusy}
-                onClick={handleDeleteRequest}
-                type="button"
-                variant="destructive"
-              >
-                {t('project.edit.delete')}
-              </Button>
-            ) : undefined}
-            <LoadingButton
-              disabled={!canSave}
-              onClick={() => void handleUpdateProject()}
-              isLoading={isUpdating}
-              loadingLabel={t('common.actions.saving')}
-            >
-              {t('project.edit.submit')}
-            </LoadingButton>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      <ConfirmDestructiveDialog
-        confirmLabel={t('project.edit.delete')}
-        confirmingLabel={t('project.edit.deleting')}
-        description={t('project.edit.deleteConfirm', { projectName: name.trim() || initialName })}
-        isConfirming={isDeleting}
-        onConfirm={handleDeleteProject}
-        onOpenChange={setConfirmDeleteOpen}
-        open={confirmDeleteOpen}
-        title={t('project.edit.deleteTitle')}
-      />
-    </>
+        <DialogFooter>
+          <DialogClose render={<Button type="button" variant="outline" />}>
+            {t('common.actions.cancel')}
+          </DialogClose>
+          <LoadingButton
+            disabled={!canSave}
+            onClick={() => void handleUpdateProject()}
+            isLoading={isUpdating}
+            loadingLabel={t('common.actions.saving')}
+          >
+            {t('project.edit.submit')}
+          </LoadingButton>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

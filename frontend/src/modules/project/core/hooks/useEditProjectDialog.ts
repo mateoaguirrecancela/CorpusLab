@@ -4,12 +4,10 @@ import { type FieldErrors, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import {
-  useDeleteProjectMutation,
   useProjectAssignmentContextQuery,
   useUpdateProjectMutation,
 } from '@/modules/project/shared/hooks/useProjectQueries';
 import {
-  getDeleteProjectErrorMessage,
   getProjectAssignmentContextErrorMessage,
   getUpdateProjectErrorMessage,
 } from '@/modules/project/shared/services/projectService';
@@ -40,7 +38,6 @@ export type UseEditProjectDialogParams = Readonly<{
   initialDescription: string | null;
   initialName: string;
   initialParticipantAssignments: ProjectParticipantAssignment[];
-  onDeleted?: () => void;
   onOpenChange?: (open: boolean) => void;
   projectId: number;
 }>;
@@ -48,22 +45,16 @@ export type UseEditProjectDialogParams = Readonly<{
 type UseEditProjectDialogResult = Readonly<{
   assignmentByUserId: AssignmentByUserId;
   canSave: boolean;
-  confirmDeleteOpen: boolean;
   creatorUserId: number | null;
   description: string;
   errors: FieldErrors<EditProjectFormValues>;
-  handleDeleteProject: () => Promise<void>;
-  handleDeleteRequest: () => void;
   handleOpenChange: (nextOpen: boolean) => void;
   handleUpdateProject: () => Promise<void>;
-  isBusy: boolean;
-  isDeleting: boolean;
   isLoadingMembers: boolean;
   isUpdating: boolean;
   members: ProjectAssignableMember[];
   name: string;
   open: boolean;
-  setConfirmDeleteOpen: (nextOpen: boolean) => void;
   setDescription: (nextDescription: string) => void;
   setName: (nextName: string) => void;
   toggleSelection: (userId: number) => void;
@@ -75,7 +66,6 @@ export function useEditProjectDialog({
   initialDescription,
   initialName,
   initialParticipantAssignments,
-  onDeleted,
   onOpenChange,
   projectId,
 }: UseEditProjectDialogParams): UseEditProjectDialogResult {
@@ -87,7 +77,6 @@ export function useEditProjectDialog({
     error: assignmentContextError,
   } = useProjectAssignmentContextQuery(groupId);
   const updateProjectMutation = useUpdateProjectMutation();
-  const deleteProjectMutation = useDeleteProjectMutation();
   const editProjectSchema = useMemo(() => createEditProjectSchema(t), [t]);
   const defaultFormValues = useMemo<EditProjectFormValues>(
     () => ({
@@ -111,14 +100,11 @@ export function useEditProjectDialog({
   } = editProjectForm;
 
   const [internalOpen, setInternalOpen] = useState(false);
-  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const name = useWatch({ control, name: 'name' });
   const description = useWatch({ control, name: 'description' });
   const assignmentByUserId = useWatch({ control, name: 'assignmentByUserId' });
 
   const isUpdating = updateProjectMutation.isPending;
-  const isDeleting = deleteProjectMutation.isPending;
-  const isBusy = isUpdating || isDeleting;
   const open = controlledOpen ?? internalOpen;
   const creatorUserId = assignmentContext?.currentUserId ?? null;
   const members = assignmentContext?.members ?? [];
@@ -135,7 +121,7 @@ export function useEditProjectDialog({
     name.trim() !== initialName.trim() ||
     description.trim() !== (initialDescription ?? '').trim() ||
     participantsChanged;
-  const canSave = isValid && hasText(name) && hasChanges && !isBusy;
+  const canSave = isValid && hasText(name) && hasChanges && !isUpdating;
 
   const resetForm = useCallback(() => {
     reset(defaultFormValues);
@@ -190,7 +176,6 @@ export function useEditProjectDialog({
     (nextOpen: boolean) => {
       if (!nextOpen) {
         resetForm();
-        setConfirmDeleteOpen(false);
       }
 
       setDialogOpen(nextOpen);
@@ -223,11 +208,6 @@ export function useEditProjectDialog({
     },
     [creatorUserId, getValues, setValue],
   );
-
-  const handleDeleteRequest = useCallback(() => {
-    setDialogOpen(false);
-    setConfirmDeleteOpen(true);
-  }, [setDialogOpen]);
 
   const handleUpdateProject = useCallback(async () => {
     if (!canSave) {
@@ -263,41 +243,19 @@ export function useEditProjectDialog({
     updateProjectMutation,
   ]);
 
-  const handleDeleteProject = useCallback(async () => {
-    if (isDeleting) {
-      return;
-    }
-
-    try {
-      await deleteProjectMutation.mutateAsync({ groupId, projectId });
-      setConfirmDeleteOpen(false);
-      setDialogOpen(false);
-      toast.success(t('project.edit.deleteSuccess'));
-      onDeleted?.();
-    } catch (error) {
-      toast.error(getDeleteProjectErrorMessage(error));
-    }
-  }, [deleteProjectMutation, groupId, isDeleting, onDeleted, projectId, setDialogOpen, t]);
-
   return {
     assignmentByUserId,
     canSave,
-    confirmDeleteOpen,
     creatorUserId,
     description,
     errors,
-    handleDeleteProject,
-    handleDeleteRequest,
     handleOpenChange,
     handleUpdateProject,
-    isBusy,
-    isDeleting,
     isLoadingMembers,
     isUpdating,
     members,
     name,
     open,
-    setConfirmDeleteOpen,
     setDescription,
     setName,
     toggleSelection,

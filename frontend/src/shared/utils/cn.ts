@@ -4,7 +4,7 @@ import { extendTailwindMerge } from 'tailwind-merge';
 // Text styles defined in index.css. They replace any earlier size, weight or colour.
 const twMerge = extendTailwindMerge<'text-style'>({
   extend: {
-    classGroups: { 'text-style': [{ text: ['title', 'heading', 'label'] }] },
+    classGroups: { 'text-style': [{ text: ['display', 'title', 'heading', 'label'] }] },
     conflictingClassGroups: {
       'text-style': [
         'font-size',

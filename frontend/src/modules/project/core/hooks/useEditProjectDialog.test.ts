@@ -6,12 +6,10 @@ import {
   type UseEditProjectDialogParams,
 } from '@/modules/project/core/hooks/useEditProjectDialog';
 import {
-  useDeleteProjectMutation,
   useProjectAssignmentContextQuery,
   useUpdateProjectMutation,
 } from '@/modules/project/shared/hooks/useProjectQueries';
 import {
-  getDeleteProjectErrorMessage,
   getProjectAssignmentContextErrorMessage,
   getUpdateProjectErrorMessage,
 } from '@/modules/project/shared/services/projectService';
@@ -26,13 +24,11 @@ vi.mock('sonner', () => ({
 }));
 
 vi.mock('@/modules/project/shared/hooks/useProjectQueries', () => ({
-  useDeleteProjectMutation: vi.fn(),
   useProjectAssignmentContextQuery: vi.fn(),
   useUpdateProjectMutation: vi.fn(),
 }));
 
 vi.mock('@/modules/project/shared/services/projectService', () => ({
-  getDeleteProjectErrorMessage: vi.fn(() => 'delete-error'),
   getProjectAssignmentContextErrorMessage: vi.fn(() => 'assignment-context-error'),
   getUpdateProjectErrorMessage: vi.fn(() => 'update-error'),
 }));
@@ -48,7 +44,6 @@ const assignmentContext: ProjectAssignmentContext = {
 };
 
 const updateMutateAsync = vi.fn();
-const deleteMutateAsync = vi.fn();
 
 // A fresh object every call would change identity on every re-render (since
 // renderHook re-invokes its callback), which retriggers the hook's
@@ -69,15 +64,10 @@ function baseParams(
 
 beforeEach(() => {
   updateMutateAsync.mockReset().mockResolvedValue(undefined);
-  deleteMutateAsync.mockReset().mockResolvedValue(undefined);
   vi.mocked(toast.error).mockClear();
   vi.mocked(toast.success).mockClear();
   vi.mocked(useUpdateProjectMutation).mockReturnValue({
     mutateAsync: updateMutateAsync,
-    isPending: false,
-  } as never);
-  vi.mocked(useDeleteProjectMutation).mockReturnValue({
-    mutateAsync: deleteMutateAsync,
     isPending: false,
   } as never);
   vi.mocked(useProjectAssignmentContextQuery).mockReturnValue({
@@ -166,60 +156,16 @@ describe('useEditProjectDialog', () => {
     expect(toast.error).toHaveBeenCalledWith('update-error');
   });
 
-  it('deletes the project, notifies onDeleted, and shows a success toast', async () => {
-    const onDeleted = vi.fn();
-    const params = baseParams({ onDeleted });
-    const { result } = renderHook(() => useEditProjectDialog(params));
-
-    await act(async () => {
-      await result.current.handleDeleteProject();
-    });
-
-    expect(deleteMutateAsync).toHaveBeenCalledWith({ groupId: 1, projectId: 10 });
-    expect(onDeleted).toHaveBeenCalled();
-    expect(toast.success).toHaveBeenCalledWith('project.edit.deleteSuccess');
-  });
-
-  it('shows an error toast when deletion fails', async () => {
-    deleteMutateAsync.mockRejectedValue(new Error('boom'));
-    const params = baseParams();
-    const { result } = renderHook(() => useEditProjectDialog(params));
-
-    await act(async () => {
-      await result.current.handleDeleteProject();
-    });
-
-    expect(getDeleteProjectErrorMessage).toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledWith('delete-error');
-  });
-
-  it('ignores a second delete request while one is already in flight', async () => {
-    vi.mocked(useDeleteProjectMutation).mockReturnValue({
-      mutateAsync: deleteMutateAsync,
-      isPending: true,
-    } as never);
-    const params = baseParams();
-    const { result } = renderHook(() => useEditProjectDialog(params));
-
-    await act(async () => {
-      await result.current.handleDeleteProject();
-    });
-
-    expect(deleteMutateAsync).not.toHaveBeenCalled();
-  });
-
-  it('resets the form and closes the confirm-delete dialog when closed', async () => {
+  it('resets the form when closed', async () => {
     const params = baseParams();
     const { result } = renderHook(() => useEditProjectDialog(params));
     await waitFor(() => expect(result.current.members).toHaveLength(2));
     act(() => result.current.setName('New name'));
     await waitFor(() => expect(result.current.name).toBe('New name'));
-    act(() => result.current.setConfirmDeleteOpen(true));
 
     act(() => result.current.handleOpenChange(false));
 
     await waitFor(() => expect(result.current.name).toBe('Project'));
-    expect(result.current.confirmDeleteOpen).toBe(false);
   });
 
   it('defaults a null initial description to an empty string', () => {

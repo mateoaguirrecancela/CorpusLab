@@ -6,12 +6,10 @@ type ResearchGroupFormFieldsProps = Readonly<{
   description: string;
   descriptionId: string;
   descriptionLabel: string;
-  descriptionPlaceholder: string;
   errors: FieldErrors<ResearchGroupFormValues>;
   name: string;
   nameId: string;
   nameLabel: string;
-  namePlaceholder: string;
   onDescriptionChange: (value: string) => void;
   onNameChange: (value: string) => void;
 }>;
@@ -20,12 +18,10 @@ export function ResearchGroupFormFields({
   description,
   descriptionId,
   descriptionLabel,
-  descriptionPlaceholder,
   errors,
   name,
   nameId,
   nameLabel,
-  namePlaceholder,
   onDescriptionChange,
   onNameChange,
 }: ResearchGroupFormFieldsProps) {
@@ -36,7 +32,6 @@ export function ResearchGroupFormFields({
         inputProps={{
           autoFocus: true,
           maxLength: 256,
-          placeholder: namePlaceholder,
           required: true,
         }}
         label={nameLabel}
@@ -48,13 +43,13 @@ export function ResearchGroupFormFields({
 
       <FormFieldControl
         controlType="textarea"
+        optional
         id={descriptionId}
         label={descriptionLabel}
         message={errors.description?.message}
         onValueChange={onDescriptionChange}
         textareaProps={{
           maxLength: 2048,
-          placeholder: descriptionPlaceholder,
         }}
         value={description}
       />

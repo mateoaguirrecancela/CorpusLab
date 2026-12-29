@@ -34,6 +34,7 @@
       "name": "Pagina no encontrada",
       "primaryAction": "Volver al inicio",
       "imageAlt": "Ilustracion de pagina no encontrada"
-    }
+    },
+    "optional": "(opcional)"
   }
 }

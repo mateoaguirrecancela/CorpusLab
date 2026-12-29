@@ -167,6 +167,11 @@
 }
 
 /* Text styles. When adding one, register it in shared/utils/cn.ts. */
+/* Name of the project or group on its own page. */
+@utility text-display {
+  @apply text-[2.125rem] leading-[1.1] font-bold tracking-[-0.045em] wrap-anywhere text-foreground md:text-[2.75rem];
+}
+
 @utility text-title {
   @apply text-[1.75rem] leading-tight font-bold tracking-[-0.035em] text-foreground;
 }

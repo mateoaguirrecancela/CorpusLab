@@ -12,6 +12,9 @@ vi.mock('react-i18next', () => ({
 vi.mock('@/modules/project/core/components/EditProjectDialog', () => ({
   EditProjectDialog: () => null,
 }));
+vi.mock('@/modules/project/core/components/DeleteProjectDialog', () => ({
+  DeleteProjectDialog: ({ open }: { open: boolean }) => (open ? <p>delete dialog</p> : null),
+}));
 
 const PROJECT = {
   id: 1,
@@ -23,7 +26,10 @@ const PROJECT = {
 
 const handlers = { archive: vi.fn(), edit: vi.fn(), export: vi.fn() };
 
-function HeaderActions({ isUpdating = false }: Readonly<{ isUpdating?: boolean }>) {
+function HeaderActions({
+  isUpdating = false,
+  project = PROJECT,
+}: Readonly<{ isUpdating?: boolean; project?: ProjectDetail }>) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -37,7 +43,7 @@ function HeaderActions({ isUpdating = false }: Readonly<{ isUpdating?: boolean }
       onExportAction={handlers.export}
       onOpenEditProject={handlers.edit}
       onProjectActionsOpenChange={setOpen}
-      project={PROJECT}
+      project={project}
       projectActionsOpen={open}
     />
   );
@@ -73,5 +79,23 @@ describe('ProjectDetailHeaderActions menu', () => {
     expect(
       await screen.findByRole('menuitem', { name: 'project.detail.updatingArchiveState' }),
     ).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  it('opens the delete dialog', async () => {
+    const user = userEvent.setup();
+    renderWithRouter(<HeaderActions />);
+
+    await user.click(screen.getByRole('button', { name: 'project.detail.projectActions' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'project.edit.delete' }));
+
+    expect(screen.getByText('delete dialog')).toBeInTheDocument();
+  });
+
+  it('does not offer the actions to who cannot manage the project', () => {
+    renderWithRouter(<HeaderActions project={{ ...PROJECT, canManageProject: false }} />);
+
+    expect(
+      screen.queryByRole('button', { name: 'project.detail.projectActions' }),
+    ).not.toBeInTheDocument();
   });
 });

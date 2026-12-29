@@ -37,19 +37,15 @@
       "nameRequired": "Name is required."
     },
     "create": {
-      "title": "New Research Group",
+      "title": "New research group",
       "nameLabel": "Name",
-      "namePlaceholder": "Name of the Research Group",
       "descriptionLabel": "Description",
-      "descriptionPlaceholder": "Briefly describe the group's purpose...",
-      "submit": "Create Research Group"
+      "submit": "Create group"
     },
     "edit": {
-      "title": "Edit Research Group",
+      "title": "Edit group",
       "nameLabel": "Name",
-      "namePlaceholder": "Name of the Research Group",
       "descriptionLabel": "Description",
-      "descriptionPlaceholder": "Briefly describe the group's purpose...",
       "submit": "Save changes",
       "delete": "Delete group",
       "deleting": "Deleting...",
@@ -60,22 +56,20 @@
     "invite": {
       "title": "Invite researcher",
       "emailLabel": "Email",
-      "emailPlaceholder": "user@example.com",
       "invalidEmail": "The email format is invalid.",
       "roleLabel": "Role",
       "submit": "Send invitation",
       "success": "Invitation sent successfully."
     },
     "invitationsDialog": {
-      "title": "Invitations and join by code",
+      "title": "Invitations",
       "myInvitations": "My invitations",
       "loadingInvitations": "Loading invitations...",
       "noInvitations": "You have no pending invitations.",
       "invitedBy": "Invited by {{name}}",
       "expiresAt": "Expires: {{date}}",
       "joinByCode": "Join with invitation code",
-      "codeLabel": "Invitation code",
-      "codePlaceholder": "Enter invitation code",
+      "codeLabel": "Join with a code",
       "joinSubmit": "Join",
       "joining": "Joining...",
       "joinSuccess": "You joined the group successfully.",
@@ -87,14 +81,12 @@
     "detail": {
       "backToGroups": "Back to groups",
       "loading": "Loading group details...",
-      "totalMembers": "Total Members",
-      "activeProjects": "Active Projects",
       "projects": "Projects",
-      "newProject": "New Project",
+      "newProject": "New project",
       "projectsListPending": "The full project listing will be integrated in the next epic step.",
       "researchers": "Researchers",
       "editGroup": "Edit group",
-      "inviteMember": "Invite Member",
+      "inviteMember": "Invite",
       "invitationCode": "Invitation code",
       "copyCode": "Copy code",
       "copied": "Copied",
@@ -113,14 +105,11 @@
         "confirmRemoveTitle": "Remove researcher",
         "confirmRemove": "Are you sure you want to remove {{name}} from the group?"
       },
-      "columns": {
-        "name": "Name",
-        "role": "Role",
-        "projects": "Projects",
-        "action": "Action"
-      },
       "activeCount_one": "{{count}} active",
-      "activeCount_other": "{{count}} active"
+      "activeCount_other": "{{count}} active",
+      "groupActions": "Group actions",
+      "memberProjects_one": "{{count}} active project",
+      "memberProjects_other": "{{count}} active projects"
     }
   }
 }

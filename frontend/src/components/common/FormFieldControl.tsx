@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { OptionSelect, type SelectOption } from '@/components/common/OptionSelect';
 import { Button } from '@/components/ui/button';
@@ -11,6 +12,8 @@ type BaseProps = {
   id: string;
   label: string;
   icon?: ReactNode;
+  /** Tells apart the few fields that can be left empty. */
+  optional?: boolean;
   required?: boolean;
   message?: string;
   className?: string;
@@ -63,7 +66,8 @@ type FormFieldControlProps =
 
 export function FormFieldControl(props: FormFieldControlProps) {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-  const { className, icon, id, label, message, required } = props;
+  const { className, icon, id, label, message, optional, required } = props;
+  const { t } = useTranslation();
   const isInvalid = Boolean(message);
 
   function renderControl() {
@@ -143,7 +147,13 @@ export function FormFieldControl(props: FormFieldControlProps) {
     <Field className={className} data-invalid={isInvalid}>
       <FieldLabel htmlFor={id}>
         {icon}
-        {required ? `${label} *` : label}
+        <span>
+          {label}
+          {required && <span className="sr-only"> *</span>}
+          {optional && (
+            <span className="font-normal text-muted-foreground"> {t('common.optional')}</span>
+          )}
+        </span>
       </FieldLabel>
       {renderControl()}
       <FieldError>{message}</FieldError>

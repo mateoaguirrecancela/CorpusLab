@@ -24,31 +24,29 @@ export function JoinResearchGroupByCodeForm({
   const { t } = useTranslation();
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-end gap-2">
-        <FormFieldControl
-          className="flex-1"
-          id="join-by-code"
-          inputProps={{
-            autoComplete: 'off',
-            maxLength: 64,
-            placeholder: t('researchGroup.invitationsDialog.codePlaceholder'),
-          }}
-          label={t('researchGroup.invitationsDialog.codeLabel')}
-          message={errors.invitationCode?.message}
-          onValueChange={onInvitationCodeChange}
-          value={invitationCode}
-        />
+    <div className="flex items-start gap-2">
+      <FormFieldControl
+        className="min-w-0 flex-1"
+        id="join-by-code"
+        inputProps={{
+          autoComplete: 'off',
+          maxLength: 64,
+        }}
+        label={t('researchGroup.invitationsDialog.codeLabel')}
+        message={errors.invitationCode?.message}
+        onValueChange={onInvitationCodeChange}
+        value={invitationCode}
+      />
 
-        <LoadingButton
-          disabled={!canJoinByCode}
-          isLoading={isJoiningByCode}
-          loadingLabel={t('researchGroup.invitationsDialog.joining')}
-          onClick={onSubmit}
-        >
-          {t('researchGroup.invitationsDialog.joinSubmit')}
-        </LoadingButton>
-      </div>
+      <LoadingButton
+        className="mt-[1.6875rem] md:h-10"
+        disabled={!canJoinByCode}
+        isLoading={isJoiningByCode}
+        loadingLabel={t('researchGroup.invitationsDialog.joining')}
+        onClick={onSubmit}
+      >
+        {t('researchGroup.invitationsDialog.joinSubmit')}
+      </LoadingButton>
     </div>
   );
 }
