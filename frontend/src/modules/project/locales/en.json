@@ -1,19 +1,16 @@
 {
   "project": {
     "list": {
-      "pageTitle": "My projects",
+      "pageTitle": "Projects",
       "loading": "Loading your assigned projects...",
       "empty": "You do not have assigned projects yet.",
       "emptyArchived": "You do not have archived projects.",
       "newProject": "New project",
-      "openProject": "Open project",
-      "noDescription": "No description.",
       "loadMore": "Load more",
       "loadingMore": "Loading more...",
-      "viewArchived": "View Archived",
-      "viewActive": "View Active",
       "tabs": {
-        "active": "My projects",
+        "label": "Filter projects",
+        "active": "Active",
         "archived": "Archived"
       },
       "columns": {

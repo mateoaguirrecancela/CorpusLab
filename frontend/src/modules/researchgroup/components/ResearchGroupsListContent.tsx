@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/common/EmptyState';
-import { EntitySummaryCard } from '@/components/common/EntitySummaryCard';
+import { EntityList, EntityRow } from '@/components/common/EntityList';
 import { type ResearchGroupSummary } from '@/modules/researchgroup/types/researchGroup';
 
 type ResearchGroupsListContentProps = Readonly<{
@@ -19,11 +19,7 @@ export function ResearchGroupsListContent({
   const { t } = useTranslation();
 
   if (isLoading) {
-    return (
-      <EmptyState className="mt-6" status="loading">
-        {t('researchGroup.loading')}
-      </EmptyState>
-    );
+    return <EmptyState status="loading">{t('researchGroup.loading')}</EmptyState>;
   }
 
   if (errorMessage.length > 0) {
@@ -31,26 +27,21 @@ export function ResearchGroupsListContent({
   }
 
   if (groups.length === 0) {
-    return <EmptyState className="mt-6">{t('researchGroup.noGroups')}</EmptyState>;
+    return <EmptyState>{t('researchGroup.noGroups')}</EmptyState>;
   }
 
   return (
-    <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <EntityList>
       {groups.map((group) => (
-        <EntitySummaryCard
-          actionLabel={t('researchGroup.enter')}
+        <EntityRow
           description={group.description}
-          footerMeta={{
-            kind: 'members',
-            text: t('researchGroup.memberCount', { count: group.memberCount }),
-          }}
           key={group.id}
-          onAction={() => onOpenResearchGroup(group.id)}
-          role={group.role}
+          meta={t('researchGroup.memberCount', { count: group.memberCount })}
+          onOpen={() => onOpenResearchGroup(group.id)}
           roleLabel={t(`researchGroup.roles.${group.role}`)}
           title={group.name}
         />
       ))}
-    </div>
+    </EntityList>
   );
 }

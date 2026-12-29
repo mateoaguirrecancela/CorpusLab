@@ -16,7 +16,9 @@ export function PageHeader({ title, subtitle, actions, className }: Readonly<Pag
         {subtitle ? <p className="mt-2 text-lg text-muted-foreground">{subtitle}</p> : null}
       </div>
 
-      {actions ? <div className="flex items-center gap-3">{actions}</div> : null}
+      {actions ? (
+        <div className="flex items-center gap-2 max-md:w-full max-md:*:flex-1">{actions}</div>
+      ) : null}
     </div>
   );
 }

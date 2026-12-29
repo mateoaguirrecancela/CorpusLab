@@ -1,13 +1,4 @@
-import {
-  AlertTriangle,
-  ArrowDownRight,
-  ArrowRight,
-  ArrowUpRight,
-  CalendarCheck2,
-  ClipboardList,
-  FolderKanban,
-  type LucideIcon,
-} from 'lucide-react';
+import { Folder, List, Pencil, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/common/EmptyState';
 import { Card, CardContent } from '@/components/ui/card';
@@ -31,111 +22,81 @@ type DashboardKpiMetadata = Readonly<{
   titleKey: string;
 }>;
 
+const KPI_ICON_CLASS_NAME = 'bg-secondary text-secondary-foreground';
+
 const KPI_METADATA: Record<DashboardMetricKind, DashboardKpiMetadata> = {
   'active-projects': {
-    Icon: FolderKanban,
-    iconClassName: 'bg-primary/10 text-link',
+    Icon: Folder,
+    iconClassName: KPI_ICON_CLASS_NAME,
     titleKey: 'home.dashboard.kpis.activeProjects.title',
   },
   'annotations-today': {
-    Icon: CalendarCheck2,
-    iconClassName: 'bg-success/10 text-success',
+    Icon: Pencil,
+    iconClassName: KPI_ICON_CLASS_NAME,
     titleKey: 'home.dashboard.kpis.annotationsToday.title',
   },
   'pending-annotations': {
-    Icon: ClipboardList,
-    iconClassName: 'bg-warning/10 text-warning',
+    Icon: List,
+    iconClassName: KPI_ICON_CLASS_NAME,
     titleKey: 'home.dashboard.kpis.pendingAnnotations.title',
   },
   'open-alerts': {
-    Icon: AlertTriangle,
-    iconClassName: 'bg-destructive/10 text-destructive',
+    Icon: TriangleAlert,
+    iconClassName: 'bg-warning/10 text-warning',
     titleKey: 'home.dashboard.kpis.openAlerts.title',
   },
 };
 
-const KPI_GRID_CLASS_NAME = 'grid gap-4 sm:grid-cols-2 xl:grid-cols-4';
+const KPI_GRID_CLASS_NAME = 'grid grid-cols-2 gap-3 lg:grid-cols-4';
 
 function formatMetricValue(value: number, locale: string): string {
   return new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(value);
 }
 
-function TrendDirectionIcon({
-  className,
-  trend,
-}: Readonly<{ className: string; trend: DashboardMetricTrend }>) {
-  if (trend.direction === 'up') {
-    return <ArrowUpRight className={className} />;
-  }
-
-  if (trend.direction === 'down') {
-    return <ArrowDownRight className={className} />;
-  }
-
-  return <ArrowRight className={className} />;
-}
-
 function getTrendClassName(metricKind: DashboardMetricKind, trend: DashboardMetricTrend): string {
   if (trend.direction === 'neutral') {
-    return 'text-muted-foreground';
+    return '';
   }
 
   if (metricKind === 'open-alerts') {
-    return 'text-destructive';
+    return 'font-medium text-warning';
   }
 
-  return 'text-success';
-}
-
-function DashboardKpiTrend({
-  metricKind,
-  trend,
-}: Readonly<{ metricKind: DashboardMetricKind; trend: DashboardMetricTrend }>) {
-  const { i18n } = useTranslation();
-
-  return (
-    <p
-      className={cn(
-        'mt-3 inline-flex min-w-0 items-center gap-1 text-xs font-semibold',
-        getTrendClassName(metricKind, trend),
-      )}
-    >
-      <TrendDirectionIcon className="size-3.5 shrink-0" trend={trend} />
-      <span className="truncate">
-        {formatMetricValue(trend.value, i18n.resolvedLanguage ?? i18n.language)} {trend.label}
-      </span>
-    </p>
-  );
+  return 'font-medium text-success';
 }
 
 function DashboardKpiCard({ metric }: Readonly<{ metric: DashboardMetric }>) {
   const { i18n, t } = useTranslation();
-  const metadata = KPI_METADATA[metric.kind];
-  const Icon = metadata.Icon;
+  const locale = i18n.resolvedLanguage ?? i18n.language;
+  const { Icon, iconClassName, titleKey } = KPI_METADATA[metric.kind];
 
   return (
     <Card size="sm">
       <CardContent>
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <p className="truncate text-label">{t(metadata.titleKey)}</p>
-            <p className="mt-1 text-3xl font-black text-primary tabular-nums">
-              {formatMetricValue(metric.value, i18n.resolvedLanguage ?? i18n.language)}
-            </p>
-          </div>
-
+        <div className="flex items-start justify-between gap-2">
+          <p className="text-label leading-snug">{t(titleKey)}</p>
           <span
-            className={cn(
-              'inline-flex size-10 shrink-0 items-center justify-center rounded-lg',
-              metadata.iconClassName,
-            )}
+            className={cn('grid size-7.5 shrink-0 place-items-center rounded-full', iconClassName)}
           >
-            <Icon className="size-5" />
+            <Icon aria-hidden className="size-4" />
           </span>
         </div>
 
-        <p className="mt-3 truncate text-sm text-muted-foreground">{metric.supportingText}</p>
-        {metric.trend ? <DashboardKpiTrend metricKind={metric.kind} trend={metric.trend} /> : null}
+        <p className="text-[1.75rem] leading-tight font-semibold tracking-tight tabular-nums">
+          {formatMetricValue(metric.value, locale)}
+        </p>
+        <p className="mt-1 text-[0.8125rem] text-muted-foreground">
+          {metric.trend ? (
+            <>
+              <span className={getTrendClassName(metric.kind, metric.trend)}>
+                {formatMetricValue(metric.trend.value, locale)}
+              </span>{' '}
+              {metric.trend.label}
+            </>
+          ) : (
+            metric.supportingText
+          )}
+        </p>
       </CardContent>
     </Card>
   );
@@ -154,12 +115,11 @@ function DashboardKPIsSkeleton() {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <Skeleton className="h-4 w-28" />
-                <Skeleton className="mt-2 h-8 w-12" />
+                <Skeleton className="mt-2 h-7 w-12" />
               </div>
-              <Skeleton className="size-10" />
+              <Skeleton className="size-7.5 rounded-full" />
             </div>
-            <Skeleton className="mt-3 h-5 w-40" />
-            <Skeleton className="mt-3 h-5 w-24" />
+            <Skeleton className="mt-2 h-4 w-28" />
           </CardContent>
         </Card>
       ))}

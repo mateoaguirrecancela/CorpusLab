@@ -52,7 +52,8 @@
         "openAlerts": {
           "title": "Open alerts",
           "supportingText": "Marked by reviewers",
-          "trend": "new since yesterday"
+          "trend_one": "new since yesterday",
+          "trend_other": "new since yesterday"
         }
       },
       "trends": {
@@ -62,12 +63,13 @@
         "allGroups": "All research groups"
       },
       "projects": {
-        "advancedTitle": "Most advanced projects",
-        "recentTitle": "Recent projects",
+        "advancedTitle": "Most advanced",
+        "recentTitle": "Recent",
         "open": "Open",
         "viewAll": "View all",
         "progress": "Progress",
-        "pendingAnnotations": "{{count}} pending"
+        "pendingAnnotations": "{{count}} pending",
+        "viewLabel": "Projects shown"
       },
       "activity": {
         "title": "Notifications",

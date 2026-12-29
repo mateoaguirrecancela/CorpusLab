@@ -1,12 +1,11 @@
 {
   "researchGroup": {
-    "title": "Grupos de Investigación",
+    "title": "Grupos de investigación",
     "noGroups": "Aún no perteneces a ningún grupo de investigación.",
-    "memberCount_one": "{{count}} Miembro",
-    "memberCount_other": "{{count}} Miembros",
-    "enter": "Entrar",
+    "memberCount_one": "{{count}} miembro",
+    "memberCount_other": "{{count}} miembros",
     "invitations": "Invitaciones",
-    "newGroup": "Nuevo Grupo de Investigación",
+    "newGroup": "Nuevo grupo",
     "errors": {
       "loadFailed": "No se pudieron cargar los grupos de investigación. Inténtalo más tarde.",
       "createFailed": "No se pudo crear el grupo de investigación. Inténtalo de nuevo.",
@@ -119,7 +118,9 @@
         "role": "Rol",
         "projects": "Proyectos",
         "action": "Acción"
-      }
+      },
+      "activeCount_one": "{{count}} activo",
+      "activeCount_other": "{{count}} activos"
     }
   }
 }

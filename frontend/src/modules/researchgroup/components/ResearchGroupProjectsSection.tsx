@@ -1,13 +1,13 @@
-import { FlaskConical, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { EntitySummaryCard } from '@/components/common/EntitySummaryCard';
 import { Button } from '@/components/ui/button';
-import { LoadingButton } from '@/components/common/LoadingButton';
-import { EmptyState } from '@/components/common/EmptyState';
+import { Card, CardContent } from '@/components/ui/card';
+import { ProjectsListContent } from '@/modules/project/core/components/ProjectsListContent';
+import { ArchivedFilter } from '@/modules/project/shared/components/ArchivedFilter';
 import { type ResearchGroupAssignedProjectSummary } from '@/modules/researchgroup/types/researchGroup';
-import { researchGroupProjectParticipantRoleI18nKey } from '@/modules/researchgroup/utils/researchGroupUtils';
 
 type ResearchGroupProjectsSectionProps = Readonly<{
+  activeProjects: number;
   assignedProjects: ResearchGroupAssignedProjectSummary[];
   canCreateProjects: boolean;
   hasNextProjectsPage: boolean;
@@ -20,106 +20,8 @@ type ResearchGroupProjectsSectionProps = Readonly<{
   onToggleArchivedProjects: () => void;
 }>;
 
-type ResearchGroupProjectsContentProps = Readonly<{
-  assignedProjects: ResearchGroupAssignedProjectSummary[];
-  hasNextProjectsPage: boolean;
-  isFetchingNextProjectsPage: boolean;
-  isLoadingProjects: boolean;
-  showArchivedProjects: boolean;
-  onLoadMoreProjects: () => void;
-  onOpenProject: (projectId: number) => void;
-}>;
-
-function ResearchGroupProjectsLoading() {
-  const { t } = useTranslation();
-
-  return <EmptyState status="loading">{t('project.list.loading')}</EmptyState>;
-}
-
-function ResearchGroupProjectsEmpty({
-  showArchivedProjects,
-}: Readonly<{ showArchivedProjects: boolean }>) {
-  const { t } = useTranslation();
-
-  return (
-    <EmptyState>
-      {showArchivedProjects ? t('project.list.emptyArchived') : t('project.list.empty')}
-    </EmptyState>
-  );
-}
-
-function ResearchGroupProjectsGrid({
-  assignedProjects,
-  hasNextProjectsPage,
-  isFetchingNextProjectsPage,
-  onLoadMoreProjects,
-  onOpenProject,
-}: Omit<ResearchGroupProjectsContentProps, 'isLoadingProjects' | 'showArchivedProjects'>) {
-  const { t } = useTranslation();
-
-  return (
-    <>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {assignedProjects.map((project) => (
-          <EntitySummaryCard
-            actionLabel={t('project.list.openProject')}
-            completionPercentage={project.completionPercentage}
-            description={project.description}
-            key={project.id}
-            onAction={() => onOpenProject(project.id)}
-            role={project.participantRole}
-            roleLabel={t(researchGroupProjectParticipantRoleI18nKey(project.participantRole))}
-            title={project.name}
-          />
-        ))}
-      </div>
-
-      {hasNextProjectsPage && (
-        <div className="mt-6 flex justify-center">
-          <LoadingButton
-            isLoading={isFetchingNextProjectsPage}
-            loadingLabel={t('project.list.loadingMore')}
-            onClick={onLoadMoreProjects}
-            size="sm"
-            variant="ghost"
-          >
-            {t('project.list.loadMore')}
-          </LoadingButton>
-        </div>
-      )}
-    </>
-  );
-}
-
-function ResearchGroupProjectsContent({
-  assignedProjects,
-  hasNextProjectsPage,
-  isFetchingNextProjectsPage,
-  isLoadingProjects,
-  showArchivedProjects,
-  onLoadMoreProjects,
-  onOpenProject,
-}: ResearchGroupProjectsContentProps) {
-  if (isLoadingProjects) {
-    return <ResearchGroupProjectsLoading />;
-  }
-
-  if (assignedProjects.length === 0) {
-    return <ResearchGroupProjectsEmpty showArchivedProjects={showArchivedProjects} />;
-  }
-
-  return (
-    <ResearchGroupProjectsGrid
-      assignedProjects={assignedProjects}
-      hasNextProjectsPage={hasNextProjectsPage}
-      isFetchingNextProjectsPage={isFetchingNextProjectsPage}
-      onLoadMoreProjects={onLoadMoreProjects}
-      onOpenProject={onOpenProject}
-    />
-  );
-}
-
 export function ResearchGroupProjectsSection({
+  activeProjects,
   assignedProjects,
   canCreateProjects,
   hasNextProjectsPage,
@@ -134,42 +36,42 @@ export function ResearchGroupProjectsSection({
   const { t } = useTranslation();
 
   return (
-    <section>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-heading">
-          <FlaskConical className="size-7" />
-          {t('researchGroup.detail.projects')}
-        </h2>
+    <Card>
+      <CardContent>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-heading">
+            {t('researchGroup.detail.projects')}{' '}
+            <span className="font-normal text-muted-foreground">
+              {t('researchGroup.detail.activeCount', { count: activeProjects })}
+            </span>
+          </h2>
 
-        <div className="flex items-center gap-4">
-          <Button
-            aria-pressed={showArchivedProjects}
-            onClick={onToggleArchivedProjects}
-            size="sm"
-            type="button"
-            variant="ghost"
-          >
-            {showArchivedProjects ? t('project.list.viewActive') : t('project.list.viewArchived')}
-          </Button>
+          <div className="flex items-center gap-2 max-md:w-full max-md:*:flex-1">
+            <ArchivedFilter
+              onToggle={onToggleArchivedProjects}
+              showArchived={showArchivedProjects}
+            />
 
-          {canCreateProjects && (
-            <Button onClick={onCreateProject} type="button">
-              <Plus className="size-4" />
-              {t('researchGroup.detail.newProject')}
-            </Button>
-          )}
+            {canCreateProjects && (
+              <Button onClick={onCreateProject} type="button" variant="outline">
+                <Plus className="size-4" />
+                {t('researchGroup.detail.newProject')}
+              </Button>
+            )}
+          </div>
         </div>
-      </div>
 
-      <ResearchGroupProjectsContent
-        assignedProjects={assignedProjects}
-        hasNextProjectsPage={hasNextProjectsPage}
-        isFetchingNextProjectsPage={isFetchingNextProjectsPage}
-        isLoadingProjects={isLoadingProjects}
-        showArchivedProjects={showArchivedProjects}
-        onLoadMoreProjects={onLoadMoreProjects}
-        onOpenProject={onOpenProject}
-      />
-    </section>
+        <ProjectsListContent
+          hasNextPage={hasNextProjectsPage}
+          isFetchingNextPage={isFetchingNextProjectsPage}
+          isLoading={isLoadingProjects}
+          onLoadMore={onLoadMoreProjects}
+          onOpenProject={onOpenProject}
+          projects={assignedProjects}
+          showArchived={showArchivedProjects}
+          showGroup={false}
+        />
+      </CardContent>
+    </Card>
   );
 }

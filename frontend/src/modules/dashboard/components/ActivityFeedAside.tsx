@@ -20,7 +20,7 @@ export function ActivityFeedAside({
   const { t } = useTranslation();
 
   return (
-    <aside className="min-h-0 xl:sticky xl:top-24 xl:h-full">
+    <aside className="min-h-0 min-[1200px]:sticky min-[1200px]:top-24 min-[1200px]:h-full">
       <Card className="h-full">
         <CardHeader>
           <CardTitle>

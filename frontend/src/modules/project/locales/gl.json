@@ -1,21 +1,18 @@
 {
   "project": {
     "list": {
-      "pageTitle": "Os meus proxectos",
+      "pageTitle": "Proxectos",
       "loading": "Cargando os teus proxectos asignados...",
       "emptyArchived": "Non tes proxectos arquivados.",
       "loadMore": "Ver mais",
       "loadingMore": "Cargando mais...",
-      "viewArchived": "Ver Arquivados",
-      "viewActive": "Ver Activos",
       "tabs": {
-        "active": "Os meus proxectos",
+        "label": "Filtrar proxectos",
+        "active": "Activos",
         "archived": "Arquivados"
       },
       "empty": "Aínda non tes proxectos asignados.",
       "newProject": "Novo proxecto",
-      "openProject": "Abrir proxecto",
-      "noDescription": "Sen descrición.",
       "columns": {
         "name": "Proxecto",
         "group": "Grupo",

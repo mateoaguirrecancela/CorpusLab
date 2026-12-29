@@ -37,13 +37,6 @@ function buildMetrics(data: DashboardMetricsResponse | undefined, t: TFunction):
 
   return [
     {
-      kind: 'active-projects',
-      supportingText: t('home.dashboard.kpis.activeProjects.supportingText', {
-        count: data?.activeResearchGroups ?? 0,
-      }),
-      value: data?.activeProjects ?? 0,
-    },
-    {
       kind: 'annotations-today',
       supportingText: t('home.dashboard.kpis.annotationsToday.supportingText'),
       trend: {
@@ -69,10 +62,17 @@ function buildMetrics(data: DashboardMetricsResponse | undefined, t: TFunction):
       supportingText: t('home.dashboard.kpis.openAlerts.supportingText'),
       trend: {
         direction: alertsSinceYesterday > 0 ? 'up' : 'neutral',
-        label: t('home.dashboard.kpis.openAlerts.trend'),
+        label: t('home.dashboard.kpis.openAlerts.trend', { count: alertsSinceYesterday }),
         value: alertsSinceYesterday,
       },
       value: data?.openAlerts ?? 0,
+    },
+    {
+      kind: 'active-projects',
+      supportingText: t('home.dashboard.kpis.activeProjects.supportingText', {
+        count: data?.activeResearchGroups ?? 0,
+      }),
+      value: data?.activeProjects ?? 0,
     },
   ] satisfies DashboardMetric[];
 }

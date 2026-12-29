@@ -87,10 +87,7 @@ export function ProjectParticipantsSection({ project }: ProjectParticipantsSecti
                       </TableCell>
 
                       <TableCell>
-                        <RoleBadge
-                          label={t(participantRoleI18nKey(participant.role))}
-                          role={participant.role}
-                        />
+                        <RoleBadge label={t(participantRoleI18nKey(participant.role))} />
                       </TableCell>
 
                       <TableCell>

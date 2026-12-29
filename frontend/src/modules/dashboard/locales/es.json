@@ -17,31 +17,31 @@
       },
       "loading": {
         "metrics": "Cargando resumen del panel...",
-        "trends": "Cargando tendencias de anotacion...",
+        "trends": "Cargando tendencias de anotación...",
         "projects": "Cargando proyectos...",
         "activity": "Cargando actividad..."
       },
       "errors": {
         "metricsLoadFailed": "No se pudo cargar el resumen del panel.",
-        "trendsLoadFailed": "No se pudieron cargar las tendencias de anotacion.",
+        "trendsLoadFailed": "No se pudieron cargar las tendencias de anotación.",
         "projectsLoadFailed": "No se pudieron cargar los proyectos del panel."
       },
       "empty": {
-        "metrics": "Todavia no hay metricas para mostrar.",
-        "trends": "No hay anotaciones en los ultimos 7 dias.",
-        "advancedProjects": "Todavia no hay proyectos con progreso.",
-        "recentProjects": "Todavia no hay proyectos recientes.",
+        "metrics": "Todavía no hay métricas para mostrar.",
+        "trends": "No hay anotaciones en los últimos 7 días.",
+        "advancedProjects": "Todavía no hay proyectos con progreso.",
+        "recentProjects": "Todavía no hay proyectos recientes.",
         "activity": "No hay actividad reciente."
       },
       "kpis": {
         "activeProjects": {
           "title": "Proyectos activos",
-          "supportingText": "En {{count}} grupos de investigacion"
+          "supportingText": "En {{count}} grupos de investigación"
         },
         "annotationsToday": {
           "title": "Anotaciones de hoy",
           "supportingText": "Completadas por ti hoy",
-          "trend": "mas que ayer",
+          "trend": "más que ayer",
           "trendDown": "menos que ayer"
         },
         "pendingAnnotations": {
@@ -52,22 +52,24 @@
         "openAlerts": {
           "title": "Alertas abiertas",
           "supportingText": "Marcadas por revisores",
-          "trend": "nuevas desde ayer"
+          "trend_one": "nueva desde ayer",
+          "trend_other": "nuevas desde ayer"
         }
       },
       "trends": {
         "title": "Anotaciones semanales",
-        "description": "Evolucion de anotaciones completadas durante los ultimos 7 dias.",
-        "filterLabel": "Filtrar grupo de investigacion",
+        "description": "Evolución de anotaciones completadas durante los últimos 7 días.",
+        "filterLabel": "Filtrar grupo de investigación",
         "allGroups": "Todos los grupos"
       },
       "projects": {
-        "advancedTitle": "Proyectos mas avanzados",
-        "recentTitle": "Proyectos recientes",
+        "advancedTitle": "Más avanzados",
+        "recentTitle": "Recientes",
         "open": "Abrir",
         "viewAll": "Ver todo",
         "progress": "Progreso",
-        "pendingAnnotations": "{{count}} pendientes"
+        "pendingAnnotations": "{{count}} pendientes",
+        "viewLabel": "Proyectos que se muestran"
       },
       "activity": {
         "title": "Notificaciones",

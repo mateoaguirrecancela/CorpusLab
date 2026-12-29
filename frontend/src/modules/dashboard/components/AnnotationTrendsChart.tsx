@@ -1,8 +1,7 @@
 import {
+  Area,
+  AreaChart,
   CartesianGrid,
-  Legend,
-  Line,
-  LineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -55,9 +54,9 @@ function AnnotationTrendTooltip({ active, label, payload }: AnnotationTrendToolt
   }, 0);
 
   return (
-    <div className="min-w-48 rounded-lg border bg-popover px-3 py-2 shadow-md">
+    <div className="min-w-48 rounded-lg bg-popover px-3 py-2 shadow-edge">
       <p className="text-label">{label}</p>
-      <p className="mt-1 text-sm font-semibold text-primary">{total} anotaciones</p>
+      <p className="mt-1 text-sm font-semibold text-foreground">{total} anotaciones</p>
       <div className="mt-2 space-y-1">
         {payload.map((item) => (
           <div className="flex items-center justify-between gap-4 text-xs" key={item.name}>
@@ -88,7 +87,7 @@ function ResearchGroupFilter({
   const { t } = useTranslation();
 
   return (
-    <div className="w-40 sm:w-64">
+    <div className="w-44 md:[&_[data-slot=select-trigger]]:h-9 [&_[data-slot=select-trigger]]:rounded-full">
       <label className="sr-only" htmlFor="annotation-trends-group-filter">
         {t('home.dashboard.trends.filterLabel')}
       </label>
@@ -107,56 +106,65 @@ function seriesColor(color: string): string {
   return `color-mix(in srgb, ${color} var(--chart-series-strength), white)`;
 }
 
-type AnnotationTrendLineChartProps = Readonly<{
+type AnnotationTrendAreaChartProps = Readonly<{
   data: AnnotationTrendDatum[];
   series: AnnotationTrendSeries[];
 }>;
 
-function AnnotationTrendLineChart({ data, series }: AnnotationTrendLineChartProps) {
+function AnnotationTrendAreaChart({ data, series }: AnnotationTrendAreaChartProps) {
   return (
-    <div className="h-76 min-w-0">
-      <ResponsiveContainer height="100%" width="100%">
-        <LineChart data={data} margin={{ bottom: 0, left: -14, right: 8, top: 8 }}>
-          <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
-          <XAxis
-            axisLine={false}
-            dataKey="dayLabel"
-            tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }}
-            tickLine={false}
-          />
-          <YAxis
-            allowDecimals={false}
-            axisLine={false}
-            tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }}
-            tickLine={false}
-          />
-          <Tooltip
-            content={<AnnotationTrendTooltip />}
-            cursor={{ stroke: 'var(--border)', strokeDasharray: '4 4' }}
-          />
-          <Legend
-            iconSize={9}
-            wrapperStyle={{
-              color: 'var(--muted-foreground)',
-              fontSize: '12px',
-              paddingTop: '12px',
-            }}
-          />
-          {series.map((item) => (
-            <Line
-              activeDot={{ r: 5, strokeWidth: 0 }}
-              dataKey={item.dataKey}
-              dot={{ r: 3, strokeWidth: 2 }}
-              key={item.dataKey}
-              name={item.name}
-              stroke={seriesColor(item.color)}
-              strokeWidth={2.5}
-              type="linear"
+    <>
+      <div className="h-56 min-w-0">
+        <ResponsiveContainer height="100%" width="100%">
+          <AreaChart data={data} margin={{ bottom: 0, left: -28, right: 12, top: 8 }}>
+            <CartesianGrid stroke="var(--border)" vertical={false} />
+            <XAxis
+              axisLine={false}
+              dataKey="dayLabel"
+              tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }}
+              tickLine={false}
+              tickMargin={8}
             />
-          ))}
-        </LineChart>
-      </ResponsiveContainer>
-    </div>
+            <YAxis
+              allowDecimals={false}
+              axisLine={false}
+              tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }}
+              tickLine={false}
+            />
+            <Tooltip
+              content={<AnnotationTrendTooltip />}
+              cursor={{ stroke: 'var(--input)', strokeWidth: 1 }}
+            />
+            {series.map((item) => (
+              <Area
+                activeDot={{ r: 5, stroke: 'var(--card)', strokeWidth: 2 }}
+                dataKey={item.dataKey}
+                fill={seriesColor(item.color)}
+                fillOpacity={0.1}
+                isAnimationActive={false}
+                key={item.dataKey}
+                name={item.name}
+                stroke={seriesColor(item.color)}
+                strokeWidth={2}
+                type="monotone"
+              />
+            ))}
+          </AreaChart>
+        </ResponsiveContainer>
+      </div>
+
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.8125rem] text-muted-foreground">
+        {series.map((item) => (
+          <li className="flex items-center gap-1.5" key={item.dataKey}>
+            <span
+              className="size-2 rounded-full"
+              style={{ backgroundColor: seriesColor(item.color) }}
+            />
+            {item.name}
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -190,7 +198,7 @@ export function AnnotationTrendsChart({
     }
 
     if (hasChartData) {
-      return <AnnotationTrendLineChart data={data} series={series} />;
+      return <AnnotationTrendAreaChart data={data} series={series} />;
     }
 
     return (

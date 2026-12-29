@@ -65,7 +65,7 @@ function ResearchGroupInvitationCard({
           <span className="truncate">{invitation.inviterFullName}</span>
         </span>
         <span className="inline-flex shrink-0 items-center gap-2">
-          <RoleBadge label={t(`researchGroup.roles.${invitation.role}`)} role={invitation.role} />
+          <RoleBadge label={t(`researchGroup.roles.${invitation.role}`)} />
         </span>
       </p>
 

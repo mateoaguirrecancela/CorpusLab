@@ -71,6 +71,7 @@ function ResearchGroupDetailContent({
       <ResearchGroupOverviewSection group={group} />
 
       <ResearchGroupProjectsSection
+        activeProjects={group.activeProjects}
         assignedProjects={assignedProjects}
         canCreateProjects={canCreateProjects}
         hasNextProjectsPage={hasNextProjectsPage}

@@ -83,7 +83,7 @@ function ResearchGroupMemberRow({
       </TableCell>
 
       <TableCell>
-        <RoleBadge label={t(`researchGroup.roles.${member.role}`)} role={member.role} />
+        <RoleBadge label={t(`researchGroup.roles.${member.role}`)} />
       </TableCell>
 
       <TableCell>{member.activeProjectsCount}</TableCell>

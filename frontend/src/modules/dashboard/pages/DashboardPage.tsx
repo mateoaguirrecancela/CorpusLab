@@ -18,18 +18,18 @@ export default function DashboardPage() {
   const activityState = useActivityFeed();
 
   return (
-    <PageContainer className="space-y-6">
+    <PageContainer className="space-y-4">
       <PageHeader title={t('home.dashboard.title')} />
 
-      <div className="space-y-5">
+      <div className="space-y-3">
         <DashboardKPIs
           errorMessage={metricsState.errorMessage}
           isLoading={metricsState.isLoading}
           metrics={metricsState.metrics}
         />
 
-        <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
-          <div className="min-w-0 space-y-5">
+        <div className="grid gap-3 min-[1200px]:grid-cols-[minmax(0,1fr)_20.5rem]">
+          <div className="min-w-0 space-y-3">
             <AnnotationTrendsChart
               data={trendsState.data}
               errorMessage={trendsState.errorMessage}
@@ -50,8 +50,8 @@ export default function DashboardPage() {
             />
           </div>
 
-          <div className="min-h-0 xl:relative">
-            <div className="xl:absolute xl:inset-0">
+          <div className="min-h-0 min-[1200px]:relative">
+            <div className="min-[1200px]:absolute min-[1200px]:inset-0">
               <ActivityFeedAside
                 listStatus={activityState.listStatus}
                 locale={activityState.locale}
