@@ -1,18 +1,20 @@
 import { type SetStateAction } from 'react';
 import { create } from 'zustand';
 
+export type AnnotationSidePanelView = 'guide' | 'notes';
+
 type AnnotationUIState = {
   activeNerLabel: string;
   annotationOffset: number;
   hasResolvedResumeStep: boolean;
-  isGuidelineCollapsed: boolean;
   resumeGlobalStepIndex: number | null;
+  sidePanelView: AnnotationSidePanelView | null;
   resetAnnotationUI: () => void;
   setActiveNerLabel: (nextValue: SetStateAction<string>) => void;
   setAnnotationOffset: (nextValue: SetStateAction<number>) => void;
   setHasResolvedResumeStep: (nextValue: SetStateAction<boolean>) => void;
-  setIsGuidelineCollapsed: (nextValue: SetStateAction<boolean>) => void;
   setResumeGlobalStepIndex: (nextValue: SetStateAction<number | null>) => void;
+  setSidePanelView: (view: AnnotationSidePanelView | null) => void;
 };
 
 function resolveStateAction<T>(nextValue: SetStateAction<T>, currentValue: T): T {
@@ -25,15 +27,15 @@ export const useAnnotationUIStore = create<AnnotationUIState>((set) => ({
   activeNerLabel: '',
   annotationOffset: 0,
   hasResolvedResumeStep: false,
-  isGuidelineCollapsed: true,
   resumeGlobalStepIndex: null,
+  sidePanelView: null,
   resetAnnotationUI: () =>
     set({
       activeNerLabel: '',
       annotationOffset: 0,
       hasResolvedResumeStep: false,
-      isGuidelineCollapsed: true,
       resumeGlobalStepIndex: null,
+      sidePanelView: null,
     }),
   setActiveNerLabel: (nextValue) =>
     set((state) => ({
@@ -47,12 +49,9 @@ export const useAnnotationUIStore = create<AnnotationUIState>((set) => ({
     set((state) => ({
       hasResolvedResumeStep: resolveStateAction(nextValue, state.hasResolvedResumeStep),
     })),
-  setIsGuidelineCollapsed: (nextValue) =>
-    set((state) => ({
-      isGuidelineCollapsed: resolveStateAction(nextValue, state.isGuidelineCollapsed),
-    })),
   setResumeGlobalStepIndex: (nextValue) =>
     set((state) => ({
       resumeGlobalStepIndex: resolveStateAction(nextValue, state.resumeGlobalStepIndex),
     })),
+  setSidePanelView: (view) => set({ sidePanelView: view }),
 }));

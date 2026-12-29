@@ -1,5 +1,4 @@
 import { useEffect, useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { useAnnotationDraft } from '@/modules/project/annotation/hooks/useAnnotationDraft';
 import { useAnnotationNavigation } from '@/modules/project/annotation/hooks/useAnnotationNavigation';
@@ -15,13 +14,9 @@ import {
   type CsvLabelColumnValue,
 } from '@/modules/project/annotation/utils/annotationPageUtils';
 import { isPositiveId } from '@/modules/project/shared/utils/projectFormUtils';
-import {
-  completionColor,
-  normalizeCompletionPercentage,
-} from '@/modules/project/shared/utils/projectUtils';
+import { normalizeCompletionPercentage } from '@/modules/project/shared/utils/projectUtils';
 
 export function useProjectAnnotationPage() {
-  const { t } = useTranslation();
   const navigate = useNavigate();
   const { projectId } = useParams();
   const [searchParams] = useSearchParams();
@@ -47,14 +42,14 @@ export function useProjectAnnotationPage() {
     activeNerLabel,
     annotationOffset,
     hasResolvedResumeStep,
-    isGuidelineCollapsed,
     resetAnnotationUI,
     resumeGlobalStepIndex,
     setActiveNerLabel,
     setAnnotationOffset,
     setHasResolvedResumeStep,
-    setIsGuidelineCollapsed,
     setResumeGlobalStepIndex,
+    setSidePanelView,
+    sidePanelView,
   } = useAnnotationUIStore();
 
   const {
@@ -83,7 +78,6 @@ export function useProjectAnnotationPage() {
     currentStep,
     goToNextStep,
     goToPreviousStep,
-    isFirstStep,
     isLastStep,
   } = useAnnotationNavigation({
     annotationOffset,
@@ -115,7 +109,16 @@ export function useProjectAnnotationPage() {
   useEffect(() => {
     resetAnnotationUI();
     resetDrafts();
-  }, [numericProjectId, resetAnnotationUI, resetDrafts, reviewedParticipantUserId]);
+    if (reviewedParticipantUserId != null) {
+      setSidePanelView('notes');
+    }
+  }, [
+    numericProjectId,
+    resetAnnotationUI,
+    resetDrafts,
+    reviewedParticipantUserId,
+    setSidePanelView,
+  ]);
 
   const { guidelinePdfError, guidelinePdfUrl } = useGuidelinePdf(project);
 
@@ -171,7 +174,6 @@ export function useProjectAnnotationPage() {
   const completionPercentage = normalizeCompletionPercentage(
     annotationWorkspace?.completionPercentage ?? 0,
   );
-  const completionColors = completionColor(completionPercentage);
 
   const csvTargetColumnValue = useMemo(() => {
     if (!currentStep || !isCsvMimeType(currentStep.sourceMimeType)) {
@@ -219,9 +221,6 @@ export function useProjectAnnotationPage() {
   const reviewedParticipantLabel = reviewedParticipant
     ? `${reviewedParticipant.firstName} ${reviewedParticipant.lastName}`
     : null;
-  const classificationHeading = isReviewMode
-    ? t('project.annotationPage.classificationTitle')
-    : `${t('project.annotationPage.classificationTitle')} *`;
 
   return {
     activeNerLabel,
@@ -232,8 +231,6 @@ export function useProjectAnnotationPage() {
     canMoveNext,
     canMovePrevious,
     canRenderWorkspace,
-    classificationHeading,
-    completionColors,
     completionPercentage,
     csvLabelColumnValues,
     csvTargetColumnValue,
@@ -249,8 +246,6 @@ export function useProjectAnnotationPage() {
     handleToggleWarning,
     hasRenderableStep,
     isAnnotationWorkspaceLoading,
-    isFirstStep,
-    isGuidelineCollapsed,
     isInvalidProjectId,
     isLastStep,
     isProjectLoading,
@@ -270,8 +265,9 @@ export function useProjectAnnotationPage() {
     reviewedParticipantUserId,
     selectedLabels,
     setActiveNerLabel,
-    setIsGuidelineCollapsed,
+    setSidePanelView,
     shouldShowHeaderProgress,
+    sidePanelView,
     sourceFileName,
     sourceLoadError,
     sourceMimeType,

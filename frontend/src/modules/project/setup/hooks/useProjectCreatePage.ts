@@ -110,6 +110,11 @@ export function useProjectCreatePage(): ProjectCreatePageState {
   const description = useWatch({ control, name: 'description' });
 
   useEffect(() => {
+    // Validating before there are groups to choose from would show an error for a moment.
+    if (isLoadingGroups) {
+      return;
+    }
+
     if (isGroupLocked && lockedGroup) {
       setProjectInfoValue('selectedGroupId', String(lockedGroup.id), DIRTY_VALIDATED_FIELD_OPTIONS);
       return;
@@ -132,7 +137,14 @@ export function useProjectCreatePage(): ProjectCreatePageState {
     }
 
     setProjectInfoValue('selectedGroupId', '', DIRTY_VALIDATED_FIELD_OPTIONS);
-  }, [getProjectInfoValues, isGroupLocked, lockedGroup, manageableGroups, setProjectInfoValue]);
+  }, [
+    getProjectInfoValues,
+    isGroupLocked,
+    isLoadingGroups,
+    lockedGroup,
+    manageableGroups,
+    setProjectInfoValue,
+  ]);
 
   const numericGroupId = Number(selectedGroupId);
   const canCreateProject = isPositiveId(numericGroupId) && hasText(name) && isProjectInfoValid;

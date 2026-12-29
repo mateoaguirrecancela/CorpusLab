@@ -27,3 +27,12 @@ export function useHideMobileNavigation(isHidden = true) {
     return () => setMobileNavigationHidden(false);
   }, [isHidden, setMobileNavigationHidden]);
 }
+
+/** Folds the side menu on screens that need its space, and leaves it as it was afterwards. */
+export function useCollapsedSidebar() {
+  useLayoutEffect(() => {
+    const { isSidebarCollapsed } = useAppShellStore.getState();
+    useAppShellStore.setState({ isSidebarCollapsed: true });
+    return () => useAppShellStore.setState({ isSidebarCollapsed });
+  }, []);
+}
