@@ -9,7 +9,6 @@ import {
   clearTextSelection,
   findCsvColumnValue,
   formatTextSourceContent,
-  getLabelStyle,
   getNerEntityStyle,
   getNerSourceText,
   isCsvMimeType,
@@ -403,27 +402,6 @@ describe('findCsvColumnValue', () => {
 
   it('returns an empty string rather than a falsy raw value for an empty cell', () => {
     expect(findCsvColumnValue('text', { text: '' })).toBe('');
-  });
-});
-
-describe('getLabelStyle', () => {
-  it('returns undefined when the label has no color', () => {
-    expect(getLabelStyle({ name: 'a', color: null }, true)).toBeUndefined();
-  });
-
-  it('builds a filled style when selected', () => {
-    expect(getLabelStyle({ name: 'a', color: '#00ff00' }, true)).toEqual({
-      borderColor: '#00ff00',
-      backgroundColor: '#00ff001A',
-      color: '#00ff00',
-    });
-  });
-
-  it('builds a subtle border style when not selected', () => {
-    expect(getLabelStyle({ name: 'a', color: '#00ff00' }, false)).toEqual({
-      borderColor: '#00ff0066',
-      color: '#00ff00',
-    });
   });
 });
 

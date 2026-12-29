@@ -12,7 +12,7 @@ type EntityRowProps = Readonly<{
   description?: string | null;
   /** Shown before the title. By default, the first letters of the title. */
   leading?: ReactNode;
-  /** Secondary fact with its own column on desktop, such as the group or the members. */
+  /** Secondary fact with its own column when there is room, such as the group or the members. */
   meta?: string;
   onOpen?: () => void;
   roleLabel: string;
@@ -32,14 +32,14 @@ function normalizeCompletionPercentage(value: number): number {
 }
 
 export function EntityList({ children }: EntityListProps) {
-  return <ul className="-mx-2 flex flex-col">{children}</ul>;
+  return <ul className="@container -mx-2 flex flex-col">{children}</ul>;
 }
 
 const ROW_CLASS_NAME =
-  'grid w-full grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-0.5 rounded-lg px-2 py-3 text-left text-sm md:grid-cols-[2.25rem_minmax(0,1fr)_auto_auto_7rem_1rem]';
+  'grid w-full grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-0.5 rounded-lg px-2 py-3 text-left text-sm @3xl:grid-cols-[2.25rem_minmax(0,1fr)_auto_auto_7rem_1rem]';
 
 const TRAILING_ROW_CLASS_NAME =
-  'grid-cols-[2.25rem_minmax(0,1fr)_auto_2rem] md:grid-cols-[2.25rem_minmax(0,1fr)_auto_auto_7rem_2rem]';
+  'grid-cols-[2.25rem_minmax(0,1fr)_auto_2rem] @3xl:grid-cols-[2.25rem_minmax(0,1fr)_auto_auto_7rem_2rem]';
 
 const CLICKABLE_ROW_CLASS_NAME =
   'cursor-pointer transition-colors outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset';
@@ -71,7 +71,7 @@ export function EntityRow({
     <>
       <span
         aria-hidden
-        className="row-span-2 self-start md:col-start-1 md:row-start-1 md:self-center"
+        className="row-span-2 self-start @3xl:col-start-1 @3xl:row-start-1 @3xl:self-center"
       >
         {leading ?? (
           <span className="grid size-9 place-items-center rounded-md bg-secondary text-[0.8125rem] font-semibold text-secondary-foreground">
@@ -81,29 +81,29 @@ export function EntityRow({
       </span>
       <span
         className={cn(
-          'truncate font-semibold md:col-start-2 md:row-start-1',
-          !description && 'md:row-span-2',
+          'truncate font-semibold @3xl:col-start-2 @3xl:row-start-1',
+          !description && '@3xl:row-span-2',
         )}
       >
         {title}
       </span>
-      <span className="justify-self-end md:col-start-5 md:row-span-2 md:row-start-1">
+      <span className="justify-self-end @3xl:col-start-5 @3xl:row-span-2 @3xl:row-start-1">
         <RoleBadge label={roleLabel} />
       </span>
       {description && (
-        <span className="col-span-2 col-start-2 truncate text-[0.8125rem] text-muted-foreground md:col-span-1 md:col-start-2 md:row-start-2">
+        <span className="col-span-2 col-start-2 truncate text-[0.8125rem] text-muted-foreground @3xl:col-span-1 @3xl:col-start-2 @3xl:row-start-2">
           {description}
         </span>
       )}
       {meta && (
-        <span className="col-span-2 col-start-2 truncate text-[0.8125rem] text-muted-foreground md:col-span-1 md:col-start-3 md:row-span-2 md:row-start-1 md:w-40 md:text-sm">
+        <span className="col-span-2 col-start-2 truncate text-[0.8125rem] text-muted-foreground @3xl:col-span-1 @3xl:col-start-3 @3xl:row-span-2 @3xl:row-start-1 @3xl:w-40 @3xl:text-sm">
           {meta}
         </span>
       )}
       {completion !== undefined && (
-        <span className="col-span-2 col-start-2 mt-1 flex items-center gap-3 md:col-span-1 md:col-start-4 md:row-span-2 md:row-start-1 md:mt-0 md:w-42">
+        <span className="col-span-2 col-start-2 mt-1 flex items-center gap-3 @3xl:col-span-1 @3xl:col-start-4 @3xl:row-span-2 @3xl:row-start-1 @3xl:mt-0 @3xl:w-42">
           <Progress aria-hidden className="flex-1" value={completion} />
-          <span className="w-10 text-right text-[0.8125rem] tabular-nums md:text-left">
+          <span className="w-10 text-right text-[0.8125rem] tabular-nums @3xl:text-left">
             {completion} %
           </span>
         </span>
@@ -111,11 +111,11 @@ export function EntityRow({
       {isClickable && (
         <ChevronRight
           aria-hidden
-          className="hidden size-4 text-muted-foreground md:col-start-6 md:row-span-2 md:row-start-1 md:block"
+          className="hidden size-4 text-muted-foreground @3xl:col-start-6 @3xl:row-span-2 @3xl:row-start-1 @3xl:block"
         />
       )}
       {trailing && (
-        <span className="col-start-4 row-start-1 justify-self-end md:col-start-6 md:row-span-2">
+        <span className="col-start-4 row-start-1 justify-self-end @3xl:col-start-6 @3xl:row-span-2">
           {trailing}
         </span>
       )}

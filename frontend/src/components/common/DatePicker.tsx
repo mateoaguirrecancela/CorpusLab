@@ -52,7 +52,9 @@ export function DatePicker({
           />
         }
       >
-        {date ? date.toLocaleDateString(language) : t('common.actions.selectDate')}
+        <span className="min-w-0 truncate">
+          {date ? date.toLocaleDateString(language) : t('common.actions.selectDate')}
+        </span>
         <CalendarIcon aria-hidden className="text-muted-foreground" />
       </PopoverTrigger>
       <PopoverContent align="start" className="w-auto p-0">

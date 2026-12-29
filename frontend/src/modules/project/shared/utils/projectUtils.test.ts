@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  completionColor,
   formatDate,
   isNerCompatibleDataset,
   isNerCompatibleDatasetItem,
@@ -26,14 +25,6 @@ describe('normalizeCompletionPercentage', () => {
 
   it('returns 0 for non-finite values', () => {
     expect(normalizeCompletionPercentage(Number.NaN)).toBe(0);
-  });
-});
-
-describe('completionColor', () => {
-  it('picks the tier matching the percentage', () => {
-    expect(completionColor(100).bar).toContain('success');
-    expect(completionColor(75).bar).toContain('warning');
-    expect(completionColor(0).bar).toContain('info');
   });
 });
 

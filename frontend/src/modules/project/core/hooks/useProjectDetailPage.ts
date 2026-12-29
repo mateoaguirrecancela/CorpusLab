@@ -23,7 +23,6 @@ import {
   type ProjectDetail,
 } from '@/modules/project/shared/types/project';
 import { triggerBlobDownload } from '@/modules/project/shared/utils/fileDownloadUtils';
-import { formatFileSize } from '@/modules/project/shared/utils/projectDisplayUtils';
 import { normalizeCompletionPercentage } from '@/modules/project/shared/utils/projectUtils';
 import { isPositiveId } from '@/modules/project/shared/utils/projectFormUtils';
 
@@ -44,12 +43,10 @@ type ProjectDetailPageState = Readonly<{
   completionPercentage: number;
   detailErrorMessage: string;
   editProjectOpen: boolean;
-  guidelinePdfMetadata: string;
   isArchiveStateUpdating: boolean;
   isLoading: boolean;
   project: ProjectDetail | undefined;
   projectActionsOpen: boolean;
-  closeProjectActions: () => void;
   downloadAnnotationResultsCsv: () => Promise<void>;
   downloadDatasetFile: (datasetItemId: number, fallbackFileName: string) => Promise<void>;
   downloadGuidelinePdf: () => Promise<void>;
@@ -96,15 +93,6 @@ export function useProjectDetailPage(): ProjectDetailPageState {
   }, [detailErrorMessage]);
 
   const completionPercentage = normalizeCompletionPercentage(project?.completionPercentage ?? 0);
-
-  let guidelinePdfMetadata = '';
-  if (project?.guidelinePdfAvailable) {
-    const mimeType = project.guidelinePdfMimeType ?? 'application/pdf';
-    guidelinePdfMetadata =
-      project.guidelinePdfSizeBytes > 0
-        ? `${mimeType} - ${formatFileSize(project.guidelinePdfSizeBytes)}`
-        : mimeType;
-  }
 
   const openGuidelinePdf = async () => {
     if (!project?.guidelinePdfAvailable) {
@@ -217,12 +205,10 @@ export function useProjectDetailPage(): ProjectDetailPageState {
     completionPercentage,
     detailErrorMessage,
     editProjectOpen,
-    guidelinePdfMetadata,
     isArchiveStateUpdating,
     isLoading,
     project,
     projectActionsOpen,
-    closeProjectActions: () => setProjectActionsOpen(false),
     downloadAnnotationResultsCsv,
     downloadDatasetFile,
     downloadGuidelinePdf,

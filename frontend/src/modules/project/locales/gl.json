@@ -35,29 +35,21 @@
       "invalidId": "O identificador do proxecto non é válido.",
       "cards": {
         "role": "Rol",
-        "group": "Grupo de Investigacion",
-        "type": "Tipo",
         "completion": "Completado",
-        "datasetItems": "Items de dataset",
-        "createdAt": "Creado"
+        "datasetItems": "Items de dataset"
       },
       "metrics": {
         "title": "Métricas IAA",
         "loading": "Calculando",
-        "empty": "Ainda non hai metricas dispoñibles.",
-        "emptyNoProgress": "As metricas apareceran cando haxa anotacions completadas.",
-        "unsupported": "Este tipo de proxecto non ten metricas configuradas.",
-        "unavailable": "Non se puideron cargar as metricas.",
+        "empty": "Ainda non hai métricas dispoñibles.",
+        "emptyNoProgress": "As métricas apareceran cando haxa anotacions completadas.",
+        "unsupported": "Este tipo de proxecto non ten métricas configuradas.",
+        "unavailable": "Non se puideron cargar as métricas.",
         "notAvailable": "N/D",
         "sample": "{{items}} items, {{annotators}} anotadores",
-        "provisional": "Provisional",
         "counts": {
-          "activeAnnotator": {
-            "one": "{{count}} activo",
-            "other": "{{count}} activos"
-          },
           "missingAnnotation": {
-            "one": "Falta {{count}} anotacion.",
+            "one": "Falta {{count}} anotación.",
             "other": "Faltan {{count}} anotacions."
           },
           "missingAnnotator": {
@@ -86,7 +78,7 @@
           "insufficientAnnotators": "Faltan anotadores",
           "insufficientItems": "Faltan items",
           "noSharedItems": "Sen items compartidos",
-          "noValidPairs": "Sen pares validos",
+          "noValidPairs": "Sen pares válidos",
           "undefined": "Indefinido"
         },
         "reasons": {
@@ -106,12 +98,12 @@
             "INSUFFICIENT_ANNOTATORS": "Falta segundo grupo.",
             "INSUFFICIENT_ITEMS": "Faltan items completos.",
             "IRR_NOT_POSITIVE": "IRR grupo {{group}} <= 0",
-            "UNDEFINED": "Normalizacion non posible."
+            "UNDEFINED": "Normalización non posible."
           }
         }
       },
       "participantsTitle": "Participantes",
-      "participantInfo": "A tua participacion neste proxecto:",
+      "participantInfo": "A túa participacion neste proxecto:",
       "myRole": "O meu Rol",
       "participantsEmpty": "Non hai participantes asignados a este proxecto.",
       "completionValue": "{{value}}% completado",
@@ -135,20 +127,20 @@
       "openGuidelinePdfError": "Non se puido abrir o guideline en PDF.",
       "noGuideline": "Este proxecto non ten guía.",
       "annotation": {
-        "title": "Realizar anotacion",
-        "loading": "Cargando pasos de anotacion...",
+        "title": "Realizar anotación",
+        "loading": "Cargando pasos de anotación...",
         "progress": "O meu progreso",
         "page": "Mostrando pasos {{from}}-{{to}} de {{total}}",
         "previous": "Anterior",
         "next": "Seguinte",
-        "emptySteps": "Non hai pasos de anotacion dispoñibles para este proxecto.",
+        "emptySteps": "Non hai pasos de anotación dispoñibles para este proxecto.",
         "saveStep": "Gardar",
-        "saved": "Anotacion gardada correctamente.",
+        "saved": "Anotación gardada correctamente.",
         "columns": {
           "step": "Paso",
           "source": "Orixe",
           "preview": "Contido",
-          "annotation": "Anotacion",
+          "annotation": "Anotación",
           "status": "Estado",
           "actions": "Accions"
         },
@@ -159,10 +151,10 @@
         "fields": {
           "selectLabelPlaceholder": "Selecciona unha etiqueta",
           "labelsPlaceholder": "Etiquetas separadas por coma",
-          "seq2seqPlaceholder": "Escribe a anotacion"
+          "seq2seqPlaceholder": "Escribe a anotación"
         },
         "errors": {
-          "emptyPayload": "Debes introducir unha anotacion antes de gardar."
+          "emptyPayload": "Debes introducir unha anotación antes de gardar."
         }
       }
     },
@@ -215,7 +207,7 @@
         "classificationRequired": "Debes completar a clasificación antes de continuar.",
         "nerLabelRequired": "Selecciona unha etiqueta antes de resaltar texto.",
         "nerOverlappingEntities": "Non se permiten entidades solapadas.",
-        "warningToggleFailed": "Non se puido actualizar a alerta de revision."
+        "warningToggleFailed": "Non se puido actualizar a alerta de revisión."
       },
       "annotationTitle": "Anotación",
       "labelsTitle": "Etiquetas",
@@ -356,10 +348,10 @@
       "datasetUploadFailed": "Non se puido subir o dataset. Téntao de novo.",
       "setupFailed": "Non se puido gardar a configuración do proxecto. Téntao de novo.",
       "assignmentFailed": "Non se puideron asignar os investigadores. Téntao de novo.",
-      "annotationLoadFailed": "Non se puideron cargar os pasos de anotacion. Téntao de novo.",
-      "annotationSaveFailed": "Non se puido gardar a anotacion. Téntao de novo.",
+      "annotationLoadFailed": "Non se puideron cargar os pasos de anotación. Téntao de novo.",
+      "annotationSaveFailed": "Non se puido gardar a anotación. Téntao de novo.",
       "annotationExportFailed": "Non se puido exportar o CSV de anotacións. Téntao de novo.",
-      "metricsLoadFailed": "Non se puideron cargar as metricas do proxecto. Tentao de novo.",
+      "metricsLoadFailed": "Non se puideron cargar as métricas do proxecto. Tentao de novo.",
       "assignmentContextLoadFailed": "Non se puideron cargar os investigadores asignables. Téntao de novo.",
       "guidelinePdfLoadFailed": "Non se puido cargar o PDF do guideline. Téntao de novo.",
       "sourceContentLoadFailed": "Non se puido cargar o contido do documento. Téntao de novo."

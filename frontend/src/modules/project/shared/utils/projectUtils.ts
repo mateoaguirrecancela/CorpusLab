@@ -24,34 +24,6 @@ export function normalizeCompletionPercentage(value: number): number {
   return Math.min(100, Math.max(0, Math.round(value)));
 }
 
-export function completionColor(pct: number): {
-  bar: string;
-  text: string;
-  bg: string;
-} {
-  if (pct >= 100) {
-    return {
-      bar: 'bg-success',
-      text: 'text-success',
-      bg: 'bg-success/10',
-    };
-  }
-
-  if (pct >= 50) {
-    return {
-      bar: 'bg-warning',
-      text: 'text-warning',
-      bg: 'bg-warning/10',
-    };
-  }
-
-  return {
-    bar: 'bg-info',
-    text: 'text-info',
-    bg: 'bg-info/10',
-  };
-}
-
 export function isNerCompatibleDatasetItem(
   item: Pick<DatasetItem, 'mimeType' | 'fileName'>,
 ): boolean {

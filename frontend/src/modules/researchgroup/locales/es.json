@@ -31,8 +31,8 @@
       "descriptionMax": "La descripcion no puede superar 2048 caracteres.",
       "emailMax": "El email no puede superar 254 caracteres.",
       "emailRequired": "El email es obligatorio.",
-      "invitationCodeMax": "El codigo de invitacion no puede superar 64 caracteres.",
-      "invitationCodeRequired": "Introduce un codigo de invitacion.",
+      "invitationCodeMax": "El código de invitación no puede superar 64 caracteres.",
+      "invitationCodeRequired": "Introduce un código de invitación.",
       "nameMax": "El nombre no puede superar 256 caracteres.",
       "nameRequired": "El nombre es obligatorio."
     },

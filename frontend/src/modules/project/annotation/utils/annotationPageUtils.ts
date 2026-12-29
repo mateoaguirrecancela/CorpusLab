@@ -1,9 +1,5 @@
 import { type CSSProperties } from 'react';
-import {
-  type AnnotationStep,
-  type ProjectSetupLabel,
-  type ProjectType,
-} from '@/modules/project/shared/types/project';
+import { type AnnotationStep, type ProjectType } from '@/modules/project/shared/types/project';
 import { getFileExtension } from '@/modules/project/shared/utils/projectFileUtils';
 
 export const ANNOTATION_PAGE_SIZE = 50;
@@ -512,26 +508,4 @@ export function findCsvColumnValue(
   }
 
   return null;
-}
-
-export function getLabelStyle(
-  label: ProjectSetupLabel,
-  selected: boolean,
-): CSSProperties | undefined {
-  if (!label.color) {
-    return undefined;
-  }
-
-  if (selected) {
-    return {
-      borderColor: label.color,
-      backgroundColor: `${label.color}1A`,
-      color: label.color,
-    };
-  }
-
-  return {
-    borderColor: `${label.color}66`,
-    color: label.color,
-  };
 }

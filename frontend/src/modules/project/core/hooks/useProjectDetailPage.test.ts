@@ -112,38 +112,6 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('guideline pdf metadata', () => {
-  it('is empty when no guideline pdf is available', () => {
-    mockDetailQuery({ data: project({ guidelinePdfAvailable: false }) });
-    const { result } = renderHook(() => useProjectDetailPage());
-    expect(result.current.guidelinePdfMetadata).toBe('');
-  });
-
-  it('shows the mime type and formatted size when available', () => {
-    mockDetailQuery({
-      data: project({
-        guidelinePdfAvailable: true,
-        guidelinePdfMimeType: 'application/pdf',
-        guidelinePdfSizeBytes: 2048,
-      }),
-    });
-    const { result } = renderHook(() => useProjectDetailPage());
-    expect(result.current.guidelinePdfMetadata).toBe('application/pdf - 2.0 KB');
-  });
-
-  it('shows just the mime type when the size is unknown', () => {
-    mockDetailQuery({
-      data: project({
-        guidelinePdfAvailable: true,
-        guidelinePdfMimeType: 'application/pdf',
-        guidelinePdfSizeBytes: 0,
-      }),
-    });
-    const { result } = renderHook(() => useProjectDetailPage());
-    expect(result.current.guidelinePdfMetadata).toBe('application/pdf');
-  });
-});
-
 describe('detail error message', () => {
   it('reports an invalid id without calling the detail error mapper', () => {
     vi.mocked(useParams).mockReturnValue({ projectId: 'not-a-number' } as never);

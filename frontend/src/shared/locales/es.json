@@ -29,11 +29,11 @@
       "required": "Este campo es obligatorio."
     },
     "notFound": {
-      "documentTitle": "Pagina no encontrada | CorpusLab",
+      "documentTitle": "Página no encontrada | CorpusLab",
       "code": "Error 404",
-      "name": "Pagina no encontrada",
+      "name": "Página no encontrada",
       "primaryAction": "Volver al inicio",
-      "imageAlt": "Ilustracion de pagina no encontrada"
+      "imageAlt": "Ilustración de página no encontrada"
     },
     "optional": "(opcional)"
   }

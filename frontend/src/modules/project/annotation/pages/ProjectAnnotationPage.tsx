@@ -109,13 +109,15 @@ export default function ProjectAnnotationPage() {
       />
 
       {(isProjectLoading || isAnnotationWorkspaceLoading) && (
-        <EmptyState className="px-3.5" status="loading">
+        <EmptyState className="flex-none px-3.5" status="loading">
           {t('project.annotationPage.loading')}
         </EmptyState>
       )}
 
       {canRenderWorkspace && currentStep == null && (
-        <EmptyState className="px-3.5">{t('project.annotationPage.emptySteps')}</EmptyState>
+        <EmptyState className="flex-none px-3.5">
+          {t('project.annotationPage.emptySteps')}
+        </EmptyState>
       )}
 
       {canRenderWorkspace && currentStep != null && (

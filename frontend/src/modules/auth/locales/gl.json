@@ -80,28 +80,28 @@
     "oauth": {
       "providerFallback": "OAuth",
       "title": "Inicio con {{provider}}",
-      "completing": "Completando autenticacion...",
+      "completing": "Completando autenticación...",
       "errors": {
-        "default": "Non se puido completar o inicio con OAuth. Intentalo de novo.",
-        "missingEmail": "O provedor OAuth non devolveu un correo electronico. Usa outra conta.",
-        "authenticationFailed": "A autenticacion OAuth fallou. Intentalo de novo.",
-        "invalidPrincipal": "Resposta OAuth inesperada. Intentalo de novo.",
+        "default": "Non se puido completar o inicio con OAuth. Téntao de novo.",
+        "missingEmail": "O provedor OAuth non devolveu un correo electrónico. Usa outra conta.",
+        "authenticationFailed": "A autenticación OAuth fallou. Téntao de novo.",
+        "invalidPrincipal": "Resposta OAuth inesperada. Téntao de novo.",
         "unverifiedEmail": "O provedor OAuth non devolveu un correo verificado. Usa outra conta.",
-        "withCode": "O inicio OAuth fallou ({{code}}). Intentalo de novo.",
-        "missingCode": "O inicio OAuth volveu sen codigo de acceso. Intentalo de novo.",
-        "profileLoad": "O inicio OAuth completouse, pero non puidemos cargar o teu perfil. Intentalo de novo."
+        "withCode": "O inicio OAuth fallou ({{code}}). Téntao de novo.",
+        "missingCode": "O inicio OAuth volveu sen código de acceso. Téntao de novo.",
+        "profileLoad": "O inicio OAuth completouse, pero non puidemos cargar o teu perfil. Téntao de novo."
       }
     },
     "errors": {
       "emailExists": "Correo xa rexistrado: {{email}}",
       "unexpected": {
-        "login": "Erro inesperado ao iniciar sesión. Intentalo de novo.",
-        "signup": "Erro inesperado ao crear a conta. Intentalo de novo.",
-        "logout": "Erro inesperado ao pechar sesión. Intentalo de novo.",
+        "login": "Erro inesperado ao iniciar sesión. Téntao de novo.",
+        "signup": "Erro inesperado ao crear a conta. Téntao de novo.",
+        "logout": "Erro inesperado ao pechar sesión. Téntao de novo.",
         "accountRecovery": "Erro inesperado ao solicitar recuperación de contrasinal. Inténtao de novo.",
         "credentialUpdate": "Erro inesperado ao restablecer o contrasinal. Inténtao de novo.",
-        "profile": "Erro inesperado ao cargar o teu perfil. Intentalo de novo.",
-        "updateProfile": "Erro inesperado ao actualizar o teu perfil. Intentalo de novo."
+        "profile": "Erro inesperado ao cargar o teu perfil. Téntao de novo.",
+        "updateProfile": "Erro inesperado ao actualizar o teu perfil. Téntao de novo."
       }
     }
   }

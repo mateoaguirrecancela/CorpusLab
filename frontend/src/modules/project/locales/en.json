@@ -35,11 +35,8 @@
       "invalidId": "The project identifier is invalid.",
       "cards": {
         "role": "Role",
-        "group": "Research Group",
-        "type": "Type",
         "completion": "Completed",
-        "datasetItems": "Dataset items",
-        "createdAt": "Created"
+        "datasetItems": "Dataset items"
       },
       "metrics": {
         "title": "IAA Metrics",
@@ -50,12 +47,7 @@
         "unavailable": "Metrics could not be loaded.",
         "notAvailable": "N/A",
         "sample": "{{items}} items, {{annotators}} annotators",
-        "provisional": "Provisional",
         "counts": {
-          "activeAnnotator": {
-            "one": "{{count}} active",
-            "other": "{{count}} active"
-          },
           "missingAnnotation": {
             "one": "Missing {{count}} annotation.",
             "other": "Missing {{count}} annotations."

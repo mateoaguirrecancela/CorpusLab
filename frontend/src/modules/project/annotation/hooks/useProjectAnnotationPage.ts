@@ -214,7 +214,6 @@ export function useProjectAnnotationPage() {
       });
   }, [annotationTargetColumn, currentStep, labels]);
 
-  const hasRenderableStep = currentStep != null;
   const areStepActionsDisabled =
     isAnnotationWorkspaceLoading || (!isReviewMode && isStepSavePending);
   const shouldShowHeaderProgress = !isInvalidProjectId && canRenderWorkspace;
@@ -244,7 +243,6 @@ export function useProjectAnnotationPage() {
     handleNextAction,
     handlePreviousAction,
     handleToggleWarning,
-    hasRenderableStep,
     isAnnotationWorkspaceLoading,
     isInvalidProjectId,
     isLastStep,

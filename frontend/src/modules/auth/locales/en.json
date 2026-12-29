@@ -37,7 +37,7 @@
       "gender": "Gender",
       "country": "Country",
       "city": "City",
-      "submit": "Sign Up",
+      "submit": "Create account",
       "submitting": "Creating account...",
       "invalidEmail": "Enter a valid email address.",
       "passwordLength": "Password must contain at least 8 characters.",
