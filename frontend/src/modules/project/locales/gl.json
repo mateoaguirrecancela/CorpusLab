@@ -4,8 +4,8 @@
       "pageTitle": "Proxectos",
       "loading": "Cargando os teus proxectos asignados...",
       "emptyArchived": "Non tes proxectos arquivados.",
-      "loadMore": "Ver mais",
-      "loadingMore": "Cargando mais...",
+      "loadMore": "Ver máis",
+      "loadingMore": "Cargando máis...",
       "tabs": {
         "label": "Filtrar proxectos",
         "active": "Activos",
@@ -36,21 +36,21 @@
       "cards": {
         "role": "Rol",
         "completion": "Completado",
-        "datasetItems": "Items de dataset"
+        "datasetItems": "Ítems de dataset"
       },
       "metrics": {
         "title": "Métricas IAA",
         "loading": "Calculando",
-        "empty": "Ainda non hai métricas dispoñibles.",
-        "emptyNoProgress": "As métricas apareceran cando haxa anotacions completadas.",
+        "empty": "Aínda non hai métricas dispoñibles.",
+        "emptyNoProgress": "As métricas aparecerán cando haxa anotacións completadas.",
         "unsupported": "Este tipo de proxecto non ten métricas configuradas.",
         "unavailable": "Non se puideron cargar as métricas.",
         "notAvailable": "N/D",
-        "sample": "{{items}} items, {{annotators}} anotadores",
+        "sample": "{{items}} ítems, {{annotators}} anotadores",
         "counts": {
           "missingAnnotation": {
             "one": "Falta {{count}} anotación.",
-            "other": "Faltan {{count}} anotacions."
+            "other": "Faltan {{count}} anotacións."
           },
           "missingAnnotator": {
             "one": "Falta {{count}} anotador.",
@@ -61,8 +61,8 @@
             "other": "Faltan {{count}} grupos."
           },
           "missingItem": {
-            "one": "Falta {{count}} item.",
-            "other": "Faltan {{count}} items."
+            "one": "Falta {{count}} ítem.",
+            "other": "Faltan {{count}} ítems."
           }
         },
         "labels": {
@@ -74,39 +74,39 @@
         },
         "status": {
           "calculable": "Calculable",
-          "noAnnotations": "Sen anotacions",
+          "noAnnotations": "Sen anotacións",
           "insufficientAnnotators": "Faltan anotadores",
-          "insufficientItems": "Faltan items",
-          "noSharedItems": "Sen items compartidos",
+          "insufficientItems": "Faltan ítems",
+          "noSharedItems": "Sen ítems compartidos",
           "noValidPairs": "Sen pares válidos",
           "undefined": "Indefinido"
         },
         "reasons": {
           "generic": {
-            "NO_ANNOTATIONS": "Faltan anotacions.",
+            "NO_ANNOTATIONS": "Faltan anotacións.",
             "INSUFFICIENT_ANNOTATORS": "Faltan anotadores.",
-            "INSUFFICIENT_ITEMS": "Faltan items completos.",
-            "NO_SHARED_ITEMS": "Faltan items compartidos.",
+            "INSUFFICIENT_ITEMS": "Faltan ítems completos.",
+            "NO_SHARED_ITEMS": "Faltan ítems compartidos.",
             "NO_VALID_PAIRS": "Falta solapamento.",
             "UNDEFINED": "Resultado indefinido."
           },
           "FLEISS_KAPPA": {
-            "INSUFFICIENT_ITEMS": "Faltan anotacions completas.",
+            "INSUFFICIENT_ITEMS": "Faltan anotacións completas.",
             "UNDEFINED": "Acordo esperado total."
           },
           "XRR": {
             "INSUFFICIENT_ANNOTATORS": "Falta segundo grupo.",
-            "INSUFFICIENT_ITEMS": "Faltan items completos.",
+            "INSUFFICIENT_ITEMS": "Faltan ítems completos.",
             "IRR_NOT_POSITIVE": "IRR grupo {{group}} <= 0",
             "UNDEFINED": "Normalización non posible."
           }
         }
       },
       "participantsTitle": "Participantes",
-      "participantInfo": "A túa participacion neste proxecto:",
-      "myRole": "O meu Rol",
+      "participantInfo": "A túa participación neste proxecto:",
+      "myRole": "O meu rol",
       "participantsEmpty": "Non hai participantes asignados a este proxecto.",
-      "completionValue": "{{value}}% completado",
+      "completionValue": "{{value}} % completado",
       "datasetTitle": "Dataset",
       "datasetEmpty": "Este proxecto non ten arquivos de dataset.",
       "labelsTitle": "Etiquetas",
@@ -142,7 +142,7 @@
           "preview": "Contido",
           "annotation": "Anotación",
           "status": "Estado",
-          "actions": "Accions"
+          "actions": "Accións"
         },
         "status": {
           "completed": "Completado",
@@ -230,7 +230,7 @@
       "openGuidelineLabel": "Abrir noutra lapela"
     },
     "create": {
-      "title": "Novo Proxecto",
+      "title": "Novo proxecto",
       "pageTitle": "Novo proxecto",
       "steps": {
         "info": "Proxecto",
@@ -244,11 +244,11 @@
       "descriptionLabel": "Descrición",
       "loadingGroups": "Cargando grupos dispoñibles...",
       "noGroups": "Non tes permisos de owner ou admin en ningún grupo para crear proxectos.",
-      "submit": "Crear Proxecto",
+      "submit": "Crear proxecto",
       "nextStep": "Seguinte",
       "success": "Proxecto creado correctamente.",
       "datasetUploadSuccess": "Dataset subido correctamente.",
-      "datasetFormatsTitle": "Dataset do Proxecto",
+      "datasetFormatsTitle": "Dataset do proxecto",
       "datasetFormatsDescription": "Podes subir arquivos PDF, TXT, JSON, imaxes, CSV e outros formatos para construír o dataset.",
       "selectFiles": "Arrastra os teus ficheiros ou selecciónaos",
       "removeFile": "Quitar",
@@ -266,8 +266,8 @@
       "nerDatasetIncompatibleError": "Non podes seleccionar NER co dataset actual. Usa só arquivos de texto, JSON ou CSV.",
       "csvSingleFileError": "Só se permite subir un único arquivo cando o dataset contén un CSV.",
       "duplicateFileError": "O arquivo {{fileName}} xa está seleccionado.",
-      "fileSizeError": "O arquivo {{fileName}} excede o límite de {{limit}}MB.",
-      "totalSizeError": "O tamaño total dos arquivos supera o límite de {{limit}}MB.",
+      "fileSizeError": "O arquivo {{fileName}} excede o límite de {{limit}} MB.",
+      "totalSizeError": "O tamaño total dos arquivos supera o límite de {{limit}} MB.",
       "forbiddenExtensionError": "O tipo de arquivo .{{extension}} non está permitido por razóns de seguridade.",
       "singleFileError": "Selecciona un único arquivo.",
       "projectTypes": {
@@ -306,13 +306,13 @@
       "noAssignableMembers": "Non hai investigadores adicionais dispoñibles para asignar.",
       "validation": {
         "annotationTargetColumnRequired": "Selecciona a columna a anotar.",
-        "descriptionMax": "A descricion non pode superar 2048 caracteres.",
-        "groupRequired": "Selecciona un grupo de investigacion.",
+        "descriptionMax": "A descrición non pode superar 2048 caracteres.",
+        "groupRequired": "Selecciona un grupo de investigación.",
         "guidelineRequired": "Escribe un guideline ou sube un PDF.",
         "labelColorRequired": "Selecciona unha cor para cada etiqueta NER.",
         "labelsRequired": "Engade polo menos unha etiqueta.",
         "nameMax": "O nome non pode superar 256 caracteres.",
-        "nameRequired": "O nome e obrigatorio."
+        "nameRequired": "O nome é obrigatorio."
       },
       "stepCount": "Paso {{current}} de {{total}}",
       "previousStep": "Atrás",
@@ -351,7 +351,7 @@
       "annotationLoadFailed": "Non se puideron cargar os pasos de anotación. Téntao de novo.",
       "annotationSaveFailed": "Non se puido gardar a anotación. Téntao de novo.",
       "annotationExportFailed": "Non se puido exportar o CSV de anotacións. Téntao de novo.",
-      "metricsLoadFailed": "Non se puideron cargar as métricas do proxecto. Tentao de novo.",
+      "metricsLoadFailed": "Non se puideron cargar as métricas do proxecto. Téntao de novo.",
       "assignmentContextLoadFailed": "Non se puideron cargar os investigadores asignables. Téntao de novo.",
       "guidelinePdfLoadFailed": "Non se puido cargar o PDF do guideline. Téntao de novo.",
       "sourceContentLoadFailed": "Non se puido cargar o contido do documento. Téntao de novo."

@@ -6,7 +6,7 @@
     "markAllRead": "Leer todo",
     "loading": "Cargando notificaciones...",
     "aria": {
-      "openMenu": "Abrir menu de notificaciones",
+      "openMenu": "Abrir menú de notificaciones",
       "openMenuUnread": "Notificaciones, {{unread}} sin leer"
     },
     "errors": {

@@ -2,7 +2,7 @@
   "home": {
     "nav": {
       "dashboard": "Panel",
-      "researchGroups": "Grupos de Investigación",
+      "researchGroups": "Grupos de investigación",
       "researchGroupsShort": "Grupos",
       "projects": "Proxectos",
       "laboratories": "Laboratorios",
@@ -27,10 +27,10 @@
         "projectsLoadFailed": "Non se puideron cargar os proxectos do panel."
       },
       "empty": {
-        "metrics": "Ainda non hai métricas para mostrar.",
+        "metrics": "Aínda non hai métricas para mostrar.",
         "trends": "Non hai anotacións nos últimos 7 días.",
-        "advancedProjects": "Ainda non hai proxectos con progreso.",
-        "recentProjects": "Ainda non hai proxectos recentes.",
+        "advancedProjects": "Aínda non hai proxectos con progreso.",
+        "recentProjects": "Aínda non hai proxectos recentes.",
         "activity": "Non hai actividade recente."
       },
       "kpis": {
@@ -39,13 +39,13 @@
           "supportingText": "En {{count}} grupos de investigación"
         },
         "annotationsToday": {
-          "title": "Anotacions de hoxe",
+          "title": "Anotacións de hoxe",
           "supportingText": "Completadas por ti hoxe",
           "trend": "máis ca onte",
           "trendDown": "menos ca onte"
         },
         "pendingAnnotations": {
-          "title": "Anotacions pendentes",
+          "title": "Anotacións pendentes",
           "supportingText": "En {{count}} proxectos asignados",
           "trend": "menos ca onte"
         },
@@ -57,7 +57,7 @@
         }
       },
       "trends": {
-        "title": "Anotacions semanais",
+        "title": "Anotacións semanais",
         "description": "Evolución de anotacións completadas durante os últimos 7 días.",
         "filterLabel": "Filtrar grupo de investigación",
         "allGroups": "Todos os grupos"
@@ -72,8 +72,8 @@
         "viewLabel": "Proxectos que se amosan"
       },
       "activity": {
-        "title": "Notificacions",
-        "description": "As mesmas actualizacions relevantes da cabeceira."
+        "title": "Notificacións",
+        "description": "As mesmas actualizacións relevantes da cabeceira."
       }
     },
     "profile": {

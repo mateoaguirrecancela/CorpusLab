@@ -6,7 +6,7 @@
     "markAllRead": "Leer todo",
     "loading": "Cargando notificacións...",
     "aria": {
-      "openMenu": "Abrir menu de notificacións",
+      "openMenu": "Abrir menú de notificacións",
       "openMenuUnread": "Notificacións, {{unread}} sen ler"
     },
     "errors": {
@@ -79,7 +79,7 @@
     "fallbackDatasetItemWithIndex": "#{{index}}",
     "fallbackDatasetFile": "un arquivo do dataset",
     "fallbackDatasetFileWithIndex": "arquivo #{{index}}",
-    "csvItemSuffix": " (item {{index}})",
+    "csvItemSuffix": " (ítem {{index}})",
     "fallbackAnnotationStep": "un paso"
   }
 }

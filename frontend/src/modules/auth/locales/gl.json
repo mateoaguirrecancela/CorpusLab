@@ -20,12 +20,12 @@
       "forgotPassword": "Esqueciches o contrasinal?",
       "submit": "Iniciar sesión",
       "submitting": "Iniciando sesión...",
-      "invalidEmail": "Introduce un correo electrónico valido.",
+      "invalidEmail": "Introduce un correo electrónico válido.",
       "orContinueWith": "Ou continúa con",
       "newToLab": "Novo en CorpusLab?",
       "createAccount": "Crear unha conta",
       "required": "Completa correo e contrasinal antes de continuar.",
-      "welcome": "Benvido de novo, {{name}}. Sesion iniciada correctamente."
+      "welcome": "Benvido de novo, {{name}}. Sesión iniciada correctamente."
     },
     "signup": {
       "title": "Crear conta",
@@ -39,7 +39,7 @@
       "city": "Cidade",
       "submit": "Crear conta",
       "submitting": "Creando conta...",
-      "invalidEmail": "Introduce un correo electrónico valido.",
+      "invalidEmail": "Introduce un correo electrónico válido.",
       "passwordLength": "O contrasinal debe ter polo menos 8 caracteres.",
       "underAge": "Debes ter polo menos 16 anos.",
       "required": "Completa todos os campos obrigatorios antes de continuar.",
@@ -50,7 +50,7 @@
       "searchCountry": "Buscar país"
     },
     "forgotPassword": {
-      "title": "Recuperar Contrasinal",
+      "title": "Recuperar contrasinal",
       "email": "Correo electrónico",
       "submit": "Enviar código",
       "submitting": "Enviando código...",

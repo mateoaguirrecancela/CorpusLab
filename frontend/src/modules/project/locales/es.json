@@ -4,8 +4,8 @@
       "pageTitle": "Proyectos",
       "loading": "Cargando tus proyectos asignados...",
       "emptyArchived": "No tienes proyectos archivados.",
-      "loadMore": "Ver mas",
-      "loadingMore": "Cargando mas...",
+      "loadMore": "Ver más",
+      "loadingMore": "Cargando más...",
       "tabs": {
         "label": "Filtrar proyectos",
         "active": "Activos",
@@ -36,17 +36,17 @@
       "cards": {
         "role": "Rol",
         "completion": "Completado",
-        "datasetItems": "Items de dataset"
+        "datasetItems": "Ítems de dataset"
       },
       "metrics": {
         "title": "Métricas IAA",
         "loading": "Calculando",
-        "empty": "Todavia no hay métricas disponibles.",
-        "emptyNoProgress": "Las métricas apareceran cuando haya anotaciones completadas.",
+        "empty": "Todavía no hay métricas disponibles.",
+        "emptyNoProgress": "Las métricas aparecerán cuando haya anotaciones completadas.",
         "unsupported": "Este tipo de proyecto no tiene métricas configuradas.",
         "unavailable": "No se pudieron cargar las métricas.",
         "notAvailable": "N/D",
-        "sample": "{{items}} items, {{annotators}} anotadores",
+        "sample": "{{items}} ítems, {{annotators}} anotadores",
         "counts": {
           "missingAnnotation": {
             "one": "Falta {{count}} anotación.",
@@ -61,8 +61,8 @@
             "other": "Faltan {{count}} grupos."
           },
           "missingItem": {
-            "one": "Falta {{count}} item.",
-            "other": "Faltan {{count}} items."
+            "one": "Falta {{count}} ítem.",
+            "other": "Faltan {{count}} ítems."
           }
         },
         "labels": {
@@ -76,8 +76,8 @@
           "calculable": "Calculable",
           "noAnnotations": "Sin anotaciones",
           "insufficientAnnotators": "Faltan anotadores",
-          "insufficientItems": "Faltan items",
-          "noSharedItems": "Sin items compartidos",
+          "insufficientItems": "Faltan ítems",
+          "noSharedItems": "Sin ítems compartidos",
           "noValidPairs": "Sin pares válidos",
           "undefined": "Indefinido"
         },
@@ -85,8 +85,8 @@
           "generic": {
             "NO_ANNOTATIONS": "Faltan anotaciones.",
             "INSUFFICIENT_ANNOTATORS": "Faltan anotadores.",
-            "INSUFFICIENT_ITEMS": "Faltan items completos.",
-            "NO_SHARED_ITEMS": "Faltan items compartidos.",
+            "INSUFFICIENT_ITEMS": "Faltan ítems completos.",
+            "NO_SHARED_ITEMS": "Faltan ítems compartidos.",
             "NO_VALID_PAIRS": "Falta solapamiento.",
             "UNDEFINED": "Resultado indefinido."
           },
@@ -96,17 +96,17 @@
           },
           "XRR": {
             "INSUFFICIENT_ANNOTATORS": "Falta segundo grupo.",
-            "INSUFFICIENT_ITEMS": "Faltan items completos.",
+            "INSUFFICIENT_ITEMS": "Faltan ítems completos.",
             "IRR_NOT_POSITIVE": "IRR grupo {{group}} <= 0",
             "UNDEFINED": "Normalización no posible."
           }
         }
       },
       "participantsTitle": "Participantes",
-      "participantInfo": "Tu participacion en este proyecto:",
-      "myRole": "Mi Rol",
+      "participantInfo": "Tu participación en este proyecto:",
+      "myRole": "Mi rol",
       "participantsEmpty": "No hay participantes asignados a este proyecto.",
-      "completionValue": "{{value}}% completado",
+      "completionValue": "{{value}} % completado",
       "datasetTitle": "Dataset",
       "datasetEmpty": "Este proyecto no tiene archivos de dataset.",
       "labelsTitle": "Etiquetas",
@@ -230,7 +230,7 @@
       "openGuidelineLabel": "Abrir en otra pestaña"
     },
     "create": {
-      "title": "Nuevo Proyecto",
+      "title": "Nuevo proyecto",
       "pageTitle": "Nuevo proyecto",
       "steps": {
         "info": "Proyecto",
@@ -244,11 +244,11 @@
       "descriptionLabel": "Descripción",
       "loadingGroups": "Cargando grupos disponibles...",
       "noGroups": "No tienes permisos de owner o admin en ningún grupo para crear proyectos.",
-      "submit": "Crear Proyecto",
+      "submit": "Crear proyecto",
       "nextStep": "Siguiente",
       "success": "Proyecto creado correctamente.",
       "datasetUploadSuccess": "Dataset subido correctamente.",
-      "datasetFormatsTitle": "Dataset del Proyecto",
+      "datasetFormatsTitle": "Dataset del proyecto",
       "datasetFormatsDescription": "Puedes subir archivos PDF, TXT, JSON, imágenes, CSV y otros formatos para construir el dataset.",
       "selectFiles": "Arrastra tus archivos o selecciónalos",
       "removeFile": "Quitar",
@@ -266,8 +266,8 @@
       "nerDatasetIncompatibleError": "No puedes seleccionar NER con el dataset actual. Usa solo archivos de texto, JSON o CSV.",
       "csvSingleFileError": "Solo se permite subir un único archivo cuando el dataset contiene un CSV.",
       "duplicateFileError": "El archivo {{fileName}} ya está seleccionado.",
-      "fileSizeError": "El archivo {{fileName}} excede el límite de {{limit}}MB.",
-      "totalSizeError": "El tamaño total de los archivos supera el límite de {{limit}}MB.",
+      "fileSizeError": "El archivo {{fileName}} excede el límite de {{limit}} MB.",
+      "totalSizeError": "El tamaño total de los archivos supera el límite de {{limit}} MB.",
       "forbiddenExtensionError": "El tipo de archivo .{{extension}} no está permitido por razones de seguridad.",
       "singleFileError": "Selecciona un único archivo.",
       "projectTypes": {

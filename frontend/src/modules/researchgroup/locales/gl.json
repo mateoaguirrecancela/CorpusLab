@@ -28,13 +28,13 @@
       "ANNOTATOR": "Anotador"
     },
     "validation": {
-      "descriptionMax": "A descricion non pode superar 2048 caracteres.",
+      "descriptionMax": "A descrición non pode superar 2048 caracteres.",
       "emailMax": "O email non pode superar 254 caracteres.",
-      "emailRequired": "O email e obrigatorio.",
+      "emailRequired": "O email é obrigatorio.",
       "invitationCodeMax": "O código de invitación non pode superar 64 caracteres.",
       "invitationCodeRequired": "Introduce un código de invitación.",
       "nameMax": "O nome non pode superar 256 caracteres.",
-      "nameRequired": "O nome e obrigatorio."
+      "nameRequired": "O nome é obrigatorio."
     },
     "create": {
       "title": "Novo grupo de investigación",
