@@ -14,12 +14,17 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-function LabelsSection({ isNer = false }: Readonly<{ isNer?: boolean }>) {
+type LabelsSectionProps = Readonly<{ csvHeaderOptions?: string[]; isNer?: boolean }>;
+
+function LabelsSection({
+  csvHeaderOptions = ['text', 'topic', 'sentiment'],
+  isNer = false,
+}: LabelsSectionProps) {
   const [usesCsv, setUsesCsv] = useState(false);
   const [labels, setLabels] = useState<ProjectSetupLabel[]>([]);
   const labelEditor = useProjectSetupLabelEditor({
     annotationTargetColumn: 'text',
-    csvHeaderOptions: ['text', 'topic', 'sentiment'],
+    csvHeaderOptions,
     isNerProjectType: isNer,
     labels,
     setLabelsValue: setLabels,
@@ -123,5 +128,17 @@ describe('ProjectSetupLabelsSection', () => {
     await user.keyboard(' ');
     expect(checkbox).toBeChecked();
     expect(savedLabels()).toEqual([{ color: null, name: 'topic' }]);
+  });
+
+  it('explains why two CSV columns with the same name cannot be used together', async () => {
+    const user = userEvent.setup();
+    render(<LabelsSection csvHeaderOptions={['text', 'Topic', 'topic']} />);
+    await user.click(screen.getByRole('button', { name: 'project.create.labelsFromCsv' }));
+
+    await user.click(screen.getByRole('checkbox', { name: 'Topic' }));
+    expect(screen.queryByText('project.create.labelsDuplicateError')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('checkbox', { name: 'topic' }));
+
+    expect(screen.getByText('project.create.labelsDuplicateError')).toBeInTheDocument();
   });
 });

@@ -26,7 +26,6 @@ type UseAnnotationNavigationResult = Readonly<{
   currentStep: AnnotationStep | null;
   goToNextStep: () => void;
   goToPreviousStep: () => void;
-  isFirstStep: boolean;
   isLastStep: boolean;
   steps: AnnotationStep[];
   totalSteps: number;
@@ -94,7 +93,6 @@ export function useAnnotationNavigation({
 
   const currentStep =
     steps.length === 0 ? null : steps[Math.min(activeStepOnPage, steps.length - 1)];
-  const isFirstStep = currentStep != null && currentGlobalStepIndex <= 1;
   const isLastStep = currentStep != null && totalSteps > 0 && currentGlobalStepIndex >= totalSteps;
 
   return {
@@ -104,7 +102,6 @@ export function useAnnotationNavigation({
     currentStep,
     goToNextStep,
     goToPreviousStep,
-    isFirstStep,
     isLastStep,
     steps,
     totalSteps,

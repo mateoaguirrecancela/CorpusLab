@@ -56,6 +56,10 @@ export function ProjectSetupLabelsSection({
         <CustomLabels labelEditor={labelEditor} labels={labels} />
       )}
 
+      {useCsvColumnsAsLabels && labelEditor.hasDuplicatedLabels && (
+        <FieldError>{t('project.create.labelsDuplicateError')}</FieldError>
+      )}
+
       {shouldShowClassificationLabelMinError && (
         <FieldError>{t('project.create.labelsMinCountError')}</FieldError>
       )}

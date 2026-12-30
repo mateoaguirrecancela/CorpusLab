@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -72,20 +72,17 @@ export function EditResearchGroupDialog({
     values,
   });
 
-  const resetForm = () => {
-    reset(defaultFormValues);
-  };
-
-  const handleOpenChange = (nextOpen: boolean) => {
-    resetForm();
-    onOpenChange(nextOpen);
-  };
+  // It is opened from outside, so while closed it keeps the values of the group, saved ones included.
+  useEffect(() => {
+    if (!open) {
+      reset(defaultFormValues);
+    }
+  }, [defaultFormValues, open, reset]);
 
   const submitForm = async (values: ResearchGroupFormValues) => {
     try {
       await updateGroupMutation.mutateAsync(toResearchGroupPayload(values));
       onOpenChange(false);
-      resetForm();
       toast.success(t('common.actions.saveChanges'));
     } catch (error) {
       toast.error(getUpdateGroupErrorMessage(error));
@@ -93,7 +90,7 @@ export function EditResearchGroupDialog({
   };
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t('researchGroup.edit.title')}</DialogTitle>

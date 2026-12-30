@@ -121,11 +121,10 @@ describe('useAnnotationNavigation', () => {
     expect(result.current.currentStep).toBeNull();
   });
 
-  it('exposes isFirstStep/isLastStep and gates navigation at the boundaries', () => {
+  it('exposes isLastStep and gates navigation at the boundaries', () => {
     const ws = workspace({ completedSteps: 0, completionPercentage: 0, firstPendingStepIndex: 1 });
     const { result } = renderHook(() => useNavigationHarness(ws));
 
-    expect(result.current.isFirstStep).toBe(true);
     expect(result.current.isLastStep).toBe(false);
     expect(result.current.canMovePrevious).toBe(false);
     expect(result.current.canMoveNext).toBe(true);
