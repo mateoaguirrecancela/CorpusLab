@@ -6,7 +6,6 @@ export {
   cleanupIncompleteProject,
   createProject,
   deleteProject,
-  getAssignedProjectsByGroup,
   getMyAssignedProjects,
   getProjectDetail,
   unarchiveProject,

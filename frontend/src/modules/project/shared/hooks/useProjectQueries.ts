@@ -10,7 +10,6 @@ import {
   configureProjectSetup,
   createProject,
   deleteProject,
-  getAssignedProjectsByGroup,
   getProjectParticipantAnnotationWorkspace,
   getProjectAnnotationWorkspace,
   getProjectAssignmentContext,
@@ -201,21 +200,6 @@ export function useMyAssignedProjectsQuery(showArchived = false) {
       }),
     initialPageParam: 0,
     getNextPageParam: (lastPage) => (lastPage.last ? undefined : lastPage.number + 1),
-  });
-}
-
-export function useAssignedProjectsByGroupQuery(groupId: number, showArchived = false) {
-  return useInfiniteQuery({
-    queryKey: projectQueryKeys.assignedByGroupList(groupId, showArchived),
-    queryFn: ({ pageParam }) =>
-      getAssignedProjectsByGroup(groupId, {
-        page: pageParam,
-        size: 3,
-        showArchived,
-      }),
-    initialPageParam: 0,
-    getNextPageParam: (lastPage) => (lastPage.last ? undefined : lastPage.number + 1),
-    enabled: isPositiveId(groupId),
   });
 }
 

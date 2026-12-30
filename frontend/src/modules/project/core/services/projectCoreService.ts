@@ -62,19 +62,6 @@ export async function unarchiveProject(projectId: number): Promise<ProjectDetail
   return response.data;
 }
 
-export async function getAssignedProjectsByGroup(
-  groupId: number,
-  { page = 0, size = 3, showArchived = false }: ProjectListParams = {},
-): Promise<SliceResponse<ProjectAssignedSummary>> {
-  const response = await api.get<SliceResponseDto<ProjectAssignedSummary>>(
-    `/research-groups/${groupId}/projects/my`,
-    {
-      params: { page, size, showArchived },
-    },
-  );
-  return response.data;
-}
-
 export async function getMyAssignedProjects({
   page = 0,
   size = 6,
