@@ -226,6 +226,9 @@
         radial-gradient(300px 260px at 100% 0, var(--tint-end), transparent 72%);
     }
   }
+  ::selection {
+    background-color: color-mix(in srgb, var(--link) 30%, transparent);
+  }
   /* Scrollbars inside the page. The one of the page itself stays as the browser draws it. */
   body *::-webkit-scrollbar {
     width: 0.75rem;
