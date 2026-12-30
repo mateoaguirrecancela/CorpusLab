@@ -1,4 +1,4 @@
-import { act, renderHook } from '@testing-library/react';
+import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { toast } from 'sonner';
 import { useProjectsPage } from '@/modules/project/core/hooks/useProjectsPage';
@@ -7,9 +7,14 @@ import { getProjectsLoadErrorMessage } from '@/modules/project/shared/services/p
 
 const navigateMock = vi.fn();
 const fetchNextPage = vi.fn();
+const toggleArchived = vi.fn();
 
 vi.mock('react-router', () => ({
   useNavigate: () => navigateMock,
+}));
+
+vi.mock('@/modules/project/shared/hooks/useArchivedFilter', () => ({
+  useArchivedFilter: () => ({ showArchived: true, toggleArchived }),
 }));
 
 vi.mock('sonner', () => ({
@@ -56,13 +61,13 @@ describe('useProjectsPage', () => {
     expect(result.current.projects).toEqual([{ id: 1 }, { id: 2 }]);
   });
 
-  it('toggles the archived filter', () => {
+  it('loads the projects of the archived filter', () => {
     mockQuery({});
     const { result } = renderHook(() => useProjectsPage());
 
-    expect(result.current.showArchived).toBe(false);
-    act(() => result.current.toggleArchived());
+    expect(useMyAssignedProjectsQuery).toHaveBeenCalledWith(true);
     expect(result.current.showArchived).toBe(true);
+    expect(result.current.toggleArchived).toBe(toggleArchived);
   });
 
   it('navigates to create a project', () => {

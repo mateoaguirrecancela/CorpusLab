@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router';
 import { EmptyState } from '@/components/common/EmptyState';
 import { EntityList, EntityRow } from '@/components/common/EntityList';
 import { LoadingButton } from '@/components/common/LoadingButton';
@@ -7,8 +8,6 @@ import { participantRoleI18nKey } from '@/modules/project/shared/utils/projectDi
 import { type BackState } from '@/shared/hooks/useBackDestination';
 
 type ProjectsListContentProps = Readonly<{
-  /** Where the project returns to. By default, the list of projects. */
-  backState?: BackState;
   errorMessage?: string;
   hasNextPage: boolean;
   isFetchingNextPage: boolean;
@@ -21,7 +20,6 @@ type ProjectsListContentProps = Readonly<{
 }>;
 
 export function ProjectsListContent({
-  backState,
   errorMessage = '',
   hasNextPage,
   isFetchingNextPage,
@@ -32,6 +30,8 @@ export function ProjectsListContent({
   onLoadMore,
 }: ProjectsListContentProps) {
   const { t } = useTranslation();
+  const { pathname, search, state } = useLocation();
+  const backState: BackState = { from: pathname + search, fromState: state };
 
   if (isLoading) {
     return <EmptyState status="loading">{t('project.list.loading')}</EmptyState>;

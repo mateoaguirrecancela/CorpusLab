@@ -1,6 +1,5 @@
 import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { ProjectsListContent } from '@/modules/project/core/components/ProjectsListContent';
@@ -33,7 +32,6 @@ export function ResearchGroupProjectsSection({
   onToggleArchivedProjects,
 }: ResearchGroupProjectsSectionProps) {
   const { t } = useTranslation();
-  const { pathname, state } = useLocation();
 
   return (
     <Card>
@@ -62,7 +60,6 @@ export function ResearchGroupProjectsSection({
         </div>
 
         <ProjectsListContent
-          backState={{ from: pathname, fromState: state }}
           hasNextPage={hasNextProjectsPage}
           isFetchingNextPage={isFetchingNextProjectsPage}
           isLoading={isLoadingProjects}

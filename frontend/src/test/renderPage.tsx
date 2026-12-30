@@ -51,5 +51,9 @@ export function renderPage(
     </QueryClientProvider>,
   );
 
-  return { pathname: () => router.state.location.pathname, user };
+  return {
+    pathname: () => router.state.location.pathname,
+    search: () => router.state.location.search,
+    user,
+  };
 }

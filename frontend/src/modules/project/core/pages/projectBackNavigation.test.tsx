@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import DashboardPage from '@/modules/dashboard/pages/DashboardPage';
 import ProjectAnnotationPage from '@/modules/project/annotation/pages/ProjectAnnotationPage';
 import ProjectDetailPage from '@/modules/project/core/pages/ProjectDetailPage';
+import ProjectsPage from '@/modules/project/core/pages/ProjectsPage';
 import ResearchGroupDetailPage from '@/modules/researchgroup/pages/ResearchGroupDetailPage';
 import { mockApi } from '@/test/apiMock';
 import {
@@ -43,6 +44,7 @@ function openApp(url: string) {
     'GET /projects/1/annotations/participants/2/steps': annotationWorkspace(),
     'GET /projects/1/annotations/steps': annotationWorkspace(),
     'GET /projects/1/metrics': { metrics: [], projectId: 1 },
+    'GET /projects/my': { content: [projectSummary()], last: true, number: 0 },
     'GET /research-groups/7': GROUP,
     'GET /research-groups/7/projects/my': { content: [projectSummary()], last: true, number: 0 },
     'PUT /projects/1/annotations/steps': {
@@ -58,6 +60,7 @@ function openApp(url: string) {
   const page = renderPage(<ProjectDetailPage />, {
     otherPages: [
       { element: <DashboardPage />, path: '/home' },
+      { element: <ProjectsPage />, path: '/home/projects' },
       { element: <ResearchGroupDetailPage />, path: '/home/research-groups/:id' },
       { element: <ProjectAnnotationPage />, path: '/home/projects/:projectId/annotate' },
     ],
@@ -87,6 +90,31 @@ describe('going back from a project', () => {
     await openProject();
 
     await goBack(origin);
+  });
+
+  it.each(['/home/projects', GROUP_URL])('returns to the archived projects of %s', async (list) => {
+    const { goBack, openProject, search, user } = openApp(list);
+    await user.click(await screen.findByRole('button', { name: 'Archived' }));
+    await waitFor(() => expect(search()).toBe('?archived=true'));
+
+    await openProject();
+    await goBack(list);
+
+    expect(search()).toBe('?archived=true');
+    expect(await screen.findByRole('button', { name: 'Archived' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+
+  it('still returns to the project after filtering the projects of its group', async () => {
+    const { expectPage, goBack, user } = openApp(PROJECT_URL);
+    await user.click(await screen.findByRole('link', { name: 'Corpus linguistics' }));
+    await expectPage(GROUP_URL);
+
+    await user.click(await screen.findByRole('button', { name: 'Archived' }));
+
+    await goBack(PROJECT_URL);
   });
 
   it('goes to the projects when it is opened with its link', async () => {

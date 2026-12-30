@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
+import { useArchivedFilter } from '@/modules/project/shared/hooks/useArchivedFilter';
 import { useMyAssignedProjectsQuery } from '@/modules/project/shared/hooks/useProjectQueries';
 import { getProjectsLoadErrorMessage } from '@/modules/project/shared/services/projectService';
 import { type ProjectAssignedSummary } from '@/modules/project/shared/types/project';
@@ -19,7 +20,7 @@ type ProjectsPageState = Readonly<{
 
 export function useProjectsPage(): ProjectsPageState {
   const navigate = useNavigate();
-  const [showArchived, setShowArchived] = useState(false);
+  const { showArchived, toggleArchived } = useArchivedFilter();
 
   const { data, isLoading, isError, error, hasNextPage, fetchNextPage, isFetchingNextPage } =
     useMyAssignedProjectsQuery(showArchived);
@@ -44,6 +45,6 @@ export function useProjectsPage(): ProjectsPageState {
       void fetchNextPage();
     },
     openCreateProject: () => navigate('/home/projects/create'),
-    toggleArchived: () => setShowArchived((current) => !current),
+    toggleArchived,
   };
 }

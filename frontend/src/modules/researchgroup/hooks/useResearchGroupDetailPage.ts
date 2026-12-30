@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 import { useToastMessages } from '@/shared/hooks/useToastMessages';
+import { useArchivedFilter } from '@/modules/project/shared/hooks/useArchivedFilter';
 import { useResearchGroupDetailQuery } from '@/modules/researchgroup/hooks/useResearchGroupQueries';
 import { useResearchGroupAssignedProjectsQuery } from '@/modules/researchgroup/hooks/useResearchGroupProjectQueries';
 import { getResearchGroupProjectsLoadErrorMessage } from '@/modules/researchgroup/services/researchGroupProjectService';
 import { getResearchGroupDetailErrorMessage } from '@/modules/researchgroup/services/researchGroupService';
-import { useResearchGroupUIStore } from '@/modules/researchgroup/stores/useResearchGroupUIStore';
 import {
   type ResearchGroupAssignedProjectSummary,
   type ResearchGroupDetail,
@@ -39,12 +39,8 @@ export function useResearchGroupDetailPage(): ResearchGroupDetailPageState {
 
   const numericGroupId = Number(id);
   const isInvalidGroupId = !isValidResearchGroupId(numericGroupId);
-  const showArchivedProjects = useResearchGroupUIStore(
-    (state) => state.archivedProjectsByGroupId[numericGroupId] ?? false,
-  );
-  const toggleArchivedProjectsForGroup = useResearchGroupUIStore(
-    (state) => state.toggleArchivedProjects,
-  );
+  const { showArchived: showArchivedProjects, toggleArchived: toggleArchivedProjects } =
+    useArchivedFilter();
   const { data: group, isLoading, isError, error } = useResearchGroupDetailQuery(numericGroupId);
 
   const errorMessage = getResearchGroupDetailPageErrorMessage({
@@ -98,7 +94,7 @@ export function useResearchGroupDetailPage(): ResearchGroupDetailPageState {
     loadMoreProjects: () => {
       void fetchNextProjectsPage();
     },
-    toggleArchivedProjects: () => toggleArchivedProjectsForGroup(numericGroupId),
+    toggleArchivedProjects,
   };
 }
 
