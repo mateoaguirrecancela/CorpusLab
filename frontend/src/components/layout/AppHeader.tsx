@@ -19,6 +19,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useAppShellStore } from '@/components/layout/useAppShellStore';
 import { cn } from '@/shared/utils/cn';
 import { getUserInitials } from '@/shared/utils/user';
 import { useProfileQuery } from '@/modules/auth/hooks/useProfileQuery';
@@ -62,6 +63,13 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppHeaderProp
     }
 
     setIsLoggingOut(true);
+
+    // Without a session it would be too late to save.
+    const { saveBeforeLogout } = useAppShellStore.getState();
+    if (saveBeforeLogout && !(await saveBeforeLogout())) {
+      setIsLoggingOut(false);
+      return;
+    }
 
     try {
       await logout();

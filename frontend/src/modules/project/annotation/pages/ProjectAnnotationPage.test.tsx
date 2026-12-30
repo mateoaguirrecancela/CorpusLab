@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { Link, Outlet } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAppShellStore } from '@/components/layout/useAppShellStore';
@@ -396,7 +396,21 @@ describe('ProjectAnnotationPage', () => {
       expect(sentTo(`PUT ${STEPS}`)).toHaveLength(1);
     });
 
-    it('lets the user log out, when it is too late to save', async () => {
+    it('saves them before logging out', async () => {
+      const { sentTo, user } = openWithMenu();
+      await user.click(await screen.findByRole('button', { name: 'Person' }));
+
+      await act(async () => {
+        expect(await useAppShellStore.getState().saveBeforeLogout?.()).toBe(true);
+      });
+
+      expect(sentTo(`PUT ${STEPS}`)).toHaveLength(1);
+      await user.click(screen.getByRole('link', { name: 'Panel' }));
+      await screen.findByText('Dashboard');
+      expect(useAppShellStore.getState().saveBeforeLogout).toBeNull();
+    });
+
+    it('leaves without saving when the session is already closed', async () => {
       const { sentTo, user } = openWithMenu();
       await user.click(await screen.findByRole('button', { name: 'Person' }));
 

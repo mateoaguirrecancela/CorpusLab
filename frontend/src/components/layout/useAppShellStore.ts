@@ -4,6 +4,8 @@ import { create } from 'zustand';
 type AppShellState = {
   isMobileNavigationHidden: boolean;
   isSidebarCollapsed: boolean;
+  /** Set by the page that has changes to save. Returns whether the user can log out. */
+  saveBeforeLogout: (() => Promise<boolean>) | null;
   setMobileNavigationHidden: (isHidden: boolean) => void;
   toggleSidebar: () => void;
 };
@@ -18,6 +20,7 @@ function wasSidebarCollapsed(): boolean {
 export const useAppShellStore = create<AppShellState>((set) => ({
   isMobileNavigationHidden: false,
   isSidebarCollapsed: wasSidebarCollapsed(),
+  saveBeforeLogout: null,
   setMobileNavigationHidden: (isHidden) => set({ isMobileNavigationHidden: isHidden }),
   toggleSidebar: () =>
     set((state) => {

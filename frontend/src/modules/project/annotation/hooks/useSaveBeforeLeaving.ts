@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent } from 'react';
 import { useBlocker } from 'react-router';
+import { useAppShellStore } from '@/components/layout/useAppShellStore';
 import { getSessionToken } from '@/modules/auth/services/sessionService';
 
 type UseSaveBeforeLeavingParams = Readonly<{
@@ -8,11 +9,12 @@ type UseSaveBeforeLeavingParams = Readonly<{
   save: () => Promise<boolean>;
 }>;
 
-/** Keeps the changes when the user leaves by a link, the back button of the browser or the tab. */
+/** Keeps the changes when the user leaves by a link, the back button of the browser, the tab or the log out. */
 export function useSaveBeforeLeaving({ hasUnsavedChanges, save }: UseSaveBeforeLeavingParams) {
   // After logging out, nothing can be saved and the user must not be kept here.
   const blocker = useBlocker(() => getSessionToken() !== null && hasUnsavedChanges());
   const saveChanges = useEffectEvent(save);
+  const saveBeforeLogout = useEffectEvent(async () => !hasUnsavedChanges() || (await save()));
   const warnAboutChanges = useEffectEvent((event: BeforeUnloadEvent) => {
     if (hasUnsavedChanges()) {
       event.preventDefault();
@@ -41,6 +43,11 @@ export function useSaveBeforeLeaving({ hasUnsavedChanges, save }: UseSaveBeforeL
       isCancelled = true;
     };
   }, [blocker]);
+
+  useEffect(() => {
+    useAppShellStore.setState({ saveBeforeLogout: () => saveBeforeLogout() });
+    return () => useAppShellStore.setState({ saveBeforeLogout: null });
+  }, []);
 
   // A request may not finish while the tab closes, so the browser asks first.
   useEffect(() => {
