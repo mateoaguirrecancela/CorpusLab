@@ -32,12 +32,22 @@ function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
   );
 }
 
-function AvatarFallback({ className, ...props }: AvatarPrimitive.Fallback.Props) {
+function AvatarFallback({
+  className,
+  variant = 'default',
+  ...props
+}: AvatarPrimitive.Fallback.Props & {
+  /** `own` is for the person who is signed in. */
+  variant?: 'default' | 'own';
+}) {
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        'flex size-full items-center justify-center rounded-full bg-accent text-xs font-semibold text-foreground group-data-[size=xl]/avatar:text-lg',
+        'flex size-full items-center justify-center rounded-full text-xs font-semibold group-data-[size=xl]/avatar:text-lg',
+        variant === 'own'
+          ? 'bg-linear-135 from-[#4B3BFF] to-[#C2410C] text-white'
+          : 'bg-accent text-foreground',
         className,
       )}
       {...props}

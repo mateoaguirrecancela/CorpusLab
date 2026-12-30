@@ -6,6 +6,10 @@ describe('getUserInitials', () => {
     expect(getUserInitials({ firstName: 'jane', lastName: 'doe' })).toBe('JD');
   });
 
+  it('ignores the spaces around the names', () => {
+    expect(getUserInitials({ firstName: '  jane', lastName: 'doe ' })).toBe('JD');
+  });
+
   it('falls back to the email initial when names are missing', () => {
     expect(getUserInitials({ firstName: null, lastName: null, email: 'admin@corpuslab.com' })).toBe(
       'A',

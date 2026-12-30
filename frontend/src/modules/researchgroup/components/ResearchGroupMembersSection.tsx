@@ -10,7 +10,7 @@ import {
   type ResearchGroupDetail,
   type ResearchGroupMember,
 } from '@/modules/researchgroup/types/researchGroup';
-import { getResearchGroupMemberInitials } from '@/modules/researchgroup/utils/researchGroupUtils';
+import { getUserInitials } from '@/shared/utils/user';
 
 type ResearchGroupMembersSectionProps = Readonly<{
   canManageResearchers: boolean;
@@ -81,7 +81,7 @@ export function ResearchGroupMembersSection({
               key={member.userId}
               leading={
                 <Avatar className="size-9">
-                  <AvatarFallback>{getResearchGroupMemberInitials(member)}</AvatarFallback>
+                  <AvatarFallback>{getUserInitials(member)}</AvatarFallback>
                 </Avatar>
               }
               meta={t('researchGroup.detail.memberProjects', {

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   formatFileSize,
-  getPersonInitials,
   isCsvFile,
   participantRoleI18nKey,
   projectTypeI18nKey,
@@ -21,12 +20,6 @@ describe('participantRoleI18nKey', () => {
   it('maps CREATOR and falls back to participant otherwise', () => {
     expect(participantRoleI18nKey('CREATOR')).toBe('project.list.roles.creator');
     expect(participantRoleI18nKey('PARTICIPANT')).toBe('project.list.roles.participant');
-  });
-});
-
-describe('getPersonInitials', () => {
-  it('uppercases and trims the first letter of each name', () => {
-    expect(getPersonInitials(' jane', 'doe ')).toBe('JD');
   });
 });
 

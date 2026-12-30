@@ -4,10 +4,8 @@ import { EntityList, EntityRow } from '@/components/common/EntityList';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { type ProjectDetail } from '@/modules/project/shared/types/project';
-import {
-  getPersonInitials,
-  participantRoleI18nKey,
-} from '@/modules/project/shared/utils/projectDisplayUtils';
+import { participantRoleI18nKey } from '@/modules/project/shared/utils/projectDisplayUtils';
+import { getUserInitials } from '@/shared/utils/user';
 
 type ProjectParticipantsSectionProps = Readonly<{
   project: ProjectDetail;
@@ -44,9 +42,7 @@ export function ProjectParticipantsSection({ project }: ProjectParticipantsSecti
                 key={participant.userId}
                 leading={
                   <Avatar className="size-9">
-                    <AvatarFallback>
-                      {getPersonInitials(participant.firstName, participant.lastName)}
-                    </AvatarFallback>
+                    <AvatarFallback>{getUserInitials(participant)}</AvatarFallback>
                   </Avatar>
                 }
                 linkState={state}

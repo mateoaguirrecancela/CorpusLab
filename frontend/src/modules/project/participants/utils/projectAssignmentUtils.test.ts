@@ -4,7 +4,6 @@ import {
   assignmentsByUserId,
   assignmentsFromAssignmentMap,
   haveSameAssignments,
-  memberInitials,
   nextAssignmentByUserId,
   normalizeAssignments,
   participantAssignmentsFromMembers,
@@ -128,11 +127,5 @@ describe('normalizeAssignments / haveSameAssignments', () => {
         ],
       ),
     ).toBe(false);
-  });
-});
-
-describe('memberInitials', () => {
-  it('builds uppercase initials, trimming whitespace', () => {
-    expect(memberInitials(' jane', 'doe ')).toBe('JD');
   });
 });

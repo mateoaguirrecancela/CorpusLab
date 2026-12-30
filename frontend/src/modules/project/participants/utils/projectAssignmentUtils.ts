@@ -101,9 +101,3 @@ export function haveSameAssignments(
     normalizedLeft.every((assignment, index) => assignment === normalizedRight[index])
   );
 }
-
-export function memberInitials(firstName: string, lastName: string): string {
-  const first = firstName.trim().charAt(0);
-  const last = lastName.trim().charAt(0);
-  return `${first}${last}`.toUpperCase();
-}

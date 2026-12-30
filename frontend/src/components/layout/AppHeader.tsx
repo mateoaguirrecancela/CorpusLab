@@ -147,9 +147,7 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppHeaderProp
             title={userLabel}
           >
             <Avatar className="size-8 md:size-7">
-              <AvatarFallback className="bg-linear-135 from-[#4B3BFF] to-[#C2410C] text-white">
-                {userInitials}
-              </AvatarFallback>
+              <AvatarFallback variant="own">{userInitials}</AvatarFallback>
             </Avatar>
             <span
               className={cn(
