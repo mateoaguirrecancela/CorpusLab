@@ -1,10 +1,11 @@
-import { Outlet } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { MobileNavigation } from '@/components/layout/AppNavigation';
 import { useAppShellStore } from '@/components/layout/useAppShellStore';
 import { cn } from '@/shared/utils/cn';
 
 export default function AppShell() {
+  const { pathname } = useLocation();
   const { isMobileNavigationHidden, isSidebarCollapsed, toggleSidebar } = useAppShellStore();
 
   return (
@@ -18,7 +19,10 @@ export default function AppShell() {
           !isMobileNavigationHidden && 'pb-[calc(6rem+env(safe-area-inset-bottom))]',
         )}
       >
-        <Outlet />
+        {/* With a key for each page, the fade starts again when it changes. */}
+        <div className="animate-page motion-reduce:animate-none" key={pathname}>
+          <Outlet />
+        </div>
       </main>
 
       {!isMobileNavigationHidden && <MobileNavigation />}
