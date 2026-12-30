@@ -1,6 +1,6 @@
-import { EmptyState } from '@/components/common/EmptyState';
 import { LoadErrorCard } from '@/components/common/LoadErrorCard';
 import { PageContainer } from '@/components/common/PageContainer';
+import { ResearchGroupDetailSkeleton } from '@/modules/researchgroup/components/ResearchGroupDetailSkeleton';
 import { ResearchGroupDetailToolbar } from '@/modules/researchgroup/components/ResearchGroupDetailToolbar';
 import { ResearchGroupMembersSection } from '@/modules/researchgroup/components/ResearchGroupMembersSection';
 import { ResearchGroupOverviewSection } from '@/modules/researchgroup/components/ResearchGroupOverviewSection';
@@ -10,7 +10,6 @@ import {
   type ResearchGroupAssignedProjectSummary,
   type ResearchGroupDetail,
 } from '@/modules/researchgroup/types/researchGroup';
-import { useTranslation } from 'react-i18next';
 
 type ResearchGroupDetailContentProps = Readonly<{
   assignedProjects: ResearchGroupAssignedProjectSummary[];
@@ -47,8 +46,6 @@ function ResearchGroupDetailContent({
   onLoadMoreProjects,
   onToggleArchivedProjects,
 }: ResearchGroupDetailContentProps) {
-  const { t } = useTranslation();
-
   return (
     <div className="space-y-4">
       <ResearchGroupDetailToolbar
@@ -57,7 +54,7 @@ function ResearchGroupDetailContent({
         onDeleted={onDeleteGroup}
       />
 
-      {isLoading && <EmptyState status="loading">{t('researchGroup.detail.loading')}</EmptyState>}
+      {isLoading && <ResearchGroupDetailSkeleton />}
 
       {errorMessage.length > 0 && <LoadErrorCard message={errorMessage} />}
 

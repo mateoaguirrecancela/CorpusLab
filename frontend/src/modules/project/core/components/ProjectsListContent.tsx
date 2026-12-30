@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 import { EmptyState } from '@/components/common/EmptyState';
-import { EntityList, EntityRow } from '@/components/common/EntityList';
+import { EntityList, EntityListSkeleton, EntityRow } from '@/components/common/EntityList';
+import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
 import { LoadingButton } from '@/components/common/LoadingButton';
 import { type ProjectAssignedSummary } from '@/modules/project/shared/types/project';
 import { participantRoleI18nKey } from '@/modules/project/shared/utils/projectDisplayUtils';
@@ -34,7 +35,11 @@ export function ProjectsListContent({
   const backState: BackState = { from: pathname + search, fromState: state };
 
   if (isLoading) {
-    return <EmptyState status="loading">{t('project.list.loading')}</EmptyState>;
+    return (
+      <LoadingSkeleton label={t('project.list.loading')}>
+        <EntityListSkeleton hasMeta={showGroup} hasProgress />
+      </LoadingSkeleton>
+    );
   }
 
   if (errorMessage.length > 0) {

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { EntityList, EntityRow } from '@/components/common/EntityList';
+import { EntityList, EntityListSkeleton, EntityRow } from '@/components/common/EntityList';
+import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
 import { SegmentedControl } from '@/components/common/SegmentedControl';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -32,7 +33,11 @@ export function DashboardProjectsSection({
 
   function renderProjects() {
     if (isLoading) {
-      return <EmptyState status="loading">{t('home.dashboard.loading.projects')}</EmptyState>;
+      return (
+        <LoadingSkeleton label={t('home.dashboard.loading.projects')}>
+          <EntityListSkeleton hasProgress />
+        </LoadingSkeleton>
+      );
     }
 
     if (errorMessage.length > 0) {

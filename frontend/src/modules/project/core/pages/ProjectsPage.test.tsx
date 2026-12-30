@@ -25,6 +25,14 @@ function openPage(projects: (params: ApiRequest['params']) => unknown) {
 }
 
 describe('ProjectsPage', () => {
+  it('announces that the projects are loading until they arrive', async () => {
+    openPage(() => slice([projectSummary()]));
+
+    expect(screen.getByRole('status')).toHaveTextContent('Loading your assigned projects...');
+    expect(await screen.findByRole('link', { name: /Local press/ })).toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
   it('opens a project from its row', async () => {
     const { pathname, user } = openPage(() => slice([projectSummary()]));
 

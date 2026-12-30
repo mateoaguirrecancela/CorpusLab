@@ -1,9 +1,8 @@
-import { useTranslation } from 'react-i18next';
-import { EmptyState } from '@/components/common/EmptyState';
 import { LoadErrorCard } from '@/components/common/LoadErrorCard';
 import { PageContainer } from '@/components/common/PageContainer';
 import { ProjectDatasetSection } from '@/modules/project/core/components/detail/ProjectDatasetSection';
 import { ProjectDetailHeaderActions } from '@/modules/project/core/components/detail/ProjectDetailHeaderActions';
+import { ProjectDetailSkeleton } from '@/modules/project/core/components/detail/ProjectDetailSkeleton';
 import { ProjectGuidelineSection } from '@/modules/project/core/components/detail/ProjectGuidelineSection';
 import { ProjectLabelsSection } from '@/modules/project/core/components/detail/ProjectLabelsSection';
 import { ProjectOverviewSection } from '@/modules/project/core/components/detail/ProjectOverviewSection';
@@ -11,7 +10,6 @@ import { ProjectParticipantsSection } from '@/modules/project/core/components/de
 import { useProjectDetailPage } from '@/modules/project/core/hooks/useProjectDetailPage';
 
 export default function ProjectDetailPage() {
-  const { t } = useTranslation();
   const {
     completionPercentage,
     detailErrorMessage,
@@ -47,7 +45,7 @@ export default function ProjectDetailPage() {
         projectActionsOpen={projectActionsOpen}
       />
 
-      {isLoading && <EmptyState status="loading">{t('project.detail.loading')}</EmptyState>}
+      {isLoading && <ProjectDetailSkeleton />}
 
       {detailErrorMessage.length > 0 && <LoadErrorCard message={detailErrorMessage} />}
 

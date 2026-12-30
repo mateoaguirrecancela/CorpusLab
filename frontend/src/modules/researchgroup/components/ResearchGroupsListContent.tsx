@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/common/EmptyState';
-import { EntityList, EntityRow } from '@/components/common/EntityList';
+import { EntityList, EntityListSkeleton, EntityRow } from '@/components/common/EntityList';
+import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
 import { type ResearchGroupSummary } from '@/modules/researchgroup/types/researchGroup';
 
 type ResearchGroupsListContentProps = Readonly<{
@@ -17,7 +18,11 @@ export function ResearchGroupsListContent({
   const { t } = useTranslation();
 
   if (isLoading) {
-    return <EmptyState status="loading">{t('researchGroup.loading')}</EmptyState>;
+    return (
+      <LoadingSkeleton label={t('researchGroup.loading')}>
+        <EntityListSkeleton hasMeta />
+      </LoadingSkeleton>
+    );
   }
 
   if (errorMessage.length > 0) {

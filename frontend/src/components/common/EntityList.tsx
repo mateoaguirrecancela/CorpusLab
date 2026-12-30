@@ -5,6 +5,7 @@ import { NameTile } from '@/components/common/NameTile';
 import { RoleBadge } from '@/components/common/RoleBadge';
 import { cn } from '@/shared/utils/cn';
 import { Progress } from '@/components/ui/progress';
+import { Skeleton } from '@/components/ui/skeleton';
 
 type EntityListProps = Readonly<{ children: ReactNode }>;
 
@@ -48,6 +49,8 @@ export function EntityList({ children }: EntityListProps) {
     </div>
   );
 }
+
+const ITEM_CLASS_NAME = '@3xl:col-span-full @3xl:grid @3xl:grid-cols-subgrid';
 
 const ROW_CLASS_NAME =
   'grid w-full grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 rounded-lg px-2 py-3 text-left text-sm @3xl:col-span-full @3xl:min-h-16 @3xl:grid-cols-subgrid @3xl:gap-x-0';
@@ -141,5 +144,49 @@ export function EntityRow({
     return <div className={className}>{content}</div>;
   }
 
-  return <li className="@3xl:col-span-full @3xl:grid @3xl:grid-cols-subgrid">{renderRow()}</li>;
+  return <li className={ITEM_CLASS_NAME}>{renderRow()}</li>;
+}
+
+type EntityListSkeletonProps = Readonly<{
+  hasMeta?: boolean;
+  hasProgress?: boolean;
+}>;
+
+const SKELETON_ROWS = ['first', 'second', 'third'];
+
+/** Rows in the same columns as the real ones, while the list loads. */
+export function EntityListSkeleton({
+  hasMeta = false,
+  hasProgress = false,
+}: EntityListSkeletonProps) {
+  return (
+    <EntityList>
+      {SKELETON_ROWS.map((row) => (
+        <li className={ITEM_CLASS_NAME} key={row}>
+          <div className={ROW_CLASS_NAME}>
+            <Skeleton className="row-span-2 size-9 self-start @3xl:col-start-1 @3xl:row-start-1 @3xl:self-center" />
+            <span className="@3xl:col-start-2 @3xl:row-start-1 @3xl:pl-3">
+              <Skeleton className="my-0.5 h-4 w-1/2 max-w-44" />
+            </span>
+            <span className="justify-self-end @3xl:col-start-5 @3xl:row-span-2 @3xl:row-start-1 @3xl:pl-6">
+              <Skeleton className="h-5.5 w-20 rounded-full" />
+            </span>
+            <span className="col-span-2 col-start-2 @3xl:col-span-1 @3xl:col-start-2 @3xl:row-start-2 @3xl:pl-3">
+              <Skeleton className="my-0.5 h-3 w-3/4 max-w-72" />
+            </span>
+            {hasMeta && (
+              <span className="col-span-2 col-start-2 @3xl:col-span-1 @3xl:col-start-3 @3xl:row-span-2 @3xl:row-start-1 @3xl:pl-6">
+                <Skeleton className="my-0.5 h-3 w-28" />
+              </span>
+            )}
+            {hasProgress && (
+              <span className="col-span-2 col-start-2 mt-1 flex h-4 items-center @3xl:col-span-1 @3xl:col-start-4 @3xl:row-span-2 @3xl:row-start-1 @3xl:mt-0 @3xl:w-48 @3xl:pl-6">
+                <Skeleton className="h-1.5 flex-1 rounded-full" />
+              </span>
+            )}
+          </div>
+        </li>
+      ))}
+    </EntityList>
+  );
 }

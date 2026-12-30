@@ -1,6 +1,8 @@
 import { Check, Folder, TriangleAlert, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/common/EmptyState';
+import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
+import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/shared/utils/cn';
 import { type NotificationItem } from '@/modules/notification/types/notification';
 import {
@@ -40,10 +42,25 @@ function NotificationIcon({ type }: Readonly<{ type: NotificationItem['type'] }>
   return <Folder aria-hidden />;
 }
 
+const SKELETON_ITEMS = ['first', 'second', 'third', 'fourth'];
+
 function NotificationLoadingState() {
   const { t } = useTranslation();
 
-  return <EmptyState status="loading">{t('notification.loading')}</EmptyState>;
+  return (
+    <LoadingSkeleton className="-mx-2 flex flex-col gap-1" label={t('notification.loading')}>
+      {SKELETON_ITEMS.map((item) => (
+        <div className="flex gap-2.5 p-2 pr-7" key={item}>
+          <Skeleton className="size-8 shrink-0 rounded-full" />
+          <div className="flex-1">
+            <Skeleton className="my-0.5 h-4 w-1/2" />
+            <Skeleton className="mt-1.5 h-4 w-full" />
+            <Skeleton className="mt-2 h-3 w-1/3" />
+          </div>
+        </div>
+      ))}
+    </LoadingSkeleton>
+  );
 }
 
 function NotificationEmptyState() {

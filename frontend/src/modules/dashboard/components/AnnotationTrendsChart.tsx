@@ -10,6 +10,8 @@ import {
 import { useTranslation } from 'react-i18next';
 import { OptionSelect } from '@/components/common/OptionSelect';
 import { EmptyState } from '@/components/common/EmptyState';
+import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
+import { Skeleton } from '@/components/ui/skeleton';
 import { DashboardPanel } from '@/modules/dashboard/components/DashboardPanel';
 import {
   type AnnotationTrendDatum,
@@ -187,9 +189,10 @@ export function AnnotationTrendsChart({
   function renderChartContent() {
     if (isLoading) {
       return (
-        <EmptyState boxed className="h-72" status="loading">
-          {t('home.dashboard.loading.trends')}
-        </EmptyState>
+        <LoadingSkeleton label={t('home.dashboard.loading.trends')}>
+          <Skeleton className="h-56 rounded-xl" />
+          <Skeleton className="mt-3 h-4 w-64" />
+        </LoadingSkeleton>
       );
     }
 

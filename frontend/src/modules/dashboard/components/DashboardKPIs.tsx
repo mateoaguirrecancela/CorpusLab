@@ -2,6 +2,7 @@ import { Folder, List, Pencil, TriangleAlert, type LucideIcon } from 'lucide-rea
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/common/EmptyState';
 import { LoadErrorCard } from '@/components/common/LoadErrorCard';
+import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/shared/utils/cn';
@@ -106,23 +107,20 @@ function DashboardKPIsSkeleton() {
   const { t } = useTranslation();
 
   return (
-    <div className={KPI_GRID_CLASS_NAME} role="status">
-      <span className="sr-only">{t('home.dashboard.loading.metrics')}</span>
+    <LoadingSkeleton className={KPI_GRID_CLASS_NAME} label={t('home.dashboard.loading.metrics')}>
       {Object.keys(KPI_METADATA).map((metricKind) => (
-        <Card aria-hidden key={metricKind} size="sm">
+        <Card key={metricKind} size="sm">
           <CardContent>
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <Skeleton className="h-4 w-28" />
-                <Skeleton className="mt-2 h-7 w-12" />
-              </div>
+            <div className="flex items-start justify-between gap-2">
+              <Skeleton className="h-4 w-28" />
               <Skeleton className="size-8 rounded-full" />
             </div>
-            <Skeleton className="mt-2 h-4 w-28" />
+            <Skeleton className="mt-1 h-7 w-12" />
+            <Skeleton className="mt-2.25 mb-0.5 h-3 w-28" />
           </CardContent>
         </Card>
       ))}
-    </div>
+    </LoadingSkeleton>
   );
 }
 
