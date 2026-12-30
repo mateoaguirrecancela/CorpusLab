@@ -124,7 +124,7 @@ export default function ProjectAnnotationPage() {
         <div className="flex min-h-0 flex-1 gap-2.5 max-md:flex-col">
           {/* On mobile this box disappears, so that the side panel goes between text and labels. */}
           <div
-            className="flex min-w-0 flex-1 flex-col max-md:contents md:overflow-y-auto md:rounded-xl md:bg-card md:shadow-card"
+            className="flex min-w-0 flex-1 flex-col scroll-inset max-md:contents md:overflow-y-auto md:rounded-xl md:bg-card md:shadow-card"
             ref={scrollContainerRef}
           >
             <AnnotationSourcePanel

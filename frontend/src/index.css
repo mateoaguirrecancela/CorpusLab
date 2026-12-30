@@ -169,6 +169,13 @@
   backdrop-filter: blur(22px) saturate(185%);
 }
 
+/* For rounded boxes that scroll: the scrollbar stops before the corners. */
+@utility scroll-inset {
+  &::-webkit-scrollbar-track {
+    margin-block: 1.25rem;
+  }
+}
+
 /* Text styles. When adding one, register it in shared/utils/cn.ts. */
 /* Name of the project or group on its own page. */
 @utility text-display {
@@ -218,6 +225,23 @@
         radial-gradient(300px 260px at 0 0, var(--tint-start), transparent 72%),
         radial-gradient(300px 260px at 100% 0, var(--tint-end), transparent 72%);
     }
+  }
+  /* Scrollbars inside the page. The one of the page itself stays as the browser draws it. */
+  body *::-webkit-scrollbar {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+  body *::-webkit-scrollbar-track,
+  body *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  body *::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--foreground) 35%, transparent) content-box;
+  }
+  body *::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in srgb, var(--foreground) 55%, transparent);
   }
   html {
     @apply font-sans;
