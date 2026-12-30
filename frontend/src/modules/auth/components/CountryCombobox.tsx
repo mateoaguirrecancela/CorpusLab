@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ChevronsUpDown } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import {
   Command,
   CommandEmpty,
@@ -29,6 +30,7 @@ export function CountryCombobox({
   onChange,
   'aria-invalid': isInvalid,
 }: CountryComboboxProps) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
   const selectedOption = useMemo(
@@ -70,7 +72,7 @@ export function CountryCombobox({
         <Command>
           <CommandInput placeholder={placeholder} />
           <CommandList id={`${id}-options`}>
-            <CommandEmpty>No countries found</CommandEmpty>
+            <CommandEmpty>{t('auth.signup.noCountries')}</CommandEmpty>
             <CommandGroup>
               {options.map((option) => (
                 <CommandItem

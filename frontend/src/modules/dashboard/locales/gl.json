@@ -60,7 +60,9 @@
         "title": "Anotacións semanais",
         "description": "Evolución de anotacións completadas durante os últimos 7 días.",
         "filterLabel": "Filtrar grupo de investigación",
-        "allGroups": "Todos os grupos"
+        "allGroups": "Todos os grupos",
+        "total_one": "{{count}} anotación",
+        "total_other": "{{count}} anotacións"
       },
       "projects": {
         "advancedTitle": "Máis avanzados",

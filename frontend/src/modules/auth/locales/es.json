@@ -47,7 +47,8 @@
       "alreadyInLab": "¿Ya tienes cuenta?",
       "goToLogin": "Iniciar sesión",
       "success": "Cuenta creada para {{name}}.",
-      "searchCountry": "Buscar país"
+      "searchCountry": "Buscar país",
+      "noCountries": "No se ha encontrado ningún país."
     },
     "forgotPassword": {
       "title": "Recuperar contraseña",

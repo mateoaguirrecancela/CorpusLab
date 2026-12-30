@@ -1,5 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { toast } from 'sonner';
+import { describe, expect, it, vi } from 'vitest';
 import ResearchGroupDetailPage from '@/modules/researchgroup/pages/ResearchGroupDetailPage';
 import ResearchGroupsPage from '@/modules/researchgroup/pages/ResearchGroupsPage';
 import { mockApi, type ApiRoutes } from '@/test/apiMock';
@@ -129,6 +130,22 @@ describe('ResearchGroupsPage', () => {
 
     await waitFor(() => expect(sentTo('POST /research-groups')).toHaveLength(1));
     expect(sentTo('POST /research-groups')[0]).toMatchObject({ name: 'Phonetics' });
+  });
+
+  it('confirms that the group was created', async () => {
+    const showSuccess = vi.spyOn(toast, 'success');
+    const { user } = openPage({ 'POST /research-groups': GROUP });
+    await user.click(await screen.findByRole('button', { name: 'New group' }));
+
+    await user.type(await screen.findByRole('textbox', { name: /^Name/ }), 'Phonetics');
+    const create = screen.getByRole('button', { name: 'Create group' });
+    await waitFor(() => expect(create).toBeEnabled());
+    await user.click(create);
+
+    await waitFor(() =>
+      expect(showSuccess).toHaveBeenCalledWith('Research group created successfully.'),
+    );
+    showSuccess.mockRestore();
   });
 });
 

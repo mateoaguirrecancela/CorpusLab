@@ -47,7 +47,8 @@
       "alreadyInLab": "Xa tes conta?",
       "goToLogin": "Iniciar sesión",
       "success": "Conta creada para {{name}}.",
-      "searchCountry": "Buscar país"
+      "searchCountry": "Buscar país",
+      "noCountries": "Non se atopou ningún país."
     },
     "forgotPassword": {
       "title": "Recuperar contrasinal",

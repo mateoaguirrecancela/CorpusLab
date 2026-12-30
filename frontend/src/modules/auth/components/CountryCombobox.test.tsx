@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import i18n from '@/app/config/i18n';
 import { CountryCombobox } from '@/modules/auth/components/CountryCombobox';
 
 const OPTIONS = [
@@ -42,6 +43,26 @@ describe('CountryCombobox', () => {
     await user.keyboard('{Enter}');
 
     expect(onChange).toHaveBeenCalledExactlyOnceWith('ES');
+  });
+
+  it('says in the current language that no country matches', async () => {
+    await i18n.changeLanguage('es');
+    const user = userEvent.setup();
+    render(
+      <CountryCombobox
+        id="country"
+        onChange={vi.fn()}
+        options={OPTIONS}
+        placeholder="Buscar país"
+        value=""
+      />,
+    );
+
+    await user.click(screen.getByRole('combobox'));
+    await user.type(await screen.findByPlaceholderText('Buscar país'), 'xyz');
+
+    expect(await screen.findByText('No se ha encontrado ningún país.')).toBeInTheDocument();
+    await i18n.changeLanguage('en');
   });
 
   it('shows the selected country and marks the field when it has an error', () => {

@@ -40,7 +40,8 @@
       "title": "Novo grupo de investigación",
       "nameLabel": "Nome",
       "descriptionLabel": "Descrición",
-      "submit": "Crear grupo"
+      "submit": "Crear grupo",
+      "success": "Grupo de investigación creado correctamente."
     },
     "edit": {
       "title": "Editar grupo",

@@ -41,6 +41,8 @@ type AnnotationTrendTooltipProps = Readonly<{
 }>;
 
 function AnnotationTrendTooltip({ active, label, payload }: AnnotationTrendTooltipProps) {
+  const { t } = useTranslation();
+
   if (!active || !payload || payload.length === 0) {
     return null;
   }
@@ -56,7 +58,9 @@ function AnnotationTrendTooltip({ active, label, payload }: AnnotationTrendToolt
   return (
     <div className="min-w-48 rounded-lg bg-popover px-3 py-2 shadow-edge">
       <p className="text-label">{label}</p>
-      <p className="mt-1 text-sm font-semibold text-foreground">{total} anotaciones</p>
+      <p className="mt-1 text-sm font-semibold text-foreground">
+        {t('home.dashboard.trends.total', { count: total })}
+      </p>
       <div className="mt-2 space-y-1">
         {payload.map((item) => (
           <div className="flex items-center justify-between gap-4 text-xs" key={item.name}>

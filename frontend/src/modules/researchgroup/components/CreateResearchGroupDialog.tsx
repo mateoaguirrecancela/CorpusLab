@@ -76,7 +76,7 @@ export function CreateResearchGroupDialog({ trigger }: Readonly<CreateResearchGr
 
       setOpen(false);
       resetForm();
-      toast.success(t('researchGroup.create.submit'));
+      toast.success(t('researchGroup.create.success'));
     } catch (error) {
       toast.error(getCreateGroupErrorMessage(error));
     }

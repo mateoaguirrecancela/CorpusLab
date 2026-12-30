@@ -47,7 +47,8 @@
       "alreadyInLab": "Already have an account?",
       "goToLogin": "Log in",
       "success": "Account created for {{name}}.",
-      "searchCountry": "Search country"
+      "searchCountry": "Search country",
+      "noCountries": "No countries found."
     },
     "forgotPassword": {
       "title": "Forgot Password",

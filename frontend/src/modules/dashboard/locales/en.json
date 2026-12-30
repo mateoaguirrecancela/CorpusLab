@@ -60,7 +60,9 @@
         "title": "Weekly annotations",
         "description": "Evolution of completed annotations during the last 7 days.",
         "filterLabel": "Filter research group",
-        "allGroups": "All research groups"
+        "allGroups": "All research groups",
+        "total_one": "{{count}} annotation",
+        "total_other": "{{count}} annotations"
       },
       "projects": {
         "advancedTitle": "Most advanced",

@@ -40,7 +40,8 @@
       "title": "New research group",
       "nameLabel": "Name",
       "descriptionLabel": "Description",
-      "submit": "Create group"
+      "submit": "Create group",
+      "success": "Research group created successfully."
     },
     "edit": {
       "title": "Edit group",
