@@ -32,6 +32,10 @@ type AppHeaderProps = Readonly<{
   onToggleSidebar: () => void;
 }>;
 
+/** For what only fits in the unfolded menu: it waits until there is room for it. */
+const UNFOLDED_FADE_CLASS_NAME =
+  'md:animate-in md:fade-in md:delay-100 md:duration-150 md:fill-mode-both md:motion-reduce:animate-none';
+
 /** Side menu on desktop; on mobile, the top row that goes with the bottom bar. */
 export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppHeaderProps) {
   const { t } = useTranslation();
@@ -77,8 +81,8 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppHeaderProp
   return (
     <header
       className={cn(
-        'flex items-center justify-between px-3.5 py-2 md:fixed md:inset-y-2.5 md:left-2.5 md:z-30 md:flex-col md:items-stretch md:justify-start md:gap-5 md:rounded-2xl md:glass md:px-2.5 md:py-4 md:transition-[width] md:duration-200',
-        isSidebarCollapsed ? 'md:w-15' : 'md:w-60',
+        'flex items-center justify-between px-3.5 py-2 md:fixed md:inset-y-2.5 md:left-2.5 md:z-30 md:flex-col md:items-stretch md:justify-start md:gap-5 md:rounded-2xl md:glass md:px-2.5 md:py-4 md:transition-[width] md:duration-200 md:ease-linear md:motion-reduce:transition-none',
+        isSidebarCollapsed ? 'md:w-15' : 'md:w-64',
       )}
     >
       <div className="flex items-center md:h-10 md:shrink-0 md:justify-between">
@@ -90,7 +94,12 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppHeaderProp
           to="/home"
         >
           <Logo />
-          <span className="text-base font-semibold tracking-tight text-foreground">
+          <span
+            className={cn(
+              'text-base font-semibold tracking-tight text-foreground',
+              UNFOLDED_FADE_CLASS_NAME,
+            )}
+          >
             {t('common.appName')}
           </span>
         </Link>
@@ -101,7 +110,9 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppHeaderProp
           aria-label={sidebarToggleLabel}
           className={cn(
             'hidden bg-transparent text-muted-foreground aria-expanded:bg-transparent aria-expanded:text-muted-foreground aria-expanded:hover:bg-accent md:inline-flex',
-            isSidebarCollapsed && 'md:size-10 md:rounded-lg md:transition-colors',
+            isSidebarCollapsed
+              ? 'md:size-10 md:rounded-lg md:transition-colors'
+              : UNFOLDED_FADE_CLASS_NAME,
           )}
           onClick={onToggleSidebar}
           size="icon"
@@ -114,7 +125,7 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppHeaderProp
           )}
           <PanelLeft
             className={cn(
-              'size-4.5',
+              'size-5',
               isSidebarCollapsed &&
                 'hidden group-hover/button:block group-focus-visible/button:block',
             )}
