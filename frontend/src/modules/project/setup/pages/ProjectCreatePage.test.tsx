@@ -137,7 +137,7 @@ describe('ProjectCreatePage', () => {
     await user.click(nextButton());
 
     expect(screen.getByRole('button', { name: /Entity extraction/ })).toBeDisabled();
-    expect(screen.getByText('Only with text, JSON or CSV')).toBeInTheDocument();
+    expect(screen.getByText('Only with CSV, JSON or TXT')).toBeInTheDocument();
   });
 
   it('removes a file and asks for another one', async () => {

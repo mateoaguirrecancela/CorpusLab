@@ -61,10 +61,9 @@ export function ProjectTypeSelector({
             aria-pressed={isSelected}
             key={option.type}
             className={cn(
-              'flex min-h-16 items-center gap-3 rounded-lg p-3 text-left transition-colors outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring/50 disabled:cursor-not-allowed disabled:text-muted-foreground',
-              isSelected
-                ? 'bg-secondary ring-2 ring-link ring-inset'
-                : 'bg-card shadow-outline enabled:hover:bg-muted',
+              'flex min-h-16 items-center gap-3 rounded-lg p-3 text-left transition-colors outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring/50 disabled:cursor-not-allowed',
+              isSelected ? 'bg-secondary ring-2 ring-link ring-inset' : 'shadow-outline',
+              !isSelected && !isDisabled && 'bg-card hover:bg-muted',
             )}
             disabled={isDisabled}
             onClick={() => onChange(option.type)}
@@ -76,15 +75,16 @@ export function ProjectTypeSelector({
                 isSelected
                   ? 'bg-primary text-primary-foreground'
                   : 'bg-accent text-muted-foreground',
+                isDisabled && 'opacity-40',
               )}
             >
               <Icon aria-hidden className="size-4.5" />
             </span>
 
             <span className="min-w-0 text-sm font-semibold">
-              {t(option.titleKey)}
+              <span className={cn(isDisabled && 'opacity-40')}>{t(option.titleKey)}</span>
               {isDisabled && (
-                <span className="block text-sm font-normal">
+                <span className="block font-normal text-muted-foreground">
                   {t('project.create.nerDatasetIncompatibleHint')}
                 </span>
               )}
