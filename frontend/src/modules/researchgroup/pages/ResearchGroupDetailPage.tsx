@@ -25,7 +25,6 @@ type ResearchGroupDetailContentProps = Readonly<{
   onCreateProject: () => void;
   onDeleteGroup: () => void;
   onLoadMoreProjects: () => void;
-  onOpenProject: (projectId: number) => void;
   onToggleArchivedProjects: () => void;
 }>;
 
@@ -49,7 +48,6 @@ function ResearchGroupDetailContent({
   onCreateProject,
   onDeleteGroup,
   onLoadMoreProjects,
-  onOpenProject,
   onToggleArchivedProjects,
 }: ResearchGroupDetailContentProps) {
   if (isLoading) {
@@ -79,7 +77,6 @@ function ResearchGroupDetailContent({
         isLoadingProjects={isLoadingProjects}
         onCreateProject={onCreateProject}
         onLoadMoreProjects={onLoadMoreProjects}
-        onOpenProject={onOpenProject}
         onToggleArchivedProjects={onToggleArchivedProjects}
         showArchivedProjects={showArchivedProjects}
       />
@@ -103,7 +100,6 @@ export default function ResearchGroupDetailPage() {
     isLoading,
     isLoadingProjects,
     loadMoreProjects,
-    openProject,
     showArchivedProjects,
     toggleArchivedProjects,
   } = useResearchGroupDetailPage();
@@ -124,7 +120,6 @@ export default function ResearchGroupDetailPage() {
         onCreateProject={createProject}
         onDeleteGroup={deleteGroup}
         onLoadMoreProjects={loadMoreProjects}
-        onOpenProject={openProject}
         onToggleArchivedProjects={toggleArchivedProjects}
       />
     </PageContainer>

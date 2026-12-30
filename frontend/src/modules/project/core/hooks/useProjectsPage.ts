@@ -14,7 +14,6 @@ type ProjectsPageState = Readonly<{
   showArchived: boolean;
   loadMoreProjects: () => void;
   openCreateProject: () => void;
-  openProject: (projectId: number) => void;
   toggleArchived: () => void;
 }>;
 
@@ -45,7 +44,6 @@ export function useProjectsPage(): ProjectsPageState {
       void fetchNextPage();
     },
     openCreateProject: () => navigate('/home/projects/create'),
-    openProject: (projectId: number) => navigate(`/home/projects/${projectId}`),
     toggleArchived: () => setShowArchived((current) => !current),
   };
 }

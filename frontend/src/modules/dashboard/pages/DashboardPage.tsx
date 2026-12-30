@@ -45,7 +45,6 @@ export default function DashboardPage() {
               errorMessage={projectsState.errorMessage}
               isLoading={projectsState.isLoading}
               recentProjects={projectsState.recentProjects}
-              onOpenProject={projectsState.openProject}
               onOpenProjects={projectsState.openProjects}
             />
           </div>

@@ -65,15 +65,12 @@ describe('useProjectsPage', () => {
     expect(result.current.showArchived).toBe(true);
   });
 
-  it('navigates to the right route for each action', () => {
+  it('navigates to create a project', () => {
     mockQuery({});
     const { result } = renderHook(() => useProjectsPage());
 
     result.current.openCreateProject();
     expect(navigateMock).toHaveBeenCalledWith('/home/projects/create');
-
-    result.current.openProject(7);
-    expect(navigateMock).toHaveBeenCalledWith('/home/projects/7');
   });
 
   it('delegates loadMoreProjects to fetchNextPage', () => {

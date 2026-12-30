@@ -84,12 +84,12 @@ describe('DashboardPage inside the app shell', () => {
 
   it('switches between recent and most advanced projects', async () => {
     const { pathname, user } = openPage();
-    expect(await screen.findByRole('button', { name: /Local press.*46 %/ })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /Local press.*46 %/ })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Most advanced' }));
     expect(screen.getByText('No projects with progress yet.')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Recent' }));
-    await user.click(screen.getByRole('button', { name: /Local press.*46 %/ }));
+    await user.click(screen.getByRole('link', { name: /Local press.*46 %/ }));
 
     expect(pathname()).toBe('/home/projects/1');
   });

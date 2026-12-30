@@ -27,7 +27,7 @@ describe('ProjectsPage', () => {
   it('opens a project from its row', async () => {
     const { pathname, user } = openPage(() => slice([projectSummary()]));
 
-    const row = await screen.findByRole('button', { name: /Local press/ });
+    const row = await screen.findByRole('link', { name: /Local press/ });
     expect(row).toHaveTextContent('Corpus linguistics');
     expect(row).toHaveTextContent('46 %');
     expect(row).toHaveTextContent('Creator');

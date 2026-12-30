@@ -17,7 +17,6 @@ export default function ProjectsPage() {
     isLoading,
     loadMoreProjects,
     openCreateProject,
-    openProject,
     projects,
     showArchived,
     toggleArchived,
@@ -46,7 +45,6 @@ export default function ProjectsPage() {
             isFetchingNextPage={isFetchingNextPage}
             isLoading={isLoading}
             onLoadMore={loadMoreProjects}
-            onOpenProject={openProject}
             projects={projects}
             showArchived={showArchived}
           />

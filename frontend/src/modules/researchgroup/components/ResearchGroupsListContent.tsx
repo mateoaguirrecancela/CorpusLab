@@ -7,14 +7,12 @@ type ResearchGroupsListContentProps = Readonly<{
   errorMessage: string;
   groups: ResearchGroupSummary[];
   isLoading: boolean;
-  onOpenResearchGroup: (groupId: number) => void;
 }>;
 
 export function ResearchGroupsListContent({
   errorMessage,
   groups,
   isLoading,
-  onOpenResearchGroup,
 }: ResearchGroupsListContentProps) {
   const { t } = useTranslation();
 
@@ -37,9 +35,9 @@ export function ResearchGroupsListContent({
           description={group.description}
           key={group.id}
           meta={t('researchGroup.memberCount', { count: group.memberCount })}
-          onOpen={() => onOpenResearchGroup(group.id)}
           roleLabel={t(`researchGroup.roles.${group.role}`)}
           title={group.name}
+          to={`/home/research-groups/${group.id}`}
         />
       ))}
     </EntityList>

@@ -7,13 +7,13 @@ import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/common/EmptyState';
 import { type DashboardProject } from '@/modules/dashboard/types/dashboard';
 import { participantRoleI18nKey } from '@/modules/project/shared/utils/projectDisplayUtils';
+import { type BackState } from '@/shared/hooks/useBackDestination';
 
 type DashboardProjectsSectionProps = Readonly<{
   advancedProjects: DashboardProject[];
   errorMessage: string;
   isLoading: boolean;
   recentProjects: DashboardProject[];
-  onOpenProject: (projectId: number) => void;
   onOpenProjects: () => void;
 }>;
 
@@ -24,7 +24,6 @@ export function DashboardProjectsSection({
   errorMessage,
   isLoading,
   recentProjects,
-  onOpenProject,
   onOpenProjects,
 }: DashboardProjectsSectionProps) {
   const { t } = useTranslation();
@@ -70,9 +69,10 @@ export function DashboardProjectsSection({
                 completionPercentage={project.completionPercentage}
                 description={project.researchGroupName}
                 key={project.id}
-                onOpen={() => onOpenProject(project.id)}
+                linkState={{ from: '/home' } satisfies BackState}
                 roleLabel={t(participantRoleI18nKey(project.participantRole))}
                 title={project.name}
+                to={`/home/projects/${project.id}`}
               />
             ))}
           </EntityList>

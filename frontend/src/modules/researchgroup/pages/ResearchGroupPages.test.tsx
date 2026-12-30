@@ -70,7 +70,7 @@ describe('ResearchGroupsPage', () => {
   it('opens a group from its row', async () => {
     const { pathname, user } = openPage();
 
-    const row = await screen.findByRole('button', { name: /Corpus linguistics/ });
+    const row = await screen.findByRole('link', { name: /Corpus linguistics/ });
     expect(row).toHaveTextContent('2 Members');
     await user.click(row);
 
@@ -151,7 +151,7 @@ describe('ResearchGroupDetailPage', () => {
     openPage();
 
     expect(await screen.findByRole('heading', { name: 'Corpus linguistics' })).toBeInTheDocument();
-    expect(await screen.findByRole('button', { name: /Local press/ })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /Local press/ })).toBeInTheDocument();
     expect(screen.getByText('iago@example.com')).toBeInTheDocument();
     expect(screen.getByText('1 active project')).toBeInTheDocument();
   });

@@ -74,7 +74,7 @@ function openApp(url: string) {
       await expectPage(path);
     },
     openProject: async () => {
-      await page.user.click(await screen.findByRole('button', { name: /Local press/ }));
+      await page.user.click(await screen.findByRole('link', { name: /Local press/ }));
       await expectPage(PROJECT_URL);
     },
   };
@@ -139,7 +139,7 @@ describe('going back from a project', () => {
     await screen.findByRole('link', { name: 'Annotate' });
 
     await goBack(GROUP_URL);
-    await screen.findByRole('button', { name: /Local press/ });
+    await screen.findByRole('link', { name: /Local press/ });
     await goBack(PROJECT_URL);
     await screen.findByRole('link', { name: 'Annotate' });
 

@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate, useParams } from 'react-router';
-import { type BackState } from '@/shared/hooks/useBackDestination';
+import { useNavigate, useParams } from 'react-router';
 import { useToastMessages } from '@/shared/hooks/useToastMessages';
 import { useResearchGroupDetailQuery } from '@/modules/researchgroup/hooks/useResearchGroupQueries';
 import { useResearchGroupAssignedProjectsQuery } from '@/modules/researchgroup/hooks/useResearchGroupProjectQueries';
@@ -30,7 +29,6 @@ type ResearchGroupDetailPageState = Readonly<{
   createProject: () => void;
   deleteGroup: () => void;
   loadMoreProjects: () => void;
-  openProject: (projectId: number) => void;
   toggleArchivedProjects: () => void;
 }>;
 
@@ -38,7 +36,6 @@ export function useResearchGroupDetailPage(): ResearchGroupDetailPageState {
   const { t } = useTranslation();
   const { id } = useParams();
   const navigate = useNavigate();
-  const { state } = useLocation();
 
   const numericGroupId = Number(id);
   const isInvalidGroupId = !isValidResearchGroupId(numericGroupId);
@@ -101,13 +98,6 @@ export function useResearchGroupDetailPage(): ResearchGroupDetailPageState {
     loadMoreProjects: () => {
       void fetchNextProjectsPage();
     },
-    openProject: (projectId: number) =>
-      navigate(`/home/projects/${projectId}`, {
-        state: {
-          from: `/home/research-groups/${numericGroupId}`,
-          fromState: state,
-        } satisfies BackState,
-      }),
     toggleArchivedProjects: () => toggleArchivedProjectsForGroup(numericGroupId),
   };
 }

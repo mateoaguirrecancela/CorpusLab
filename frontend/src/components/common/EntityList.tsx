@@ -16,10 +16,9 @@ type EntityRowProps = Readonly<{
   meta?: string;
   /** Navigation state for the page in `to`. */
   linkState?: unknown;
-  onOpen?: () => void;
   roleLabel: string;
   title: string;
-  /** Page that the row opens, instead of `onOpen`. Without either of them it is plain text. */
+  /** Page that the row opens. Without it, the row is plain text. */
   to?: string;
   /** Actions of the row. Use null to keep their space in the rows that have none. */
   trailing?: ReactNode;
@@ -54,7 +53,7 @@ const TRAILING_ROW_CLASS_NAME =
   'grid-cols-[2.25rem_minmax(0,1fr)_auto_2rem] @3xl:grid-cols-subgrid';
 
 const CLICKABLE_ROW_CLASS_NAME =
-  'cursor-pointer transition-colors outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset';
+  'transition-colors outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset';
 
 /** Row for a project, a group or a person. When it opens something, the whole row can be clicked. */
 export function EntityRow({
@@ -63,7 +62,6 @@ export function EntityRow({
   leading,
   linkState,
   meta,
-  onOpen,
   roleLabel,
   title,
   to,
@@ -73,11 +71,10 @@ export function EntityRow({
     typeof completionPercentage === 'number'
       ? normalizeCompletionPercentage(completionPercentage)
       : undefined;
-  const isClickable = Boolean(to ?? onOpen);
   const className = cn(
     ROW_CLASS_NAME,
     trailing !== undefined && TRAILING_ROW_CLASS_NAME,
-    isClickable && CLICKABLE_ROW_CLASS_NAME,
+    to && CLICKABLE_ROW_CLASS_NAME,
   );
 
   const content = (
@@ -119,7 +116,7 @@ export function EntityRow({
           <span className="w-10 text-right text-[0.8125rem] tabular-nums">{completion} %</span>
         </span>
       )}
-      {isClickable && (
+      {to && (
         <ChevronRight
           aria-hidden
           className="hidden h-4 w-8 pl-4 text-muted-foreground @3xl:col-start-6 @3xl:row-span-2 @3xl:row-start-1 @3xl:block"
@@ -139,14 +136,6 @@ export function EntityRow({
         <Link className={className} state={linkState} to={to}>
           {content}
         </Link>
-      );
-    }
-
-    if (onOpen) {
-      return (
-        <button className={className} onClick={onOpen} type="button">
-          {content}
-        </button>
       );
     }
 

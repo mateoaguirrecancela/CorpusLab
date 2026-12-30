@@ -12,8 +12,7 @@ import { useResearchGroupsPage } from '@/modules/researchgroup/hooks/useResearch
 
 export default function ResearchGroupsPage() {
   const { t } = useTranslation();
-  const { errorMessage, groups, invitations, isLoading, openResearchGroup } =
-    useResearchGroupsPage();
+  const { errorMessage, groups, invitations, isLoading } = useResearchGroupsPage();
 
   const actions = (
     <>
@@ -52,7 +51,6 @@ export default function ResearchGroupsPage() {
             errorMessage={errorMessage}
             groups={groups}
             isLoading={isLoading}
-            onOpenResearchGroup={openResearchGroup}
           />
         </CardContent>
       </Card>

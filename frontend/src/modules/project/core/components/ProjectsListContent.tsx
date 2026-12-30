@@ -4,8 +4,11 @@ import { EntityList, EntityRow } from '@/components/common/EntityList';
 import { LoadingButton } from '@/components/common/LoadingButton';
 import { type ProjectAssignedSummary } from '@/modules/project/shared/types/project';
 import { participantRoleI18nKey } from '@/modules/project/shared/utils/projectDisplayUtils';
+import { type BackState } from '@/shared/hooks/useBackDestination';
 
 type ProjectsListContentProps = Readonly<{
+  /** Where the project returns to. By default, the list of projects. */
+  backState?: BackState;
   errorMessage?: string;
   hasNextPage: boolean;
   isFetchingNextPage: boolean;
@@ -15,10 +18,10 @@ type ProjectsListContentProps = Readonly<{
   /** Off inside a group, where every project belongs to it. */
   showGroup?: boolean;
   onLoadMore: () => void;
-  onOpenProject: (projectId: number) => void;
 }>;
 
 export function ProjectsListContent({
+  backState,
   errorMessage = '',
   hasNextPage,
   isFetchingNextPage,
@@ -27,7 +30,6 @@ export function ProjectsListContent({
   showArchived,
   showGroup = true,
   onLoadMore,
-  onOpenProject,
 }: ProjectsListContentProps) {
   const { t } = useTranslation();
 
@@ -51,10 +53,11 @@ export function ProjectsListContent({
             completionPercentage={project.completionPercentage}
             description={project.description}
             key={project.id}
+            linkState={backState}
             meta={showGroup ? project.researchGroupName : undefined}
-            onOpen={() => onOpenProject(project.id)}
             roleLabel={t(participantRoleI18nKey(project.participantRole))}
             title={project.name}
+            to={`/home/projects/${project.id}`}
           />
         ))}
       </EntityList>

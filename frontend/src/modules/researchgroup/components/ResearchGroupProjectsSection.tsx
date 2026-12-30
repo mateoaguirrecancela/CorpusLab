@@ -1,5 +1,6 @@
 import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { ProjectsListContent } from '@/modules/project/core/components/ProjectsListContent';
@@ -16,7 +17,6 @@ type ResearchGroupProjectsSectionProps = Readonly<{
   showArchivedProjects: boolean;
   onCreateProject: () => void;
   onLoadMoreProjects: () => void;
-  onOpenProject: (projectId: number) => void;
   onToggleArchivedProjects: () => void;
 }>;
 
@@ -30,10 +30,10 @@ export function ResearchGroupProjectsSection({
   showArchivedProjects,
   onCreateProject,
   onLoadMoreProjects,
-  onOpenProject,
   onToggleArchivedProjects,
 }: ResearchGroupProjectsSectionProps) {
   const { t } = useTranslation();
+  const { pathname, state } = useLocation();
 
   return (
     <Card>
@@ -62,11 +62,11 @@ export function ResearchGroupProjectsSection({
         </div>
 
         <ProjectsListContent
+          backState={{ from: pathname, fromState: state }}
           hasNextPage={hasNextProjectsPage}
           isFetchingNextPage={isFetchingNextProjectsPage}
           isLoading={isLoadingProjects}
           onLoadMore={onLoadMoreProjects}
-          onOpenProject={onOpenProject}
           projects={assignedProjects}
           showArchived={showArchivedProjects}
           showGroup={false}
