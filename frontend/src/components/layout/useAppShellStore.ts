@@ -8,14 +8,23 @@ type AppShellState = {
   toggleSidebar: () => void;
 };
 
+const SIDEBAR_STORAGE_KEY = 'corpuslab.sidebarCollapsed';
+
+/** Last choice of the user in this browser. Unfolded by default. */
+function wasSidebarCollapsed(): boolean {
+  return localStorage.getItem(SIDEBAR_STORAGE_KEY) === 'true';
+}
+
 export const useAppShellStore = create<AppShellState>((set) => ({
   isMobileNavigationHidden: false,
-  isSidebarCollapsed: false,
+  isSidebarCollapsed: wasSidebarCollapsed(),
   setMobileNavigationHidden: (isHidden) => set({ isMobileNavigationHidden: isHidden }),
   toggleSidebar: () =>
-    set((state) => ({
-      isSidebarCollapsed: !state.isSidebarCollapsed,
-    })),
+    set((state) => {
+      const isSidebarCollapsed = !state.isSidebarCollapsed;
+      localStorage.setItem(SIDEBAR_STORAGE_KEY, String(isSidebarCollapsed));
+      return { isSidebarCollapsed };
+    }),
 }));
 
 /** Hides the mobile bottom bar on screens that need that space for their own actions. */
@@ -28,11 +37,13 @@ export function useHideMobileNavigation(isHidden = true) {
   }, [isHidden, setMobileNavigationHidden]);
 }
 
-/** Folds the side menu on screens that need its space, and leaves it as it was afterwards. */
+/**
+ * Folds the side menu on screens that need its space. It is not saved as a choice of the user,
+ * so that afterwards the menu goes back to the last one.
+ */
 export function useCollapsedSidebar() {
   useLayoutEffect(() => {
-    const { isSidebarCollapsed } = useAppShellStore.getState();
     useAppShellStore.setState({ isSidebarCollapsed: true });
-    return () => useAppShellStore.setState({ isSidebarCollapsed });
+    return () => useAppShellStore.setState({ isSidebarCollapsed: wasSidebarCollapsed() });
   }, []);
 }
