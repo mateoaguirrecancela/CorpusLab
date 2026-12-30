@@ -28,7 +28,7 @@ export default function DashboardPage() {
           metrics={metricsState.metrics}
         />
 
-        <div className="grid gap-3 min-[1200px]:grid-cols-[minmax(0,1fr)_20.5rem]">
+        <div className="grid gap-3 xl:grid-cols-[minmax(0,2fr)_minmax(20rem,1fr)]">
           <div className="min-w-0 space-y-3">
             <AnnotationTrendsChart
               data={trendsState.data}
@@ -50,8 +50,8 @@ export default function DashboardPage() {
             />
           </div>
 
-          <div className="min-h-0 min-[1200px]:relative">
-            <div className="min-[1200px]:absolute min-[1200px]:inset-0">
+          <div className="min-h-0 xl:relative">
+            <div className="xl:absolute xl:inset-0">
               <ActivityFeedAside
                 listStatus={activityState.listStatus}
                 locale={activityState.locale}
