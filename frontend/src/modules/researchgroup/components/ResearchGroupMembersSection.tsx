@@ -59,7 +59,7 @@ export function ResearchGroupMembersSection({
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 className="text-heading">
             {t('researchGroup.detail.researchers')}{' '}
-            <span className="font-normal text-muted-foreground">{group.totalMembers}</span>
+            <span className="ml-2 font-normal text-muted-foreground">{group.totalMembers}</span>
           </h2>
 
           <InviteResearchGroupMemberDialog

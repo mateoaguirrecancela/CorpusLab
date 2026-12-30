@@ -22,7 +22,14 @@ export function ProjectParticipantsSection({ project }: ProjectParticipantsSecti
     <Card>
       <CardHeader>
         <CardTitle>
-          <h2>{t('project.detail.participantsTitle')}</h2>
+          <h2>
+            {t('project.detail.participantsTitle')}{' '}
+            {project.participants.length > 0 && (
+              <span className="ml-2 font-normal text-muted-foreground">
+                {project.participants.length}
+              </span>
+            )}
+          </h2>
         </CardTitle>
       </CardHeader>
       <CardContent>

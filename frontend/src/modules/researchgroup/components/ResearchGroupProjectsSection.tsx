@@ -39,7 +39,7 @@ export function ResearchGroupProjectsSection({
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-heading">
             {t('researchGroup.detail.projects')}{' '}
-            <span className="font-normal text-muted-foreground">
+            <span className="ml-2 font-normal text-muted-foreground">
               {t('researchGroup.detail.activeCount', { count: activeProjects })}
             </span>
           </h2>
