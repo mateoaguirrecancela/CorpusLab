@@ -34,6 +34,7 @@
       "primaryAction": "Back to home",
       "imageAlt": "404 not found illustration"
     },
+    "pageLoadError": "The page could not be opened. Reload it.",
     "optional": "(optional)"
   }
 }

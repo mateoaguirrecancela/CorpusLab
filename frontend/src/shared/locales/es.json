@@ -34,6 +34,7 @@
       "primaryAction": "Volver al inicio",
       "imageAlt": "Ilustración de página no encontrada"
     },
+    "pageLoadError": "No se pudo abrir la página. Recárgala.",
     "optional": "(opcional)"
   }
 }

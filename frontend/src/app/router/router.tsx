@@ -1,27 +1,42 @@
 import { createBrowserRouter, Navigate } from 'react-router';
 import RootLayout from '@/components/layout/RootLayout';
 import AuthLayout from '@/modules/auth/layouts/AuthLayout';
-import ForgotPasswordPage from '@/modules/auth/pages/ForgotPasswordPage';
-import LogInPage from '@/modules/auth/pages/LogInPage';
-import OAuthRedirectPage from '@/modules/auth/pages/OAuthRedirectPage';
-import ResetPasswordPage from '@/modules/auth/pages/ResetPasswordPage';
-import SignUpPage from '@/modules/auth/pages/SignUpPage';
 import AppShell from '@/components/layout/AppShell';
-import DashboardPage from '@/modules/dashboard/pages/DashboardPage';
-import ProfilePage from '@/modules/auth/profile/pages/ProfilePage';
-import ProjectCreatePage from '@/modules/project/setup/pages/ProjectCreatePage';
-import ResearchGroupDetailPage from '@/modules/researchgroup/pages/ResearchGroupDetailPage';
-import ResearchGroupsPage from '@/modules/researchgroup/pages/ResearchGroupsPage';
 import { PublicOnly, RequireSession } from '@/app/router/guards';
-import ProjectsPage from '@/modules/project/core/pages/ProjectsPage';
-import ProjectDetailPage from '@/modules/project/core/pages/ProjectDetailPage';
-import ProjectAnnotationPage from '@/modules/project/annotation/pages/ProjectAnnotationPage';
+import { loadPage } from '@/app/router/loadPage';
 import NotFoundPage from '@/app/router/NotFoundPage';
+
+// The code of each page is downloaded on its own, so that opening the application does not need all.
+const pages = {
+  forgotPassword: () => import('@/modules/auth/pages/ForgotPasswordPage'),
+  logIn: () => import('@/modules/auth/pages/LogInPage'),
+  oauthRedirect: () => import('@/modules/auth/pages/OAuthRedirectPage'),
+  resetPassword: () => import('@/modules/auth/pages/ResetPasswordPage'),
+  signUp: () => import('@/modules/auth/pages/SignUpPage'),
+  dashboard: () => import('@/modules/dashboard/pages/DashboardPage'),
+  profile: () => import('@/modules/auth/profile/pages/ProfilePage'),
+  projectCreate: () => import('@/modules/project/setup/pages/ProjectCreatePage'),
+  researchGroupDetail: () => import('@/modules/researchgroup/pages/ResearchGroupDetailPage'),
+  researchGroups: () => import('@/modules/researchgroup/pages/ResearchGroupsPage'),
+  projects: () => import('@/modules/project/core/pages/ProjectsPage'),
+  projectDetail: () => import('@/modules/project/core/pages/ProjectDetailPage'),
+  projectAnnotation: () => import('@/modules/project/annotation/pages/ProjectAnnotationPage'),
+};
+
+/** Downloads the rest of the pages in advance, so that opening them later does not have to wait. */
+export function preloadPages(): void {
+  for (const importPage of Object.values(pages)) {
+    // If one fails, it is downloaded again when it is opened.
+    importPage().catch(() => undefined);
+  }
+}
 
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <RootLayout />,
+    // Nothing to show while the code of the first page arrives.
+    HydrateFallback: () => null,
     children: [
       {
         index: true,
@@ -37,25 +52,25 @@ export const router = createBrowserRouter([
         children: [
           {
             path: 'login',
-            element: <LogInPage />,
+            lazy: () => loadPage(pages.logIn),
           },
           {
             path: 'signup',
-            element: <SignUpPage />,
+            lazy: () => loadPage(pages.signUp),
           },
           {
             path: 'forgot-password',
-            element: <ForgotPasswordPage />,
+            lazy: () => loadPage(pages.forgotPassword),
           },
           {
             path: 'reset-password',
-            element: <ResetPasswordPage />,
+            lazy: () => loadPage(pages.resetPassword),
           },
         ],
       },
       {
         path: 'oauth2/redirect',
-        element: <OAuthRedirectPage />,
+        lazy: () => loadPage(pages.oauthRedirect),
       },
       {
         path: 'home',
@@ -67,35 +82,35 @@ export const router = createBrowserRouter([
         children: [
           {
             index: true,
-            element: <DashboardPage />,
+            lazy: () => loadPage(pages.dashboard),
           },
           {
             path: 'research-groups',
-            element: <ResearchGroupsPage />,
+            lazy: () => loadPage(pages.researchGroups),
           },
           {
             path: 'research-groups/:id',
-            element: <ResearchGroupDetailPage />,
+            lazy: () => loadPage(pages.researchGroupDetail),
           },
           {
             path: 'projects',
-            element: <ProjectsPage />,
+            lazy: () => loadPage(pages.projects),
           },
           {
             path: 'projects/create',
-            element: <ProjectCreatePage />,
+            lazy: () => loadPage(pages.projectCreate),
           },
           {
             path: 'projects/:projectId',
-            element: <ProjectDetailPage />,
+            lazy: () => loadPage(pages.projectDetail),
           },
           {
             path: 'projects/:projectId/annotate',
-            element: <ProjectAnnotationPage />,
+            lazy: () => loadPage(pages.projectAnnotation),
           },
           {
             path: 'profile',
-            element: <ProfilePage />,
+            lazy: () => loadPage(pages.profile),
           },
           {
             path: '*',
