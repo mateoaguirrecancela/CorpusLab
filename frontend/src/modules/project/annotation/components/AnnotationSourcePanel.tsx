@@ -65,11 +65,19 @@ export function AnnotationSourcePanel({
 
   const renderContent = () => {
     if (isSourceLoading) {
-      return <EmptyState status="loading">{t('project.annotationPage.sourceLoading')}</EmptyState>;
+      return (
+        <EmptyState className="flex-none" status="loading">
+          {t('project.annotationPage.sourceLoading')}
+        </EmptyState>
+      );
     }
 
     if (sourceLoadError.length > 0) {
-      return <EmptyState status="error">{sourceLoadError}</EmptyState>;
+      return (
+        <EmptyState className="flex-none" status="error">
+          {sourceLoadError}
+        </EmptyState>
+      );
     }
 
     const nerText = (

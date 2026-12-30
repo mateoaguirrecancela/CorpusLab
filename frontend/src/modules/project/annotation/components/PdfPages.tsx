@@ -85,7 +85,7 @@ export default function PdfPages({ url, zoom }: PdfPagesProps) {
   return (
     <div ref={containerRef}>
       <Document
-        className="flex w-max min-w-full flex-col items-center gap-3"
+        className="flex w-max min-w-full flex-col gap-3"
         error={<EmptyState status="error">{t('project.annotationPage.pdfError')}</EmptyState>}
         externalLinkRel="noreferrer"
         externalLinkTarget="_blank"
@@ -129,7 +129,7 @@ function PdfPage({ pageNumber, width }: Readonly<{ pageNumber: number; width: nu
 
   return (
     <div
-      className="overflow-hidden rounded-lg bg-white shadow-outline"
+      className="mx-auto overflow-hidden rounded-lg bg-white shadow-outline"
       ref={ref}
       style={{ height: width * ratio, width }}
     >
