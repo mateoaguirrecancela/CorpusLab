@@ -40,6 +40,7 @@ vi.mock('react-pdf', async () => {
 
 type SeenCallback = (entries: { isIntersecting: boolean }[]) => void;
 
+let resizeTo: (width: number) => void;
 let seenCallbacks: SeenCallback[];
 
 function setSeen(pageNumber: number, isIntersecting: boolean) {
@@ -65,7 +66,8 @@ describe('PdfViewer', () => {
         }
         disconnect() {}
         observe() {
-          this.callback([{ contentRect: { width: 400 } }]);
+          resizeTo = (width) => this.callback([{ contentRect: { width } }]);
+          resizeTo(400);
         }
       },
     );
@@ -94,18 +96,34 @@ describe('PdfViewer', () => {
     expect(screen.queryByText(/^Page/)).not.toBeInTheDocument();
   });
 
-  it('makes the pages larger, and never smaller than the panel', async () => {
+  it('makes the pages larger and smaller', async () => {
     const user = openViewer();
     await vi.waitFor(() => expect(seenCallbacks).toHaveLength(3));
     setSeen(1, true);
-    expect(screen.getByRole('button', { name: 'Zoom out' })).toBeDisabled();
-
     await user.click(screen.getByRole('button', { name: 'Zoom in' }));
     expect(screen.getByText('125 %')).toBeInTheDocument();
     expect(screen.getByText('Page 1, 500 px')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Zoom out' }));
+    const zoomOut = screen.getByRole('button', { name: 'Zoom out' });
+    await user.click(zoomOut);
     expect(screen.getByText('Page 1, 400 px')).toBeInTheDocument();
+
+    await user.click(zoomOut);
+    await user.click(zoomOut);
+    expect(screen.getByText('Page 1, 200 px')).toBeInTheDocument();
+    expect(zoomOut).toBeDisabled();
+  });
+
+  it('waits until the panel stops changing its width to draw the pages again', async () => {
+    openViewer();
+    await vi.waitFor(() => expect(seenCallbacks).toHaveLength(3));
+    setSeen(1, true);
+
+    act(() => resizeTo(450));
+    act(() => resizeTo(500));
+    expect(screen.getByText('Page 1, 400 px')).toBeInTheDocument();
+
+    expect(await screen.findByText('Page 1, 500 px')).toBeInTheDocument();
   });
 
   it('keeps the link to open a PDF that cannot be shown', async () => {

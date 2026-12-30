@@ -40,6 +40,9 @@ const DOCUMENT_OPTIONS = { BinaryDataFactory: DecoderFactory };
 /** Height of an A4 page for a width of 1, until the real one is known. */
 const DEFAULT_PAGE_RATIO = Math.SQRT2;
 
+/** Drawing the pages is slow: while their space changes, as when the side menu folds, it waits. */
+const RESIZE_DELAY_MS = 150;
+
 type PdfPagesProps = Readonly<{
   url: string;
   /** 1 makes the pages as wide as the space they have. */
@@ -59,18 +62,30 @@ export default function PdfPages({ url, zoom }: PdfPagesProps) {
       return;
     }
 
-    const observer = new ResizeObserver(([entry]) =>
-      setAvailableWidth(Math.floor(entry.contentRect.width)),
-    );
+    let isFirstMeasure = true;
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+    const observer = new ResizeObserver(([entry]) => {
+      const width = Math.floor(entry.contentRect.width);
+      clearTimeout(resizeTimer);
+      if (isFirstMeasure) {
+        isFirstMeasure = false;
+        setAvailableWidth(width);
+      } else {
+        resizeTimer = setTimeout(() => setAvailableWidth(width), RESIZE_DELAY_MS);
+      }
+    });
     observer.observe(container);
 
-    return () => observer.disconnect();
+    return () => {
+      clearTimeout(resizeTimer);
+      observer.disconnect();
+    };
   }, []);
 
   return (
     <div ref={containerRef}>
       <Document
-        className="flex w-max min-w-full flex-col gap-3"
+        className="flex w-max min-w-full flex-col items-center gap-3"
         error={<EmptyState status="error">{t('project.annotationPage.pdfError')}</EmptyState>}
         externalLinkRel="noreferrer"
         externalLinkTarget="_blank"

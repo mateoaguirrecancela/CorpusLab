@@ -5,7 +5,7 @@ import { EmptyState } from '@/components/common/EmptyState';
 import { Button } from '@/components/ui/button';
 import { buttonVariants } from '@/components/ui/buttonVariants';
 
-const ZOOM_LEVELS = [1, 1.25, 1.5, 2, 3];
+const ZOOM_LEVELS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3];
 
 // If the download fails, the rest of the page has to keep working.
 const PdfPages = lazy(() =>
@@ -28,7 +28,7 @@ export function PdfViewer({ heading, title, url }: PdfViewerProps) {
   const pagesRef = useRef<HTMLElement>(null);
   /** Point of the document in the middle (x) and at the top (y) of the view, from 0 to 1. */
   const viewedPointRef = useRef({ x: 0, y: 0 });
-  const [zoomIndex, setZoomIndex] = useState(0);
+  const [zoomIndex, setZoomIndex] = useState(ZOOM_LEVELS.indexOf(1));
   const zoom = ZOOM_LEVELS[zoomIndex];
   const openLabel = t('project.annotationPage.openGuidelineLabel');
 

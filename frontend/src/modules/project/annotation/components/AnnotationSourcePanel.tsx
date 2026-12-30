@@ -132,9 +132,9 @@ export function AnnotationSourcePanel({
   return (
     <section
       aria-label={t('project.annotationPage.sourceTitle')}
-      className="flex flex-col p-4 max-md:order-1 max-md:mx-2 max-md:rounded-xl max-md:bg-card max-md:shadow-card md:flex-1 md:px-8 md:pt-5"
+      className="flex flex-col p-4 max-md:order-1 max-md:mx-2 max-md:rounded-xl max-md:bg-card max-md:shadow-card md:flex-1 md:px-0 md:pt-5"
     >
-      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col md:px-8">
         <div className="mb-3.5 flex min-h-9 flex-wrap items-center gap-1.5">
           <Badge className="max-w-full" variant="neutral">
             <span className="truncate">{sourceFileName ?? currentStep.sourceName}</span>
