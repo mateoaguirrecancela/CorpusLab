@@ -1,12 +1,13 @@
 import { ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { ProjectMetricsSection } from '@/modules/project/metrics/components/ProjectMetricsSection';
 import { useProjectMetricsQuery } from '@/modules/project/shared/hooks/useProjectQueries';
 import { type ProjectDetail } from '@/modules/project/shared/types/project';
 import { projectTypeI18nKey } from '@/modules/project/shared/utils/projectDisplayUtils';
+import { type BackState } from '@/shared/hooks/useBackDestination';
 
 type ProjectOverviewSectionProps = Readonly<{
   completionPercentage: number;
@@ -18,6 +19,7 @@ export function ProjectOverviewSection({
   project,
 }: ProjectOverviewSectionProps) {
   const { t } = useTranslation();
+  const { state } = useLocation();
   const metricsEnabled = completionPercentage > 0 && project.projectType !== 'SEQ2SEQ';
   const {
     data: metrics,
@@ -35,7 +37,14 @@ export function ProjectOverviewSection({
           )}
           <div className="mt-3 flex flex-wrap gap-1.5">
             <Badge
-              render={<Link to={`/home/research-groups/${project.researchGroupId}`} />}
+              render={
+                <Link
+                  state={
+                    { from: `/home/projects/${project.id}`, fromState: state } satisfies BackState
+                  }
+                  to={`/home/research-groups/${project.researchGroupId}`}
+                />
+              }
               variant="neutral"
             >
               {project.researchGroupName}

@@ -129,4 +129,26 @@ describe('going back from a project', () => {
 
     await expectPage(GROUP_URL);
   });
+
+  it('returns from the group to the project, and from there to where it was opened', async () => {
+    const { expectPage, goBack, openProject, user } = openApp('/home');
+    await openProject();
+    await user.click(await screen.findByRole('link', { name: 'Corpus linguistics' }));
+    await expectPage(GROUP_URL);
+    await openProject();
+    await screen.findByRole('link', { name: 'Annotate' });
+
+    await goBack(GROUP_URL);
+    await screen.findByRole('button', { name: /Local press/ });
+    await goBack(PROJECT_URL);
+    await screen.findByRole('link', { name: 'Annotate' });
+
+    await goBack('/home');
+  });
+
+  it('goes to the groups when the group is opened with its link', async () => {
+    const { goBack } = openApp(GROUP_URL);
+
+    await goBack('/home/research-groups');
+  });
 });

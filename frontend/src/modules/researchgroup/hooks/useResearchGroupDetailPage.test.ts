@@ -17,6 +17,7 @@ vi.mock('react-i18next', () => {
 });
 
 vi.mock('react-router', () => ({
+  useLocation: () => ({ state: null }),
   useNavigate: () => navigateMock,
   useParams: vi.fn(),
 }));

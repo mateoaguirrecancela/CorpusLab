@@ -82,13 +82,13 @@ export function ProjectDetailHeaderActions({
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { state } = useLocation();
-  const backTo = useBackDestination('/home/projects');
+  const backDestination = useBackDestination('/home/projects');
   const [deleteOpen, setDeleteOpen] = useState(false);
   const canOpenAnnotationWorkspace = project != null && project.setupCompleted && !project.archived;
 
   return (
     <div className="flex items-center justify-between gap-4">
-      <BackButton fallbackTo={backTo} />
+      <BackButton {...backDestination} />
       {!isLoading && !detailErrorMessage && project && (
         <div className="flex items-center gap-2">
           {canOpenAnnotationWorkspace && (
