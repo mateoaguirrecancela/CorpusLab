@@ -30,7 +30,7 @@ export function AnnotationWorkspaceHeader({
   const { state } = useLocation();
 
   return (
-    <header className="flex min-h-14 flex-wrap items-center gap-x-3 gap-y-2 px-3.5 pb-3 md:pr-4 md:pl-2">
+    <header className="flex min-h-14 flex-wrap items-center gap-x-3 gap-y-2 px-3.5 pt-2 pb-3 md:pt-4.5 md:pr-4 md:pl-3">
       <BackButton
         className="md:ml-0"
         disabled={areStepActionsDisabled}
