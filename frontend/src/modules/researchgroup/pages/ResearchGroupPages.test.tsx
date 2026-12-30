@@ -84,6 +84,16 @@ describe('ResearchGroupsPage', () => {
     expect(pathname()).toBe('/home/research-groups/7');
   });
 
+  it('shows inside the window that the invitations cannot be loaded', async () => {
+    const { user } = openPage({ 'GET /research-groups/my-invitations': new ApiFailure(500) });
+    await screen.findByRole('link', { name: /Corpus linguistics/ });
+
+    await user.click(screen.getByRole('button', { name: /Invitations/ }));
+
+    const dialog = await screen.findByRole('dialog', { name: 'Invitations' });
+    expect(within(dialog).getByRole('alert')).toHaveTextContent('Could not load your invitations.');
+  });
+
   it('accepts and declines invitations', async () => {
     const { sentTo, user } = openPage({
       'POST /research-groups/my-invitations/3/accept': GROUP,

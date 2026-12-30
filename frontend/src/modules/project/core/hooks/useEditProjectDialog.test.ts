@@ -175,7 +175,7 @@ describe('useEditProjectDialog', () => {
     expect(result.current.description).toBe('');
   });
 
-  it('shows an error toast when the assignment context fails to load', () => {
+  it('returns the message, without a toast, when the assignable researchers cannot be loaded', () => {
     vi.mocked(useProjectAssignmentContextQuery).mockReturnValue({
       data: undefined,
       isLoading: false,
@@ -184,11 +184,10 @@ describe('useEditProjectDialog', () => {
     } as never);
     const params = baseParams();
 
-    renderHook(() => useEditProjectDialog(params));
+    const { result } = renderHook(() => useEditProjectDialog(params));
 
     expect(getProjectAssignmentContextErrorMessage).toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledWith('assignment-context-error', {
-      id: 'edit-project-assignment-context-1',
-    });
+    expect(result.current.membersErrorMessage).toBe('assignment-context-error');
+    expect(toast.error).not.toHaveBeenCalled();
   });
 });

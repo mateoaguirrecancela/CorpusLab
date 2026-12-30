@@ -23,6 +23,7 @@ function renderList(props: Partial<ComponentProps<typeof ProjectAssignmentMember
     <ProjectAssignmentMembersList
       assignmentByUserId={{ 2: 'GROUP_B' }}
       creatorUserId={1}
+      errorMessage=""
       isLoading={false}
       members={MEMBERS}
       onToggleSelection={onToggleSelection}

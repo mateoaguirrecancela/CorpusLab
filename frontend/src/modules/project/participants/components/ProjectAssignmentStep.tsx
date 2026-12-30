@@ -18,8 +18,8 @@ export function ProjectAssignmentStep({
   const {
     assignmentByUserId,
     creatorUserId,
+    errorMessage,
     handleAssign,
-    isError,
     isLoading,
     members,
     toggleSelection,
@@ -27,7 +27,7 @@ export function ProjectAssignmentStep({
 
   return (
     <ProjectCreateStepLayout
-      canContinue={!isLoading && !isError}
+      canContinue={!isLoading && errorMessage.length === 0}
       continueLabel={t('project.create.finishCreateProject')}
       isSaving={isSubmitting}
       onBack={onBack}
@@ -38,6 +38,7 @@ export function ProjectAssignmentStep({
       <ProjectAssignmentMembersList
         assignmentByUserId={assignmentByUserId}
         creatorUserId={creatorUserId}
+        errorMessage={errorMessage}
         isLoading={isLoading}
         members={members}
         onToggleSelection={toggleSelection}

@@ -34,6 +34,7 @@ function baseHookState(overrides: Partial<ReturnType<typeof useEditProjectDialog
     isLoadingMembers: false,
     isUpdating: false,
     members: [{ userId: 9, firstName: 'Jane', lastName: 'Doe', email: 'a@b.com' }],
+    membersErrorMessage: '',
     name: 'My project',
     open: true,
     setDescription,

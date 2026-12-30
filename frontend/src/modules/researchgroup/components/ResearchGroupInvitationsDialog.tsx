@@ -23,6 +23,7 @@ export function ResearchGroupInvitationsDialog({
     acceptInvitation,
     canJoinByCode,
     declineInvitation,
+    errorMessage,
     invitationCode,
     invitations,
     isAcceptingInvitation,
@@ -61,6 +62,7 @@ export function ResearchGroupInvitationsDialog({
 
           <section aria-label={t('researchGroup.invitationsDialog.myInvitations')}>
             <ResearchGroupInvitationList
+              errorMessage={errorMessage}
               invitations={invitations}
               isAcceptingInvitation={isAcceptingInvitation}
               isDecliningInvitation={isDecliningInvitation}

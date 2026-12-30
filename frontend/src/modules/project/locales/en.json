@@ -285,13 +285,13 @@
       "datasetUploadFailed": "Could not upload the dataset. Please try again.",
       "setupFailed": "Could not save the project setup. Please try again.",
       "assignmentFailed": "Could not assign investigators. Please try again.",
-      "annotationLoadFailed": "Could not load annotation steps. Please try again.",
+      "annotationLoadFailed": "Could not load annotation steps.",
       "annotationSaveFailed": "Could not save the annotation. Please try again.",
       "annotationExportFailed": "Could not export annotation CSV. Please try again.",
       "metricsLoadFailed": "Could not load project metrics.",
-      "assignmentContextLoadFailed": "Could not load assignable investigators. Please try again.",
-      "guidelinePdfLoadFailed": "Could not load the guideline PDF. Please try again.",
-      "sourceContentLoadFailed": "Could not load the document content. Please try again."
+      "assignmentContextLoadFailed": "Could not load assignable investigators.",
+      "guidelinePdfLoadFailed": "Could not load the guideline PDF.",
+      "sourceContentLoadFailed": "Could not load the document content."
     }
   }
 }

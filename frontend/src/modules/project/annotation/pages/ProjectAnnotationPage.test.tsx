@@ -213,7 +213,7 @@ describe('ProjectAnnotationPage', () => {
 
   it('shows an error when the file cannot be read', async () => {
     openPage({
-      'GET /projects/1/dataset-items/10/content': new ApiFailure(500, 'File not available'),
+      'GET /projects/1/dataset-items/10/content': new ApiFailure(500, 'Unexpected error, ID 1'),
       [`GET ${STEPS}`]: annotationWorkspace({
         steps: [
           annotationStep({ rowValues: null, sourceMimeType: 'text/plain', sourceName: 'news.txt' }),
@@ -221,7 +221,25 @@ describe('ProjectAnnotationPage', () => {
       }),
     });
 
-    expect(await screen.findByText('File not available')).toBeInTheDocument();
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Could not load the document content.',
+    );
+  });
+
+  it('shows one error and the way back when nothing can be loaded', async () => {
+    openPage({
+      'GET /projects/1': new ApiFailure(500),
+      [`GET ${STEPS}`]: new ApiFailure(500),
+    });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not load project detail.');
+    expect(screen.getByRole('button', { name: 'Go back' })).toBeInTheDocument();
+  });
+
+  it('shows an error when only the annotation steps cannot be loaded', async () => {
+    openPage({ [`GET ${STEPS}`]: new ApiFailure(500) });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not load annotation steps.');
   });
 
   it('says when there is nothing to annotate', async () => {

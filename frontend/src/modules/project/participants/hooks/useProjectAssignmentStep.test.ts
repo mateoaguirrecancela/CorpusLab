@@ -99,7 +99,7 @@ describe('useProjectAssignmentStep', () => {
     );
   });
 
-  it('shows an error toast when the assignment context fails to load', () => {
+  it('returns the message, without a toast, when the assignable researchers cannot be loaded', () => {
     vi.mocked(useProjectAssignmentContextQuery).mockReturnValue({
       data: undefined,
       isLoading: false,
@@ -107,11 +107,12 @@ describe('useProjectAssignmentStep', () => {
       error: new Error('boom'),
     } as never);
 
-    renderHook(() => useProjectAssignmentStep({ groupId: 1, onCompleted: vi.fn() }));
+    const { result } = renderHook(() =>
+      useProjectAssignmentStep({ groupId: 1, onCompleted: vi.fn() }),
+    );
 
     expect(getProjectAssignmentContextErrorMessage).toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledWith('assignment-context-error', {
-      id: 'project-assignment-context-1',
-    });
+    expect(result.current.errorMessage).toBe('assignment-context-error');
+    expect(toast.error).not.toHaveBeenCalled();
   });
 });

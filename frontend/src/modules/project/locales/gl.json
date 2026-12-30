@@ -285,13 +285,13 @@
       "datasetUploadFailed": "Non se puido subir o dataset. Téntao de novo.",
       "setupFailed": "Non se puido gardar a configuración do proxecto. Téntao de novo.",
       "assignmentFailed": "Non se puideron asignar os investigadores. Téntao de novo.",
-      "annotationLoadFailed": "Non se puideron cargar os pasos de anotación. Téntao de novo.",
+      "annotationLoadFailed": "Non se puideron cargar os pasos de anotación.",
       "annotationSaveFailed": "Non se puido gardar a anotación. Téntao de novo.",
       "annotationExportFailed": "Non se puido exportar o CSV de anotacións. Téntao de novo.",
       "metricsLoadFailed": "Non se puideron cargar as métricas do proxecto.",
-      "assignmentContextLoadFailed": "Non se puideron cargar os investigadores asignables. Téntao de novo.",
-      "guidelinePdfLoadFailed": "Non se puido cargar o PDF do guideline. Téntao de novo.",
-      "sourceContentLoadFailed": "Non se puido cargar o contido do documento. Téntao de novo."
+      "assignmentContextLoadFailed": "Non se puideron cargar os investigadores asignables.",
+      "guidelinePdfLoadFailed": "Non se puido cargar o PDF do guideline.",
+      "sourceContentLoadFailed": "Non se puido cargar o contido do documento."
     }
   }
 }

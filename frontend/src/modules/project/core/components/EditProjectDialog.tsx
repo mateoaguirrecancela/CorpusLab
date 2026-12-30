@@ -49,6 +49,7 @@ export function EditProjectDialog({
     isLoadingMembers,
     isUpdating,
     members,
+    membersErrorMessage,
     name,
     open,
     setDescription,
@@ -107,6 +108,7 @@ export function EditProjectDialog({
             <ProjectAssignmentMembersList
               assignmentByUserId={assignmentByUserId}
               creatorUserId={creatorUserId}
+              errorMessage={membersErrorMessage}
               isLoading={isLoadingMembers}
               members={members}
               onToggleSelection={toggleSelection}

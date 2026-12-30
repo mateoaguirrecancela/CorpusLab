@@ -9,6 +9,7 @@ import { type ResearchGroupInvitation } from '@/modules/researchgroup/types/rese
 import { type ResearchGroupInvitationListStatus } from '@/modules/researchgroup/utils/researchGroupInvitations';
 
 type ResearchGroupInvitationListProps = Readonly<{
+  errorMessage: string;
   invitations: ResearchGroupInvitation[];
   isAcceptingInvitation: boolean;
   isDecliningInvitation: boolean;
@@ -97,6 +98,7 @@ function ResearchGroupInvitationCard({
 }
 
 export function ResearchGroupInvitationList({
+  errorMessage,
   invitations,
   isAcceptingInvitation,
   isDecliningInvitation,
@@ -115,7 +117,7 @@ export function ResearchGroupInvitationList({
   }
 
   if (status === 'error') {
-    return null;
+    return <EmptyState status="error">{errorMessage}</EmptyState>;
   }
 
   return (

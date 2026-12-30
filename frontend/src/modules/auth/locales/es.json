@@ -99,7 +99,7 @@
         "logout": "Error inesperado al cerrar sesión. Inténtalo de nuevo.",
         "accountRecovery": "Error inesperado al solicitar recuperación de contraseña. Inténtalo de nuevo.",
         "credentialUpdate": "Error inesperado al restablecer la contraseña. Inténtalo de nuevo.",
-        "profile": "Error inesperado al cargar tu perfil. Inténtalo de nuevo.",
+        "profile": "No se pudo cargar tu perfil.",
         "updateProfile": "Error inesperado al actualizar tu perfil. Inténtalo de nuevo."
       }
     }

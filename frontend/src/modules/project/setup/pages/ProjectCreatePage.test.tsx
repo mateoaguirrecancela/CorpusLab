@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ProjectCreatePage from '@/modules/project/setup/pages/ProjectCreatePage';
-import { mockApi } from '@/test/apiMock';
+import { ApiFailure, mockApi, type ApiRoutes } from '@/test/apiMock';
 import { renderPage } from '@/test/renderPage';
 
 const { finalizeProjectWizard } = vi.hoisted(() => ({ finalizeProjectWizard: vi.fn() }));
@@ -24,7 +24,11 @@ const MEMBERS = [
   { email: 'iago@example.com', firstName: 'Iago', lastName: 'Rey', userId: 2 },
 ];
 
-function openPage({ groups = [GROUP], query = '' } = {}) {
+function openPage({
+  groups = [GROUP],
+  query = '',
+  routes = {},
+}: { groups?: (typeof GROUP)[]; query?: string; routes?: ApiRoutes } = {}) {
   mockApi({
     'GET /research-groups': groups,
     'GET /research-groups/7/projects/assignment-context': {
@@ -33,6 +37,7 @@ function openPage({ groups = [GROUP], query = '' } = {}) {
       members: MEMBERS,
       researchGroupId: 7,
     },
+    ...routes,
   });
 
   return renderPage(<ProjectCreatePage />, {
@@ -156,6 +161,30 @@ describe('ProjectCreatePage', () => {
     openPage({ query: '?groupId=7' });
 
     expect(await screen.findByRole('combobox', { name: /Research group/ })).toBeDisabled();
+  });
+
+  it('does not blame the permissions when the groups cannot be loaded', async () => {
+    openPage({ routes: { 'GET /research-groups': new ApiFailure(500) } });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not load research groups.');
+    expect(screen.queryByText(/owner or admin permissions/)).not.toBeInTheDocument();
+  });
+
+  it('shows an error in the team step when its researchers cannot be loaded', async () => {
+    const { user } = openPage({
+      routes: { 'GET /research-groups/7/projects/assignment-context': new ApiFailure(500) },
+    });
+    await completeProjectAndData(user, new File(['x'], 'news.txt', { type: 'text/plain' }));
+    await user.click(nextButton());
+    await user.type(screen.getByRole('textbox', { name: 'Labels' }), 'Good{Enter}Bad{Enter}');
+    await user.click(nextButton());
+    await user.type(screen.getByRole('textbox', { name: 'Annotation guideline' }), 'Read it all');
+    await user.click(nextButton());
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Could not load assignable investigators.',
+    );
+    expect(screen.getByRole('button', { name: 'Create project' })).toBeDisabled();
   });
 
   it('explains that a group is needed', async () => {

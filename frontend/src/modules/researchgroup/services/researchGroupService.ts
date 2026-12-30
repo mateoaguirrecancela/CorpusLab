@@ -128,7 +128,7 @@ export const getResearchGroupDetailErrorMessage = researchGroupLoadErrorMessage(
 export const getInviteResearcherErrorMessage = researchGroupErrorMessage(
   'researchGroup.errors.inviteFailed',
 );
-export const getInvitationsErrorMessage = researchGroupErrorMessage(
+export const getInvitationsErrorMessage = researchGroupLoadErrorMessage(
   'researchGroup.errors.invitationsLoadFailed',
 );
 export const getJoinByCodeErrorMessage = researchGroupErrorMessage(

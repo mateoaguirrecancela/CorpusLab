@@ -16,6 +16,7 @@ import { getUserInitials } from '@/shared/utils/user';
 type ProjectAssignmentMembersListProps = Readonly<{
   assignmentByUserId: AssignmentByUserId;
   creatorUserId: number | null;
+  errorMessage: string;
   isLoading: boolean;
   members: ProjectAssignableMember[];
   onToggleSelection: (userId: number) => void;
@@ -38,6 +39,7 @@ function membersSelectionCardClassName(
 export function ProjectAssignmentMembersList({
   assignmentByUserId,
   creatorUserId,
+  errorMessage,
   isLoading,
   members,
   onToggleSelection,
@@ -46,6 +48,10 @@ export function ProjectAssignmentMembersList({
 
   if (isLoading) {
     return <EmptyState status="loading">{t('project.create.loadingMembers')}</EmptyState>;
+  }
+
+  if (errorMessage.length > 0) {
+    return <EmptyState status="error">{errorMessage}</EmptyState>;
   }
 
   if (members.length === 0) {

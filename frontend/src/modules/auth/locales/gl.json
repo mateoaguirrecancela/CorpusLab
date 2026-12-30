@@ -99,7 +99,7 @@
         "logout": "Erro inesperado ao pechar sesión. Téntao de novo.",
         "accountRecovery": "Erro inesperado ao solicitar recuperación de contrasinal. Inténtao de novo.",
         "credentialUpdate": "Erro inesperado ao restablecer o contrasinal. Inténtao de novo.",
-        "profile": "Erro inesperado ao cargar o teu perfil. Téntao de novo.",
+        "profile": "Non se puido cargar o teu perfil.",
         "updateProfile": "Erro inesperado ao actualizar o teu perfil. Téntao de novo."
       }
     }

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { BackButton } from '@/components/common/BackButton';
 import { PageContainer } from '@/components/common/PageContainer';
 import { EmptyState } from '@/components/common/EmptyState';
+import { LoadErrorCard } from '@/components/common/LoadErrorCard';
 import { useHideMobileNavigation } from '@/components/layout/useAppShellStore';
 import { ProjectCreateDatasetStep } from '@/modules/project/setup/components/ProjectCreateDatasetStep';
 import { ProjectCreateInfoStep } from '@/modules/project/setup/components/ProjectCreateInfoStep';
@@ -30,6 +31,7 @@ export default function ProjectCreatePage() {
     goToSetupStep,
     isFinalizingProject,
     isGroupLocked,
+    groupsErrorMessage,
     isLoadingGroups,
     manageableGroups,
     name,
@@ -62,11 +64,19 @@ export default function ProjectCreatePage() {
 
   const mainStepContent = (() => {
     if (isLoadingGroups) {
-      return <EmptyState status="loading">{t('project.create.loadingGroups')}</EmptyState>;
+      return (
+        <EmptyState className="flex-none" status="loading">
+          {t('project.create.loadingGroups')}
+        </EmptyState>
+      );
+    }
+
+    if (groupsErrorMessage.length > 0) {
+      return <LoadErrorCard message={groupsErrorMessage} />;
     }
 
     if (manageableGroups.length === 0) {
-      return <EmptyState>{t('project.create.noGroups')}</EmptyState>;
+      return <EmptyState className="flex-none">{t('project.create.noGroups')}</EmptyState>;
     }
 
     if (currentStep === 1) {

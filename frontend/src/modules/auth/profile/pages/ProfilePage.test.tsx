@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import ProfilePage from '@/modules/auth/profile/pages/ProfilePage';
-import { mockApi, type ApiRequest } from '@/test/apiMock';
+import { ApiFailure, mockApi, type ApiRequest, type ApiRoutes } from '@/test/apiMock';
 import { renderPage } from '@/test/renderPage';
 
 const PROFILE = {
@@ -14,10 +14,11 @@ const PROFILE = {
   lastName: 'Castro',
 };
 
-function openPage() {
+function openPage(routes: ApiRoutes = {}) {
   const server = mockApi({
     'GET /auth/profile': PROFILE,
     'PUT /auth/profile': ({ body }: ApiRequest) => ({ ...PROFILE, ...(body as object) }),
+    ...routes,
   });
   const page = renderPage(<ProfilePage />, { path: '/home/profile', url: '/home/profile' });
 
@@ -27,6 +28,12 @@ function openPage() {
 const cityInput = () => screen.getByRole('textbox', { name: /City/ });
 
 describe('ProfilePage', () => {
+  it('shows an error when the profile cannot be loaded', async () => {
+    openPage({ 'GET /auth/profile': new ApiFailure(500) });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not load your profile.');
+  });
+
   it('shows the profile and saves a change', async () => {
     const { sentTo, user } = openPage();
     expect(await screen.findByText('noa@example.com')).toBeInTheDocument();

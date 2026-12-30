@@ -31,6 +31,7 @@ import {
   hasText,
   toProjectPayload,
 } from '@/modules/project/shared/utils/projectFormUtils';
+import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 
 export type UseEditProjectDialogParams = Readonly<{
   controlledOpen?: boolean;
@@ -53,6 +54,7 @@ type UseEditProjectDialogResult = Readonly<{
   isLoadingMembers: boolean;
   isUpdating: boolean;
   members: ProjectAssignableMember[];
+  membersErrorMessage: string;
   name: string;
   open: boolean;
   setDescription: (nextDescription: string) => void;
@@ -70,12 +72,13 @@ export function useEditProjectDialog({
   projectId,
 }: UseEditProjectDialogParams): UseEditProjectDialogResult {
   const { t } = useTranslation();
-  const {
-    data: assignmentContext,
-    isLoading: isLoadingMembers,
-    isError: isAssignmentContextError,
-    error: assignmentContextError,
-  } = useProjectAssignmentContextQuery(groupId);
+  const assignmentContextQuery = useProjectAssignmentContextQuery(groupId);
+  const { data: assignmentContext, isLoading: isLoadingMembers } = assignmentContextQuery;
+  const membersErrorMessage = useLoadErrorMessage(
+    assignmentContextQuery,
+    getProjectAssignmentContextErrorMessage,
+    'project-assignment-context-load-error',
+  );
   const updateProjectMutation = useUpdateProjectMutation();
   const editProjectSchema = useMemo(() => createEditProjectSchema(t), [t]);
   const defaultFormValues = useMemo<EditProjectFormValues>(
@@ -143,14 +146,6 @@ export function useEditProjectDialog({
       resetForm();
     }
   }, [open, resetForm]);
-
-  useEffect(() => {
-    if (isAssignmentContextError) {
-      toast.error(getProjectAssignmentContextErrorMessage(assignmentContextError), {
-        id: `edit-project-assignment-context-${groupId}`,
-      });
-    }
-  }, [assignmentContextError, groupId, isAssignmentContextError]);
 
   useEffect(() => {
     if (creatorUserId === null) {
@@ -254,6 +249,7 @@ export function useEditProjectDialog({
     isLoadingMembers,
     isUpdating,
     members,
+    membersErrorMessage,
     name,
     open,
     setDescription,

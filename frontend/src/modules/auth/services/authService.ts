@@ -1,6 +1,6 @@
 import { api } from '@/app/config/axiosInstance';
 import i18n from '@/app/config/i18n';
-import { extractApiErrorMessage } from '@/shared/api/apiErrors';
+import { extractApiErrorMessage, extractLoadErrorMessage } from '@/shared/api/apiErrors';
 import { type OAuthProvider } from '@/modules/auth/constants/session';
 import {
   type LoginFormState,
@@ -118,7 +118,7 @@ export function getResetPasswordErrorMessage(error: unknown): string {
 }
 
 export function getProfileErrorMessage(error: unknown): string {
-  return getAuthErrorMessage(error, 'profile');
+  return extractLoadErrorMessage(error, i18n.t(AUTH_ERROR_KEYS.profile));
 }
 
 export function getUpdateProfileErrorMessage(error: unknown): string {

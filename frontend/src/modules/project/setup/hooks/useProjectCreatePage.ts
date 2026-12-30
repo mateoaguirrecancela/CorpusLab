@@ -25,6 +25,8 @@ import { useProjectSetupResearchGroupsQuery } from '@/modules/project/setup/hook
 import { type ProjectSetupResearchGroupSummary } from '@/modules/project/setup/types/projectSetup';
 
 export type WizardStep = 1 | 2 | 3 | 4 | 5;
+import { getResearchGroupsErrorMessage } from '@/modules/researchgroup/services/researchGroupService';
+import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 
 type ProjectCreatePageState = Readonly<{
   backFallbackPath: string;
@@ -34,6 +36,7 @@ type ProjectCreatePageState = Readonly<{
   description: string;
   isFinalizingProject: boolean;
   isGroupLocked: boolean;
+  groupsErrorMessage: string;
   isLoadingGroups: boolean;
   manageableGroups: ProjectSetupResearchGroupSummary[];
   name: string;
@@ -63,7 +66,13 @@ export function useProjectCreatePage(): ProjectCreatePageState {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
-  const { data: groups = [], isLoading: isLoadingGroups } = useProjectSetupResearchGroupsQuery();
+  const groupsQuery = useProjectSetupResearchGroupsQuery();
+  const { data: groups = [], isLoading: isLoadingGroups } = groupsQuery;
+  const groupsErrorMessage = useLoadErrorMessage(
+    groupsQuery,
+    getResearchGroupsErrorMessage,
+    'research-groups-load-error',
+  );
   const { finalizeProjectWizard, isFinalizingProject } = useFinalizeProjectWizard();
   const projectInfoSchema = useMemo(() => createProjectInfoSchema(t), [t]);
   const projectInfoForm = useForm<ProjectCreateInfoFormValues>({
@@ -243,6 +252,7 @@ export function useProjectCreatePage(): ProjectCreatePageState {
     goToSetupStep,
     isFinalizingProject,
     isGroupLocked,
+    groupsErrorMessage,
     isLoadingGroups,
     manageableGroups,
     name,

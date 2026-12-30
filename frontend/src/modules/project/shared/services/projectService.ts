@@ -59,16 +59,16 @@ export const getProjectsLoadErrorMessage = projectLoadErrorMessage('project.erro
 export const getProjectDetailLoadErrorMessage = projectLoadErrorMessage(
   'project.errors.detailLoadFailed',
 );
-export const getProjectAssignmentContextErrorMessage = projectErrorMessage(
+export const getProjectAssignmentContextErrorMessage = projectLoadErrorMessage(
   'project.errors.assignmentContextLoadFailed',
 );
-export const getProjectGuidelinePdfErrorMessage = projectErrorMessage(
+export const getProjectGuidelinePdfErrorMessage = projectLoadErrorMessage(
   'project.errors.guidelinePdfLoadFailed',
 );
 export const getProjectMetricsLoadErrorMessage = projectLoadErrorMessage(
   'project.errors.metricsLoadFailed',
 );
-export const getProjectAnnotationLoadErrorMessage = projectErrorMessage(
+export const getProjectAnnotationLoadErrorMessage = projectLoadErrorMessage(
   'project.errors.annotationLoadFailed',
 );
 export const getProjectAnnotationSaveErrorMessage = projectErrorMessage(
@@ -77,6 +77,6 @@ export const getProjectAnnotationSaveErrorMessage = projectErrorMessage(
 export const getProjectAnnotationExportErrorMessage = projectErrorMessage(
   'project.errors.annotationExportFailed',
 );
-export const getProjectDatasetItemContentErrorMessage = projectErrorMessage(
+export const getProjectDatasetItemContentErrorMessage = projectLoadErrorMessage(
   'project.errors.sourceContentLoadFailed',
 );
