@@ -37,7 +37,7 @@ export function AnnotationGuidelineContent({
           </a>
         </div>
         <iframe
-          className="min-h-105 w-full flex-1 rounded-lg border border-border"
+          className="min-h-96 w-full flex-1 rounded-lg border border-border"
           src={guidelinePdfUrl}
           title={title}
         />

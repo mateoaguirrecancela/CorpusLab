@@ -71,7 +71,7 @@ export function AnnotationSidePanel({
       aria-label={t('project.annotationPage.panelLabel')}
       className={cn(
         'flex shrink-0 flex-col gap-5 rounded-xl bg-card p-4 shadow-card max-md:order-2 max-md:mx-2 md:overflow-y-auto',
-        view === 'guide' && isGuidelinePdf ? 'md:w-[min(35rem,44vw)]' : 'md:w-79',
+        view === 'guide' && isGuidelinePdf ? 'md:w-[min(35rem,44vw)]' : 'md:w-80',
       )}
     >
       <div className="flex items-center gap-2">
@@ -141,7 +141,7 @@ type PanelButtonProps = Readonly<{
 function PanelButton({ children, icon: Icon, label, onClick }: PanelButtonProps) {
   return (
     <button
-      className="relative flex cursor-pointer items-center justify-center gap-2 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 max-md:h-11 max-md:flex-1 max-md:rounded-full max-md:bg-card max-md:shadow-card md:size-10 md:rounded-[0.875rem] md:text-muted-foreground md:hover:bg-accent md:hover:text-foreground"
+      className="relative flex cursor-pointer items-center justify-center gap-2 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 max-md:h-11 max-md:flex-1 max-md:rounded-full max-md:bg-card max-md:shadow-card md:size-10 md:rounded-lg md:text-muted-foreground md:hover:bg-accent md:hover:text-foreground"
       onClick={onClick}
       title={label}
       type="button"

@@ -112,7 +112,7 @@ export function ProjectDetailHeaderActions({
                   <MoreVertical />
                 </DropdownMenuTrigger>
 
-                <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuContent align="end" className="w-60">
                   <ArchiveMenuItem
                     isArchived={project.archived}
                     isUpdating={isArchiveStateUpdating}

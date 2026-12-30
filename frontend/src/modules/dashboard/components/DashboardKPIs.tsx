@@ -76,7 +76,7 @@ function DashboardKpiCard({ metric }: Readonly<{ metric: DashboardMetric }>) {
         <div className="flex items-start justify-between gap-2">
           <p className="text-label leading-snug">{t(titleKey)}</p>
           <span
-            className={cn('grid size-7.5 shrink-0 place-items-center rounded-full', iconClassName)}
+            className={cn('grid size-8 shrink-0 place-items-center rounded-full', iconClassName)}
           >
             <Icon aria-hidden className="size-4" />
           </span>
@@ -115,7 +115,7 @@ function DashboardKPIsSkeleton() {
                 <Skeleton className="h-4 w-28" />
                 <Skeleton className="mt-2 h-7 w-12" />
               </div>
-              <Skeleton className="size-7.5 rounded-full" />
+              <Skeleton className="size-8 rounded-full" />
             </div>
             <Skeleton className="mt-2 h-4 w-28" />
           </CardContent>

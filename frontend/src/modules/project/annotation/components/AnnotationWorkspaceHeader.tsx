@@ -44,7 +44,7 @@ export function AnnotationWorkspaceHeader({
       </div>
       {shouldShowHeaderProgress && (
         <div
-          className="flex items-center gap-3 max-md:w-full md:w-55"
+          className="flex items-center gap-3 max-md:w-full md:w-56"
           title={t('project.annotationPage.completedSteps', {
             completed: annotationCompletedSteps,
             total: annotationTotalSteps,

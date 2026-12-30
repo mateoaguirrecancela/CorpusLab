@@ -150,7 +150,7 @@ export default function ProjectAnnotationPage() {
 
             <section
               aria-label={t('project.annotationPage.annotationTitle')}
-              className="sticky bottom-4 z-20 mx-auto mb-4 w-[calc(100%-3rem)] max-w-205 rounded-[1.75rem] p-3 glass-bar max-md:order-3 max-md:bottom-[calc(0.5rem+env(safe-area-inset-bottom))] max-md:mt-auto max-md:mb-2 max-md:w-[calc(100%-1rem)] max-md:rounded-4xl max-md:p-2.5"
+              className="sticky bottom-4 z-20 mx-auto mb-4 w-[calc(100%-3rem)] max-w-3xl rounded-3xl p-3 glass-bar max-md:order-3 max-md:bottom-[calc(0.5rem+env(safe-area-inset-bottom))] max-md:mt-auto max-md:mb-2 max-md:w-[calc(100%-1rem)] max-md:rounded-4xl max-md:p-2.5"
             >
               <AnnotationEditor
                 activeNerLabel={activeNerLabel}

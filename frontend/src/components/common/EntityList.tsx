@@ -105,7 +105,7 @@ export function EntityRow({
         </span>
       )}
       {meta && (
-        <span className="col-span-2 col-start-2 truncate text-xs text-muted-foreground @3xl:col-span-1 @3xl:col-start-3 @3xl:row-span-2 @3xl:row-start-1 @3xl:max-w-54 @3xl:justify-self-end @3xl:pl-6 @3xl:text-sm">
+        <span className="col-span-2 col-start-2 truncate text-xs text-muted-foreground @3xl:col-span-1 @3xl:col-start-3 @3xl:row-span-2 @3xl:row-start-1 @3xl:max-w-56 @3xl:justify-self-end @3xl:pl-6 @3xl:text-sm">
           {meta}
         </span>
       )}

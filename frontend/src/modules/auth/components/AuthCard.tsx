@@ -10,7 +10,7 @@ type AuthCardProps = {
 
 export function AuthCard({ title, children, isWide = false }: Readonly<AuthCardProps>) {
   return (
-    <div className={cn('w-full', isWide ? 'max-w-114' : 'max-w-98')}>
+    <div className={cn('w-full', isWide ? 'max-w-md' : 'max-w-sm')}>
       <h1 className="mb-5 text-title">{title}</h1>
       {children}
     </div>

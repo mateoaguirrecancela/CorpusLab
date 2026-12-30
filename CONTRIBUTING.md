@@ -103,6 +103,15 @@ una asociada; en ese caso omítelo, no inventes uno.
      necesita toda la aplicación.
   3. **Pantalla:** deja `className` para colocar el componente (márgenes, ancho,
      posición). Una excepción puntual se justifica en la _pull request_.
+- **Tamaños.** Usa la escala de Tailwind y no valores a mano (`text-[13px]`,
+  `rounded-[24px]`) ni anchos sueltos (`max-w-105`):
+  - Texto: `text-xs` para datos cortos, `text-sm` para lo que se lee y `text-base`
+    para textos largos.
+  - Anchos de contenido con nombre (`max-w-md`) y espacios con números (`gap-3`).
+  - Esquinas con `rounded-*`. Su escala parte de `--radius`, así que `rounded-lg`
+    son 14 px y no los 8 de Tailwind.
+  - A mano, solo lo que depende de otra medida: el alto de la pantalla, el
+    `safe-area`, las columnas de una cuadrícula o las esquinas dentro de otras.
 
 ## Pruebas
 

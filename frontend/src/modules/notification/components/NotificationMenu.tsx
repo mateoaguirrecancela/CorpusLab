@@ -76,7 +76,7 @@ export function NotificationMenu({ isCollapsed }: NotificationMenuProps) {
 
       <PopoverContent
         align="end"
-        className="p-4 md:w-100"
+        className="p-4 md:w-96"
         isSheetOnMobile
         side="right"
         sideOffset={16}

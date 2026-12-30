@@ -55,7 +55,7 @@ export function AnnotationLabelBar({
             <button
               aria-pressed={isSelected}
               className={cn(
-                'flex h-11 items-center gap-2.5 rounded-[1rem] px-3 text-left text-sm leading-tight font-medium transition-colors outline-none focus-visible:outline-3 focus-visible:outline-ring/50',
+                'flex h-11 items-center gap-2.5 rounded-lg px-3 text-left text-sm leading-tight font-medium transition-colors outline-none focus-visible:outline-3 focus-visible:outline-ring/50',
                 isSelected
                   ? 'bg-secondary ring-1 ring-link ring-inset'
                   : 'bg-card/80 shadow-outline enabled:hover:bg-card',

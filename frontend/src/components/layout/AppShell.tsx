@@ -14,7 +14,7 @@ export default function AppShell() {
       <main
         className={cn(
           'min-w-0 flex-1 md:pb-0 md:transition-[margin] md:duration-200',
-          isSidebarCollapsed ? 'md:ml-17.5' : 'md:ml-63.5',
+          isSidebarCollapsed ? 'md:ml-17.5' : 'md:ml-62.5',
           !isMobileNavigationHidden && 'pb-[calc(6rem+env(safe-area-inset-bottom))]',
         )}
       >

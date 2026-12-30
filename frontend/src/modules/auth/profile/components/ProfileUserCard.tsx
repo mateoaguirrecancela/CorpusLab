@@ -12,7 +12,7 @@ export function ProfileUserCard({ profile, userInitials }: ProfileUserCardProps)
 
   return (
     <div className="flex items-center gap-3.5 pb-2 md:gap-5">
-      <Avatar className="size-14 md:size-19">
+      <Avatar className="size-14 md:size-20">
         <AvatarFallback className="bg-linear-135 from-[#4B3BFF] to-[#C2410C] text-xl text-white md:text-2xl">
           {userInitials}
         </AvatarFallback>

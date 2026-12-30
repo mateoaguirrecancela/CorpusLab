@@ -49,7 +49,7 @@ export function ResearchGroupDetailToolbar({
               <MoreVertical />
             </DropdownMenuTrigger>
 
-            <DropdownMenuContent align="end" className="w-48">
+            <DropdownMenuContent align="end" className="w-60">
               <DropdownMenuItem onClick={() => setOpenDialog('edit')}>
                 <FilePenLine />
                 {t('researchGroup.detail.editGroup')}

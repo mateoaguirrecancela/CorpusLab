@@ -136,7 +136,7 @@ export default function ProjectCreatePage() {
   })();
 
   return (
-    <PageContainer className="flex min-h-[calc(100dvh-4rem)] max-w-206 flex-col gap-6 space-y-0 pb-3 md:min-h-dvh md:pb-3">
+    <PageContainer className="flex min-h-[calc(100dvh-4rem)] max-w-3xl flex-col gap-6 space-y-0 pb-3 md:min-h-dvh md:pb-3">
       <div className="flex items-center gap-2">
         <BackButton fallbackTo={backFallbackPath} />
         <h1 className="text-title">{t('project.create.pageTitle')}</h1>

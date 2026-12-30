@@ -30,7 +30,7 @@ export default function ProfilePage() {
   useHideMobileNavigation(isEditing);
 
   return (
-    <PageContainer className={cn('max-w-206', isEditing && 'max-md:pb-24')}>
+    <PageContainer className={cn('max-w-3xl', isEditing && 'max-md:pb-24')}>
       <div className="flex min-h-11 items-center justify-between gap-3">
         <h1 className="text-title">{t('home.profile.title')}</h1>
 
