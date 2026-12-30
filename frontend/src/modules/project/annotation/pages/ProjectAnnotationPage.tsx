@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/common/EmptyState';
-import { LoadErrorCard } from '@/components/common/LoadErrorCard';
 import { useCollapsedSidebar, useHideMobileNavigation } from '@/components/layout/useAppShellStore';
 import { AnnotationEditor } from '@/modules/project/annotation/components/AnnotationEditor';
 import { AnnotationEntityList } from '@/modules/project/annotation/components/AnnotationEntityList';
@@ -117,9 +116,9 @@ export default function ProjectAnnotationPage() {
       )}
 
       {loadErrorMessage.length > 0 && (
-        <div className="px-3.5">
-          <LoadErrorCard message={loadErrorMessage} />
-        </div>
+        <EmptyState className="flex-none px-3.5" status="error">
+          {loadErrorMessage}
+        </EmptyState>
       )}
 
       {canRenderWorkspace && currentStep == null && (

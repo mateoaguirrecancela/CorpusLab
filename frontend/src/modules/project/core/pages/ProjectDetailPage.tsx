@@ -1,4 +1,4 @@
-import { LoadErrorCard } from '@/components/common/LoadErrorCard';
+import { EmptyState } from '@/components/common/EmptyState';
 import { PageContainer } from '@/components/common/PageContainer';
 import { ProjectDatasetSection } from '@/modules/project/core/components/detail/ProjectDatasetSection';
 import { ProjectDetailHeaderActions } from '@/modules/project/core/components/detail/ProjectDetailHeaderActions';
@@ -47,7 +47,9 @@ export default function ProjectDetailPage() {
 
       {isLoading && <ProjectDetailSkeleton />}
 
-      {detailErrorMessage.length > 0 && <LoadErrorCard message={detailErrorMessage} />}
+      {detailErrorMessage.length > 0 && (
+        <EmptyState status="error">{detailErrorMessage}</EmptyState>
+      )}
 
       {!isLoading && !detailErrorMessage && project && (
         <div className="space-y-4">

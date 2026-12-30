@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import { BackButton } from '@/components/common/BackButton';
 import { PageContainer } from '@/components/common/PageContainer';
 import { EmptyState } from '@/components/common/EmptyState';
-import { LoadErrorCard } from '@/components/common/LoadErrorCard';
 import { useHideMobileNavigation } from '@/components/layout/useAppShellStore';
 import { ProjectCreateDatasetStep } from '@/modules/project/setup/components/ProjectCreateDatasetStep';
 import { ProjectCreateInfoStep } from '@/modules/project/setup/components/ProjectCreateInfoStep';
@@ -72,7 +71,11 @@ export default function ProjectCreatePage() {
     }
 
     if (groupsErrorMessage.length > 0) {
-      return <LoadErrorCard message={groupsErrorMessage} />;
+      return (
+        <EmptyState className="flex-none" status="error">
+          {groupsErrorMessage}
+        </EmptyState>
+      );
     }
 
     if (manageableGroups.length === 0) {

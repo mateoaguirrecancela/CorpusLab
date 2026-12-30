@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/common/EmptyState';
-import { LoadErrorCard } from '@/components/common/LoadErrorCard';
 import { LoadingButton } from '@/components/common/LoadingButton';
 import { PageContainer } from '@/components/common/PageContainer';
 import { useHideMobileNavigation } from '@/components/layout/useAppShellStore';
@@ -61,7 +60,7 @@ export default function ProfilePage() {
 
       {isLoading && <EmptyState status="loading">{t('common.loading.profile')}</EmptyState>}
 
-      {errorMessage.length > 0 && <LoadErrorCard message={errorMessage} />}
+      {errorMessage.length > 0 && <EmptyState status="error">{errorMessage}</EmptyState>}
 
       {profile && (
         <>

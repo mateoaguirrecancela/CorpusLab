@@ -1,4 +1,4 @@
-import { LoadErrorCard } from '@/components/common/LoadErrorCard';
+import { EmptyState } from '@/components/common/EmptyState';
 import { PageContainer } from '@/components/common/PageContainer';
 import { ResearchGroupDetailSkeleton } from '@/modules/researchgroup/components/ResearchGroupDetailSkeleton';
 import { ResearchGroupDetailToolbar } from '@/modules/researchgroup/components/ResearchGroupDetailToolbar';
@@ -56,7 +56,7 @@ function ResearchGroupDetailContent({
 
       {isLoading && <ResearchGroupDetailSkeleton />}
 
-      {errorMessage.length > 0 && <LoadErrorCard message={errorMessage} />}
+      {errorMessage.length > 0 && <EmptyState status="error">{errorMessage}</EmptyState>}
 
       {group && (
         <>

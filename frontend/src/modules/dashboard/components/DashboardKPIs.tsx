@@ -1,7 +1,6 @@
 import { Folder, List, Pencil, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/common/EmptyState';
-import { LoadErrorCard } from '@/components/common/LoadErrorCard';
 import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -132,7 +131,13 @@ export function DashboardKPIs({ errorMessage, isLoading, metrics }: DashboardKPI
   }
 
   if (errorMessage.length > 0) {
-    return <LoadErrorCard message={errorMessage} />;
+    return (
+      <Card>
+        <CardContent>
+          <EmptyState status="error">{errorMessage}</EmptyState>
+        </CardContent>
+      </Card>
+    );
   }
 
   if (metrics.length === 0) {
