@@ -78,38 +78,44 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppHeaderProp
         isSidebarCollapsed ? 'md:w-15' : 'md:w-61',
       )}
     >
-      <div
-        className={cn(
-          'flex items-center md:justify-between',
-          isSidebarCollapsed && 'md:flex-col md:gap-3',
-        )}
-      >
+      <div className="flex items-center md:justify-between">
         <Link
-          className="inline-flex items-center gap-2.5 rounded-lg px-1.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className={cn(
+            'inline-flex items-center gap-2.5 rounded-lg px-1.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
+            isSidebarCollapsed && 'md:hidden',
+          )}
           to="/home"
         >
           <Logo />
-          <span
-            className={cn(
-              'text-base font-semibold tracking-tight text-foreground',
-              isSidebarCollapsed && 'md:sr-only',
-            )}
-          >
+          <span className="text-base font-semibold tracking-tight text-foreground">
             {t('common.appName')}
           </span>
         </Link>
 
+        {/* With the menu folded, the logo unfolds it and takes no extra room. */}
         <Button
           aria-expanded={!isSidebarCollapsed}
           aria-label={sidebarToggleLabel}
-          className="hidden bg-transparent text-muted-foreground aria-expanded:bg-transparent aria-expanded:text-muted-foreground aria-expanded:hover:bg-accent md:inline-flex"
+          className={cn(
+            'hidden bg-transparent text-muted-foreground aria-expanded:bg-transparent aria-expanded:text-muted-foreground aria-expanded:hover:bg-accent md:inline-flex',
+            isSidebarCollapsed && 'md:w-full md:rounded-lg',
+          )}
           onClick={onToggleSidebar}
           size="icon"
           title={sidebarToggleLabel}
           type="button"
           variant="ghost"
         >
-          <PanelLeft className="size-4.5" />
+          {isSidebarCollapsed && (
+            <Logo className="group-hover/button:hidden group-focus-visible/button:hidden" />
+          )}
+          <PanelLeft
+            className={cn(
+              'size-4.5',
+              isSidebarCollapsed &&
+                'hidden group-hover/button:block group-focus-visible/button:block',
+            )}
+          />
         </Button>
       </div>
 

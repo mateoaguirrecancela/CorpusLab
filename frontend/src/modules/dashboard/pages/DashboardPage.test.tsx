@@ -141,4 +141,17 @@ describe('DashboardPage inside the app shell', () => {
       'Dashboard',
     );
   });
+
+  it('unfolds the side menu again with the same button', async () => {
+    useAppShellStore.setState({ isSidebarCollapsed: true });
+    const { user } = openPage();
+    const button = screen.getByRole('button', { name: 'Expand sidebar' });
+
+    button.focus();
+    await user.keyboard('{Enter}');
+
+    expect(useAppShellStore.getState().isSidebarCollapsed).toBe(false);
+    expect(button).toHaveAccessibleName('Collapse sidebar');
+    expect(button).toHaveFocus();
+  });
 });
