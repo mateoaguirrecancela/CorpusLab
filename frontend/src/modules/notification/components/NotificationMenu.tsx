@@ -76,7 +76,7 @@ export function NotificationMenu({ isCollapsed }: NotificationMenuProps) {
 
       <PopoverContent
         align="end"
-        className="p-4 md:w-96"
+        className="p-4 max-md:p-5 md:w-96"
         isSheetOnMobile
         side="right"
         sideOffset={16}
@@ -96,7 +96,7 @@ export function NotificationMenu({ isCollapsed }: NotificationMenuProps) {
           )}
         </div>
 
-        <div className="max-h-[min(28rem,65dvh)] overflow-y-auto">
+        <div className="-mx-2 -mb-2 max-h-[min(28rem,65dvh)] overflow-y-auto px-2 pb-2">
           <NotificationList
             locale={locale}
             notifications={notifications}

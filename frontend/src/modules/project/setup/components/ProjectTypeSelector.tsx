@@ -75,7 +75,7 @@ export function ProjectTypeSelector({
                 'grid size-10 shrink-0 place-items-center rounded-md',
                 isSelected
                   ? 'bg-primary text-primary-foreground'
-                  : 'bg-muted text-muted-foreground',
+                  : 'bg-accent text-muted-foreground',
               )}
             >
               <Icon aria-hidden className="size-4.5" />

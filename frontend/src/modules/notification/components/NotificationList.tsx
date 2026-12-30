@@ -58,7 +58,7 @@ function NotificationListItem({ locale, notification, onClick }: NotificationLis
   return (
     <button
       className={cn(
-        'relative flex w-full cursor-pointer gap-2.5 rounded-lg px-1 py-2.5 pr-6 text-left outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset',
+        'relative flex w-full cursor-pointer gap-2.5 rounded-lg p-2 pr-7 text-left outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset',
       )}
       onClick={() => onClick(notification)}
       type="button"
@@ -66,7 +66,7 @@ function NotificationListItem({ locale, notification, onClick }: NotificationLis
       <span
         className={cn(
           'grid size-8 shrink-0 place-items-center rounded-full [&_svg]:size-4',
-          isWarning ? 'bg-warning/10 text-warning' : 'bg-muted text-muted-foreground',
+          isWarning ? 'bg-warning/10 text-warning' : 'bg-accent text-muted-foreground',
         )}
       >
         <NotificationIcon type={notification.type} />
@@ -83,7 +83,7 @@ function NotificationListItem({ locale, notification, onClick }: NotificationLis
         </span>
       </span>
       {!notification.read && (
-        <span className="absolute top-4 right-1.5 size-2 rounded-full bg-link">
+        <span className="absolute top-3.5 right-2 size-2 rounded-full bg-link">
           <span className="sr-only">{t('notification.unread')}</span>
         </span>
       )}
@@ -110,7 +110,7 @@ export function NotificationList({
   }
 
   return (
-    <div className="space-y-1">
+    <div className="-mx-2 -mb-2 flex flex-col gap-1">
       {notifications.map((notification) => (
         <NotificationListItem
           key={notification.id}
