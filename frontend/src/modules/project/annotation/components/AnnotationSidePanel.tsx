@@ -71,7 +71,7 @@ export function AnnotationSidePanel({
       aria-label={t('project.annotationPage.panelLabel')}
       className={cn(
         'flex shrink-0 flex-col gap-5 rounded-xl bg-card p-4 shadow-card max-md:order-2 max-md:mx-2 scroll-inset md:overflow-y-auto',
-        view === 'guide' && isGuidelinePdf ? 'md:w-[min(35rem,44vw)]' : 'md:w-80',
+        view === 'guide' && isGuidelinePdf ? 'md:w-140 md:max-w-[44vw]' : 'md:w-80',
       )}
     >
       <div className="flex items-center gap-2">

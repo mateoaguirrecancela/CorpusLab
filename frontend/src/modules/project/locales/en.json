@@ -177,7 +177,9 @@
       "entitiesTitle": "Marked entities",
       "entitiesEmpty": "There are none in this text yet.",
       "removeEntityNamed": "Remove {{text}}, {{label}}",
-      "openGuideline": "Open",
+      "pdfError": "The PDF could not be shown. Try opening it in a new tab.",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
       "openGuidelineLabel": "Open in a new tab"
     },
     "create": {

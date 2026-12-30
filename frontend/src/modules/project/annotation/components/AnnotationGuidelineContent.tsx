@@ -1,7 +1,6 @@
-import { SquareArrowOutUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/common/EmptyState';
-import { buttonVariants } from '@/components/ui/buttonVariants';
+import { PdfViewer } from '@/modules/project/annotation/components/PdfViewer';
 
 type AnnotationGuidelineContentProps = Readonly<{
   guidelinePdfAvailable: boolean | undefined;
@@ -21,27 +20,11 @@ export function AnnotationGuidelineContent({
 
   if (!guidelineText && guidelinePdfUrl != null) {
     return (
-      <section className="flex flex-1 flex-col gap-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-heading">{title}</h2>
-          <a
-            aria-label={t('project.annotationPage.openGuidelineLabel')}
-            className={buttonVariants({ variant: 'outline' })}
-            href={guidelinePdfUrl}
-            rel="noreferrer"
-            target="_blank"
-            title={t('project.annotationPage.openGuidelineLabel')}
-          >
-            <SquareArrowOutUpRight aria-hidden />
-            {t('project.annotationPage.openGuideline')}
-          </a>
-        </div>
-        <iframe
-          className="min-h-96 w-full flex-1 rounded-lg border border-border"
-          src={guidelinePdfUrl}
-          title={title}
-        />
-      </section>
+      <PdfViewer
+        heading={<h2 className="min-w-0 truncate text-heading">{title}</h2>}
+        title={title}
+        url={guidelinePdfUrl}
+      />
     );
   }
 

@@ -177,7 +177,9 @@
       "entitiesTitle": "Entidades marcadas",
       "entitiesEmpty": "Aínda non hai ningunha neste texto.",
       "removeEntityNamed": "Eliminar {{text}}, {{label}}",
-      "openGuideline": "Abrir",
+      "pdfError": "Non se puido mostrar o PDF. Proba a abrilo noutra lapela.",
+      "zoomIn": "Ampliar",
+      "zoomOut": "Reducir",
       "openGuidelineLabel": "Abrir noutra lapela"
     },
     "create": {

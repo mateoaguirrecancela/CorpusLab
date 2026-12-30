@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { AnnotationCsvSourceContent } from '@/modules/project/annotation/components/AnnotationCsvSourceContent';
 import { AnnotationNerTextSegments } from '@/modules/project/annotation/components/AnnotationNerTextSegments';
+import { PdfViewer } from '@/modules/project/annotation/components/PdfViewer';
 import { type AnnotationStep, type ProjectType } from '@/modules/project/shared/types/project';
 import {
   isCsvMimeType,
@@ -101,11 +102,7 @@ export function AnnotationSourcePanel({
         )}
 
         {sourceUrl != null && sourceMimeType.toLowerCase().includes('pdf') && (
-          <iframe
-            className="min-h-[60dvh] w-full flex-1 rounded-lg border border-border"
-            src={sourceUrl}
-            title={sourceFileName ?? currentStep.sourceName}
-          />
+          <PdfViewer title={sourceFileName ?? currentStep.sourceName} url={sourceUrl} />
         )}
 
         {isNer && nerSourceText.length > 0 && nerText}
