@@ -220,6 +220,7 @@
       },
       "labelsSectionTitle": "Labels",
       "addLabel": "Add",
+      "labelPlaceholder": "E.g. Positive",
       "removeLabel": "Remove",
       "labelName": "Label name",
       "labelColor": "Change color",

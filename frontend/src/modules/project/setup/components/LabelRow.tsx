@@ -15,7 +15,7 @@ export function LabelRow({ label, onChange, onRemove }: LabelRowProps) {
   const { t } = useTranslation();
 
   return (
-    <li className="flex h-11 items-center rounded-lg bg-card pr-1 shadow-outline has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-link has-[input:focus-visible]:ring-inset">
+    <li className="flex h-11 items-center md:h-9 rounded-lg bg-card pr-1 shadow-outline has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-link has-[input:focus-visible]:ring-inset">
       {label.color !== null && (
         <span className="-mr-2 pl-1">
           <LabelColorPicker

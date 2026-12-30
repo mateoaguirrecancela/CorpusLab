@@ -31,9 +31,9 @@ export function ProjectSetupLabelsSection({
   const { t } = useTranslation();
 
   return (
-    <section className="space-y-2">
-      <div className="flex min-h-9 items-center justify-between gap-3">
-        <h3 className="text-sm font-medium" id="project-setup-labels">
+    <section className="space-y-3">
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="text-heading" id="project-setup-labels">
           {t('project.create.labelsSectionTitle')}
         </h3>
 
@@ -86,6 +86,7 @@ function CustomLabels({ labelEditor, labels }: LabelsProps) {
           aria-labelledby="project-setup-labels"
           autoComplete="off"
           maxLength={128}
+          placeholder={t('project.create.labelPlaceholder')}
           onChange={(event) => labelEditor.setDraftLabelName(event.currentTarget.value)}
           value={labelEditor.draftLabelName}
         />
@@ -100,7 +101,7 @@ function CustomLabels({ labelEditor, labels }: LabelsProps) {
       )}
 
       {labels.length > 0 && (
-        <ul className="grid grid-cols-2 gap-1.5">
+        <ul className="grid grid-cols-2 gap-2">
           {labels.map((label, index) => (
             <LabelRow
               // The name changes while it is being edited, so it cannot be the key.
@@ -118,7 +119,7 @@ function CustomLabels({ labelEditor, labels }: LabelsProps) {
 
 function CsvColumnLabels({ labelEditor, labels }: LabelsProps) {
   return (
-    <ul className="grid grid-cols-2 gap-1.5">
+    <ul className="grid grid-cols-2 gap-2">
       {labelEditor.csvColumns.map((column) => {
         const labelIndex = labels.findIndex((label) => label.name === column);
         const color = labels[labelIndex]?.color;
@@ -126,7 +127,7 @@ function CsvColumnLabels({ labelEditor, labels }: LabelsProps) {
         return (
           <li
             className={cn(
-              'flex min-h-11 items-center rounded-lg pr-1',
+              'flex min-h-11 items-center md:min-h-9 rounded-lg pr-1',
               labelIndex >= 0 ? 'bg-secondary ring ring-link ring-inset' : 'bg-card shadow-outline',
             )}
             key={column}

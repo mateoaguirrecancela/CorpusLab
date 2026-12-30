@@ -20,7 +20,7 @@ export function ProjectSetupTaskStep({ setup, onBack, onContinue }: ProjectSetup
       onContinue={onContinue}
       title={t('project.create.steps.task')}
     >
-      <div className="space-y-6">
+      <div className="space-y-8">
         <ProjectTypeSelector
           disabledTypes={setup.isNerDatasetCompatible ? [] : ['NER']}
           onChange={setup.handleProjectTypeChange}

@@ -220,6 +220,7 @@
       },
       "labelsSectionTitle": "Etiquetas",
       "addLabel": "Añadir",
+      "labelPlaceholder": "Ej.: Positivo",
       "removeLabel": "Quitar",
       "labelName": "Nombre de la etiqueta",
       "labelColor": "Cambiar color",
