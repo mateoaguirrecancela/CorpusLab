@@ -16,7 +16,7 @@ export function AnnotationCsvSourceContent({
     <>
       {children}
       {csvLabelColumnValues.length > 0 && (
-        <div className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(16rem,100%),1fr))] gap-3">
+        <div className="mt-6 space-y-3">
           {csvLabelColumnValues.map((columnValue) => (
             <div className="rounded-lg border border-border px-4 py-3.5" key={columnValue.name}>
               <h3 className="text-sm font-semibold">{columnValue.name}</h3>
