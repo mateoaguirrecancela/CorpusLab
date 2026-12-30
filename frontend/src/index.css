@@ -9,6 +9,15 @@
   /* Only the opacity: a transform would move the bars that are fixed to the window. */
   --animate-page: page-enter 150ms ease-out;
 
+  --animate-saved-notice: saved-notice 2s ease-out;
+
+  @keyframes saved-notice {
+    10%,
+    75% {
+      opacity: 1;
+    }
+  }
+
   @keyframes page-enter {
     from {
       opacity: 0;

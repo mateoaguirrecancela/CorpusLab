@@ -155,6 +155,7 @@ export function useProjectAnnotationPage() {
     isStepSavePending,
     isWarningUpdating,
     runAfterPersist,
+    savedChangesCount,
   } = useAnnotationPersistence({
     annotationOffset,
     annotationProjectType,
@@ -272,6 +273,7 @@ export function useProjectAnnotationPage() {
     removeNerEntity,
     reviewedParticipantLabel,
     reviewedParticipantUserId,
+    savedChangesCount,
     selectedLabels,
     setActiveNerLabel,
     setSidePanelView,

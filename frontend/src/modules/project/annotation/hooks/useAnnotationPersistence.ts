@@ -37,6 +37,8 @@ type UseAnnotationPersistenceResult = Readonly<{
   isStepSavePending: boolean;
   isWarningUpdating: boolean;
   runAfterPersist: (onSuccess: () => void) => Promise<void>;
+  /** Changes each time that some changes are saved. Zero until the first time. */
+  savedChangesCount: number;
 }>;
 
 export function useAnnotationPersistence({
@@ -50,6 +52,7 @@ export function useAnnotationPersistence({
 }: UseAnnotationPersistenceParams): UseAnnotationPersistenceResult {
   const { t } = useTranslation();
   const [savingStepId, setSavingStepId] = useState<string | null>(null);
+  const [savedChangesCount, setSavedChangesCount] = useState(0);
   // What was saved last: the step has it only after the next render, too late to leave the page.
   const lastSavedRef = useRef<{ content: string; stepId: string } | null>(null);
   const saveProjectAnnotationStepMutation = useSaveProjectAnnotationStepMutation();
@@ -94,6 +97,7 @@ export function useAnnotationPersistence({
     }
 
     const payload = buildPayload(getDraft(currentStep));
+    const hadChanges = hasUnsavedChanges();
     const stepId = annotationStepKey(currentStep);
     setSavingStepId(stepId);
 
@@ -106,6 +110,10 @@ export function useAnnotationPersistence({
       });
 
       lastSavedRef.current = { content: JSON.stringify(payload), stepId };
+      if (hadChanges) {
+        setSavedChangesCount((count) => count + 1);
+      }
+
       return 'saved';
     } catch (error) {
       toast.error(getProjectAnnotationSaveErrorMessage(error));
@@ -195,5 +203,6 @@ export function useAnnotationPersistence({
       toggleProjectAnnotationWarningMutation.isPending ||
       resolveOwnProjectAnnotationWarningMutation.isPending,
     runAfterPersist,
+    savedChangesCount,
   };
 }

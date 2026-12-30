@@ -419,6 +419,20 @@ describe('ProjectAnnotationPage', () => {
       await screen.findByText('Second text');
       expect(isTabCloseStopped()).toBe(false);
     });
+
+    it('says that the changes were saved, but not when there were none', async () => {
+      const { user } = openWithMenu();
+      await screen.findByText('1 of 2');
+
+      await user.click(screen.getByRole('button', { name: 'Next' }));
+      await screen.findByText('Second text');
+      expect(screen.getByRole('status')).toBeEmptyDOMElement();
+
+      await user.click(screen.getByRole('button', { name: 'Place' }));
+      await user.click(screen.getByRole('button', { name: 'Previous' }));
+      await screen.findByText('1 of 2');
+      expect(screen.getByRole('status')).toHaveTextContent('Saved');
+    });
   });
 
   it('folds the side menu while annotating and leaves it as it was', async () => {

@@ -57,6 +57,7 @@ export default function ProjectAnnotationPage() {
     removeNerEntity,
     reviewedParticipantLabel,
     reviewedParticipantUserId,
+    savedChangesCount,
     selectedLabels,
     setActiveNerLabel,
     setSidePanelView,
@@ -181,6 +182,7 @@ export default function ProjectAnnotationPage() {
                 onFinish={() => void handleFinishAction()}
                 onNext={() => void handleNextAction()}
                 onPrevious={() => void handlePreviousAction()}
+                savedChangesCount={savedChangesCount}
                 totalSteps={totalSteps}
               />
             </section>

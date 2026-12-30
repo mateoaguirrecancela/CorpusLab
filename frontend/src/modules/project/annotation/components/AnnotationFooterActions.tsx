@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
@@ -10,6 +10,8 @@ type AnnotationFooterActionsProps = Readonly<{
   currentGlobalStepIndex: number;
   isLastStep: boolean;
   isSavingCurrentStep: boolean;
+  /** Each new value shows for a moment that the changes were saved. */
+  savedChangesCount: number;
   totalSteps: number;
   onFinish: () => void;
   onNext: () => void;
@@ -23,6 +25,7 @@ export function AnnotationFooterActions({
   currentGlobalStepIndex,
   isLastStep,
   isSavingCurrentStep,
+  savedChangesCount,
   totalSteps,
   onFinish,
   onNext,
@@ -44,7 +47,20 @@ export function AnnotationFooterActions({
         <ChevronLeft />
       </Button>
 
-      <span className="text-sm font-medium tabular-nums md:ml-auto">
+      {/* It keeps its place while empty, so that nothing moves when the message appears. */}
+      <span className="min-w-4 text-xs font-medium text-success md:ml-auto" role="status">
+        {savedChangesCount > 0 && (
+          <span
+            className="flex animate-saved-notice items-center gap-1 opacity-0"
+            key={savedChangesCount}
+          >
+            <Check aria-hidden className="size-4" />
+            <span className="max-md:sr-only">{t('project.annotationPage.savedNotice')}</span>
+          </span>
+        )}
+      </span>
+
+      <span className="text-sm font-medium tabular-nums">
         {t('project.annotationPage.position', {
           current: currentGlobalStepIndex,
           total: totalSteps,
