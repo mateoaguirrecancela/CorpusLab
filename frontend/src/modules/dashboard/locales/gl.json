@@ -4,22 +4,14 @@
       "dashboard": "Panel",
       "researchGroups": "Grupos de investigación",
       "researchGroupsShort": "Grupos",
-      "projects": "Proxectos",
-      "laboratories": "Laboratorios",
-      "settings": "Configuración"
+      "projects": "Proxectos"
     },
     "dashboard": {
       "title": "Panel",
-      "subtitle": "Resumo diario dos teus proxectos activos, anotacións e alertas de revisores.",
-      "actions": {
-        "viewProjects": "Ver proxectos",
-        "newProject": "Novo proxecto"
-      },
       "loading": {
         "metrics": "Cargando resumo do panel...",
         "trends": "Cargando tendencias de anotación...",
-        "projects": "Cargando proxectos...",
-        "activity": "Cargando actividade..."
+        "projects": "Cargando proxectos..."
       },
       "errors": {
         "metricsLoadFailed": "Non se puido cargar o resumo do panel.",
@@ -30,8 +22,7 @@
         "metrics": "Aínda non hai métricas para mostrar.",
         "trends": "Non hai anotacións nos últimos 7 días.",
         "advancedProjects": "Aínda non hai proxectos con progreso.",
-        "recentProjects": "Aínda non hai proxectos recentes.",
-        "activity": "Non hai actividade recente."
+        "recentProjects": "Aínda non hai proxectos recentes."
       },
       "kpis": {
         "activeProjects": {
@@ -46,8 +37,7 @@
         },
         "pendingAnnotations": {
           "title": "Anotacións pendentes",
-          "supportingText": "En {{count}} proxectos asignados",
-          "trend": "menos ca onte"
+          "supportingText": "En {{count}} proxectos asignados"
         },
         "openAlerts": {
           "title": "Alertas abertas",
@@ -58,7 +48,6 @@
       },
       "trends": {
         "title": "Anotacións semanais",
-        "description": "Evolución de anotacións completadas durante os últimos 7 días.",
         "filterLabel": "Filtrar grupo de investigación",
         "allGroups": "Todos os grupos",
         "total_one": "{{count}} anotación",
@@ -67,15 +56,11 @@
       "projects": {
         "advancedTitle": "Máis avanzados",
         "recentTitle": "Recentes",
-        "open": "Abrir",
         "viewAll": "Ver todo",
-        "progress": "Progreso",
-        "pendingAnnotations": "{{count}} pendentes",
         "viewLabel": "Proxectos que se amosan"
       },
       "activity": {
-        "title": "Notificacións",
-        "description": "As mesmas actualizacións relevantes da cabeceira."
+        "title": "Notificacións"
       }
     },
     "profile": {

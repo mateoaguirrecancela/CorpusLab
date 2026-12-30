@@ -4,22 +4,14 @@
       "dashboard": "Panel",
       "researchGroups": "Grupos de investigación",
       "researchGroupsShort": "Grupos",
-      "projects": "Proyectos",
-      "laboratories": "Laboratorios",
-      "settings": "Configuración"
+      "projects": "Proyectos"
     },
     "dashboard": {
       "title": "Panel",
-      "subtitle": "Resumen diario de tus proyectos activos, anotaciones y alertas de revisores.",
-      "actions": {
-        "viewProjects": "Ver proyectos",
-        "newProject": "Nuevo proyecto"
-      },
       "loading": {
         "metrics": "Cargando resumen del panel...",
         "trends": "Cargando tendencias de anotación...",
-        "projects": "Cargando proyectos...",
-        "activity": "Cargando actividad..."
+        "projects": "Cargando proyectos..."
       },
       "errors": {
         "metricsLoadFailed": "No se pudo cargar el resumen del panel.",
@@ -30,8 +22,7 @@
         "metrics": "Todavía no hay métricas para mostrar.",
         "trends": "No hay anotaciones en los últimos 7 días.",
         "advancedProjects": "Todavía no hay proyectos con progreso.",
-        "recentProjects": "Todavía no hay proyectos recientes.",
-        "activity": "No hay actividad reciente."
+        "recentProjects": "Todavía no hay proyectos recientes."
       },
       "kpis": {
         "activeProjects": {
@@ -46,8 +37,7 @@
         },
         "pendingAnnotations": {
           "title": "Anotaciones pendientes",
-          "supportingText": "En {{count}} proyectos asignados",
-          "trend": "menos que ayer"
+          "supportingText": "En {{count}} proyectos asignados"
         },
         "openAlerts": {
           "title": "Alertas abiertas",
@@ -58,7 +48,6 @@
       },
       "trends": {
         "title": "Anotaciones semanales",
-        "description": "Evolución de anotaciones completadas durante los últimos 7 días.",
         "filterLabel": "Filtrar grupo de investigación",
         "allGroups": "Todos los grupos",
         "total_one": "{{count}} anotación",
@@ -67,15 +56,11 @@
       "projects": {
         "advancedTitle": "Más avanzados",
         "recentTitle": "Recientes",
-        "open": "Abrir",
         "viewAll": "Ver todo",
-        "progress": "Progreso",
-        "pendingAnnotations": "{{count}} pendientes",
         "viewLabel": "Proyectos que se muestran"
       },
       "activity": {
-        "title": "Notificaciones",
-        "description": "Las mismas actualizaciones relevantes del header."
+        "title": "Notificaciones"
       }
     },
     "profile": {

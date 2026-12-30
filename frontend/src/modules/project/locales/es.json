@@ -13,30 +13,16 @@
       },
       "empty": "Todavía no tienes proyectos asignados.",
       "newProject": "Nuevo proyecto",
-      "columns": {
-        "name": "Proyecto",
-        "group": "Grupo",
-        "role": "Rol",
-        "status": "Estado",
-        "createdAt": "Creado"
-      },
       "roles": {
         "creator": "Creador",
         "participant": "Participante"
-      },
-      "status": {
-        "ready": "Listo",
-        "pendingSetup": "Pendiente"
       }
     },
     "detail": {
-      "backToProjects": "Proyectos",
       "loading": "Cargando detalle del proyecto...",
       "invalidId": "El identificador del proyecto no es válido.",
       "cards": {
-        "role": "Rol",
-        "completion": "Completado",
-        "datasetItems": "Ítems de dataset"
+        "completion": "Completado"
       },
       "metrics": {
         "title": "Métricas IAA",
@@ -103,10 +89,7 @@
         }
       },
       "participantsTitle": "Participantes",
-      "participantInfo": "Tu participación en este proyecto:",
-      "myRole": "Mi rol",
       "participantsEmpty": "No hay participantes asignados a este proyecto.",
-      "completionValue": "{{value}} % completado",
       "datasetTitle": "Dataset",
       "datasetEmpty": "Este proyecto no tiene archivos de dataset.",
       "labelsTitle": "Etiquetas",
@@ -124,39 +107,7 @@
       "exportAnnotationsCsv": "Exportar anotaciones",
       "projectActions": "Acciones del proyecto",
       "openAnnotationWorkspace": "Anotar",
-      "openGuidelinePdfError": "No se pudo abrir el guideline en PDF.",
-      "noGuideline": "Este proyecto no tiene guía.",
-      "annotation": {
-        "title": "Realizar anotación",
-        "loading": "Cargando pasos de anotación...",
-        "progress": "Mi progreso",
-        "page": "Mostrando pasos {{from}}-{{to}} de {{total}}",
-        "previous": "Anterior",
-        "next": "Siguiente",
-        "emptySteps": "No hay pasos de anotación disponibles para este proyecto.",
-        "saveStep": "Guardar",
-        "saved": "Anotación guardada correctamente.",
-        "columns": {
-          "step": "Paso",
-          "source": "Origen",
-          "preview": "Contenido",
-          "annotation": "Anotación",
-          "status": "Estado",
-          "actions": "Acciones"
-        },
-        "status": {
-          "completed": "Completado",
-          "pending": "Pendiente"
-        },
-        "fields": {
-          "selectLabelPlaceholder": "Selecciona una etiqueta",
-          "labelsPlaceholder": "Etiquetas separadas por coma",
-          "seq2seqPlaceholder": "Escribe la anotación"
-        },
-        "errors": {
-          "emptyPayload": "Debes introducir una anotación antes de guardar."
-        }
-      }
+      "noGuideline": "Este proyecto no tiene guía."
     },
     "annotationPage": {
       "loading": "Cargando espacio de anotación...",
@@ -230,7 +181,6 @@
       "openGuidelineLabel": "Abrir en otra pestaña"
     },
     "create": {
-      "title": "Nuevo proyecto",
       "pageTitle": "Nuevo proyecto",
       "steps": {
         "info": "Proyecto",
@@ -244,20 +194,11 @@
       "descriptionLabel": "Descripción",
       "loadingGroups": "Cargando grupos disponibles...",
       "noGroups": "No tienes permisos de owner o admin en ningún grupo para crear proyectos.",
-      "submit": "Crear proyecto",
       "nextStep": "Siguiente",
-      "success": "Proyecto creado correctamente.",
-      "datasetUploadSuccess": "Dataset subido correctamente.",
-      "datasetFormatsTitle": "Dataset del proyecto",
-      "datasetFormatsDescription": "Puedes subir archivos PDF, TXT, JSON, imágenes, CSV y otros formatos para construir el dataset.",
       "selectFiles": "Arrastra tus archivos o selecciónalos",
       "removeFile": "Quitar",
-      "backToBasicConfig": "Volver a configuración básica",
-      "uploadingDataset": "Subiendo dataset...",
       "finishCreateProject": "Crear proyecto",
       "finishingCreateProject": "Creando proyecto",
-      "taskDesignTitle": "Crear etiquetas y guideline",
-      "taskDesignDescription": "Define el tipo de proyecto, las etiquetas necesarias y el guideline para el equipo.",
       "projectTypeLabel": "Tipo de proyecto",
       "annotationTargetColumnLabel": "Columna a anotar",
       "annotationTargetColumnLoading": "Leyendo columnas del CSV...",
@@ -284,18 +225,10 @@
       "labelsDuplicateError": "Ya existe una etiqueta con ese nombre.",
       "labelsMinCountError": "La clasificación necesita al menos 2 etiquetas.",
       "guidelineSectionTitle": "Guía de anotación",
-      "guidelineAsText": "Texto",
-      "guidelineAsPdf": "PDF",
       "guidelineWriteTab": "Texto",
       "guidelineUploadTab": "PDF",
-      "guidelineTextLabel": "Guideline en texto",
-      "guidelinePdfLabel": "Adjuntar guideline en PDF",
       "guidelineUploadTitle": "Arrastra el PDF o selecciónalo",
-      "guidelineBrowseFiles": "Examinar archivos",
-      "guidelinePdfReadError": "No se pudo leer el PDF de la guía.",
       "savingSetup": "Guardando configuración...",
-      "assignmentTitle": "Asignar investigadores",
-      "assignmentDescription": "Selecciona qué investigadores del equipo participarán en el proyecto. El creador se añade automáticamente.",
       "assignmentCycleLabel": "{{name}}: {{state}}",
       "assignmentGroups": {
         "GROUP_A": "Grupo A",

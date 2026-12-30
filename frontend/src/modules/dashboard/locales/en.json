@@ -4,22 +4,14 @@
       "dashboard": "Dashboard",
       "researchGroups": "Research Groups",
       "researchGroupsShort": "Groups",
-      "projects": "Projects",
-      "laboratories": "Laboratories",
-      "settings": "Settings"
+      "projects": "Projects"
     },
     "dashboard": {
       "title": "Dashboard",
-      "subtitle": "Your daily overview of active projects, annotations, and reviewer alerts.",
-      "actions": {
-        "viewProjects": "View projects",
-        "newProject": "New project"
-      },
       "loading": {
         "metrics": "Loading dashboard summary...",
         "trends": "Loading annotation trends...",
-        "projects": "Loading projects...",
-        "activity": "Loading activity..."
+        "projects": "Loading projects..."
       },
       "errors": {
         "metricsLoadFailed": "We could not load the dashboard summary.",
@@ -30,8 +22,7 @@
         "metrics": "There are no metrics to show yet.",
         "trends": "No annotations in the last 7 days.",
         "advancedProjects": "No projects with progress yet.",
-        "recentProjects": "No recent projects yet.",
-        "activity": "No recent activity."
+        "recentProjects": "No recent projects yet."
       },
       "kpis": {
         "activeProjects": {
@@ -46,8 +37,7 @@
         },
         "pendingAnnotations": {
           "title": "Pending annotations",
-          "supportingText": "Across {{count}} assigned projects",
-          "trend": "less than yesterday"
+          "supportingText": "Across {{count}} assigned projects"
         },
         "openAlerts": {
           "title": "Open alerts",
@@ -58,7 +48,6 @@
       },
       "trends": {
         "title": "Weekly annotations",
-        "description": "Evolution of completed annotations during the last 7 days.",
         "filterLabel": "Filter research group",
         "allGroups": "All research groups",
         "total_one": "{{count}} annotation",
@@ -67,15 +56,11 @@
       "projects": {
         "advancedTitle": "Most advanced",
         "recentTitle": "Recent",
-        "open": "Open",
         "viewAll": "View all",
-        "progress": "Progress",
-        "pendingAnnotations": "{{count}} pending",
         "viewLabel": "Projects shown"
       },
       "activity": {
-        "title": "Notifications",
-        "description": "The same relevant updates available from the header."
+        "title": "Notifications"
       }
     },
     "profile": {

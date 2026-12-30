@@ -80,7 +80,6 @@
     },
     "oauth": {
       "providerFallback": "OAuth",
-      "title": "{{provider}} Sign In",
       "completing": "Completing authentication...",
       "errors": {
         "default": "OAuth sign-in could not be completed. Please try again.",
@@ -94,7 +93,6 @@
       }
     },
     "errors": {
-      "emailExists": "Email already registered: {{email}}",
       "unexpected": {
         "login": "Unexpected error during log in. Please try again.",
         "signup": "Unexpected error during sign up. Please try again.",

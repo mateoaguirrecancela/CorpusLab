@@ -29,7 +29,6 @@
       "required": "Este campo es obligatorio."
     },
     "notFound": {
-      "documentTitle": "Página no encontrada | CorpusLab",
       "code": "Error 404",
       "name": "Página no encontrada",
       "primaryAction": "Volver al inicio",

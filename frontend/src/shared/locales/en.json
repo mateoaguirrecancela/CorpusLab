@@ -29,7 +29,6 @@
       "required": "This field is required."
     },
     "notFound": {
-      "documentTitle": "Page not found | CorpusLab",
       "code": "Error 404",
       "name": "Not Found",
       "primaryAction": "Back to home",

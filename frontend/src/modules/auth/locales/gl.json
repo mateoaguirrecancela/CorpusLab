@@ -80,7 +80,6 @@
     },
     "oauth": {
       "providerFallback": "OAuth",
-      "title": "Inicio con {{provider}}",
       "completing": "Completando autenticación...",
       "errors": {
         "default": "Non se puido completar o inicio con OAuth. Téntao de novo.",
@@ -94,7 +93,6 @@
       }
     },
     "errors": {
-      "emailExists": "Correo xa rexistrado: {{email}}",
       "unexpected": {
         "login": "Erro inesperado ao iniciar sesión. Téntao de novo.",
         "signup": "Erro inesperado ao crear a conta. Téntao de novo.",
