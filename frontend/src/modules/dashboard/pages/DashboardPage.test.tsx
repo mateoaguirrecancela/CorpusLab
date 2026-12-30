@@ -119,6 +119,23 @@ describe('DashboardPage inside the app shell', () => {
     await waitFor(() => expect(sentTo('POST /notifications/read-all')).toHaveLength(1));
   });
 
+  it('marks all the notifications as read from the dashboard', async () => {
+    const { sentTo, user } = openPage();
+
+    await user.click(await screen.findByRole('button', { name: 'Read all' }));
+
+    await waitFor(() => expect(sentTo('POST /notifications/read-all')).toHaveLength(1));
+  });
+
+  it('does not offer to read all when everything is read', async () => {
+    openPage({
+      'GET /notifications': { notifications: [notification({ read: true })], unreadCount: 0 },
+    });
+
+    expect(await screen.findByText('Annotation warning')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Read all' })).not.toBeInTheDocument();
+  });
+
   it('marks the current page in the side menu and in the mobile bar', async () => {
     openPage();
 

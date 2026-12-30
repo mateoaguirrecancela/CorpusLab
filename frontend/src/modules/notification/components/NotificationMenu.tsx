@@ -81,17 +81,19 @@ export function NotificationMenu({ isCollapsed }: NotificationMenuProps) {
         side="right"
         sideOffset={16}
       >
-        <div className="flex items-center justify-between">
+        <div className="flex min-h-8 items-center justify-between">
           <h2 className="text-heading">{t('notification.title')}</h2>
-          <Button
-            disabled={!canMarkAllAsRead}
-            onClick={markAllNotificationsAsRead}
-            size="sm"
-            type="button"
-            variant="ghost"
-          >
-            {t('notification.markAllRead')}
-          </Button>
+          {unreadCount > 0 && (
+            <Button
+              disabled={!canMarkAllAsRead}
+              onClick={markAllNotificationsAsRead}
+              size="sm"
+              type="button"
+              variant="ghost"
+            >
+              {t('notification.markAllRead')}
+            </Button>
+          )}
         </div>
 
         <div className="max-h-[min(28rem,65dvh)] overflow-y-auto">

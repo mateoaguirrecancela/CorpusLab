@@ -5,17 +5,17 @@ import { ActivityFeedAside } from '@/modules/dashboard/components/ActivityFeedAs
 import { AnnotationTrendsChart } from '@/modules/dashboard/components/AnnotationTrendsChart';
 import { DashboardKPIs } from '@/modules/dashboard/components/DashboardKPIs';
 import { DashboardProjectsSection } from '@/modules/dashboard/components/DashboardProjectsSection';
-import { useActivityFeed } from '@/modules/dashboard/hooks/useActivityFeed';
 import { useAnnotationTrends } from '@/modules/dashboard/hooks/useAnnotationTrends';
 import { useDashboardMetrics } from '@/modules/dashboard/hooks/useDashboardMetrics';
 import { useDashboardProjects } from '@/modules/dashboard/hooks/useDashboardProjects';
+import { useNotificationMenu } from '@/modules/notification/hooks/useNotificationMenu';
 
 export default function DashboardPage() {
   const { t } = useTranslation();
   const metricsState = useDashboardMetrics();
   const trendsState = useAnnotationTrends();
   const projectsState = useDashboardProjects();
-  const activityState = useActivityFeed();
+  const notificationsState = useNotificationMenu();
 
   return (
     <PageContainer className="space-y-4">
@@ -52,10 +52,13 @@ export default function DashboardPage() {
           <div className="min-h-0 xl:relative">
             <div className="xl:absolute xl:inset-0">
               <ActivityFeedAside
-                listStatus={activityState.listStatus}
-                locale={activityState.locale}
-                notifications={activityState.notifications}
-                onNotificationClick={activityState.markNotificationAsRead}
+                canMarkAllAsRead={notificationsState.canMarkAllAsRead}
+                listStatus={notificationsState.listStatus}
+                locale={notificationsState.locale}
+                notifications={notificationsState.notifications}
+                unreadCount={notificationsState.unreadCount}
+                onMarkAllAsRead={notificationsState.markAllNotificationsAsRead}
+                onNotificationClick={notificationsState.markNotificationAsRead}
               />
             </div>
           </div>
