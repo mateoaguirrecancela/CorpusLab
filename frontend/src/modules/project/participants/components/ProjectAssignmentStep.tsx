@@ -1,21 +1,18 @@
 import { useTranslation } from 'react-i18next';
 import { ProjectCreateStepLayout } from '@/modules/project/setup/components/ProjectCreateStepLayout';
 import { ProjectAssignmentMembersList } from '@/modules/project/participants/components/ProjectAssignmentMembersList';
-import { useProjectAssignmentStep } from '@/modules/project/participants/hooks/useProjectAssignmentStep';
-import { type ProjectParticipantAssignment } from '@/modules/project/shared/types/project';
+import { type ProjectAssignmentStepState } from '@/modules/project/participants/hooks/useProjectAssignmentStep';
 
 type ProjectAssignmentStepProps = Readonly<{
-  groupId: number;
+  assignment: ProjectAssignmentStepState;
   isSubmitting?: boolean;
   onBack: () => void;
-  onCompleted: (participantAssignments: ProjectParticipantAssignment[]) => void | Promise<void>;
 }>;
 
 export function ProjectAssignmentStep({
-  groupId,
+  assignment,
   isSubmitting = false,
   onBack,
-  onCompleted,
 }: ProjectAssignmentStepProps) {
   const { t } = useTranslation();
   const {
@@ -26,7 +23,7 @@ export function ProjectAssignmentStep({
     isLoading,
     members,
     toggleSelection,
-  } = useProjectAssignmentStep({ groupId, onCompleted });
+  } = assignment;
 
   return (
     <ProjectCreateStepLayout

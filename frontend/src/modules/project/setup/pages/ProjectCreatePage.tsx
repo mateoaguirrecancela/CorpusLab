@@ -7,6 +7,7 @@ import { ProjectCreateDatasetStep } from '@/modules/project/setup/components/Pro
 import { ProjectCreateInfoStep } from '@/modules/project/setup/components/ProjectCreateInfoStep';
 import { ProjectCreateProgress } from '@/modules/project/setup/components/ProjectCreateProgress';
 import { ProjectAssignmentStep } from '@/modules/project/participants/components/ProjectAssignmentStep';
+import { useProjectAssignmentStep } from '@/modules/project/participants/hooks/useProjectAssignmentStep';
 import { ProjectSetupGuidelineStep } from '@/modules/project/setup/components/ProjectSetupGuidelineStep';
 import { ProjectSetupTaskStep } from '@/modules/project/setup/components/ProjectSetupTaskStep';
 import { ProjectSetupAnnotationTargetField } from '@/modules/project/setup/components/sections/ProjectSetupAnnotationTargetField';
@@ -50,6 +51,12 @@ export default function ProjectCreatePage() {
 
   // Kept here so going back to a step does not lose what was filled in.
   const setup = useProjectSetupStep({ datasetFiles: selectedFiles, onCompleted: setupCompleted });
+  // The researchers of the group are not requested until the team step is reached.
+  const hasTeamStep = isPositiveId(numericGroupId) && projectSetupPayload !== null;
+  const assignment = useProjectAssignmentStep({
+    groupId: hasTeamStep ? numericGroupId : 0,
+    onCompleted: finalizeProject,
+  });
   const canStart = !isLoadingGroups && manageableGroups.length > 0;
   useHideMobileNavigation(canStart);
 
@@ -121,13 +128,12 @@ export default function ProjectCreatePage() {
       return <ProjectSetupGuidelineStep onBack={() => setCurrentStep(3)} setup={setup} />;
     }
 
-    if (isPositiveId(numericGroupId) && projectSetupPayload !== null) {
+    if (hasTeamStep) {
       return (
         <ProjectAssignmentStep
-          groupId={numericGroupId}
+          assignment={assignment}
           isSubmitting={isFinalizingProject}
           onBack={() => setCurrentStep(4)}
-          onCompleted={(participantAssignments) => void finalizeProject(participantAssignments)}
         />
       );
     }

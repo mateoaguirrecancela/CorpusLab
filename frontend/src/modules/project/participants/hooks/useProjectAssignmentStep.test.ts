@@ -68,6 +68,20 @@ describe('useProjectAssignmentStep', () => {
     expect(result.current.assignmentByUserId[9]).toBe('GROUP_B');
   });
 
+  it('keeps a separate selection for each group', () => {
+    const { rerender, result } = renderHook(
+      ({ groupId }) => useProjectAssignmentStep({ groupId, onCompleted: vi.fn() }),
+      { initialProps: { groupId: 1 } },
+    );
+    act(() => result.current.toggleSelection(5));
+
+    rerender({ groupId: 2 });
+    expect(result.current.assignmentByUserId).toEqual({ 9: 'GROUP_A' });
+
+    rerender({ groupId: 1 });
+    expect(result.current.assignmentByUserId).toEqual({ 9: 'GROUP_A', 5: 'GROUP_A' });
+  });
+
   it('handleAssign forwards the resolved participant assignments', async () => {
     const onCompleted = vi.fn();
     const { result } = renderHook(() => useProjectAssignmentStep({ groupId: 1, onCompleted }));

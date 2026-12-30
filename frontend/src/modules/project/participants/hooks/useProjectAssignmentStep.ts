@@ -18,7 +18,7 @@ type UseProjectAssignmentStepParams = Readonly<{
   onCompleted: (participantAssignments: ProjectParticipantAssignment[]) => void | Promise<void>;
 }>;
 
-type UseProjectAssignmentStepResult = Readonly<{
+export type ProjectAssignmentStepState = Readonly<{
   assignmentByUserId: AssignmentByUserId;
   creatorUserId: number | null;
   handleAssign: () => Promise<void>;
@@ -31,14 +31,18 @@ type UseProjectAssignmentStepResult = Readonly<{
 export function useProjectAssignmentStep({
   groupId,
   onCompleted,
-}: UseProjectAssignmentStepParams): UseProjectAssignmentStepResult {
+}: UseProjectAssignmentStepParams): ProjectAssignmentStepState {
   const {
     data: assignmentContext,
     isLoading,
     isError,
     error,
   } = useProjectAssignmentContextQuery(groupId);
-  const [assignmentByUserId, setAssignmentByUserId] = useState<AssignmentByUserId>({});
+  // By group, so that changing the group of the project does not carry its researchers over.
+  const [assignmentsByGroupId, setAssignmentsByGroupId] = useState<
+    Record<number, AssignmentByUserId>
+  >({});
+  const assignmentByUserId = assignmentsByGroupId[groupId];
 
   const creatorUserId = assignmentContext?.currentUserId ?? null;
   const members = useMemo(() => assignmentContext?.members ?? [], [assignmentContext?.members]);
@@ -69,9 +73,12 @@ export function useProjectAssignmentStep({
 
   const toggleSelection = useCallback(
     (userId: number) => {
-      setAssignmentByUserId((previous) => nextAssignmentByUserId(previous, userId, creatorUserId));
+      setAssignmentsByGroupId((previous) => ({
+        ...previous,
+        [groupId]: nextAssignmentByUserId(previous[groupId] ?? {}, userId, creatorUserId),
+      }));
     },
-    [creatorUserId],
+    [creatorUserId, groupId],
   );
 
   const handleAssign = useCallback(async () => {

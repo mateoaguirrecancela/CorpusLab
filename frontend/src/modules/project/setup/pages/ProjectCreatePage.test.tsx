@@ -112,6 +112,25 @@ describe('ProjectCreatePage', () => {
     );
   });
 
+  it('keeps the team when going back to a previous step', async () => {
+    const { user } = openPage();
+    await completeProjectAndData(user, new File(['x'], 'news.txt', { type: 'text/plain' }));
+    await user.click(nextButton());
+    await user.type(screen.getByRole('textbox', { name: 'Labels' }), 'Good{Enter}Bad{Enter}');
+    await user.click(nextButton());
+    await user.type(screen.getByRole('textbox', { name: 'Annotation guideline' }), 'Read it all');
+    await user.click(nextButton());
+    await user.click(await screen.findByRole('button', { name: 'Iago Rey: No group' }));
+
+    // All the way back to the task: continuing from there builds the setup again.
+    await user.click(screen.getByRole('button', { name: 'Data' }));
+    await user.click(nextButton());
+    await user.click(nextButton());
+    await user.click(nextButton());
+
+    expect(await screen.findByRole('button', { name: 'Iago Rey: Group A' })).toBeInTheDocument();
+  });
+
   it('does not offer entities for images', async () => {
     const { user } = openPage();
     await completeProjectAndData(user, new File(['x'], 'photo.png', { type: 'image/png' }));
