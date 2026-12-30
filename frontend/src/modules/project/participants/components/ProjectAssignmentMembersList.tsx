@@ -80,7 +80,7 @@ export function ProjectAssignmentMembersList({
               </Avatar>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold">{memberName}</p>
-                <p className="truncate text-xs text-muted-foreground">{member.email}</p>
+                <p className="truncate text-[0.8125rem] text-muted-foreground">{member.email}</p>
               </div>
               {group ? (
                 <Badge className={group === 'GROUP_B' ? 'bg-success text-card' : undefined}>

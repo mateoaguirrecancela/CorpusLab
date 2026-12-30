@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router';
+import { NameTile } from '@/components/common/NameTile';
 import { RoleBadge } from '@/components/common/RoleBadge';
 import { cn } from '@/shared/utils/cn';
 import { Progress } from '@/components/ui/progress';
@@ -35,10 +36,12 @@ function normalizeCompletionPercentage(value: number): number {
 /**
  * When there is room, the rows share the columns of the list: each one is as wide as its longest
  * text. The space between them is padding of the cells, so that a missing column takes none.
+ * At the edges of a card, it takes back part of the padding so that the highlighted row is
+ * equally far from every side.
  */
 export function EntityList({ children }: EntityListProps) {
   return (
-    <div className="@container -mx-2">
+    <div className="@container -mx-2 first:-mt-2 last:-mb-2">
       <ul className="flex flex-col @3xl:grid @3xl:grid-cols-[auto_minmax(0,1fr)_repeat(4,auto)]">
         {children}
       </ul>
@@ -83,11 +86,7 @@ export function EntityRow({
         aria-hidden
         className="row-span-2 self-start @3xl:col-start-1 @3xl:row-start-1 @3xl:self-center"
       >
-        {leading ?? (
-          <span className="grid size-9 place-items-center rounded-md bg-secondary text-[0.8125rem] font-semibold text-secondary-foreground">
-            {title.trim().slice(0, 2)}
-          </span>
-        )}
+        {leading ?? <NameTile name={title} />}
       </span>
       <span
         className={cn(
@@ -119,7 +118,7 @@ export function EntityRow({
       {to && (
         <ChevronRight
           aria-hidden
-          className="hidden h-4 w-8 pl-4 text-muted-foreground @3xl:col-start-6 @3xl:row-span-2 @3xl:row-start-1 @3xl:block"
+          className="hidden h-4 w-10 pl-6 text-muted-foreground @3xl:col-start-6 @3xl:row-span-2 @3xl:row-start-1 @3xl:block"
         />
       )}
       {trailing && (

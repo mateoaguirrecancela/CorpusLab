@@ -1,5 +1,6 @@
 import { Check, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { NameTile } from '@/components/common/NameTile';
 import { RoleBadge } from '@/components/common/RoleBadge';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
@@ -58,12 +59,7 @@ function ResearchGroupInvitationCard({
 
   return (
     <div className="flex items-center gap-3">
-      <span
-        aria-hidden
-        className="grid size-9 shrink-0 place-items-center rounded-md bg-secondary text-[0.8125rem] font-semibold text-secondary-foreground"
-      >
-        {invitation.researchGroupName.trim().slice(0, 2)}
-      </span>
+      <NameTile name={invitation.researchGroupName} />
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-semibold">{invitation.researchGroupName}</p>
         <p className="truncate text-[0.8125rem] text-muted-foreground">
