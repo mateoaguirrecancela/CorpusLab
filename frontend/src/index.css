@@ -7,7 +7,7 @@
 
 @theme {
   /* Only the opacity: a transform would move the bars that are fixed to the window. */
-  --animate-page: page-enter 150ms ease-out;
+  --animate-page: page-enter 200ms var(--ease-out);
 
   --animate-saved-notice: saved-notice 2s ease-out;
 

@@ -63,7 +63,7 @@ export function MobileNavigation() {
       <span
         aria-hidden
         className={cn(
-          'absolute inset-0 col-start-1 col-end-2 row-start-1 row-end-2 rounded-full bg-accent transition duration-250 ease-out motion-reduce:transition-none',
+          'absolute inset-0 col-start-1 col-end-2 row-start-1 row-end-2 rounded-full bg-accent transition duration-200 ease-out motion-reduce:transition-none',
           !isInSection && 'opacity-0',
         )}
         style={{ translate: `${highlightedIndex * 100}%` }}
