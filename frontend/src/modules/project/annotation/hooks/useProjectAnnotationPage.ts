@@ -177,9 +177,9 @@ export function useProjectAnnotationPage() {
   };
 
   const handleFinishAction = async () => {
-    await runAfterPersist(() =>
-      navigate(`/home/projects/${numericProjectId}`, { state: projectBackState }),
-    );
+    if (await handleBackNavigation()) {
+      navigate(`/home/projects/${numericProjectId}`, { state: projectBackState });
+    }
   };
 
   const completionPercentage = normalizeCompletionPercentage(

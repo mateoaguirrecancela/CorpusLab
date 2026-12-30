@@ -1,5 +1,6 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { Link, Outlet } from 'react-router';
+import { toast } from 'sonner';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAppShellStore } from '@/components/layout/useAppShellStore';
 import { SESSION_AUTH_TOKEN_STORAGE_KEY } from '@/modules/auth/constants/session';
@@ -143,6 +144,19 @@ describe('ProjectAnnotationPage', () => {
     expect(sentTo(`PUT ${STEPS}`)[0]).toMatchObject({
       annotation: { label: 'Person', notes: 'Clear' },
     });
+  });
+
+  it('goes back to the project after finishing, saying that it was saved', async () => {
+    const notify = vi.spyOn(toast, 'success');
+    const { pathname, user } = openPage({
+      [`GET ${STEPS}`]: annotationWorkspace(),
+      [`PUT ${STEPS}`]: savedStep,
+    });
+
+    await user.click(await screen.findByRole('button', { name: 'Finish annotation' }));
+
+    await waitFor(() => expect(pathname()).toBe('/home/projects/1'));
+    expect(notify).toHaveBeenCalledWith('Annotation was saved automatically.');
   });
 
   it('shows the guideline in the side panel', async () => {
