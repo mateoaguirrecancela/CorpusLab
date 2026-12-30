@@ -1,7 +1,10 @@
 import { Bell } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
-import { SIDEBAR_ITEM_CLASS_NAME } from '@/components/layout/navigationStyles';
+import {
+  SIDEBAR_ITEM_CLASS_NAME,
+  SIDEBAR_LABEL_CLASS_NAME,
+} from '@/components/layout/navigationStyles';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { NotificationList } from '@/modules/notification/components/NotificationList';
 import { cn } from '@/shared/utils/cn';
@@ -28,7 +31,7 @@ function NotificationUnreadIndicator({
     <span
       className={cn(
         'min-w-4.5 rounded-full bg-primary px-1.25 text-center text-[0.6875rem] leading-4.5 font-semibold text-primary-foreground max-md:absolute max-md:top-1 max-md:right-0.5 md:ml-auto',
-        isCollapsed && 'md:absolute md:top-0 md:-right-0.5',
+        isCollapsed && 'md:absolute md:top-0 md:left-6',
       )}
     >
       {unreadCount}
@@ -63,7 +66,9 @@ export function NotificationMenu({ isCollapsed }: NotificationMenuProps) {
         title={isCollapsed ? t('notification.title') : undefined}
       >
         <Bell aria-hidden />
-        <span className={cn('truncate max-md:sr-only', isCollapsed && 'md:sr-only')}>
+        <span
+          className={cn(SIDEBAR_LABEL_CLASS_NAME, 'max-md:sr-only', isCollapsed && 'md:opacity-0')}
+        >
           {t('notification.title')}
         </span>
         <NotificationUnreadIndicator isCollapsed={isCollapsed} unreadCount={unreadCount} />

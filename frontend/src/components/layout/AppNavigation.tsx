@@ -1,6 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router';
-import { SIDEBAR_ITEM_CLASS_NAME } from '@/components/layout/navigationStyles';
+import {
+  SIDEBAR_ITEM_CLASS_NAME,
+  SIDEBAR_LABEL_CLASS_NAME,
+} from '@/components/layout/navigationStyles';
 import { APP_NAVIGATION_ITEMS } from '@/shared/constants/appNavigation';
 import { cn } from '@/shared/utils/cn';
 
@@ -26,7 +29,9 @@ export function SidebarNavigation({ isCollapsed }: SidebarNavigationProps) {
             to={to}
           >
             <Icon aria-hidden />
-            <span className={cn('truncate', isCollapsed && 'sr-only')}>{label}</span>
+            <span className={cn(SIDEBAR_LABEL_CLASS_NAME, isCollapsed && 'md:opacity-0')}>
+              {label}
+            </span>
           </NavLink>
         );
       })}

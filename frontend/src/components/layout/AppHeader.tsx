@@ -6,7 +6,10 @@ import { Link, useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { Logo } from '@/components/common/Logo';
 import { SidebarNavigation } from '@/components/layout/AppNavigation';
-import { SIDEBAR_ITEM_CLASS_NAME } from '@/components/layout/navigationStyles';
+import {
+  SIDEBAR_ITEM_CLASS_NAME,
+  SIDEBAR_LABEL_CLASS_NAME,
+} from '@/components/layout/navigationStyles';
 import { ThemeMenuItem } from '@/components/layout/ThemeMenuItem';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -78,7 +81,7 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppHeaderProp
         isSidebarCollapsed ? 'md:w-15' : 'md:w-61',
       )}
     >
-      <div className="flex items-center md:justify-between">
+      <div className="flex items-center md:h-10 md:shrink-0 md:justify-between">
         <Link
           className={cn(
             'inline-flex items-center gap-2.5 rounded-lg px-1.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
@@ -98,7 +101,7 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppHeaderProp
           aria-label={sidebarToggleLabel}
           className={cn(
             'hidden bg-transparent text-muted-foreground aria-expanded:bg-transparent aria-expanded:text-muted-foreground aria-expanded:hover:bg-accent md:inline-flex',
-            isSidebarCollapsed && 'md:w-full md:rounded-lg',
+            isSidebarCollapsed && 'md:size-10 md:rounded-lg md:transition-colors',
           )}
           onClick={onToggleSidebar}
           size="icon"
@@ -128,9 +131,9 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppHeaderProp
           <DropdownMenuTrigger
             className={cn(
               SIDEBAR_ITEM_CLASS_NAME,
-              'justify-center max-md:size-11 max-md:rounded-full max-md:p-0 md:justify-start md:px-1.5',
+              'justify-center max-md:size-11 max-md:rounded-full max-md:p-0 md:justify-start',
             )}
-            title={isSidebarCollapsed ? userLabel : undefined}
+            title={userLabel}
           >
             <Avatar className="size-8 md:size-7">
               <AvatarFallback className="bg-linear-135 from-[#4B3BFF] to-[#C2410C] text-white">
@@ -139,8 +142,9 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppHeaderProp
             </Avatar>
             <span
               className={cn(
-                'truncate text-foreground max-md:sr-only',
-                isSidebarCollapsed && 'md:sr-only',
+                SIDEBAR_LABEL_CLASS_NAME,
+                'text-foreground max-md:sr-only',
+                isSidebarCollapsed && 'md:opacity-0',
               )}
             >
               {userLabel}
@@ -148,13 +152,16 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppHeaderProp
           </DropdownMenuTrigger>
           <DropdownMenuContent
             align="end"
-            className="md:w-60"
+            className="md:w-auto md:max-w-80 md:min-w-60"
             isSheetOnMobile
             side="right"
             sideOffset={16}
           >
             {profile?.email && (
-              <p className="mb-1.5 truncate border-b px-2.5 pt-1.5 pb-2.5 text-xs text-muted-foreground">
+              <p
+                className="mb-1.5 truncate border-b px-2.5 pt-1.5 pb-2.5 text-xs text-muted-foreground"
+                title={profile.email}
+              >
                 {profile.email}
               </p>
             )}
