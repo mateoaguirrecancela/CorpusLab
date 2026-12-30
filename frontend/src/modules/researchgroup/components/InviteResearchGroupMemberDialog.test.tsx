@@ -94,6 +94,32 @@ describe('InviteResearchGroupMemberDialog', () => {
     expect(screen.queryByText('researchGroup.invite.invalidEmail')).not.toBeInTheDocument();
   });
 
+  it('shows the email error after leaving the field and removes it once corrected', async () => {
+    const user = await openDialog();
+    const email = screen.getByLabelText('researchGroup.invite.emailLabel');
+
+    await user.type(email, 'a@b');
+    await user.tab();
+
+    expect(await screen.findByText('researchGroup.invite.invalidEmail')).toBeInTheDocument();
+    expect(email).toHaveAttribute('aria-invalid', 'true');
+
+    await user.type(email, '.com');
+
+    await waitFor(() => expect(email).toHaveAttribute('aria-invalid', 'false'));
+    expect(screen.queryByText('researchGroup.invite.invalidEmail')).not.toBeInTheDocument();
+  });
+
+  it('does not complain about an empty email when leaving the field', async () => {
+    const user = await openDialog();
+    const email = screen.getByLabelText('researchGroup.invite.emailLabel');
+
+    await user.click(email);
+    await user.tab();
+
+    expect(email).toHaveAttribute('aria-invalid', 'false');
+  });
+
   it('copies the invitation code and shows a success toast', async () => {
     const user = await openDialog();
 

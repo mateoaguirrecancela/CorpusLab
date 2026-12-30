@@ -52,7 +52,7 @@ export function InviteResearchGroupMemberDialog({
   });
   const {
     control,
-    formState: { isValid },
+    formState: { errors, isValid, touchedFields },
     handleSubmit,
     reset,
     setValue,
@@ -144,10 +144,17 @@ export function InviteResearchGroupMemberDialog({
             inputProps={{
               autoFocus: true,
               maxLength: 254,
+              // The error waits until the field is left, not to flag an email still being typed.
+              onBlur: () => {
+                if (email) {
+                  setValue('email', email, { shouldTouch: true, shouldValidate: true });
+                }
+              },
               required: true,
             }}
             inputType="email"
             label={t('researchGroup.invite.emailLabel')}
+            message={touchedFields.email ? errors.email?.message : undefined}
             onValueChange={(nextEmail) =>
               setValue('email', nextEmail, DIRTY_VALIDATED_FIELD_OPTIONS)
             }
