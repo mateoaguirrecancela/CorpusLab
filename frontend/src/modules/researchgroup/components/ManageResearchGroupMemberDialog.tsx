@@ -85,7 +85,7 @@ export function ManageResearchGroupMemberDialog({
       <DropdownMenu open={open} onOpenChange={setOpen}>
         <DropdownMenuTrigger render={trigger} />
 
-        <DropdownMenuContent align="end" className="w-48">
+        <DropdownMenuContent align="end" className="w-60">
           <DropdownMenuItem
             closeOnClick={false}
             disabled={isBusy}
