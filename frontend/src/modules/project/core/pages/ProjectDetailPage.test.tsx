@@ -124,13 +124,13 @@ describe('ProjectDetailPage', () => {
       'GET /projects/1/guideline-pdf': new ApiFile('%PDF', 'application/pdf'),
     });
     expect(await screen.findByText('Annotation guideline')).toBeInTheDocument();
-    const [downloadGuideline, downloadDataset] = screen.getAllByRole('button', {
+    const [downloadDataset, downloadGuideline] = screen.getAllByRole('button', {
       name: 'Download',
     });
 
-    await user.click(downloadGuideline);
-    await waitFor(() => expect(createObjectURL).toHaveBeenCalledTimes(1));
     await user.click(downloadDataset);
+    await waitFor(() => expect(createObjectURL).toHaveBeenCalledTimes(1));
+    await user.click(downloadGuideline);
     await waitFor(() => expect(createObjectURL).toHaveBeenCalledTimes(2));
   });
 

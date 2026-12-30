@@ -23,7 +23,9 @@ export function FileRow({ children, details, name }: FileRowProps) {
           <File aria-hidden className="size-4" />
         </span>
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium">{name}</p>
+          <p className="truncate text-sm font-medium" title={name}>
+            {name}
+          </p>
           <p className="text-xs text-muted-foreground">{details}</p>
         </div>
       </div>

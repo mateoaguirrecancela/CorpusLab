@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/common/EmptyState';
 import { PageContainer } from '@/components/common/PageContainer';
-import { Card, CardContent } from '@/components/ui/card';
 import { ProjectDatasetSection } from '@/modules/project/core/components/detail/ProjectDatasetSection';
 import { ProjectDetailHeaderActions } from '@/modules/project/core/components/detail/ProjectDetailHeaderActions';
 import { ProjectGuidelineSection } from '@/modules/project/core/components/detail/ProjectGuidelineSection';
@@ -55,25 +54,21 @@ export default function ProjectDetailPage() {
 
           <ProjectParticipantsSection project={project} />
 
-          <Card>
-            <CardContent className="grid gap-6 md:grid-cols-2 md:gap-8">
-              <ProjectGuidelineSection
-                onDownloadGuidelinePdf={downloadGuidelinePdf}
-                onOpenGuidelinePdf={openGuidelinePdf}
-                project={project}
-              />
-
-              <ProjectDatasetSection
-                onDownloadDatasetFile={(datasetItemId, fallbackFileName) =>
-                  void downloadDatasetFile(datasetItemId, fallbackFileName)
-                }
-                onOpenDatasetFile={(datasetItemId) => void openDatasetFile(datasetItemId)}
-                project={project}
-              />
-            </CardContent>
-          </Card>
-
           {project.projectType !== 'SEQ2SEQ' && <ProjectLabelsSection project={project} />}
+
+          <ProjectDatasetSection
+            onDownloadDatasetFile={(datasetItemId, fallbackFileName) =>
+              void downloadDatasetFile(datasetItemId, fallbackFileName)
+            }
+            onOpenDatasetFile={(datasetItemId) => void openDatasetFile(datasetItemId)}
+            project={project}
+          />
+
+          <ProjectGuidelineSection
+            onDownloadGuidelinePdf={downloadGuidelinePdf}
+            onOpenGuidelinePdf={openGuidelinePdf}
+            project={project}
+          />
         </div>
       )}
     </PageContainer>
