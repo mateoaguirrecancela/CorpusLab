@@ -19,6 +19,9 @@ type DashboardProjectsSectionProps = Readonly<{
 
 type ProjectsView = 'recent' | 'advanced';
 
+/** The rows of the list have their own padding; a message needs it to match the other cards. */
+const MESSAGE_CLASS_NAME = 'pt-2';
+
 export function DashboardProjectsSection({
   advancedProjects,
   errorMessage,
@@ -30,18 +33,54 @@ export function DashboardProjectsSection({
   const [view, setView] = useState<ProjectsView>('recent');
   const projects = view === 'recent' ? recentProjects : advancedProjects;
 
-  if (isLoading) {
-    return <EmptyState status="loading">{t('home.dashboard.loading.projects')}</EmptyState>;
-  }
+  function renderProjects() {
+    if (isLoading) {
+      return (
+        <EmptyState className={MESSAGE_CLASS_NAME} status="loading">
+          {t('home.dashboard.loading.projects')}
+        </EmptyState>
+      );
+    }
 
-  if (errorMessage.length > 0) {
-    return <EmptyState status="error">{errorMessage}</EmptyState>;
+    if (errorMessage.length > 0) {
+      return (
+        <EmptyState className={MESSAGE_CLASS_NAME} status="error">
+          {errorMessage}
+        </EmptyState>
+      );
+    }
+
+    if (projects.length === 0) {
+      return (
+        <EmptyState className={MESSAGE_CLASS_NAME}>
+          {view === 'recent'
+            ? t('home.dashboard.empty.recentProjects')
+            : t('home.dashboard.empty.advancedProjects')}
+        </EmptyState>
+      );
+    }
+
+    return (
+      <EntityList>
+        {projects.map((project) => (
+          <EntityRow
+            completionPercentage={project.completionPercentage}
+            description={project.researchGroupName}
+            key={project.id}
+            linkState={{ from: '/home' } satisfies BackState}
+            roleLabel={t(participantRoleI18nKey(project.participantRole))}
+            title={project.name}
+            to={`/home/projects/${project.id}`}
+          />
+        ))}
+      </EntityList>
+    );
   }
 
   return (
     <Card>
       <CardContent>
-        <div className="mb-2 flex items-center justify-between gap-3">
+        <div className="mb-3 flex items-center justify-between gap-3">
           <SegmentedControl
             label={t('home.dashboard.projects.viewLabel')}
             onValueChange={setView}
@@ -56,27 +95,7 @@ export function DashboardProjectsSection({
           </Button>
         </div>
 
-        {projects.length === 0 ? (
-          <EmptyState>
-            {view === 'recent'
-              ? t('home.dashboard.empty.recentProjects')
-              : t('home.dashboard.empty.advancedProjects')}
-          </EmptyState>
-        ) : (
-          <EntityList>
-            {projects.map((project) => (
-              <EntityRow
-                completionPercentage={project.completionPercentage}
-                description={project.researchGroupName}
-                key={project.id}
-                linkState={{ from: '/home' } satisfies BackState}
-                roleLabel={t(participantRoleI18nKey(project.participantRole))}
-                title={project.name}
-                to={`/home/projects/${project.id}`}
-              />
-            ))}
-          </EntityList>
-        )}
+        {renderProjects()}
       </CardContent>
     </Card>
   );

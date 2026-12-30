@@ -1,6 +1,6 @@
 import { api } from '@/app/config/axiosInstance';
 import i18n from '@/app/config/i18n';
-import { extractApiErrorMessage } from '@/shared/api/apiErrors';
+import { extractLoadErrorMessage } from '@/shared/api/apiErrors';
 import {
   type AnnotationTrendsResponse,
   type DashboardMetricsResponse,
@@ -23,13 +23,13 @@ export async function getDashboardProjects(): Promise<DashboardProjectsResponse>
 }
 
 export function getDashboardMetricsErrorMessage(error: unknown): string {
-  return extractApiErrorMessage(error, i18n.t('home.dashboard.errors.metricsLoadFailed'));
+  return extractLoadErrorMessage(error, i18n.t('home.dashboard.errors.metricsLoadFailed'));
 }
 
 export function getAnnotationTrendsErrorMessage(error: unknown): string {
-  return extractApiErrorMessage(error, i18n.t('home.dashboard.errors.trendsLoadFailed'));
+  return extractLoadErrorMessage(error, i18n.t('home.dashboard.errors.trendsLoadFailed'));
 }
 
 export function getDashboardProjectsErrorMessage(error: unknown): string {
-  return extractApiErrorMessage(error, i18n.t('home.dashboard.errors.projectsLoadFailed'));
+  return extractLoadErrorMessage(error, i18n.t('home.dashboard.errors.projectsLoadFailed'));
 }

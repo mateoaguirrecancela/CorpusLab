@@ -12,6 +12,7 @@ import {
   type DashboardMetricTrendDirection,
   type DashboardMetricsResponse,
 } from '@/modules/dashboard/types/dashboard';
+import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 
 type DashboardMetricsState = Readonly<{
   errorMessage: string;
@@ -85,9 +86,14 @@ export function useDashboardMetrics(): DashboardMetricsState {
   });
 
   const metrics = useMemo<DashboardMetric[]>(() => buildMetrics(query.data, t), [query.data, t]);
+  const errorMessage = useLoadErrorMessage(
+    query,
+    getDashboardMetricsErrorMessage,
+    'dashboard-metrics-load-error',
+  );
 
   return {
-    errorMessage: query.isError ? getDashboardMetricsErrorMessage(query.error) : '',
+    errorMessage,
     isLoading: query.isLoading,
     metrics,
   };

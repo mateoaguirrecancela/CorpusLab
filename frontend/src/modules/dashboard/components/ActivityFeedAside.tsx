@@ -7,6 +7,7 @@ import { type NotificationListStatus } from '@/modules/notification/utils/notifi
 
 type ActivityFeedAsideProps = Readonly<{
   canMarkAllAsRead: boolean;
+  errorMessage: string;
   listStatus: NotificationListStatus;
   locale: string;
   notifications: NotificationItem[];
@@ -17,6 +18,7 @@ type ActivityFeedAsideProps = Readonly<{
 
 export function ActivityFeedAside({
   canMarkAllAsRead,
+  errorMessage,
   listStatus,
   locale,
   notifications,
@@ -50,6 +52,7 @@ export function ActivityFeedAside({
 
         <CardContent className="min-h-0 flex-1 overflow-y-auto">
           <NotificationList
+            errorMessage={errorMessage}
             locale={locale}
             notifications={notifications}
             status={listStatus}

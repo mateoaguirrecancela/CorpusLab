@@ -53,6 +53,7 @@ export default function DashboardPage() {
             <div className="xl:absolute xl:inset-0">
               <ActivityFeedAside
                 canMarkAllAsRead={notificationsState.canMarkAllAsRead}
+                errorMessage={notificationsState.errorMessage}
                 listStatus={notificationsState.listStatus}
                 locale={notificationsState.locale}
                 notifications={notificationsState.notifications}

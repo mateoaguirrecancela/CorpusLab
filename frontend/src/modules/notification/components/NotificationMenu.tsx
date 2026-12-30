@@ -42,6 +42,7 @@ function NotificationUnreadIndicator({
 export function NotificationMenu({ isCollapsed }: NotificationMenuProps) {
   const {
     canMarkAllAsRead,
+    errorMessage,
     listStatus,
     locale,
     markAllNotificationsAsRead,
@@ -98,6 +99,7 @@ export function NotificationMenu({ isCollapsed }: NotificationMenuProps) {
 
         <div className="-mx-2 -mb-2 max-h-[min(28rem,65dvh)] overflow-y-auto px-2 pb-2">
           <NotificationList
+            errorMessage={errorMessage}
             locale={locale}
             notifications={notifications}
             status={listStatus}

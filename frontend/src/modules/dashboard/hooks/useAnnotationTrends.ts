@@ -13,6 +13,7 @@ import {
   type AnnotationTrendSeries,
   type AnnotationTrendsResponse,
 } from '@/modules/dashboard/types/dashboard';
+import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 
 type AnnotationTrendsState = Readonly<{
   data: AnnotationTrendDatum[];
@@ -93,10 +94,15 @@ export function useAnnotationTrends(): AnnotationTrendsState {
     return allSeries.filter((item) => item.dataKey === effectiveSelectedGroupFilter);
   }, [allSeries, effectiveSelectedGroupFilter]);
   const data = useMemo(() => toChartData(query.data, locale), [locale, query.data]);
+  const errorMessage = useLoadErrorMessage(
+    query,
+    getAnnotationTrendsErrorMessage,
+    'dashboard-trends-load-error',
+  );
 
   return {
     data,
-    errorMessage: query.isError ? getAnnotationTrendsErrorMessage(query.error) : '',
+    errorMessage,
     filterOptions,
     isLoading: query.isLoading,
     selectedGroupFilter: effectiveSelectedGroupFilter,

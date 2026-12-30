@@ -133,7 +133,13 @@ export function DashboardKPIs({ errorMessage, isLoading, metrics }: DashboardKPI
   }
 
   if (errorMessage.length > 0) {
-    return <EmptyState status="error">{errorMessage}</EmptyState>;
+    return (
+      <Card>
+        <CardContent>
+          <EmptyState status="error">{errorMessage}</EmptyState>
+        </CardContent>
+      </Card>
+    );
   }
 
   if (metrics.length === 0) {

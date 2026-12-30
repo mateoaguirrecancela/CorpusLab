@@ -1,6 +1,6 @@
 import { api } from '@/app/config/axiosInstance';
 import i18n, { getResolvedLanguage } from '@/app/config/i18n';
-import { extractApiErrorMessage } from '@/shared/api/apiErrors';
+import { extractApiErrorMessage, extractLoadErrorMessage } from '@/shared/api/apiErrors';
 import { getSessionToken } from '@/modules/auth/services/sessionService';
 import {
   type NotificationItem,
@@ -81,7 +81,7 @@ async function readNotificationEventStream(
 }
 
 export function getNotificationsErrorMessage(error: unknown): string {
-  return extractApiErrorMessage(error, i18n.t('notification.errors.loadFailed'));
+  return extractLoadErrorMessage(error, i18n.t('notification.errors.loadFailed'));
 }
 
 export function getMarkNotificationReadErrorMessage(error: unknown): string {

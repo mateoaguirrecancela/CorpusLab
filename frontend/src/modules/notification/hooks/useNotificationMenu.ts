@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { useToastMessages } from '@/shared/hooks/useToastMessages';
+import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 import { getResolvedLanguage } from '@/app/config/i18n';
 import {
   useMarkAllNotificationsAsReadMutation,
@@ -25,31 +25,25 @@ const NOTIFICATIONS_LIMIT = 10;
 
 export function useNotificationMenu() {
   const { i18n } = useTranslation();
-  const {
-    data: notificationsData,
-    error: notificationsError,
-    isError: isNotificationsError,
-    isLoading: isNotificationsLoading,
-  } = useNotificationsQuery(NOTIFICATIONS_LIMIT);
+  const notificationsQuery = useNotificationsQuery(NOTIFICATIONS_LIMIT);
   const markNotificationAsReadMutation = useMarkNotificationAsReadMutation();
   const markAllNotificationsAsReadMutation = useMarkAllNotificationsAsReadMutation();
-  const notifications = getNotifications(notificationsData);
-  const unreadCount = getUnreadCount(notificationsData);
+  const notifications = getNotifications(notificationsQuery.data);
+  const unreadCount = getUnreadCount(notificationsQuery.data);
+  const errorMessage = useLoadErrorMessage(
+    notificationsQuery,
+    getNotificationsErrorMessage,
+    'notifications-load-error',
+  );
   const listStatus = getNotificationListStatus({
-    isError: isNotificationsError,
-    isLoading: isNotificationsLoading,
+    isError: errorMessage.length > 0,
+    isLoading: notificationsQuery.isLoading,
     notifications,
   });
   const canMarkAllAsRead = canMarkAllNotificationsAsRead(
     unreadCount,
     markAllNotificationsAsReadMutation.isPending,
   );
-  const errorMessage = isNotificationsError ? getNotificationsErrorMessage(notificationsError) : '';
-
-  useToastMessages({
-    errorMessage,
-    errorToastId: 'notifications-load-error',
-  });
 
   const markNotificationAsRead = (notification: NotificationItem) => {
     if (!canMarkNotificationAsRead(notification.read, markNotificationAsReadMutation.isPending)) {
@@ -77,6 +71,7 @@ export function useNotificationMenu() {
 
   return {
     canMarkAllAsRead,
+    errorMessage,
     listStatus,
     locale: getResolvedLanguage(i18n),
     markAllNotificationsAsRead,

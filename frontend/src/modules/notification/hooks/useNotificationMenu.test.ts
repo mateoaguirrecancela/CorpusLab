@@ -154,7 +154,7 @@ describe('useNotificationMenu', () => {
     expect(toast.error).toHaveBeenCalledWith('mark-all-error');
   });
 
-  it('shows a load-error toast when the notifications query fails', () => {
+  it('returns the message, without a toast, when the notifications cannot be loaded', () => {
     vi.mocked(useNotificationsQuery).mockReturnValue({
       data: undefined,
       error: new Error('network error'),
@@ -162,9 +162,26 @@ describe('useNotificationMenu', () => {
       isLoading: false,
     } as never);
 
-    renderHook(() => useNotificationMenu());
+    const { result } = renderHook(() => useNotificationMenu());
 
     expect(getNotificationsErrorMessage).toHaveBeenCalled();
+    expect(result.current.errorMessage).toBe('notifications-load-error');
+    expect(result.current.listStatus).toBe('error');
+    expect(toast.error).not.toHaveBeenCalled();
+  });
+
+  it('keeps the notifications and shows a toast when updating them fails', () => {
+    vi.mocked(useNotificationsQuery).mockReturnValue({
+      data: { notifications: [notification], unreadCount: 1 },
+      error: new Error('network error'),
+      isError: true,
+      isLoading: false,
+    } as never);
+
+    const { result } = renderHook(() => useNotificationMenu());
+
+    expect(result.current.listStatus).toBe('ready');
+    expect(result.current.notifications).toEqual([notification]);
     expect(toast.error).toHaveBeenCalledWith('notifications-load-error', {
       id: 'notifications-load-error',
     });

@@ -11,6 +11,7 @@ import {
 import { type NotificationListStatus } from '@/modules/notification/utils/notificationMenu';
 
 type NotificationListProps = Readonly<{
+  errorMessage: string;
   locale: string;
   notifications: NotificationItem[];
   status: NotificationListStatus;
@@ -92,6 +93,7 @@ function NotificationListItem({ locale, notification, onClick }: NotificationLis
 }
 
 export function NotificationList({
+  errorMessage,
   locale,
   notifications,
   status,
@@ -106,7 +108,7 @@ export function NotificationList({
   }
 
   if (status === 'error') {
-    return null;
+    return <EmptyState status="error">{errorMessage}</EmptyState>;
   }
 
   return (

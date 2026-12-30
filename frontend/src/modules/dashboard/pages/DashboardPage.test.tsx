@@ -102,9 +102,24 @@ describe('DashboardPage inside the app shell', () => {
   });
 
   it('shows an error when the projects cannot be loaded', async () => {
-    openPage({ 'GET /dashboard/projects': new ApiFailure(500, 'Projects not available') });
+    openPage({ 'GET /dashboard/projects': new ApiFailure(500, 'Unexpected error, ID 1') });
 
-    expect(await screen.findByText('Projects not available')).toBeInTheDocument();
+    expect(await screen.findByText('We could not load dashboard projects.')).toBeInTheDocument();
+  });
+
+  it('shows an error in the dashboard and in the menu when notifications cannot be loaded', async () => {
+    const { user } = openPage({
+      'GET /notifications': new ApiFailure(500, 'Unexpected error, ID 1'),
+    });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Notifications could not be loaded.',
+    );
+    await user.click(screen.getByRole('button', { name: 'Open notifications menu' }));
+
+    expect(within(await screen.findByRole('dialog')).getByRole('alert')).toHaveTextContent(
+      'Notifications could not be loaded.',
+    );
   });
 
   it('marks notifications as read from the menu', async () => {
