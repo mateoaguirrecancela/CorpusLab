@@ -49,7 +49,7 @@ export function AnnotationGuidelineContent({
     <section>
       <h2 className="mb-3 text-heading">{title}</h2>
       {guidelineText ? (
-        <p className="text-[0.9375rem] leading-relaxed wrap-anywhere whitespace-pre-wrap">
+        <p className="text-base leading-relaxed wrap-anywhere whitespace-pre-wrap">
           {guidelineText}
         </p>
       ) : (

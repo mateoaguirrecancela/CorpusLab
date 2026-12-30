@@ -24,7 +24,7 @@ export function FileRow({ children, details, name }: FileRowProps) {
         </span>
         <div className="min-w-0">
           <p className="truncate text-sm font-medium">{name}</p>
-          <p className="text-[0.8125rem] text-muted-foreground">{details}</p>
+          <p className="text-xs text-muted-foreground">{details}</p>
         </div>
       </div>
       <div className="flex shrink-0 items-center">{children}</div>

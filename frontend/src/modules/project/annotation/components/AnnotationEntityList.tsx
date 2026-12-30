@@ -37,7 +37,7 @@ export function AnnotationEntityList({
 
         return (
           <div className="mt-3" key={labelName}>
-            <h3 className="flex items-center gap-2 text-[0.8125rem] font-medium">
+            <h3 className="flex items-center gap-2 text-sm font-medium">
               <span
                 aria-hidden
                 className="size-2.5 shrink-0 rounded-full bg-muted-foreground"

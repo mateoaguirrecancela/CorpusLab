@@ -71,7 +71,7 @@ function NotificationListItem({ locale, notification, onClick }: NotificationLis
       >
         <NotificationIcon type={notification.type} />
       </span>
-      <span className="min-w-0 text-[0.8125rem] leading-snug text-muted-foreground">
+      <span className="min-w-0 text-sm leading-snug text-muted-foreground">
         <span className="block text-sm font-semibold text-foreground">
           {getNotificationTitle(notification, t)}
         </span>

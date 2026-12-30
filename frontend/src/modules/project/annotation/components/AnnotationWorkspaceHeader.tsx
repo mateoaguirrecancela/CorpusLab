@@ -40,7 +40,7 @@ export function AnnotationWorkspaceHeader({
       />
       <div className="min-w-0 flex-1">
         <h1 className="truncate text-xl leading-7 font-semibold tracking-tight">{title}</h1>
-        <p className="truncate text-[0.8125rem] text-muted-foreground">{subtitle}</p>
+        <p className="truncate text-xs text-muted-foreground">{subtitle}</p>
       </div>
       {shouldShowHeaderProgress && (
         <div
@@ -55,9 +55,7 @@ export function AnnotationWorkspaceHeader({
             className="flex-1"
             value={completionPercentage}
           />
-          <span className="text-[0.8125rem] font-semibold tabular-nums">
-            {completionPercentage} %
-          </span>
+          <span className="text-sm font-semibold tabular-nums">{completionPercentage} %</span>
         </div>
       )}
     </header>

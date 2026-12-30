@@ -153,7 +153,7 @@ function AnnotationTrendAreaChart({ data, series }: AnnotationTrendAreaChartProp
         </ResponsiveContainer>
       </div>
 
-      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.8125rem] text-muted-foreground">
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
         {series.map((item) => (
           <li className="flex items-center gap-1.5" key={item.dataKey}>
             <span

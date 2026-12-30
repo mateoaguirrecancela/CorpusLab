@@ -82,10 +82,8 @@ function DashboardKpiCard({ metric }: Readonly<{ metric: DashboardMetric }>) {
           </span>
         </div>
 
-        <p className="text-[1.75rem] leading-tight font-semibold tracking-tight tabular-nums">
-          {formatMetricValue(metric.value, locale)}
-        </p>
-        <p className="mt-1 text-[0.8125rem] text-muted-foreground">
+        <p className="text-title tabular-nums">{formatMetricValue(metric.value, locale)}</p>
+        <p className="mt-1 text-xs text-muted-foreground">
           {metric.trend ? (
             <>
               <span className={getTrendClassName(metric.kind, metric.trend)}>

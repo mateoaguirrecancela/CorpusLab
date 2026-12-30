@@ -100,19 +100,19 @@ export function EntityRow({
         <RoleBadge label={roleLabel} />
       </span>
       {description && (
-        <span className="col-span-2 col-start-2 truncate text-[0.8125rem] leading-4.5 text-muted-foreground @3xl:col-span-1 @3xl:col-start-2 @3xl:row-start-2 @3xl:pl-3">
+        <span className="col-span-2 col-start-2 truncate text-xs text-muted-foreground @3xl:col-span-1 @3xl:col-start-2 @3xl:row-start-2 @3xl:pl-3">
           {description}
         </span>
       )}
       {meta && (
-        <span className="col-span-2 col-start-2 truncate text-[0.8125rem] text-muted-foreground @3xl:col-span-1 @3xl:col-start-3 @3xl:row-span-2 @3xl:row-start-1 @3xl:max-w-54 @3xl:justify-self-end @3xl:pl-6 @3xl:text-sm">
+        <span className="col-span-2 col-start-2 truncate text-xs text-muted-foreground @3xl:col-span-1 @3xl:col-start-3 @3xl:row-span-2 @3xl:row-start-1 @3xl:max-w-54 @3xl:justify-self-end @3xl:pl-6 @3xl:text-sm">
           {meta}
         </span>
       )}
       {completion !== undefined && (
         <span className="col-span-2 col-start-2 mt-1 flex items-center gap-3 @3xl:col-span-1 @3xl:col-start-4 @3xl:row-span-2 @3xl:row-start-1 @3xl:mt-0 @3xl:w-48 @3xl:pl-6">
           <Progress aria-hidden className="flex-1" value={completion} />
-          <span className="w-10 text-right text-[0.8125rem] tabular-nums">{completion} %</span>
+          <span className="w-10 text-right text-xs tabular-nums">{completion} %</span>
         </span>
       )}
       {to && (

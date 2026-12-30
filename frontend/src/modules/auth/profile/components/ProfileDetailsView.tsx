@@ -18,7 +18,7 @@ function ProfileRow({ label, value }: ProfileRowProps) {
   return (
     <div className={PROFILE_ROW_CLASS_NAME}>
       <dt className="text-sm font-medium text-muted-foreground">{label}</dt>
-      <dd className="text-[0.9375rem] font-medium wrap-anywhere">{value}</dd>
+      <dd className="text-sm font-medium wrap-anywhere">{value}</dd>
     </div>
   );
 }

@@ -44,12 +44,12 @@ function ProjectMetricsHeader({
     <div className="mb-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
       <h2 className="text-heading">{t('project.detail.metrics.title')}</h2>
       {coverage && showCoverage && (
-        <p className="text-[0.8125rem] text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           {t('project.detail.metrics.sample', coverage)}
         </p>
       )}
       {showLoading && metricsSupported && (
-        <span className="inline-flex items-center gap-2 text-[0.8125rem] text-muted-foreground">
+        <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
           <Spinner aria-hidden className="size-3.5" />
           {t('project.detail.metrics.loading')}
         </span>

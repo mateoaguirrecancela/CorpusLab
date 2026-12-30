@@ -55,7 +55,7 @@ export function ProjectOverviewSection({
         </div>
         <p
           aria-hidden
-          className="shrink-0 text-[3.5rem] leading-none font-semibold tracking-tighter tabular-nums md:text-6xl"
+          className="shrink-0 text-5xl leading-none font-semibold tracking-tighter tabular-nums md:text-6xl"
         >
           {completionPercentage} %
         </p>

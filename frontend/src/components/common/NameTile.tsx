@@ -5,7 +5,7 @@ export function NameTile({ name }: NameTileProps) {
   return (
     <span
       aria-hidden
-      className="grid size-9 shrink-0 place-items-center rounded-md bg-secondary text-[0.8125rem] font-semibold text-secondary-foreground"
+      className="grid size-9 shrink-0 place-items-center rounded-md bg-secondary text-xs font-semibold text-secondary-foreground"
     >
       {name.trim().slice(0, 2)}
     </span>

@@ -44,7 +44,7 @@ export function AnnotationFooterActions({
         <ChevronLeft />
       </Button>
 
-      <span className="text-[0.8125rem] font-medium tabular-nums md:ml-auto">
+      <span className="text-sm font-medium tabular-nums md:ml-auto">
         {t('project.annotationPage.position', {
           current: currentGlobalStepIndex,
           total: totalSteps,

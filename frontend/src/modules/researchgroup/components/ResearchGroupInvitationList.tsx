@@ -62,9 +62,7 @@ function ResearchGroupInvitationCard({
       <NameTile name={invitation.researchGroupName} />
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-semibold">{invitation.researchGroupName}</p>
-        <p className="truncate text-[0.8125rem] text-muted-foreground">
-          {invitation.inviterFullName}
-        </p>
+        <p className="truncate text-xs text-muted-foreground">{invitation.inviterFullName}</p>
       </div>
       <RoleBadge label={t(`researchGroup.roles.${invitation.role}`)} />
 

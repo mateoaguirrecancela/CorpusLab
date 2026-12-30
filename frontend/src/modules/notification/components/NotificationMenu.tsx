@@ -30,7 +30,7 @@ function NotificationUnreadIndicator({
   return (
     <span
       className={cn(
-        'min-w-4.5 rounded-full bg-primary px-1.25 text-center text-[0.6875rem] leading-4.5 font-semibold text-primary-foreground max-md:absolute max-md:top-1 max-md:right-0.5 md:ml-auto',
+        'min-w-4.5 rounded-full bg-primary px-1.25 text-center text-xs leading-4.5 font-semibold text-primary-foreground max-md:absolute max-md:top-1 max-md:right-0.5 md:ml-auto',
         isCollapsed && 'md:absolute md:top-0 md:left-6',
       )}
     >

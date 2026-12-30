@@ -84,7 +84,7 @@ export function ProjectTypeSelector({
             <span className="min-w-0 text-sm font-semibold">
               {t(option.titleKey)}
               {isDisabled && (
-                <span className="block text-[0.8125rem] font-normal">
+                <span className="block text-sm font-normal">
                   {t('project.create.nerDatasetIncompatibleHint')}
                 </span>
               )}
