@@ -198,7 +198,6 @@ export default function ProjectAnnotationPage() {
                 guidelineText={project?.guidelineText}
               />
             }
-            isGuidelinePdf={!project?.guidelineText && guidelinePdfUrl != null}
             isReviewMode={isReviewMode}
             notes={currentDraft.notes}
             onNotesChange={(notes) => updateDraft(currentStep, { notes })}

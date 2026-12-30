@@ -4,14 +4,12 @@ import { useTranslation } from 'react-i18next';
 import { SegmentedControl } from '@/components/common/SegmentedControl';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { cn } from '@/shared/utils/cn';
 import { type AnnotationSidePanelView } from '@/modules/project/annotation/stores/useAnnotationUIStore';
 
 type AnnotationSidePanelProps = Readonly<{
   /** Marked entities, only in projects that have them. */
   entityList: ReactNode;
   guideline: ReactNode;
-  isGuidelinePdf: boolean;
   isReviewMode: boolean;
   notes: string;
   view: AnnotationSidePanelView | null;
@@ -23,7 +21,6 @@ type AnnotationSidePanelProps = Readonly<{
 export function AnnotationSidePanel({
   entityList,
   guideline,
-  isGuidelinePdf,
   isReviewMode,
   notes,
   view,
@@ -69,10 +66,7 @@ export function AnnotationSidePanel({
   return (
     <aside
       aria-label={t('project.annotationPage.panelLabel')}
-      className={cn(
-        'flex shrink-0 flex-col gap-5 rounded-xl bg-card p-4 shadow-card max-md:order-2 max-md:mx-2 scroll-inset md:overflow-y-auto',
-        view === 'guide' && isGuidelinePdf ? 'md:w-140 md:max-w-[44vw]' : 'md:w-80',
-      )}
+      className="flex shrink-0 flex-col gap-5 rounded-xl bg-card p-4 shadow-card max-md:order-2 max-md:mx-2 scroll-inset md:overflow-y-auto md:w-1/3 md:max-w-140 md:min-w-80"
     >
       <div className="flex items-center gap-2">
         <SegmentedControl
