@@ -58,7 +58,7 @@ export function ProjectCreateDatasetStep({
         {canAddFiles && (
           <UploadDropzone
             accept={DATASET_ACCEPT}
-            isCompact={selectedFiles.length > 0}
+            description={t('project.create.fileFormats')}
             multiple
             onFilesChange={onFilesSelected}
             onFilesRejected={onFilesRejected}

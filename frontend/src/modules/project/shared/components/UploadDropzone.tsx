@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useId } from 'react';
 import { Upload } from 'lucide-react';
 import { useDropzone, type Accept, type FileRejection } from 'react-dropzone';
 import { cn } from '@/shared/utils/cn';
@@ -8,8 +8,7 @@ export type UploadDropzoneFileRejection = FileRejection;
 
 type UploadDropzoneProps = Readonly<{
   accept: Accept;
-  /** For adding more files when there are some already. */
-  isCompact?: boolean;
+  description?: string;
   multiple?: boolean;
   onFilesChange: (files: File[]) => void;
   onFilesRejected?: (fileRejections: FileRejection[]) => void;
@@ -18,12 +17,13 @@ type UploadDropzoneProps = Readonly<{
 
 export function UploadDropzone({
   accept,
-  isCompact = false,
+  description,
   multiple = false,
   onFilesChange,
   onFilesRejected,
   title,
 }: UploadDropzoneProps) {
+  const descriptionId = useId();
   const handleDrop = useCallback(
     (acceptedFiles: File[], fileRejections: FileRejection[]) => {
       if (acceptedFiles.length > 0) {
@@ -44,10 +44,10 @@ export function UploadDropzone({
     });
 
   const rootProps = getRootProps({
+    'aria-describedby': description ? descriptionId : undefined,
     'aria-label': title,
     className: cn(
-      'flex cursor-pointer items-center justify-center gap-3.5 rounded-xl border border-dashed border-input bg-card/60 p-6 text-center transition-colors outline-none',
-      isCompact ? 'min-h-16 py-3' : 'min-h-52 flex-col',
+      'flex min-h-32 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-input bg-card/60 px-6 py-4 text-center transition-colors outline-none',
       isDragAccept ? 'border-primary bg-accent' : 'hover:bg-accent',
       isDragReject ? 'border-destructive bg-destructive/10' : '',
       isDragActive && !isDragAccept && !isDragReject ? 'border-primary bg-accent' : '',
@@ -62,10 +62,17 @@ export function UploadDropzone({
 
   return (
     <div {...rootProps}>
-      <span className="grid size-9 shrink-0 place-items-center rounded-md bg-card shadow-outline">
+      <span className="mb-2.5 grid size-9 shrink-0 place-items-center rounded-md bg-card shadow-outline">
         <Upload aria-hidden className="size-4.5" />
       </span>
-      <p className="text-sm font-medium">{title}</p>
+      <div className="space-y-0.5">
+        <p className="text-sm font-medium">{title}</p>
+        {description && (
+          <p className="text-xs text-muted-foreground" id={descriptionId}>
+            {description}
+          </p>
+        )}
+      </div>
       <input {...inputProps} />
     </div>
   );

@@ -196,6 +196,7 @@
       "noGroups": "Non tes permisos de owner ou admin en ningún grupo para crear proxectos.",
       "nextStep": "Seguinte",
       "selectFiles": "Arrastra os teus ficheiros ou selecciónaos",
+      "fileFormats": "TXT, JSON, CSV, PDF, JPG, PNG ou WebP",
       "removeFile": "Quitar",
       "finishCreateProject": "Crear proxecto",
       "finishingCreateProject": "Creando proxecto",

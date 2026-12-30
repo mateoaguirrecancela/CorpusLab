@@ -196,6 +196,7 @@
       "noGroups": "You do not have owner or admin permissions in any group to create projects.",
       "nextStep": "Next",
       "selectFiles": "Drop your files here or choose them",
+      "fileFormats": "TXT, JSON, CSV, PDF, JPG, PNG or WebP",
       "removeFile": "Remove",
       "finishCreateProject": "Create project",
       "finishingCreateProject": "Creating project",
