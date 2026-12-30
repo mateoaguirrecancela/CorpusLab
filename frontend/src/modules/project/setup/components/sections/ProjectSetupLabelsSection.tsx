@@ -89,12 +89,7 @@ function CustomLabels({ labelEditor, labels }: LabelsProps) {
           onChange={(event) => labelEditor.setDraftLabelName(event.currentTarget.value)}
           value={labelEditor.draftLabelName}
         />
-        <Button
-          className="md:h-10"
-          disabled={!labelEditor.canAddLabel}
-          type="submit"
-          variant="outline"
-        >
+        <Button disabled={!labelEditor.canAddLabel} type="submit" variant="outline">
           <Plus />
           {t('project.create.addLabel')}
         </Button>

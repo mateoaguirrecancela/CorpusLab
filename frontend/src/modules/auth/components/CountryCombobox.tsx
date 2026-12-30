@@ -46,7 +46,7 @@ export function CountryCombobox({
       <PopoverTrigger
         render={
           <button
-            className="flex h-11 w-full items-center justify-between rounded-md border border-input bg-card px-3 text-base transition-colors md:h-10 md:text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40"
+            className="flex h-11 w-full items-center justify-between rounded-md border border-input bg-card px-3 text-base transition-colors md:h-9 md:text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40"
             type="button"
           />
         }

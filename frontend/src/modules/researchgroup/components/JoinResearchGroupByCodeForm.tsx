@@ -39,7 +39,7 @@ export function JoinResearchGroupByCodeForm({
       />
 
       <LoadingButton
-        className="mt-[1.6875rem] md:h-10"
+        className="mt-[1.6875rem]"
         disabled={!canJoinByCode}
         isLoading={isJoiningByCode}
         loadingLabel={t('researchGroup.invitationsDialog.joining')}

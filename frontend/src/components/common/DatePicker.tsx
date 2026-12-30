@@ -44,7 +44,7 @@ export function DatePicker({
         render={
           <Button
             aria-invalid={isInvalid}
-            className="h-11 justify-between rounded-md border-input bg-card px-3 text-base font-normal shadow-none! active:not-aria-[haspopup]:scale-100 md:h-10 md:text-sm dark:bg-card data-[empty=true]:text-muted-foreground"
+            className="h-11 justify-between rounded-md border-input bg-card px-3 text-base font-normal shadow-none! active:not-aria-[haspopup]:scale-100 md:h-9 md:text-sm dark:bg-card data-[empty=true]:text-muted-foreground"
             data-empty={!date}
             id={id}
             type="button"

@@ -26,7 +26,6 @@ export function OAuthButtons({ disabled, onProviderClick }: Readonly<OAuthButton
         <Button
           disabled={disabled}
           key={provider}
-          size="lg"
           onClick={() => onProviderClick(provider)}
           type="button"
           variant="outline"

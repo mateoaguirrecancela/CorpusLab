@@ -30,7 +30,6 @@ export function AuthSubmitButton({
       disabled={!canSubmit}
       isLoading={isSubmitting}
       loadingLabel={submittingLabel}
-      size="lg"
       type="submit"
     >
       {idleLabel}
