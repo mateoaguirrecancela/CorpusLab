@@ -46,7 +46,7 @@ export function ResearchGroupProjectsSection({
             </span>
           </h2>
 
-          <div className="flex items-center gap-2 max-md:w-full max-md:*:flex-1">
+          <div className="flex items-center gap-2 max-md:w-full max-md:flex-wrap max-md:*:flex-1">
             <ArchivedFilter
               onToggle={onToggleArchivedProjects}
               showArchived={showArchivedProjects}
