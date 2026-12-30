@@ -50,7 +50,7 @@ function NotificationLoadingState() {
   return (
     <LoadingSkeleton className="-mx-2 flex flex-col gap-1" label={t('notification.loading')}>
       {SKELETON_ITEMS.map((item) => (
-        <div className="flex gap-2.5 p-2 pr-7" key={item}>
+        <div className="flex gap-3 p-2" key={item}>
           <Skeleton className="size-8 shrink-0 rounded-full" />
           <div className="flex-1">
             <Skeleton className="my-0.5 h-4 w-1/2" />
@@ -75,9 +75,7 @@ function NotificationListItem({ locale, notification, onClick }: NotificationLis
 
   return (
     <button
-      className={cn(
-        'relative flex w-full cursor-pointer gap-2.5 rounded-lg p-2 pr-7 text-left outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset',
-      )}
+      className="flex w-full cursor-pointer gap-3 rounded-lg p-2 text-left outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
       onClick={() => onClick(notification)}
       type="button"
     >
@@ -89,9 +87,14 @@ function NotificationListItem({ locale, notification, onClick }: NotificationLis
       >
         <NotificationIcon type={notification.type} />
       </span>
-      <span className="min-w-0 text-sm leading-snug text-muted-foreground">
-        <span className="block text-sm font-semibold text-foreground">
+      <span className="min-w-0 flex-1 text-sm leading-snug text-muted-foreground">
+        <span className="flex justify-between gap-3 font-semibold text-foreground">
           {getNotificationTitle(notification, t)}
+          {!notification.read && (
+            <span className="mt-1.5 size-2 shrink-0 rounded-full bg-link">
+              <span className="sr-only">{t('notification.unread')}</span>
+            </span>
+          )}
         </span>
         <span className="mt-0.5 block wrap-anywhere">
           {getNotificationDescription(notification, t)}
@@ -100,11 +103,6 @@ function NotificationListItem({ locale, notification, onClick }: NotificationLis
           {formatNotificationDate(notification.createdAt, locale)}
         </span>
       </span>
-      {!notification.read && (
-        <span className="absolute top-3.5 right-2 size-2 rounded-full bg-link">
-          <span className="sr-only">{t('notification.unread')}</span>
-        </span>
-      )}
     </button>
   );
 }
