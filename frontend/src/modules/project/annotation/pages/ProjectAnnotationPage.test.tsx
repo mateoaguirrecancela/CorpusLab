@@ -1,6 +1,8 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { Link, Outlet } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAppShellStore } from '@/components/layout/useAppShellStore';
+import { SESSION_AUTH_TOKEN_STORAGE_KEY } from '@/modules/auth/constants/session';
 import ProjectAnnotationPage from '@/modules/project/annotation/pages/ProjectAnnotationPage';
 import {
   type SaveProjectAnnotationStepPayload,
@@ -308,6 +310,115 @@ describe('ProjectAnnotationPage', () => {
     await user.click(screen.getByRole('button', { name: 'Mark alert' }));
 
     await waitFor(() => expect(sentTo(`PUT ${REVIEW_STEPS}/warning`)).toHaveLength(1));
+  });
+
+  describe('leaving with changes', () => {
+    function openWithMenu(routes: ApiRoutes = {}) {
+      const server = mockApi({
+        'GET /projects/1': projectDetail({ projectType: 'TEXT_CLASSIFICATION_SIMPLE' }),
+        [`GET ${STEPS}`]: annotationWorkspace({
+          projectType: 'TEXT_CLASSIFICATION_SIMPLE',
+          steps: [
+            annotationStep(),
+            annotationStep({ rowValues: { text: 'Second text' }, stepIndex: 2 }),
+          ],
+        }),
+        [`PUT ${STEPS}`]: savedStep,
+        ...routes,
+      });
+      const page = renderPage(<ProjectAnnotationPage />, {
+        layout: (
+          <>
+            <Link to="/home">Panel</Link>
+            <Outlet />
+          </>
+        ),
+        otherPages: [{ element: <p>Dashboard</p>, path: '/home' }],
+        path: '/home/projects/:projectId/annotate',
+        url: '/home/projects/1/annotate',
+      });
+
+      return { ...page, ...server };
+    }
+
+    const isTabCloseStopped = () =>
+      !globalThis.dispatchEvent(new Event('beforeunload', { cancelable: true }));
+
+    beforeEach(() => {
+      localStorage.setItem(SESSION_AUTH_TOKEN_STORAGE_KEY, 'token');
+      return () => localStorage.removeItem(SESSION_AUTH_TOKEN_STORAGE_KEY);
+    });
+
+    it('saves them before opening the page of a link', async () => {
+      const { sentTo, user } = openWithMenu();
+
+      await user.click(await screen.findByRole('button', { name: 'Person' }));
+      await user.click(screen.getByRole('link', { name: 'Panel' }));
+
+      expect(await screen.findByText('Dashboard')).toBeInTheDocument();
+      expect(sentTo(`PUT ${STEPS}`)).toEqual([
+        { annotation: { label: 'Person' }, datasetItemId: 10, stepIndex: 1 },
+      ]);
+    });
+
+    it('stays on the page with the changes when they cannot be saved', async () => {
+      const { pathname, sentTo, user } = openWithMenu({ [`PUT ${STEPS}`]: new ApiFailure(500) });
+
+      await user.click(await screen.findByRole('button', { name: 'Person' }));
+      await user.click(screen.getByRole('link', { name: 'Panel' }));
+
+      await waitFor(() => expect(sentTo(`PUT ${STEPS}`)).toHaveLength(1));
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Next' })).toBeEnabled());
+      expect(pathname()).toBe('/home/projects/1/annotate');
+      expect(screen.getByRole('button', { name: 'Person' })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+    });
+
+    it('leaves without saving when nothing changed', async () => {
+      const { sentTo, user } = openWithMenu();
+      await screen.findByText('1 of 2');
+
+      await user.click(screen.getByRole('link', { name: 'Panel' }));
+
+      expect(await screen.findByText('Dashboard')).toBeInTheDocument();
+      expect(sentTo(`PUT ${STEPS}`)).toHaveLength(0);
+    });
+
+    it('saves only once when the page itself saves before leaving', async () => {
+      const { pathname, sentTo, user } = openWithMenu();
+
+      await user.click(await screen.findByRole('button', { name: 'Person' }));
+      await user.click(screen.getByRole('button', { name: 'Go back' }));
+
+      await waitFor(() => expect(pathname()).toBe('/home/projects/1'));
+      expect(sentTo(`PUT ${STEPS}`)).toHaveLength(1);
+    });
+
+    it('lets the user log out, when it is too late to save', async () => {
+      const { sentTo, user } = openWithMenu();
+      await user.click(await screen.findByRole('button', { name: 'Person' }));
+
+      localStorage.removeItem(SESSION_AUTH_TOKEN_STORAGE_KEY);
+      await user.click(screen.getByRole('link', { name: 'Panel' }));
+
+      expect(await screen.findByText('Dashboard')).toBeInTheDocument();
+      expect(sentTo(`PUT ${STEPS}`)).toHaveLength(0);
+    });
+
+    it('asks before closing the tab only while there are changes', async () => {
+      const { user } = openWithMenu();
+      await screen.findByText('1 of 2');
+      expect(isTabCloseStopped()).toBe(false);
+
+      await user.click(screen.getByRole('button', { name: 'Person' }));
+      expect(isTabCloseStopped()).toBe(true);
+
+      await user.click(screen.getByRole('button', { name: 'Next' }));
+      await screen.findByText('Second text');
+      expect(isTabCloseStopped()).toBe(false);
+    });
   });
 
   it('folds the side menu while annotating and leaves it as it was', async () => {

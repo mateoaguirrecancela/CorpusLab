@@ -7,6 +7,7 @@ import { useAnnotationWorkspace } from '@/modules/project/annotation/hooks/useAn
 import { useGuidelinePdf } from '@/modules/project/annotation/hooks/useGuidelinePdf';
 import { useNerSelection } from '@/modules/project/annotation/hooks/useNerSelection';
 import { useAnnotationSourcePreview } from '@/modules/project/annotation/hooks/useAnnotationSourcePreview';
+import { useSaveBeforeLeaving } from '@/modules/project/annotation/hooks/useSaveBeforeLeaving';
 import { useAnnotationUIStore } from '@/modules/project/annotation/stores/useAnnotationUIStore';
 import {
   findCsvColumnValue,
@@ -149,6 +150,7 @@ export function useProjectAnnotationPage() {
   const {
     handleBackNavigation,
     handleToggleWarning,
+    hasUnsavedChanges,
     isSavingCurrentStep,
     isStepSavePending,
     isWarningUpdating,
@@ -162,6 +164,8 @@ export function useProjectAnnotationPage() {
     numericProjectId,
     reviewedParticipantUserId,
   });
+
+  useSaveBeforeLeaving({ hasUnsavedChanges, save: handleBackNavigation });
 
   const handlePreviousAction = async () => {
     await runAfterPersist(goToPreviousStep);
