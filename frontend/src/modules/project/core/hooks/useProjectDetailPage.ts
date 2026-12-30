@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 import { toast } from 'sonner';
@@ -25,6 +25,7 @@ import {
 import { triggerBlobDownload } from '@/modules/project/shared/utils/fileDownloadUtils';
 import { normalizeCompletionPercentage } from '@/modules/project/shared/utils/projectUtils';
 import { isPositiveId } from '@/modules/project/shared/utils/projectFormUtils';
+import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 
 function openBlobInNewTab(blob: Blob): void {
   const blobUrl = URL.createObjectURL(blob);
@@ -68,29 +69,19 @@ export function useProjectDetailPage(): ProjectDetailPageState {
   const numericProjectId = useMemo(() => Number(projectId), [projectId]);
   const isInvalidProjectId = !isPositiveId(numericProjectId);
 
-  const { data: project, isLoading, isError, error } = useProjectDetailQuery(numericProjectId);
+  const projectQuery = useProjectDetailQuery(numericProjectId);
+  const { data: project, isLoading } = projectQuery;
   const archiveProjectMutation = useArchiveProjectMutation();
   const unarchiveProjectMutation = useUnarchiveProjectMutation();
   const isArchiveStateUpdating =
     archiveProjectMutation.isPending || unarchiveProjectMutation.isPending;
 
-  const detailErrorMessage = useMemo(() => {
-    if (isInvalidProjectId) {
-      return t('project.detail.invalidId');
-    }
-
-    if (isError) {
-      return getProjectDetailLoadErrorMessage(error);
-    }
-
-    return '';
-  }, [error, isError, isInvalidProjectId, t]);
-
-  useEffect(() => {
-    if (detailErrorMessage.length > 0) {
-      toast.error(detailErrorMessage, { id: 'project-detail-load-error' });
-    }
-  }, [detailErrorMessage]);
+  const loadErrorMessage = useLoadErrorMessage(
+    projectQuery,
+    getProjectDetailLoadErrorMessage,
+    'project-detail-load-error',
+  );
+  const detailErrorMessage = isInvalidProjectId ? t('project.detail.invalidId') : loadErrorMessage;
 
   const completionPercentage = normalizeCompletionPercentage(project?.completionPercentage ?? 0);
 

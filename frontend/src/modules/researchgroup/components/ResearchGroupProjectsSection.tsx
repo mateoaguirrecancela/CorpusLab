@@ -10,6 +10,7 @@ type ResearchGroupProjectsSectionProps = Readonly<{
   activeProjects: number;
   assignedProjects: ResearchGroupAssignedProjectSummary[];
   canCreateProjects: boolean;
+  errorMessage: string;
   hasNextProjectsPage: boolean;
   isFetchingNextProjectsPage: boolean;
   isLoadingProjects: boolean;
@@ -23,6 +24,7 @@ export function ResearchGroupProjectsSection({
   activeProjects,
   assignedProjects,
   canCreateProjects,
+  errorMessage,
   hasNextProjectsPage,
   isFetchingNextProjectsPage,
   isLoadingProjects,
@@ -36,7 +38,7 @@ export function ResearchGroupProjectsSection({
   return (
     <Card>
       <CardContent>
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-heading">
             {t('researchGroup.detail.projects')}{' '}
             <span className="ml-2 font-normal text-muted-foreground">
@@ -59,15 +61,18 @@ export function ResearchGroupProjectsSection({
           </div>
         </div>
 
-        <ProjectsListContent
-          hasNextPage={hasNextProjectsPage}
-          isFetchingNextPage={isFetchingNextProjectsPage}
-          isLoading={isLoadingProjects}
-          onLoadMore={onLoadMoreProjects}
-          projects={assignedProjects}
-          showArchived={showArchivedProjects}
-          showGroup={false}
-        />
+        <div>
+          <ProjectsListContent
+            errorMessage={errorMessage}
+            hasNextPage={hasNextProjectsPage}
+            isFetchingNextPage={isFetchingNextProjectsPage}
+            isLoading={isLoadingProjects}
+            onLoadMore={onLoadMoreProjects}
+            projects={assignedProjects}
+            showArchived={showArchivedProjects}
+            showGroup={false}
+          />
+        </div>
       </CardContent>
     </Card>
   );

@@ -275,8 +275,8 @@
       "deleteSuccess": "Proxecto eliminado correctamente."
     },
     "errors": {
-      "loadFailed": "Non se puideron cargar os proxectos. Téntao de novo.",
-      "detailLoadFailed": "Non se puido cargar o detalle do proxecto. Téntao de novo.",
+      "loadFailed": "Non se puideron cargar os proxectos.",
+      "detailLoadFailed": "Non se puido cargar o detalle do proxecto.",
       "createFailed": "Non se puido crear o proxecto. Téntao de novo.",
       "updateFailed": "Non se puido actualizar o proxecto. Téntao de novo.",
       "deleteFailed": "Non se puido eliminar o proxecto. Téntao de novo.",
@@ -288,7 +288,7 @@
       "annotationLoadFailed": "Non se puideron cargar os pasos de anotación. Téntao de novo.",
       "annotationSaveFailed": "Non se puido gardar a anotación. Téntao de novo.",
       "annotationExportFailed": "Non se puido exportar o CSV de anotacións. Téntao de novo.",
-      "metricsLoadFailed": "Non se puideron cargar as métricas do proxecto. Téntao de novo.",
+      "metricsLoadFailed": "Non se puideron cargar as métricas do proxecto.",
       "assignmentContextLoadFailed": "Non se puideron cargar os investigadores asignables. Téntao de novo.",
       "guidelinePdfLoadFailed": "Non se puido cargar o PDF do guideline. Téntao de novo.",
       "sourceContentLoadFailed": "Non se puido cargar o contido do documento. Téntao de novo."

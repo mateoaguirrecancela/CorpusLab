@@ -48,7 +48,7 @@ describe('useResearchGroupsPage', () => {
     expect(result.current.invitations).toEqual([{ id: 2 }]);
   });
 
-  it('shows a load-error toast when the groups query fails', () => {
+  it('returns the message, without a toast, when the groups cannot be loaded', () => {
     vi.mocked(useResearchGroupsQuery).mockReturnValue({
       data: undefined,
       isLoading: false,
@@ -56,9 +56,10 @@ describe('useResearchGroupsPage', () => {
       error: new Error('boom'),
     } as never);
 
-    renderHook(() => useResearchGroupsPage());
+    const { result } = renderHook(() => useResearchGroupsPage());
 
     expect(getResearchGroupsErrorMessage).toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledWith('groups-error', { id: 'research-groups-load-error' });
+    expect(result.current.errorMessage).toBe('groups-error');
+    expect(toast.error).not.toHaveBeenCalled();
   });
 });

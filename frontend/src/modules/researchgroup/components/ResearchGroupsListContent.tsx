@@ -21,7 +21,7 @@ export function ResearchGroupsListContent({
   }
 
   if (errorMessage.length > 0) {
-    return null;
+    return <EmptyState status="error">{errorMessage}</EmptyState>;
   }
 
   if (groups.length === 0) {

@@ -1,5 +1,5 @@
 import { api } from '@/app/config/axiosInstance';
-import { extractApiErrorMessage } from '@/shared/api/apiErrors';
+import { extractApiErrorMessage, extractLoadErrorMessage } from '@/shared/api/apiErrors';
 import i18n from '@/app/config/i18n';
 import {
   type CreateResearchGroupPayload,
@@ -106,7 +106,11 @@ function researchGroupErrorMessage(translationKey: string) {
   return (error: unknown): string => extractApiErrorMessage(error, i18n.t(translationKey));
 }
 
-export const getResearchGroupsErrorMessage = researchGroupErrorMessage(
+function researchGroupLoadErrorMessage(translationKey: string) {
+  return (error: unknown): string => extractLoadErrorMessage(error, i18n.t(translationKey));
+}
+
+export const getResearchGroupsErrorMessage = researchGroupLoadErrorMessage(
   'researchGroup.errors.loadFailed',
 );
 export const getCreateGroupErrorMessage = researchGroupErrorMessage(
@@ -118,7 +122,7 @@ export const getUpdateGroupErrorMessage = researchGroupErrorMessage(
 export const getDeleteGroupErrorMessage = researchGroupErrorMessage(
   'researchGroup.errors.deleteFailed',
 );
-export const getResearchGroupDetailErrorMessage = researchGroupErrorMessage(
+export const getResearchGroupDetailErrorMessage = researchGroupLoadErrorMessage(
   'researchGroup.errors.detailLoadFailed',
 );
 export const getInviteResearcherErrorMessage = researchGroupErrorMessage(

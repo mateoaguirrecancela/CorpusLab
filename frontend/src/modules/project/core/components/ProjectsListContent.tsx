@@ -8,7 +8,7 @@ import { participantRoleI18nKey } from '@/modules/project/shared/utils/projectDi
 import { type BackState } from '@/shared/hooks/useBackDestination';
 
 type ProjectsListContentProps = Readonly<{
-  errorMessage?: string;
+  errorMessage: string;
   hasNextPage: boolean;
   isFetchingNextPage: boolean;
   isLoading: boolean;
@@ -20,7 +20,7 @@ type ProjectsListContentProps = Readonly<{
 }>;
 
 export function ProjectsListContent({
-  errorMessage = '',
+  errorMessage,
   hasNextPage,
   isFetchingNextPage,
   isLoading,
@@ -37,8 +37,12 @@ export function ProjectsListContent({
     return <EmptyState status="loading">{t('project.list.loading')}</EmptyState>;
   }
 
+  if (errorMessage.length > 0) {
+    return <EmptyState status="error">{errorMessage}</EmptyState>;
+  }
+
   if (projects.length === 0) {
-    return errorMessage.length > 0 ? null : (
+    return (
       <EmptyState>
         {showArchived ? t('project.list.emptyArchived') : t('project.list.empty')}
       </EmptyState>

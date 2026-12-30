@@ -1,4 +1,4 @@
-import { useToastMessages } from '@/shared/hooks/useToastMessages';
+import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 import {
   useResearchGroupInvitationsQuery,
   useResearchGroupsQuery,
@@ -17,14 +17,14 @@ type ResearchGroupsPageState = Readonly<{
 }>;
 
 export function useResearchGroupsPage(): ResearchGroupsPageState {
-  const { data: groups = [], isLoading, isError, error } = useResearchGroupsQuery();
+  const groupsQuery = useResearchGroupsQuery();
+  const { data: groups = [], isLoading } = groupsQuery;
   const { data: invitations = [] } = useResearchGroupInvitationsQuery();
-  const errorMessage = isError ? getResearchGroupsErrorMessage(error) : '';
-
-  useToastMessages({
-    errorMessage,
-    errorToastId: 'research-groups-load-error',
-  });
+  const errorMessage = useLoadErrorMessage(
+    groupsQuery,
+    getResearchGroupsErrorMessage,
+    'research-groups-load-error',
+  );
 
   return {
     errorMessage,

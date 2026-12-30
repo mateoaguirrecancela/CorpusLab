@@ -1,8 +1,9 @@
 import { screen, waitFor } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { toast } from 'sonner';
+import { describe, expect, it, vi } from 'vitest';
 import ProjectsPage from '@/modules/project/core/pages/ProjectsPage';
 import { type ProjectAssignedSummary } from '@/modules/project/shared/types/project';
-import { mockApi, type ApiRequest } from '@/test/apiMock';
+import { ApiFailure, mockApi, type ApiRequest } from '@/test/apiMock';
 import { projectSummary } from '@/test/projectFixtures';
 import { renderPage } from '@/test/renderPage';
 
@@ -50,6 +51,28 @@ describe('ProjectsPage', () => {
     await waitFor(() =>
       expect(screen.queryByRole('button', { name: 'Load more' })).not.toBeInTheDocument(),
     );
+  });
+
+  it('shows an error when the projects cannot be loaded', async () => {
+    openPage(() => new ApiFailure(500));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not load projects.');
+  });
+
+  it('keeps the list and notifies each time that loading more fails', async () => {
+    const showError = vi.spyOn(toast, 'error');
+    const { user } = openPage(({ page }) =>
+      page === 1 ? new ApiFailure(500) : slice([projectSummary()], 0, false),
+    );
+
+    await user.click(await screen.findByRole('button', { name: 'Load more' }));
+    await waitFor(() => expect(showError).toHaveBeenCalledTimes(1));
+    await user.click(await screen.findByRole('button', { name: 'Load more' }));
+    await waitFor(() => expect(showError).toHaveBeenCalledTimes(2));
+
+    expect(screen.getByText('Local press')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    showError.mockRestore();
   });
 
   it('switches between active and archived projects', async () => {

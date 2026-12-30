@@ -1,4 +1,5 @@
 import { EmptyState } from '@/components/common/EmptyState';
+import { LoadErrorCard } from '@/components/common/LoadErrorCard';
 import { PageContainer } from '@/components/common/PageContainer';
 import { ResearchGroupDetailToolbar } from '@/modules/researchgroup/components/ResearchGroupDetailToolbar';
 import { ResearchGroupMembersSection } from '@/modules/researchgroup/components/ResearchGroupMembersSection';
@@ -21,18 +22,13 @@ type ResearchGroupDetailContentProps = Readonly<{
   isFetchingNextProjectsPage: boolean;
   isLoading: boolean;
   isLoadingProjects: boolean;
+  projectsErrorMessage: string;
   showArchivedProjects: boolean;
   onCreateProject: () => void;
   onDeleteGroup: () => void;
   onLoadMoreProjects: () => void;
   onToggleArchivedProjects: () => void;
 }>;
-
-function ResearchGroupDetailLoading() {
-  const { t } = useTranslation();
-
-  return <EmptyState status="loading">{t('researchGroup.detail.loading')}</EmptyState>;
-}
 
 function ResearchGroupDetailContent({
   assignedProjects,
@@ -44,19 +40,14 @@ function ResearchGroupDetailContent({
   isFetchingNextProjectsPage,
   isLoading,
   isLoadingProjects,
+  projectsErrorMessage,
   showArchivedProjects,
   onCreateProject,
   onDeleteGroup,
   onLoadMoreProjects,
   onToggleArchivedProjects,
 }: ResearchGroupDetailContentProps) {
-  if (isLoading) {
-    return <ResearchGroupDetailLoading />;
-  }
-
-  if (errorMessage || !group) {
-    return null;
-  }
+  const { t } = useTranslation();
 
   return (
     <div className="space-y-4">
@@ -66,22 +57,31 @@ function ResearchGroupDetailContent({
         onDeleted={onDeleteGroup}
       />
 
-      <ResearchGroupOverviewSection group={group} />
+      {isLoading && <EmptyState status="loading">{t('researchGroup.detail.loading')}</EmptyState>}
 
-      <ResearchGroupProjectsSection
-        activeProjects={group.activeProjects}
-        assignedProjects={assignedProjects}
-        canCreateProjects={canCreateProjects}
-        hasNextProjectsPage={hasNextProjectsPage}
-        isFetchingNextProjectsPage={isFetchingNextProjectsPage}
-        isLoadingProjects={isLoadingProjects}
-        onCreateProject={onCreateProject}
-        onLoadMoreProjects={onLoadMoreProjects}
-        onToggleArchivedProjects={onToggleArchivedProjects}
-        showArchivedProjects={showArchivedProjects}
-      />
+      {errorMessage.length > 0 && <LoadErrorCard message={errorMessage} />}
 
-      <ResearchGroupMembersSection canManageResearchers={canManageResearchers} group={group} />
+      {group && (
+        <>
+          <ResearchGroupOverviewSection group={group} />
+
+          <ResearchGroupProjectsSection
+            activeProjects={group.activeProjects}
+            assignedProjects={assignedProjects}
+            canCreateProjects={canCreateProjects}
+            errorMessage={projectsErrorMessage}
+            hasNextProjectsPage={hasNextProjectsPage}
+            isFetchingNextProjectsPage={isFetchingNextProjectsPage}
+            isLoadingProjects={isLoadingProjects}
+            onCreateProject={onCreateProject}
+            onLoadMoreProjects={onLoadMoreProjects}
+            onToggleArchivedProjects={onToggleArchivedProjects}
+            showArchivedProjects={showArchivedProjects}
+          />
+
+          <ResearchGroupMembersSection canManageResearchers={canManageResearchers} group={group} />
+        </>
+      )}
     </div>
   );
 }
@@ -100,6 +100,7 @@ export default function ResearchGroupDetailPage() {
     isLoading,
     isLoadingProjects,
     loadMoreProjects,
+    projectsErrorMessage,
     showArchivedProjects,
     toggleArchivedProjects,
   } = useResearchGroupDetailPage();
@@ -116,6 +117,7 @@ export default function ResearchGroupDetailPage() {
         isFetchingNextProjectsPage={isFetchingNextProjectsPage}
         isLoading={isLoading}
         isLoadingProjects={isLoadingProjects}
+        projectsErrorMessage={projectsErrorMessage}
         showArchivedProjects={showArchivedProjects}
         onCreateProject={createProject}
         onDeleteGroup={deleteGroup}

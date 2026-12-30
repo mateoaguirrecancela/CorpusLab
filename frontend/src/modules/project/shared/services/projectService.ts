@@ -1,4 +1,4 @@
-import { extractApiErrorMessage } from '@/shared/api/apiErrors';
+import { extractApiErrorMessage, extractLoadErrorMessage } from '@/shared/api/apiErrors';
 import i18n from '@/app/config/i18n';
 
 export {
@@ -37,6 +37,10 @@ function projectErrorMessage(translationKey: string) {
   return (error: unknown): string => extractApiErrorMessage(error, i18n.t(translationKey));
 }
 
+function projectLoadErrorMessage(translationKey: string) {
+  return (error: unknown): string => extractLoadErrorMessage(error, i18n.t(translationKey));
+}
+
 export const getCreateProjectErrorMessage = projectErrorMessage('project.errors.createFailed');
 export const getUpdateProjectErrorMessage = projectErrorMessage('project.errors.updateFailed');
 export const getDeleteProjectErrorMessage = projectErrorMessage('project.errors.deleteFailed');
@@ -51,8 +55,8 @@ export const getProjectSetupErrorMessage = projectErrorMessage('project.errors.s
 export const getAssignParticipantsErrorMessage = projectErrorMessage(
   'project.errors.assignmentFailed',
 );
-export const getProjectsLoadErrorMessage = projectErrorMessage('project.errors.loadFailed');
-export const getProjectDetailLoadErrorMessage = projectErrorMessage(
+export const getProjectsLoadErrorMessage = projectLoadErrorMessage('project.errors.loadFailed');
+export const getProjectDetailLoadErrorMessage = projectLoadErrorMessage(
   'project.errors.detailLoadFailed',
 );
 export const getProjectAssignmentContextErrorMessage = projectErrorMessage(
@@ -61,7 +65,7 @@ export const getProjectAssignmentContextErrorMessage = projectErrorMessage(
 export const getProjectGuidelinePdfErrorMessage = projectErrorMessage(
   'project.errors.guidelinePdfLoadFailed',
 );
-export const getProjectMetricsLoadErrorMessage = projectErrorMessage(
+export const getProjectMetricsLoadErrorMessage = projectLoadErrorMessage(
   'project.errors.metricsLoadFailed',
 );
 export const getProjectAnnotationLoadErrorMessage = projectErrorMessage(

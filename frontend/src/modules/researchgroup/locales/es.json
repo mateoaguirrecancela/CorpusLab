@@ -7,7 +7,7 @@
     "invitations": "Invitaciones",
     "newGroup": "Nuevo grupo",
     "errors": {
-      "loadFailed": "No se pudieron cargar los grupos de investigación. Inténtalo más tarde.",
+      "loadFailed": "No se pudieron cargar los grupos de investigación.",
       "createFailed": "No se pudo crear el grupo de investigación. Inténtalo de nuevo.",
       "updateFailed": "No se pudo actualizar el grupo de investigación. Inténtalo de nuevo.",
       "deleteFailed": "No se pudo eliminar el grupo de investigación. Inténtalo de nuevo.",

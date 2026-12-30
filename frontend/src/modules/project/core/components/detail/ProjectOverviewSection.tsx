@@ -5,9 +5,11 @@ import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { ProjectMetricsSection } from '@/modules/project/metrics/components/ProjectMetricsSection';
 import { useProjectMetricsQuery } from '@/modules/project/shared/hooks/useProjectQueries';
+import { getProjectMetricsLoadErrorMessage } from '@/modules/project/shared/services/projectService';
 import { type ProjectDetail } from '@/modules/project/shared/types/project';
 import { projectTypeI18nKey } from '@/modules/project/shared/utils/projectDisplayUtils';
 import { type BackState } from '@/shared/hooks/useBackDestination';
+import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 
 type ProjectOverviewSectionProps = Readonly<{
   completionPercentage: number;
@@ -21,11 +23,12 @@ export function ProjectOverviewSection({
   const { t } = useTranslation();
   const { state } = useLocation();
   const metricsEnabled = completionPercentage > 0 && project.projectType !== 'SEQ2SEQ';
-  const {
-    data: metrics,
-    isError: metricsError,
-    isLoading: metricsLoading,
-  } = useProjectMetricsQuery(project.id, { enabled: metricsEnabled });
+  const metricsQuery = useProjectMetricsQuery(project.id, { enabled: metricsEnabled });
+  const metricsErrorMessage = useLoadErrorMessage(
+    metricsQuery,
+    getProjectMetricsLoadErrorMessage,
+    'project-metrics-load-error',
+  );
 
   return (
     <section className="pb-2">
@@ -69,9 +72,9 @@ export function ProjectOverviewSection({
 
       <ProjectMetricsSection
         completionPercentage={completionPercentage}
-        isError={metricsError}
-        isLoading={metricsLoading}
-        metrics={metrics}
+        isError={metricsErrorMessage.length > 0}
+        isLoading={metricsQuery.isLoading}
+        metrics={metricsQuery.data}
         projectType={project.projectType}
       />
     </section>

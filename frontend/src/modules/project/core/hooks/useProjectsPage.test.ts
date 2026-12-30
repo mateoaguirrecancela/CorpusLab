@@ -87,12 +87,13 @@ describe('useProjectsPage', () => {
     expect(fetchNextPage).toHaveBeenCalled();
   });
 
-  it('shows a load-error toast when the query fails', () => {
+  it('returns the message, without a toast, when the projects cannot be loaded', () => {
     mockQuery({ isError: true, error: new Error('boom') });
 
-    renderHook(() => useProjectsPage());
+    const { result } = renderHook(() => useProjectsPage());
 
     expect(getProjectsLoadErrorMessage).toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledWith('projects-load-error', { id: 'projects-load-error' });
+    expect(result.current.errorMessage).toBe('projects-load-error');
+    expect(toast.error).not.toHaveBeenCalled();
   });
 });

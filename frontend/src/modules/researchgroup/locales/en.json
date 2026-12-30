@@ -7,7 +7,7 @@
     "invitations": "Invitations",
     "newGroup": "New group",
     "errors": {
-      "loadFailed": "Could not load research groups. Please try again later.",
+      "loadFailed": "Could not load research groups.",
       "createFailed": "Could not create the research group. Please try again.",
       "updateFailed": "Could not update the research group. Please try again.",
       "deleteFailed": "Could not delete the research group. Please try again.",

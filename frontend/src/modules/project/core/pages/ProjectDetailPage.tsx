@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/common/EmptyState';
+import { LoadErrorCard } from '@/components/common/LoadErrorCard';
 import { PageContainer } from '@/components/common/PageContainer';
 import { ProjectDatasetSection } from '@/modules/project/core/components/detail/ProjectDatasetSection';
 import { ProjectDetailHeaderActions } from '@/modules/project/core/components/detail/ProjectDetailHeaderActions';
@@ -47,6 +48,8 @@ export default function ProjectDetailPage() {
       />
 
       {isLoading && <EmptyState status="loading">{t('project.detail.loading')}</EmptyState>}
+
+      {detailErrorMessage.length > 0 && <LoadErrorCard message={detailErrorMessage} />}
 
       {!isLoading && !detailErrorMessage && project && (
         <div className="space-y-4">

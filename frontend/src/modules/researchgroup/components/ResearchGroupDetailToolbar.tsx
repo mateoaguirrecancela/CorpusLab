@@ -17,7 +17,8 @@ import { useBackDestination } from '@/shared/hooks/useBackDestination';
 
 type ResearchGroupDetailToolbarProps = Readonly<{
   canManageResearchers: boolean;
-  group: ResearchGroupDetail;
+  /** Missing while it loads or if it could not be loaded; only the way back is shown then. */
+  group: ResearchGroupDetail | undefined;
   onDeleted: () => void;
 }>;
 
@@ -31,7 +32,7 @@ export function ResearchGroupDetailToolbar({
   const { data: profile } = useProfileQuery();
   const [openDialog, setOpenDialog] = useState<'delete' | 'edit' | null>(null);
   // Administrators can edit the group, but only its owner can delete it.
-  const isOwner = group.members.some(
+  const isOwner = group?.members.some(
     (member) => member.role === 'OWNER' && member.email === profile?.email,
   );
 
@@ -39,7 +40,7 @@ export function ResearchGroupDetailToolbar({
     <div className="flex items-center justify-between gap-3">
       <BackButton {...backDestination} />
 
-      {canManageResearchers && (
+      {canManageResearchers && group && (
         <>
           <DropdownMenu>
             <DropdownMenuTrigger

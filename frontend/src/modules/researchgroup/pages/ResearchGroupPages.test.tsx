@@ -3,7 +3,7 @@ import { toast } from 'sonner';
 import { describe, expect, it, vi } from 'vitest';
 import ResearchGroupDetailPage from '@/modules/researchgroup/pages/ResearchGroupDetailPage';
 import ResearchGroupsPage from '@/modules/researchgroup/pages/ResearchGroupsPage';
-import { mockApi, type ApiRoutes } from '@/test/apiMock';
+import { ApiFailure, mockApi, type ApiRoutes } from '@/test/apiMock';
 import { projectSummary } from '@/test/projectFixtures';
 import { renderPage } from '@/test/renderPage';
 
@@ -67,6 +67,12 @@ describe('ResearchGroupsPage', () => {
     });
     return { ...page, ...server };
   }
+
+  it('shows an error when the groups cannot be loaded', async () => {
+    openPage({ 'GET /research-groups': new ApiFailure(500) });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not load research groups.');
+  });
 
   it('opens a group from its row', async () => {
     const { pathname, user } = openPage();
@@ -150,12 +156,17 @@ describe('ResearchGroupsPage', () => {
 });
 
 describe('ResearchGroupDetailPage', () => {
-  function openPage(detail: Partial<typeof DETAIL> = {}, email = 'noa@example.com') {
+  function openPage(
+    detail: Partial<typeof DETAIL> = {},
+    email = 'noa@example.com',
+    routes: ApiRoutes = {},
+  ) {
     const server = mockApi({
       'DELETE /research-groups/7': null,
       'GET /auth/profile': { email, firstName: 'Noa', lastName: 'Castro' },
       'GET /research-groups/7': { ...DETAIL, ...detail },
       'GET /research-groups/7/projects/my': { content: [projectSummary()], last: true, number: 0 },
+      ...routes,
     });
     const page = renderPage(<ResearchGroupDetailPage />, {
       path: '/home/research-groups/:id',
@@ -163,6 +174,22 @@ describe('ResearchGroupDetailPage', () => {
     });
     return { ...page, ...server };
   }
+
+  it('shows an error and the way back when the group cannot be loaded', async () => {
+    openPage({}, undefined, { 'GET /research-groups/7': new ApiFailure(500) });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Could not load research group details.',
+    );
+    expect(screen.getByRole('button', { name: 'Go back' })).toBeInTheDocument();
+  });
+
+  it('does not say that there are no projects when they cannot be loaded', async () => {
+    openPage({}, undefined, { 'GET /research-groups/7/projects/my': new ApiFailure(500) });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not load projects.');
+    expect(screen.getByRole('heading', { name: 'Corpus linguistics' })).toBeInTheDocument();
+  });
 
   it('shows its projects and researchers', async () => {
     openPage();

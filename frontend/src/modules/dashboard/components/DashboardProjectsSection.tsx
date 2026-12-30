@@ -19,9 +19,6 @@ type DashboardProjectsSectionProps = Readonly<{
 
 type ProjectsView = 'recent' | 'advanced';
 
-/** The rows of the list have their own padding; a message needs it to match the other cards. */
-const MESSAGE_CLASS_NAME = 'pt-2';
-
 export function DashboardProjectsSection({
   advancedProjects,
   errorMessage,
@@ -35,24 +32,16 @@ export function DashboardProjectsSection({
 
   function renderProjects() {
     if (isLoading) {
-      return (
-        <EmptyState className={MESSAGE_CLASS_NAME} status="loading">
-          {t('home.dashboard.loading.projects')}
-        </EmptyState>
-      );
+      return <EmptyState status="loading">{t('home.dashboard.loading.projects')}</EmptyState>;
     }
 
     if (errorMessage.length > 0) {
-      return (
-        <EmptyState className={MESSAGE_CLASS_NAME} status="error">
-          {errorMessage}
-        </EmptyState>
-      );
+      return <EmptyState status="error">{errorMessage}</EmptyState>;
     }
 
     if (projects.length === 0) {
       return (
-        <EmptyState className={MESSAGE_CLASS_NAME}>
+        <EmptyState>
           {view === 'recent'
             ? t('home.dashboard.empty.recentProjects')
             : t('home.dashboard.empty.advancedProjects')}
@@ -80,7 +69,7 @@ export function DashboardProjectsSection({
   return (
     <Card>
       <CardContent>
-        <div className="mb-3 flex items-center justify-between gap-3">
+        <div className="mb-5 flex items-center justify-between gap-3">
           <SegmentedControl
             label={t('home.dashboard.projects.viewLabel')}
             onValueChange={setView}
@@ -95,7 +84,7 @@ export function DashboardProjectsSection({
           </Button>
         </div>
 
-        {renderProjects()}
+        <div>{renderProjects()}</div>
       </CardContent>
     </Card>
   );

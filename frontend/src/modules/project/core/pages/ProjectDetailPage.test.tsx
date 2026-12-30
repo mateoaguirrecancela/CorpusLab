@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import ProjectDetailPage from '@/modules/project/core/pages/ProjectDetailPage';
 import { type ProjectMetric } from '@/modules/project/shared/types/project';
-import { ApiFile, mockApi, type ApiRoutes } from '@/test/apiMock';
+import { ApiFailure, ApiFile, mockApi, type ApiRoutes } from '@/test/apiMock';
 import { projectDetail } from '@/test/projectFixtures';
 import { renderPage } from '@/test/renderPage';
 
@@ -45,6 +45,20 @@ function openPage(routes: ApiRoutes = {}) {
 const heading = (name: string) => screen.findByRole('heading', { name });
 
 describe('ProjectDetailPage', () => {
+  it('shows an error and the way back when the project cannot be loaded', async () => {
+    openPage({ 'GET /projects/1': new ApiFailure(403, 'You cannot open this project') });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('You cannot open this project');
+    expect(screen.getByRole('button', { name: 'Go back' })).toBeInTheDocument();
+  });
+
+  it('shows the project when only its metrics fail', async () => {
+    openPage({ 'GET /projects/1/metrics': new ApiFailure(500) });
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Metrics could not be loaded.');
+    expect(await heading('Local press')).toBeInTheDocument();
+  });
+
   it('shows the project, its team, guideline, files and labels', async () => {
     openPage();
 

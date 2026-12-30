@@ -121,9 +121,7 @@ describe('detail error message', () => {
 
     expect(result.current.detailErrorMessage).toBe('project.detail.invalidId');
     expect(getProjectDetailLoadErrorMessage).not.toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledWith('project.detail.invalidId', {
-      id: 'project-detail-load-error',
-    });
+    expect(toast.error).not.toHaveBeenCalled();
   });
 
   it('maps a query error to the project detail error message', () => {

@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react';
-import { AlertCircle, CircleDashed } from 'lucide-react';
+import { CircleDashed } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { EmptyState } from '@/components/common/EmptyState';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Spinner } from '@/components/ui/spinner';
 import { cn } from '@/shared/utils/cn';
@@ -77,18 +78,13 @@ function ProjectMetricsSkeleton({ metricTypes }: ProjectMetricsSkeletonProps) {
 }
 
 type ProjectMetricsEmptyStateProps = Readonly<{
-  isError: boolean;
   message: string;
 }>;
 
-function ProjectMetricsEmptyState({ isError, message }: ProjectMetricsEmptyStateProps) {
+function ProjectMetricsEmptyState({ message }: ProjectMetricsEmptyStateProps) {
   return (
     <div className="flex items-center gap-2 text-sm text-muted-foreground">
-      {isError ? (
-        <AlertCircle className="size-4 shrink-0 text-warning" />
-      ) : (
-        <CircleDashed className="size-4 shrink-0 text-primary" />
-      )}
+      <CircleDashed className="size-4 shrink-0 text-primary" />
       <span>{message}</span>
     </div>
   );
@@ -159,8 +155,10 @@ export function ProjectMetricsSection({
   let content: ReactNode;
   if (showLoading) {
     content = <ProjectMetricsSkeleton metricTypes={skeletonMetricTypes} />;
+  } else if (isError) {
+    content = <EmptyState status="error">{emptyMessage}</EmptyState>;
   } else if (emptyMessage.length > 0) {
-    content = <ProjectMetricsEmptyState isError={isError} message={emptyMessage} />;
+    content = <ProjectMetricsEmptyState message={emptyMessage} />;
   } else {
     content = <ProjectMetricsList items={metricItems} />;
   }

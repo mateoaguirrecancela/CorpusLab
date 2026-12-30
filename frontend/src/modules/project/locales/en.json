@@ -275,8 +275,8 @@
       "deleteSuccess": "Project deleted successfully."
     },
     "errors": {
-      "loadFailed": "Could not load projects. Please try again.",
-      "detailLoadFailed": "Could not load project detail. Please try again.",
+      "loadFailed": "Could not load projects.",
+      "detailLoadFailed": "Could not load project detail.",
       "createFailed": "Could not create the project. Please try again.",
       "updateFailed": "Could not update the project. Please try again.",
       "deleteFailed": "Could not delete the project. Please try again.",
@@ -288,7 +288,7 @@
       "annotationLoadFailed": "Could not load annotation steps. Please try again.",
       "annotationSaveFailed": "Could not save the annotation. Please try again.",
       "annotationExportFailed": "Could not export annotation CSV. Please try again.",
-      "metricsLoadFailed": "Could not load project metrics. Please try again.",
+      "metricsLoadFailed": "Could not load project metrics.",
       "assignmentContextLoadFailed": "Could not load assignable investigators. Please try again.",
       "guidelinePdfLoadFailed": "Could not load the guideline PDF. Please try again.",
       "sourceContentLoadFailed": "Could not load the document content. Please try again."
