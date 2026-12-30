@@ -161,6 +161,29 @@ describe('metricItems ordering and formatting', () => {
     expect(result.current.metricItems[0].valueText).toBe('0.800');
   });
 
+  it.each([
+    [1.05, 'text-success'],
+    [0.8, 'text-success'],
+    [0.7996, 'text-success'],
+    [0.799, 'text-caution'],
+    [0.667, 'text-caution'],
+    [0.666, 'text-destructive'],
+    [-0.2, 'text-destructive'],
+  ])('colors %d with %s', (value, className) => {
+    const metrics = [metric({ value, calculable: true })];
+    const { result } = renderHook(() => useProjectMetricsSection(baseParams({ metrics })));
+
+    expect(result.current.metricItems[0].valueToneClassName).toBe(className);
+  });
+
+  it('leaves in gray the metrics without a value', () => {
+    const { result } = renderHook(() =>
+      useProjectMetricsSection(baseParams({ metrics: [metric()] })),
+    );
+
+    expect(result.current.metricItems[0].valueToneClassName).toBe('text-muted-foreground');
+  });
+
   it('shows not-available and a reason for a non-calculable metric', () => {
     const metrics = [
       metric({

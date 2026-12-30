@@ -45,6 +45,7 @@ export type ProjectMetricDisplayItem = Readonly<{
   metricType: ProjectMetricType;
   nonCalculableMessage: string | null;
   valueText: string;
+  valueToneClassName: string;
 }>;
 
 type UseProjectMetricsSectionResult = Readonly<{
@@ -72,6 +73,28 @@ function metricValue(metric: ProjectMetric): number | null {
 
   const numericValue = typeof rawValue === 'number' ? rawValue : Number(rawValue);
   return Number.isFinite(numericValue) ? numericValue : null;
+}
+
+/*
+ * Krippendorff's limits: reliable from 0.8, only tentative conclusions from 0.667.
+ * They are the usual ones for kappa and alpha (Artstein and Poesio, 2008). XRR and F1 have no
+ * agreed limits, so there they are only a guide.
+ */
+const RELIABLE_VALUE = 0.8;
+const TENTATIVE_VALUE = 0.667;
+
+function valueToneClassName(value: number | null): string {
+  if (value == null) {
+    return 'text-muted-foreground';
+  }
+
+  // As shown, with three decimals: 0.7996 reads as 0.800.
+  const shownValue = Math.round(value * 1000) / 1000;
+  if (shownValue >= RELIABLE_VALUE) {
+    return 'text-success';
+  }
+
+  return shownValue >= TENTATIVE_VALUE ? 'text-caution' : 'text-destructive';
 }
 
 function metricCoverage(metrics: ProjectMetric[]): ProjectMetricCoverage | null {
@@ -258,6 +281,7 @@ export function useProjectMetricsSection({
       metricType: metric.metricType,
       nonCalculableMessage: calculable ? null : nonCalculableMessage(metric, t),
       valueText: calculable ? formatter.format(value) : t('project.detail.metrics.notAvailable'),
+      valueToneClassName: valueToneClassName(calculable ? value : null),
     };
   });
 

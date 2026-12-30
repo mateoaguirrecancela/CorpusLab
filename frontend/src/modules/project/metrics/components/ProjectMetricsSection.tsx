@@ -104,12 +104,7 @@ function ProjectMetricItem({ item }: ProjectMetricItemProps) {
   return (
     <div className="min-w-0">
       <dt className="text-label">{t(item.labelKey)}</dt>
-      <dd
-        className={cn(
-          'text-xl font-semibold tabular-nums',
-          !item.calculable && 'text-muted-foreground',
-        )}
-      >
+      <dd className={cn('text-xl font-semibold tabular-nums', item.valueToneClassName)}>
         {item.valueText}
       </dd>
       {!item.calculable && item.nonCalculableMessage != null && (
