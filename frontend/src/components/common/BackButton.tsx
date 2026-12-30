@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 
 type BackButtonProps = {
   fallbackTo?: string;
+  /** Navigation state for the page it returns to. */
+  state?: unknown;
   className?: string;
   disabled?: boolean;
   onBeforeNavigate?: () => Promise<boolean | void> | boolean | void;
@@ -16,6 +18,7 @@ export function BackButton({
   className,
   disabled = false,
   onBeforeNavigate,
+  state,
 }: Readonly<BackButtonProps>) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -33,7 +36,7 @@ export function BackButton({
     }
 
     if (fallbackTo) {
-      navigate(fallbackTo);
+      navigate(fallbackTo, { state });
       return;
     }
 

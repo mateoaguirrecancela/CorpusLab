@@ -13,12 +13,17 @@ vi.setConfig({ testTimeout: 30_000 });
 type RenderPageOptions = Readonly<{
   /** Page around the tested one, such as the app shell. */
   layout?: ReactElement;
+  /** Other pages that the test goes through. */
+  otherPages?: { element: ReactElement; path: string }[];
   path: string;
   url: string;
 }>;
 
 /** Renders a page with its route, real texts and an empty cache. */
-export function renderPage(page: ReactElement, { layout, path, url }: RenderPageOptions) {
+export function renderPage(
+  page: ReactElement,
+  { layout, otherPages = [], path, url }: RenderPageOptions,
+) {
   vi.stubGlobal(
     'ResizeObserver',
     class {
@@ -33,7 +38,7 @@ export function renderPage(page: ReactElement, { layout, path, url }: RenderPage
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const router = createMemoryRouter(
     [
-      { children: [{ element: page, path }], element: layout },
+      { children: [{ element: page, path }, ...otherPages], element: layout },
       { element: <p>Another page</p>, path: '*' },
     ],
     { initialEntries: [url] },

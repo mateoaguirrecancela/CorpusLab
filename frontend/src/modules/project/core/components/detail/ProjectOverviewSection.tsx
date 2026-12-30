@@ -1,4 +1,6 @@
+import { ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { ProjectMetricsSection } from '@/modules/project/metrics/components/ProjectMetricsSection';
@@ -32,7 +34,13 @@ export function ProjectOverviewSection({
             <p className="mt-2 max-w-2xl text-base text-muted-foreground">{project.description}</p>
           )}
           <div className="mt-3 flex flex-wrap gap-1.5">
-            <Badge variant="neutral">{project.researchGroupName}</Badge>
+            <Badge
+              render={<Link to={`/home/research-groups/${project.researchGroupId}`} />}
+              variant="neutral"
+            >
+              {project.researchGroupName}
+              <ChevronRight aria-hidden />
+            </Badge>
             <Badge variant="neutral">{t(projectTypeI18nKey(project.projectType))}</Badge>
           </div>
         </div>

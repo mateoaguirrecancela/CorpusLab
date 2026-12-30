@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
+import { type BackState } from '@/shared/hooks/useBackDestination';
 import { useToastMessages } from '@/shared/hooks/useToastMessages';
 import { useResearchGroupDetailQuery } from '@/modules/researchgroup/hooks/useResearchGroupQueries';
 import { useResearchGroupAssignedProjectsQuery } from '@/modules/researchgroup/hooks/useResearchGroupProjectQueries';
@@ -99,7 +100,10 @@ export function useResearchGroupDetailPage(): ResearchGroupDetailPageState {
     loadMoreProjects: () => {
       void fetchNextProjectsPage();
     },
-    openProject: (projectId: number) => navigate(`/home/projects/${projectId}`),
+    openProject: (projectId: number) =>
+      navigate(`/home/projects/${projectId}`, {
+        state: { from: `/home/research-groups/${numericGroupId}` } satisfies BackState,
+      }),
     toggleArchivedProjects: () => toggleArchivedProjectsForGroup(numericGroupId),
   };
 }

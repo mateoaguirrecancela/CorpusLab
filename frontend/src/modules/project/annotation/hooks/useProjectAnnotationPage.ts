@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import { useNavigate, useParams, useSearchParams } from 'react-router';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useAnnotationDraft } from '@/modules/project/annotation/hooks/useAnnotationDraft';
 import { useAnnotationNavigation } from '@/modules/project/annotation/hooks/useAnnotationNavigation';
 import { useAnnotationPersistence } from '@/modules/project/annotation/hooks/useAnnotationPersistence';
@@ -18,6 +18,8 @@ import { normalizeCompletionPercentage } from '@/modules/project/shared/utils/pr
 
 export function useProjectAnnotationPage() {
   const navigate = useNavigate();
+  // Where the project was opened from: it goes back with the user to the project page.
+  const { state: projectBackState } = useLocation();
   const { projectId } = useParams();
   const [searchParams] = useSearchParams();
 
@@ -168,7 +170,9 @@ export function useProjectAnnotationPage() {
   };
 
   const handleFinishAction = async () => {
-    await runAfterPersist(() => navigate(`/home/projects/${numericProjectId}`));
+    await runAfterPersist(() =>
+      navigate(`/home/projects/${numericProjectId}`, { state: projectBackState }),
+    );
   };
 
   const completionPercentage = normalizeCompletionPercentage(

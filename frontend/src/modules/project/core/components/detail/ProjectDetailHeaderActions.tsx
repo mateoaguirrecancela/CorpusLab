@@ -9,7 +9,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { BackButton } from '@/components/common/BackButton';
 import { Button } from '@/components/ui/button';
 import { buttonVariants } from '@/components/ui/buttonVariants';
@@ -23,6 +23,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { DeleteProjectDialog } from '@/modules/project/core/components/DeleteProjectDialog';
 import { EditProjectDialog } from '@/modules/project/core/components/EditProjectDialog';
 import { type ProjectDetail } from '@/modules/project/shared/types/project';
+import { useBackDestination } from '@/shared/hooks/useBackDestination';
 
 type ArchiveMenuItemProps = Readonly<{
   isArchived: boolean;
@@ -80,16 +81,22 @@ export function ProjectDetailHeaderActions({
 }: ProjectDetailHeaderActionsProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { state } = useLocation();
+  const backTo = useBackDestination('/home/projects');
   const [deleteOpen, setDeleteOpen] = useState(false);
   const canOpenAnnotationWorkspace = project != null && project.setupCompleted && !project.archived;
 
   return (
     <div className="flex items-center justify-between gap-4">
-      <BackButton fallbackTo="/home/projects" />
+      <BackButton fallbackTo={backTo} />
       {!isLoading && !detailErrorMessage && project && (
         <div className="flex items-center gap-2">
           {canOpenAnnotationWorkspace && (
-            <Link className={buttonVariants()} to={`/home/projects/${project.id}/annotate`}>
+            <Link
+              className={buttonVariants()}
+              state={state}
+              to={`/home/projects/${project.id}/annotate`}
+            >
               <Pencil className="size-4" />
               {t('project.detail.openAnnotationWorkspace')}
             </Link>

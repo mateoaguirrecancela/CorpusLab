@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router';
 import { BackButton } from '@/components/common/BackButton';
 import { Progress } from '@/components/ui/progress';
 
@@ -26,6 +27,7 @@ export function AnnotationWorkspaceHeader({
   onBeforeNavigate,
 }: AnnotationWorkspaceHeaderProps) {
   const { t } = useTranslation();
+  const { state } = useLocation();
 
   return (
     <header className="flex min-h-14 flex-wrap items-center gap-x-3 gap-y-2 px-3.5 pb-3 md:pr-4 md:pl-2">
@@ -34,6 +36,7 @@ export function AnnotationWorkspaceHeader({
         disabled={areStepActionsDisabled}
         fallbackTo={fallbackTo}
         onBeforeNavigate={onBeforeNavigate}
+        state={state}
       />
       <div className="min-w-0 flex-1">
         <h1 className="truncate text-xl leading-7 font-semibold tracking-tight">{title}</h1>

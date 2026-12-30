@@ -6,6 +6,7 @@ import {
   getDashboardProjectsErrorMessage,
 } from '@/modules/dashboard/services/dashboardService';
 import { type DashboardProject } from '@/modules/dashboard/types/dashboard';
+import { type BackState } from '@/shared/hooks/useBackDestination';
 
 type DashboardProjectsState = Readonly<{
   advancedProjects: DashboardProject[];
@@ -30,7 +31,8 @@ export function useDashboardProjects(): DashboardProjectsState {
     isLoading: query.isLoading,
     recentProjects: query.data?.recentProjects ?? [],
     createProject: () => navigate('/home/projects/create'),
-    openProject: (projectId) => navigate(`/home/projects/${projectId}`),
+    openProject: (projectId) =>
+      navigate(`/home/projects/${projectId}`, { state: { from: '/home' } satisfies BackState }),
     openProjects: () => navigate('/home/projects'),
   };
 }

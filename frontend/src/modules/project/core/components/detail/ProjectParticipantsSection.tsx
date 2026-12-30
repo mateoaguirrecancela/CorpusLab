@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router';
 import { EntityList, EntityRow } from '@/components/common/EntityList';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -14,6 +15,7 @@ type ProjectParticipantsSectionProps = Readonly<{
 
 export function ProjectParticipantsSection({ project }: ProjectParticipantsSectionProps) {
   const { t } = useTranslation();
+  const { state } = useLocation();
   const canOpenAnnotationWorkspace = project.setupCompleted && !project.archived;
 
   return (
@@ -40,6 +42,7 @@ export function ProjectParticipantsSection({ project }: ProjectParticipantsSecti
                     </AvatarFallback>
                   </Avatar>
                 }
+                linkState={state}
                 meta={
                   participant.iaaGroup
                     ? t(`project.create.assignmentGroups.${participant.iaaGroup}`)

@@ -14,6 +14,8 @@ type EntityRowProps = Readonly<{
   leading?: ReactNode;
   /** Secondary fact with its own column when there is room, such as the group or the members. */
   meta?: string;
+  /** Navigation state for the page in `to`. */
+  linkState?: unknown;
   onOpen?: () => void;
   roleLabel: string;
   title: string;
@@ -49,6 +51,7 @@ export function EntityRow({
   completionPercentage,
   description,
   leading,
+  linkState,
   meta,
   onOpen,
   roleLabel,
@@ -125,7 +128,7 @@ export function EntityRow({
   function renderRow() {
     if (to) {
       return (
-        <Link className={className} to={to}>
+        <Link className={className} state={linkState} to={to}>
           {content}
         </Link>
       );
