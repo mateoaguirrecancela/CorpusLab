@@ -81,7 +81,7 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppHeaderProp
   return (
     <header
       className={cn(
-        'flex items-center justify-between px-3.5 py-2 md:fixed md:inset-y-2.5 md:left-2.5 md:z-30 md:flex-col md:items-stretch md:justify-start md:gap-5 md:rounded-2xl md:glass md:px-2.5 md:py-4 md:transition-[width] md:duration-200 md:ease-linear md:motion-reduce:transition-none',
+        'flex items-center justify-between px-3.5 py-2 md:fixed md:inset-y-2.5 md:left-2.5 md:z-30 md:flex-col md:items-stretch md:justify-start md:gap-5 md:rounded-2xl md:glass md:px-2.5 md:py-4 md:transition-[width] md:duration-200 md:motion-reduce:transition-none',
         isSidebarCollapsed ? 'md:w-15' : 'md:w-64',
       )}
     >

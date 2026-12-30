@@ -8,4 +8,4 @@ export const SIDEBAR_ITEM_CLASS_NAME =
 
 /** Text of a row. When the menu folds it fades out in place, still there for screen readers. */
 export const SIDEBAR_LABEL_CLASS_NAME =
-  'truncate md:transition-opacity md:duration-200 md:ease-linear md:motion-reduce:transition-none';
+  'truncate md:transition-opacity md:duration-200 md:motion-reduce:transition-none';
