@@ -45,7 +45,7 @@ export function AnnotationEditor({
     return (
       <textarea
         aria-label={t('project.annotationPage.annotationTitle')}
-        className="field-sizing-content max-h-[40dvh] min-h-24 w-full resize-none bg-transparent px-2 py-1.5 text-base leading-relaxed outline-none placeholder:text-muted-foreground md:min-h-40"
+        className="field-sizing-content max-h-60 w-full resize-none bg-transparent px-2 py-1.5 text-base leading-relaxed outline-none placeholder:text-muted-foreground not-supports-[field-sizing:content]:min-h-24"
         onChange={(event) => onUpdateDraft(currentStep, { value: event.currentTarget.value })}
         placeholder={t('project.annotationPage.fields.annotationPlaceholder')}
         readOnly={isReviewMode}
