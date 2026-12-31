@@ -122,7 +122,7 @@ type AnnotationTrendAreaChartProps = Readonly<{
 function AnnotationTrendAreaChart({ data, isAnimated, series }: AnnotationTrendAreaChartProps) {
   return (
     <>
-      <div className="h-56 min-w-0">
+      <div className="h-64 min-w-0">
         <ResponsiveContainer height="100%" width="100%">
           <AreaChart data={data} margin={{ bottom: 0, left: -28, right: 12, top: 8 }}>
             <CartesianGrid stroke="var(--border)" vertical={false} />
@@ -202,7 +202,7 @@ export function AnnotationTrendsChart({
     if (isLoading) {
       return (
         <LoadingSkeleton label={t('home.dashboard.loading.trends')}>
-          <Skeleton className="h-56 rounded-xl" />
+          <Skeleton className="h-64 rounded-xl" />
           <Skeleton className="mt-3 h-4 w-64" />
         </LoadingSkeleton>
       );
