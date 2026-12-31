@@ -127,7 +127,7 @@ export function NotificationList({
   }
 
   return (
-    <div className="-mx-2 -mb-2 flex flex-col gap-1">
+    <div className="-mx-2 flex flex-col gap-1">
       {notifications.map((notification) => (
         <NotificationListItem
           key={notification.id}

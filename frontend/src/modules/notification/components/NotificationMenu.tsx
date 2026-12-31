@@ -97,7 +97,7 @@ export function NotificationMenu({ isCollapsed }: NotificationMenuProps) {
           )}
         </div>
 
-        <div className="-mx-2 -mb-2 max-h-[min(28rem,65dvh)] overflow-y-auto px-2 pb-2">
+        <div className="-mx-2 max-h-[min(28rem,65dvh)] overflow-y-auto px-2">
           <NotificationList
             errorMessage={errorMessage}
             locale={locale}
