@@ -152,7 +152,7 @@ type EntityListSkeletonProps = Readonly<{
   hasProgress?: boolean;
 }>;
 
-const SKELETON_ROWS = ['first', 'second', 'third'];
+const SKELETON_ROWS = ['first', 'second', 'third', 'fourth'];
 
 /** Rows in the same columns as the real ones, while the list loads. */
 export function EntityListSkeleton({
