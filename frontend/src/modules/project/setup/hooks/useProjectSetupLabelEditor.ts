@@ -40,7 +40,7 @@ export function useProjectSetupLabelEditor({
   labels,
   setLabelsValue,
 }: UseProjectSetupLabelEditorParams): ProjectSetupLabelEditor {
-  const [draftLabelName, setDraftName] = useState('');
+  const [draftName, setDraftName] = useState('');
   const [isDraftRejected, setIsDraftRejected] = useState(false);
   const csvColumns = useMemo(
     () => getCsvLabelColumns(csvHeaderOptions, annotationTargetColumn),
@@ -64,7 +64,7 @@ export function useProjectSetupLabelEditor({
   };
 
   const addLabel = () => {
-    const normalizedName = draftLabelName.trim();
+    const normalizedName = draftName.trim();
     if (normalizedName.length === 0) {
       return;
     }
@@ -79,9 +79,9 @@ export function useProjectSetupLabelEditor({
   };
 
   return {
-    canAddLabel: draftLabelName.trim().length > 0,
+    canAddLabel: draftName.trim().length > 0,
     csvColumns,
-    draftLabelName,
+    draftLabelName: draftName,
     hasDuplicatedLabels: isDraftRejected || hasRepeatedLabels,
     hasValidLabelNames: !hasBlankLabels && !hasRepeatedLabels,
     addLabel,
