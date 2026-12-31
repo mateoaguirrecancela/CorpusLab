@@ -9,6 +9,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { NotificationList } from '@/modules/notification/components/NotificationList';
 import { cn } from '@/shared/utils/cn';
 import { useNotificationMenu } from '@/modules/notification/hooks/useNotificationMenu';
+import { useNotificationEvents } from '@/modules/notification/hooks/useNotificationQueries';
 
 type NotificationMenuProps = Readonly<{
   isCollapsed: boolean;
@@ -50,6 +51,7 @@ export function NotificationMenu({ isCollapsed }: NotificationMenuProps) {
     notifications,
     unreadCount,
   } = useNotificationMenu();
+  useNotificationEvents();
   const { t } = useTranslation();
   const triggerLabel =
     unreadCount > 0

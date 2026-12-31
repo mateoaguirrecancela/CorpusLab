@@ -12,6 +12,9 @@ import {
   splitNotificationStreamBuffer,
 } from '@/modules/notification/utils/notificationStream';
 
+const FIRST_RECONNECTION_DELAY_MS = 5_000;
+const MAX_RECONNECTION_DELAY_MS = 60_000;
+
 export async function getMyNotifications(limit = 10): Promise<NotificationListResponse> {
   const response = await api.get<NotificationListResponse>('/notifications', {
     params: { limit },
@@ -29,29 +32,51 @@ export async function markAllNotificationsAsRead(): Promise<void> {
   await api.post('/notifications/read-all');
 }
 
+/** Listens until it is cancelled: the server closes the stream from time to time. */
 export function subscribeToNotificationEvents(onChange: () => void): () => void {
   const abortController = new AbortController();
-  const token = getSessionToken();
-  const language = getResolvedLanguage(i18n);
+  let reconnectionDelay = FIRST_RECONNECTION_DELAY_MS;
+  let reconnectionTimeoutId: number | undefined;
 
-  void (async () => {
+  const connect = async (isReconnection: boolean) => {
     try {
       const response = await fetch('/api/notifications/stream', {
-        headers: buildNotificationStreamHeaders(token, language),
+        headers: buildNotificationStreamHeaders(getSessionToken(), getResolvedLanguage(i18n)),
         signal: abortController.signal,
       });
 
-      if (!response.ok || !response.body) {
+      // The session is no longer valid, so trying again would not help.
+      if (response.status === 401 || response.status === 403) {
         return;
       }
 
-      await readNotificationEventStream(response.body, abortController.signal, onChange);
-    } catch {
-      // The stream is best-effort; polling/react-query invalidation remains the recovery path.
-    }
-  })();
+      if (response.ok && response.body) {
+        reconnectionDelay = FIRST_RECONNECTION_DELAY_MS;
+        if (isReconnection) {
+          // Something may have arrived while there was no connection.
+          onChange();
+        }
 
-  return () => abortController.abort();
+        await readNotificationEventStream(response.body, abortController.signal, onChange);
+      }
+    } catch {
+      // Without network or server: it is tried again below.
+    }
+
+    if (abortController.signal.aborted) {
+      return;
+    }
+
+    reconnectionTimeoutId = window.setTimeout(() => void connect(true), reconnectionDelay);
+    reconnectionDelay = Math.min(reconnectionDelay * 2, MAX_RECONNECTION_DELAY_MS);
+  };
+
+  void connect(false);
+
+  return () => {
+    abortController.abort();
+    window.clearTimeout(reconnectionTimeoutId);
+  };
 }
 
 async function readNotificationEventStream(

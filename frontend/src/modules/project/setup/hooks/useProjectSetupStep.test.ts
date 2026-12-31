@@ -289,7 +289,7 @@ describe('useProjectSetupStep guideline pdf handling', () => {
 });
 
 describe('useProjectSetupStep csv-columns-as-labels toggle', () => {
-  it('switches on once headers are available and clears any manual labels', async () => {
+  it('switches on once headers are available, without the manual labels', async () => {
     vi.mocked(extractCsvHeadersFromFile).mockResolvedValue(['text', 'label']);
     const datasetFiles = [csvFile()];
     const onCompleted = vi.fn();
@@ -301,6 +301,48 @@ describe('useProjectSetupStep csv-columns-as-labels toggle', () => {
 
     await waitFor(() => expect(result.current.isCsvLabelModeEnabled).toBe(true));
     expect(result.current.labels).toEqual([]);
+  });
+
+  it('gives back the labels of each source when returning to it', async () => {
+    vi.mocked(extractCsvHeadersFromFile).mockResolvedValue(['text', 'label', 'sentiment']);
+    const datasetFiles = [csvFile()];
+    const { result } = renderHook(() =>
+      useProjectSetupStep({ datasetFiles, onCompleted: vi.fn() }),
+    );
+    await waitFor(() => expect(result.current.canUseCsvColumnsAsLabels).toBe(true));
+    await addTwoLabels(result);
+    const names = () => result.current.labels.map((label) => label.name);
+
+    act(() => result.current.handleUseCsvColumnsAsLabelsChange(true));
+    act(() => result.current.labelEditor.toggleCsvColumn('label'));
+    act(() => result.current.labelEditor.toggleCsvColumn('sentiment'));
+    await waitFor(() => expect(names()).toEqual(['label', 'sentiment']));
+
+    act(() => result.current.handleUseCsvColumnsAsLabelsChange(false));
+    await waitFor(() => expect(names()).toEqual(['Positive', 'Negative']));
+
+    // The column to annotate cannot be a label, and NER labels need a colour.
+    act(() => result.current.handleAnnotationTargetColumnChange('sentiment'));
+    act(() => result.current.handleProjectTypeChange('NER'));
+    act(() => result.current.handleUseCsvColumnsAsLabelsChange(true));
+    await waitFor(() => expect(names()).toEqual(['label']));
+    expect(result.current.labels[0].color).not.toBeNull();
+  });
+
+  it('gives back the manual labels when the new files are not csv', async () => {
+    vi.mocked(extractCsvHeadersFromFile).mockResolvedValue(['text', 'label']);
+    const { rerender, result } = renderHook(
+      ({ datasetFiles }) => useProjectSetupStep({ datasetFiles, onCompleted: vi.fn() }),
+      { initialProps: { datasetFiles: [csvFile()] } },
+    );
+    await waitFor(() => expect(result.current.canUseCsvColumnsAsLabels).toBe(true));
+    await addTwoLabels(result);
+    act(() => result.current.handleUseCsvColumnsAsLabelsChange(true));
+    await waitFor(() => expect(result.current.labels).toEqual([]));
+
+    rerender({ datasetFiles: [txtFile()] });
+
+    await waitFor(() => expect(result.current.labels).toHaveLength(2));
   });
 
   it('prunes a label matching the annotation target column once csv label mode is on', async () => {

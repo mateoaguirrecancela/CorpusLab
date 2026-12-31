@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { type FieldErrors, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -113,6 +113,9 @@ export function useProjectSetupStep({
   const annotationTargetColumn = useWatch({ control, name: 'annotationTargetColumn' });
   const useCsvColumnsAsLabels = useWatch({ control, name: 'useCsvColumnsAsLabels' });
   const [isPreparingSetup, setIsPreparingSetup] = useState(false);
+  // Labels of the source that is not being used, to give them back when returning to it.
+  const customLabelsRef = useRef<ProjectSetupLabel[]>([]);
+  const csvLabelsRef = useRef<ProjectSetupLabel[]>([]);
 
   const datasetItems = useMemo(
     () =>
@@ -144,7 +147,11 @@ export function useProjectSetupStep({
   );
   const disableCsvColumnsAsLabels = useCallback(() => {
     if (getValues('useCsvColumnsAsLabels')) {
-      setValue('labels', [], DIRTY_VALIDATED_FIELD_OPTIONS);
+      setValue(
+        'labels',
+        normalizeLabelsForProjectType(customLabelsRef.current, getValues('projectType')),
+        DIRTY_VALIDATED_FIELD_OPTIONS,
+      );
     }
     setValue('useCsvColumnsAsLabels', false, DIRTY_VALIDATED_FIELD_OPTIONS);
   }, [getValues, setValue]);
@@ -334,11 +341,20 @@ export function useProjectSetupStep({
 
   const handleUseCsvColumnsAsLabelsChange = useCallback(
     (checked: boolean) => {
+      const [currentLabelsRef, nextLabelsRef] = checked
+        ? [customLabelsRef, csvLabelsRef]
+        : [csvLabelsRef, customLabelsRef];
+      currentLabelsRef.current = getValues('labels');
+      // The columns can have changed since they were chosen.
+      const nextLabels = checked
+        ? nextLabelsRef.current.filter((label) => labelEditor.csvColumns.includes(label.name))
+        : nextLabelsRef.current;
+
       setValue('useCsvColumnsAsLabels', checked, DIRTY_VALIDATED_FIELD_OPTIONS);
       labelEditor.clearDraft();
-      setLabelsValue([]);
+      setLabelsValue(normalizeLabelsForProjectType(nextLabels, getValues('projectType')));
     },
-    [labelEditor, setLabelsValue, setValue],
+    [getValues, labelEditor, setLabelsValue, setValue],
   );
 
   const handleSaveProjectSetup = useCallback(async () => {

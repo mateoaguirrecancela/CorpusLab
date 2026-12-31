@@ -40,7 +40,13 @@ export function invalidateProjectAnnotationSaveQueries(
     projectQueryKeys.myAssigned(),
     dashboardQueryKeys.all,
     projectQueryKeys.metrics(projectId),
+    projectQueryKeys.assignedByGroups(),
   ]);
+  // The annotation page also uses it: it is loaded again when opening the project, not on each save.
+  void queryClient.invalidateQueries({
+    queryKey: projectQueryKeys.detail(projectId),
+    refetchType: 'none',
+  });
 }
 
 export function invalidateProjectAnnotationWarningQueries(
