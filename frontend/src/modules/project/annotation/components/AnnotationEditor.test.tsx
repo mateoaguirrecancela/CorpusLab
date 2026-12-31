@@ -19,7 +19,7 @@ function renderEditor(props: Partial<EditorProps> = {}) {
     <AnnotationEditor
       activeNerLabel=""
       annotationProjectType="TEXT_CLASSIFICATION_SIMPLE"
-      currentDraft={{ entities: [], notes: '', value: '' }}
+      currentDraft={{ entities: [], labels: [], notes: '', value: '' }}
       currentStep={STEP}
       isReviewMode={false}
       labels={LABELS}
@@ -46,7 +46,7 @@ describe('AnnotationEditor', () => {
   it('clears the label when it is chosen again', async () => {
     const user = userEvent.setup();
     const { onUpdateDraft } = renderEditor({
-      currentDraft: { entities: [], notes: '', value: 'Positive' },
+      currentDraft: { entities: [], labels: [], notes: '', value: 'Positive' },
     });
 
     await user.click(screen.getByRole('button', { name: 'Positive' }));
@@ -56,7 +56,7 @@ describe('AnnotationEditor', () => {
 
   it('shows the label but does not let it change when reviewing', () => {
     renderEditor({
-      currentDraft: { entities: [], notes: '', value: 'Positive' },
+      currentDraft: { entities: [], labels: [], notes: '', value: 'Positive' },
       isReviewMode: true,
     });
 

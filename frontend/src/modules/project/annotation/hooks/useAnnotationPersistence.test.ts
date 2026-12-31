@@ -60,7 +60,7 @@ function renderPersistence(
       annotationOffset: 0,
       annotationProjectType: 'TEXT_CLASSIFICATION_SIMPLE',
       currentStep: step(),
-      getDraft: () => ({ value: 'positive', notes: '', entities: [] }),
+      getDraft: () => ({ value: 'positive', labels: [], notes: '', entities: [] }),
       isReviewMode: false,
       numericProjectId: 1,
       reviewedParticipantUserId: null,

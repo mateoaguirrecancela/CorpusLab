@@ -149,7 +149,6 @@
       "warningToggled": "Estado da alerta actualizado.",
       "fields": {
         "selectLabelPlaceholder": "Selecciona unha etiqueta",
-        "labelsPlaceholder": "Etiquetas separadas por coma",
         "annotationPlaceholder": "Escribe a anotación",
         "notesPlaceholder": "Explica o teu criterio ou engade aclaracións"
       },

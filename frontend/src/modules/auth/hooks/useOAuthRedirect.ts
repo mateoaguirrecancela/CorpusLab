@@ -70,7 +70,7 @@ export function useOAuthRedirect(searchParams: URLSearchParams) {
           return;
         }
 
-        clearSession(queryClient);
+        clearSession();
         failOAuthLogin(t('auth.oauth.errors.profileLoad'));
       }
     };

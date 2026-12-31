@@ -13,6 +13,8 @@ export type NerAnnotationEntity = {
 
 export type AnnotationDraft = {
   value: string;
+  /** Only in multilabel projects. */
+  labels: string[];
   notes: string;
   entities: NerAnnotationEntity[];
 };
@@ -165,11 +167,7 @@ export function annotationValueToEditorValue(
     return annotation;
   }
 
-  if (Array.isArray(annotation)) {
-    return normalizeStringArray(annotation).join(', ');
-  }
-
-  if (typeof annotation === 'object') {
+  if (typeof annotation === 'object' && !Array.isArray(annotation)) {
     const value = annotation as Record<string, unknown>;
 
     if (projectType === 'SEQ2SEQ' && typeof value.text === 'string') {
@@ -183,13 +181,26 @@ export function annotationValueToEditorValue(
     if (typeof value.label === 'string') {
       return value.label;
     }
-
-    if (Array.isArray(value.labels)) {
-      return normalizeStringArray(value.labels).join(', ');
-    }
   }
 
   return '';
+}
+
+export function annotationValueToLabels(annotation: unknown, projectType: ProjectType): string[] {
+  if (projectType !== 'TEXT_CLASSIFICATION_MULTILABEL') {
+    return [];
+  }
+
+  if (Array.isArray(annotation)) {
+    return normalizeStringArray(annotation);
+  }
+
+  const labels = (annotation as { labels?: unknown } | null)?.labels;
+  if (Array.isArray(labels)) {
+    return normalizeStringArray(labels);
+  }
+
+  return parseCommaSeparatedLabels(annotationValueToEditorValue(annotation, projectType));
 }
 
 export function annotationValueToNotes(annotation: unknown): string {
@@ -217,6 +228,7 @@ export function buildAnnotationPayload(
   rawValue: string,
   rawNotes: string,
   nerEntities: NerAnnotationEntity[] = [],
+  labels: string[] = [],
 ): Record<string, unknown> | null {
   const notes = rawNotes.trim();
 
@@ -242,13 +254,12 @@ export function buildAnnotationPayload(
     return payload;
   }
 
-  const trimmedValue = rawValue.trim();
-  if (trimmedValue.length === 0) {
-    return null;
-  }
+  if (projectType === 'TEXT_CLASSIFICATION_MULTILABEL') {
+    if (labels.length === 0) {
+      return null;
+    }
 
-  if (projectType === 'SEQ2SEQ') {
-    const payload: Record<string, unknown> = { text: trimmedValue };
+    const payload: Record<string, unknown> = { labels };
     if (notes.length > 0) {
       payload.notes = notes;
     }
@@ -256,13 +267,13 @@ export function buildAnnotationPayload(
     return payload;
   }
 
-  if (projectType === 'TEXT_CLASSIFICATION_MULTILABEL') {
-    const labels = parseCommaSeparatedLabels(trimmedValue);
-    if (labels.length === 0) {
-      return null;
-    }
+  const trimmedValue = rawValue.trim();
+  if (trimmedValue.length === 0) {
+    return null;
+  }
 
-    const payload: Record<string, unknown> = { labels };
+  if (projectType === 'SEQ2SEQ') {
+    const payload: Record<string, unknown> = { text: trimmedValue };
     if (notes.length > 0) {
       payload.notes = notes;
     }

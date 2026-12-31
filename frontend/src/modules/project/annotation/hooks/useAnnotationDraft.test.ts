@@ -29,7 +29,7 @@ describe('useAnnotationDraft', () => {
       }),
     );
 
-    expect(result.current.currentDraft).toEqual({ value: '', notes: '', entities: [] });
+    expect(result.current.currentDraft).toEqual({ value: '', labels: [], notes: '', entities: [] });
     expect(result.current.selectedLabels).toEqual([]);
   });
 
@@ -44,6 +44,7 @@ describe('useAnnotationDraft', () => {
 
     expect(result.current.currentDraft).toEqual({
       value: 'positive',
+      labels: [],
       notes: 'note',
       entities: [],
     });
@@ -105,6 +106,22 @@ describe('useAnnotationDraft', () => {
 
     act(() => result.current.toggleLabel(currentStep, 'urgent'));
     expect(result.current.selectedLabels).toEqual(['reviewed']);
+  });
+
+  it('toggleLabel keeps whole a label whose name has a comma', () => {
+    const currentStep = step();
+    const { result } = renderHook(() =>
+      useAnnotationDraft(currentStep, {
+        annotationProjectType: 'TEXT_CLASSIFICATION_MULTILABEL',
+        isReviewMode: false,
+      }),
+    );
+
+    act(() => result.current.toggleLabel(currentStep, 'yes, sure'));
+    expect(result.current.selectedLabels).toEqual(['yes, sure']);
+
+    act(() => result.current.toggleLabel(currentStep, 'yes, sure'));
+    expect(result.current.selectedLabels).toEqual([]);
   });
 
   it('resetDrafts clears cached edits back to the step-derived draft', () => {

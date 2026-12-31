@@ -145,7 +145,6 @@
       },
       "fields": {
         "selectLabelPlaceholder": "Select a label",
-        "labelsPlaceholder": "Labels separated by comma",
         "annotationPlaceholder": "Write the annotation",
         "notesPlaceholder": "Explain your reasoning or add clarifications"
       },

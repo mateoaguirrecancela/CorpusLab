@@ -53,7 +53,7 @@ function step(overrides: Partial<AnnotationStep> = {}): AnnotationStep {
 const labels: ProjectSetupLabel[] = [{ name: 'PERSON', color: '#111' }];
 
 function draft(entities: NerAnnotationEntity[] = []): AnnotationDraft {
-  return { value: '', notes: '', entities };
+  return { value: '', labels: [], notes: '', entities };
 }
 
 function setup(overrides: Partial<Parameters<typeof useNerSelection>[0]> = {}) {

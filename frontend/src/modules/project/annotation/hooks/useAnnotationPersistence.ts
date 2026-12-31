@@ -12,6 +12,7 @@ import {
   ANNOTATION_PAGE_SIZE,
   annotationStepKey,
   annotationValueToEditorValue,
+  annotationValueToLabels,
   annotationValueToNerEntities,
   annotationValueToNotes,
   buildAnnotationPayload,
@@ -65,8 +66,8 @@ export function useAnnotationPersistence({
     ANNOTATION_PAGE_SIZE,
   );
 
-  const buildPayload = ({ entities, notes, value }: AnnotationDraft) =>
-    buildAnnotationPayload(annotationProjectType, value, notes, entities);
+  const buildPayload = ({ entities, labels, notes, value }: AnnotationDraft) =>
+    buildAnnotationPayload(annotationProjectType, value, notes, entities, labels);
 
   const getSavedContent = (step: AnnotationStep): string => {
     if (lastSavedRef.current?.stepId === annotationStepKey(step)) {
@@ -76,6 +77,7 @@ export function useAnnotationPersistence({
     return JSON.stringify(
       buildPayload({
         entities: annotationValueToNerEntities(step.annotation),
+        labels: annotationValueToLabels(step.annotation, annotationProjectType),
         notes: annotationValueToNotes(step.annotation),
         value: annotationValueToEditorValue(step.annotation, annotationProjectType),
       }),

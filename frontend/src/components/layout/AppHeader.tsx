@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
 import { LogOut, PanelLeft, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
@@ -26,7 +25,6 @@ import { useProfileQuery } from '@/modules/auth/hooks/useProfileQuery';
 import { getLogoutErrorMessage, logout } from '@/modules/auth/services/authService';
 import { clearSession } from '@/modules/auth/services/sessionService';
 import { NotificationMenu } from '@/modules/notification/components/NotificationMenu';
-import { notificationQueryKeys } from '@/modules/notification/queryKeys';
 
 type AppHeaderProps = Readonly<{
   isSidebarCollapsed: boolean;
@@ -41,7 +39,6 @@ const UNFOLDED_FADE_CLASS_NAME =
 export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppHeaderProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const { data: profile } = useProfileQuery();
 
@@ -76,7 +73,7 @@ export function AppHeader({ isSidebarCollapsed, onToggleSidebar }: AppHeaderProp
     } catch (error) {
       toast.error(getLogoutErrorMessage(error));
     } finally {
-      clearSession(queryClient, [notificationQueryKeys.all]);
+      clearSession();
       navigate('/auth/login', { replace: true });
       setIsLoggingOut(false);
     }

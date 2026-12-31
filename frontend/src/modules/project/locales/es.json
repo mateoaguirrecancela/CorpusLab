@@ -145,7 +145,6 @@
       },
       "fields": {
         "selectLabelPlaceholder": "Selecciona una etiqueta",
-        "labelsPlaceholder": "Etiquetas separadas por coma",
         "annotationPlaceholder": "Escribe la anotación",
         "notesPlaceholder": "Explica tu criterio o añade aclaraciones"
       },

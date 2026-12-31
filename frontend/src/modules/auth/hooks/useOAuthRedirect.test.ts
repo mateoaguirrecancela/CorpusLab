@@ -90,7 +90,7 @@ describe('useOAuthRedirect', () => {
     await waitFor(() =>
       expect(navigateMock).toHaveBeenCalledWith('/auth/login', { replace: true }),
     );
-    expect(clearSession).toHaveBeenCalledWith(queryClientMock);
+    expect(clearSession).toHaveBeenCalled();
     expect(toast.error).toHaveBeenCalledWith('auth.oauth.errors.profileLoad');
   });
 

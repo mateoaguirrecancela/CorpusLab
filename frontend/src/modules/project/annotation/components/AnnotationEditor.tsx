@@ -72,16 +72,12 @@ export function AnnotationEditor({
 
   const isMultiLabel = annotationProjectType === 'TEXT_CLASSIFICATION_MULTILABEL';
 
-  if (labels.length === 0) {
+  if (labels.length === 0 && !isMultiLabel) {
     return (
       <Input
         aria-label={t('project.annotationPage.classificationTitle')}
         onChange={(event) => onUpdateDraft(currentStep, { value: event.currentTarget.value })}
-        placeholder={t(
-          isMultiLabel
-            ? 'project.annotationPage.fields.labelsPlaceholder'
-            : 'project.annotationPage.fields.selectLabelPlaceholder',
-        )}
+        placeholder={t('project.annotationPage.fields.selectLabelPlaceholder')}
         readOnly={isReviewMode}
         value={currentDraft.value}
       />
