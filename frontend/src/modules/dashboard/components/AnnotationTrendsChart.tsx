@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Area,
   AreaChart,
@@ -114,10 +115,11 @@ function seriesColor(color: string): string {
 
 type AnnotationTrendAreaChartProps = Readonly<{
   data: AnnotationTrendDatum[];
+  isAnimated: boolean;
   series: AnnotationTrendSeries[];
 }>;
 
-function AnnotationTrendAreaChart({ data, series }: AnnotationTrendAreaChartProps) {
+function AnnotationTrendAreaChart({ data, isAnimated, series }: AnnotationTrendAreaChartProps) {
   return (
     <>
       <div className="h-56 min-w-0">
@@ -143,11 +145,14 @@ function AnnotationTrendAreaChart({ data, series }: AnnotationTrendAreaChartProp
             />
             {series.map((item) => (
               <Area
+                animationDuration={400}
+                animationEasing="ease-out"
                 activeDot={{ r: 5, stroke: 'var(--card)', strokeWidth: 2 }}
                 dataKey={item.dataKey}
                 fill={seriesColor(item.color)}
                 fillOpacity={0.1}
-                isAnimationActive={false}
+                // With 'auto' it still respects the reduced motion of the system.
+                isAnimationActive={isAnimated ? 'auto' : false}
                 key={item.dataKey}
                 name={item.name}
                 stroke={seriesColor(item.color)}
@@ -184,7 +189,14 @@ export function AnnotationTrendsChart({
   onGroupFilterChange,
 }: AnnotationTrendsChartProps) {
   const { t } = useTranslation();
+  // The page already fades in: only a change of group is animated, to follow what changes.
+  const [hasChangedGroup, setHasChangedGroup] = useState(false);
   const hasChartData = data.length > 0 && series.length > 0;
+
+  function handleGroupFilterChange(value: string) {
+    setHasChangedGroup(true);
+    onGroupFilterChange(value);
+  }
 
   function renderChartContent() {
     if (isLoading) {
@@ -205,7 +217,7 @@ export function AnnotationTrendsChart({
     }
 
     if (hasChartData) {
-      return <AnnotationTrendAreaChart data={data} series={series} />;
+      return <AnnotationTrendAreaChart data={data} isAnimated={hasChangedGroup} series={series} />;
     }
 
     return (
@@ -221,7 +233,7 @@ export function AnnotationTrendsChart({
         <ResearchGroupFilter
           options={filterOptions}
           value={selectedGroupFilter}
-          onChange={onGroupFilterChange}
+          onChange={handleGroupFilterChange}
         />
       }
       title={t('home.dashboard.trends.title')}
