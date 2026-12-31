@@ -31,7 +31,7 @@ export function ActivityFeedAside({
   return (
     <aside className="min-h-0 xl:sticky xl:top-24 xl:h-full">
       <Card className="h-full">
-        <CardHeader className="min-h-8">
+        <CardHeader className="min-h-8 content-center">
           <CardTitle>
             <h2>{t('home.dashboard.activity.title')}</h2>
           </CardTitle>
