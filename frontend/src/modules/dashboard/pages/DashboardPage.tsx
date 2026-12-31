@@ -28,8 +28,8 @@ export default function DashboardPage() {
           metrics={metricsState.metrics}
         />
 
-        <div className="grid gap-3 xl:grid-cols-[minmax(0,2fr)_minmax(20rem,1fr)]">
-          <div className="min-w-0 space-y-3">
+        <div className="grid gap-3 xl:grid-cols-3">
+          <div className="min-w-0 space-y-3 xl:col-span-2">
             <AnnotationTrendsChart
               data={trendsState.data}
               errorMessage={trendsState.errorMessage}
