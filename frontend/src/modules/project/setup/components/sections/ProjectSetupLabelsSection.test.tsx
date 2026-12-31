@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { ProjectSetupLabelsSection } from '@/modules/project/setup/components/sections/ProjectSetupLabelsSection';
 import { LABEL_COLOR_PALETTE } from '@/modules/project/setup/constants/labelColorPalette';
 import { useProjectSetupLabelEditor } from '@/modules/project/setup/hooks/useProjectSetupLabelEditor';
@@ -47,6 +47,18 @@ function LabelsSection({
 
 const savedLabels = () => JSON.parse(screen.getByRole('status').textContent ?? '');
 const draftInput = () => screen.getByRole('textbox', { name: 'project.create.labelsSectionTitle' });
+
+beforeAll(() => {
+  // The selector uses it, and jsdom does not have it.
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      disconnect() {}
+      observe() {}
+      unobserve() {}
+    },
+  );
+});
 
 describe('ProjectSetupLabelsSection', () => {
   it('adds labels with the button and with Enter', async () => {

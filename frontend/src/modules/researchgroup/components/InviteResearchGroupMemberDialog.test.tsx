@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { toast } from 'sonner';
 import { InviteResearchGroupMemberDialog } from '@/modules/researchgroup/components/InviteResearchGroupMemberDialog';
 import { useInviteResearchGroupMemberMutation } from '@/modules/researchgroup/hooks/useResearchGroupQueries';
@@ -41,6 +41,18 @@ async function openDialog() {
   await user.click(screen.getByRole('button', { name: 'Open' }));
   return user;
 }
+
+beforeAll(() => {
+  // The selector uses it, and jsdom does not have it.
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      disconnect() {}
+      observe() {}
+      unobserve() {}
+    },
+  );
+});
 
 beforeEach(() => {
   mutateAsync.mockReset().mockResolvedValue(undefined);
