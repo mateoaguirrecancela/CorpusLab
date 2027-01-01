@@ -1,5 +1,6 @@
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
 import { CheckIcon, ChevronDownIcon } from 'lucide-react';
+import { FIELD_HEIGHT, FIELD_SURFACE } from '@/components/ui/fieldStyles';
 import {
   InputGroup,
   InputGroupAddon,
@@ -17,7 +18,7 @@ function ComboboxInput({
   ...props
 }: ComboboxPrimitive.Input.Props) {
   return (
-    <InputGroup className={cn('h-11 rounded-md bg-card md:h-9 dark:bg-card', className)}>
+    <InputGroup className={cn(FIELD_SURFACE, FIELD_HEIGHT, 'dark:bg-card', className)}>
       <ComboboxPrimitive.Input
         render={<InputGroupInput className="h-full pl-3" disabled={disabled} />}
         placeholder={placeholder}

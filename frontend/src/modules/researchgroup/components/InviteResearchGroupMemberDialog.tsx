@@ -7,7 +7,6 @@ import { toast } from 'sonner';
 import { FormFieldControl } from '@/components/common/FormFieldControl';
 import { SegmentedControl } from '@/components/common/SegmentedControl';
 import { Separator } from '@/components/ui/separator';
-import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -16,6 +15,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import { FIELD_BOX, FIELD_HEIGHT } from '@/components/ui/fieldStyles';
 import { LoadingButton } from '@/components/common/LoadingButton';
 import { useInviteResearchGroupMemberMutation } from '@/modules/researchgroup/hooks/useResearchGroupQueries';
 import {
@@ -30,6 +30,7 @@ import {
   INVITABLE_ROLES,
   toInviteResearchGroupMemberPayload,
 } from '@/modules/researchgroup/utils/researchGroupForm';
+import { cn } from '@/shared/utils/cn';
 
 type InviteResearchGroupMemberDialogProps = {
   /** The rest of the members can only share the code. */
@@ -127,16 +128,23 @@ export function InviteResearchGroupMemberDialog({
             id="invite-member-code"
             label={t('researchGroup.detail.invitationCode')}
             renderControl={() => (
-              <Button
+              <button
                 aria-label={t('researchGroup.detail.copyCode')}
-                className="w-full justify-between rounded-md border border-input bg-muted bg-clip-border px-3 shadow-none hover:bg-border dark:bg-muted"
-                variant="outline"
+                className={cn(
+                  FIELD_BOX,
+                  FIELD_HEIGHT,
+                  'flex items-center justify-between gap-1.5 bg-muted font-medium hover:bg-border',
+                )}
                 onClick={() => void handleCopyInvitationCode()}
                 type="button"
               >
                 <span className="truncate text-left">{invitationCode}</span>
-                {hasCopiedCode ? <Check className="size-4" /> : <Copy className="size-4" />}
-              </Button>
+                {hasCopiedCode ? (
+                  <Check className="size-4 shrink-0" />
+                ) : (
+                  <Copy className="size-4 shrink-0" />
+                )}
+              </button>
             )}
           />
 

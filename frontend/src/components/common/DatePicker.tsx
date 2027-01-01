@@ -4,9 +4,10 @@ import { type Locale } from 'react-day-picker';
 import { enUS, es, gl } from 'react-day-picker/locale';
 import { useTranslation } from 'react-i18next';
 import { getResolvedLanguage } from '@/app/config/i18n';
-import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
+import { FIELD_BOX, FIELD_HEIGHT } from '@/components/ui/fieldStyles';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { cn } from '@/shared/utils/cn';
 
 const CALENDAR_LOCALES: Record<string, Locale> = { es, gl };
 
@@ -44,21 +45,24 @@ export function DatePicker({
     <Popover onOpenChange={setIsOpen} open={isOpen}>
       <PopoverTrigger
         render={
-          <Button
+          <button
             aria-describedby={describedBy}
             aria-invalid={isInvalid}
-            className="h-11 justify-between rounded-md border-input bg-card px-3 text-base font-normal shadow-none! active:not-aria-[haspopup]:scale-100 md:h-9 md:text-sm dark:bg-card data-[empty=true]:text-muted-foreground"
+            className={cn(
+              FIELD_BOX,
+              FIELD_HEIGHT,
+              'flex items-center justify-between gap-1.5 data-[empty=true]:text-muted-foreground',
+            )}
             data-empty={!date}
             id={id}
             type="button"
-            variant="outline"
           />
         }
       >
         <span className="min-w-0 truncate">
           {date ? date.toLocaleDateString(language) : t('common.actions.selectDate')}
         </span>
-        <CalendarIcon aria-hidden className="text-muted-foreground" />
+        <CalendarIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
       </PopoverTrigger>
       <PopoverContent align="start" className="w-auto p-0">
         <Calendar
