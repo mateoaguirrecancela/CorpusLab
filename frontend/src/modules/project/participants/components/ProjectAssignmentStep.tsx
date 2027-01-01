@@ -1,59 +1,48 @@
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/button';
-import { LoadingButton } from '@/components/common/LoadingButton';
+import { ProjectCreateStepLayout } from '@/modules/project/setup/components/ProjectCreateStepLayout';
 import { ProjectAssignmentMembersList } from '@/modules/project/participants/components/ProjectAssignmentMembersList';
-import { useProjectAssignmentStep } from '@/modules/project/participants/hooks/useProjectAssignmentStep';
-import { type ProjectParticipantAssignment } from '@/modules/project/shared/types/project';
+import { type ProjectAssignmentStepState } from '@/modules/project/participants/hooks/useProjectAssignmentStep';
 
 type ProjectAssignmentStepProps = Readonly<{
-  groupId: number;
+  assignment: ProjectAssignmentStepState;
   isSubmitting?: boolean;
   onBack: () => void;
-  onCompleted: (participantAssignments: ProjectParticipantAssignment[]) => void | Promise<void>;
 }>;
 
 export function ProjectAssignmentStep({
-  groupId,
+  assignment,
   isSubmitting = false,
   onBack,
-  onCompleted,
 }: ProjectAssignmentStepProps) {
   const { t } = useTranslation();
   const {
     assignmentByUserId,
     creatorUserId,
+    errorMessage,
     handleAssign,
-    isError,
     isLoading,
     members,
     toggleSelection,
-  } = useProjectAssignmentStep({ groupId, onCompleted });
+  } = assignment;
 
   return (
-    <div className="mt-8 space-y-3">
-      <p className="text-label">{t('project.create.steps.assignment')} *</p>
-
+    <ProjectCreateStepLayout
+      canContinue={!isLoading && errorMessage.length === 0}
+      continueLabel={t('project.create.finishCreateProject')}
+      isSaving={isSubmitting}
+      onBack={onBack}
+      onContinue={() => void handleAssign()}
+      savingLabel={t('project.create.finishingCreateProject')}
+      title={t('project.create.steps.assignment')}
+    >
       <ProjectAssignmentMembersList
         assignmentByUserId={assignmentByUserId}
         creatorUserId={creatorUserId}
+        errorMessage={errorMessage}
         isLoading={isLoading}
         members={members}
         onToggleSelection={toggleSelection}
       />
-
-      <div className="flex justify-end gap-3">
-        <Button onClick={onBack} type="button" variant="outline">
-          {t('project.create.previousStepSimple')}
-        </Button>
-        <LoadingButton
-          disabled={isSubmitting || isLoading || isError}
-          onClick={() => void handleAssign()}
-          isLoading={isSubmitting}
-          loadingLabel={t('project.create.finishingCreateProject')}
-        >
-          {t('project.create.finishCreateProject')}
-        </LoadingButton>
-      </div>
-    </div>
+    </ProjectCreateStepLayout>
   );
 }

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { PageContainer } from '@/components/common/PageContainer';
 import { PageHeader } from '@/components/common/PageHeader';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { CreateResearchGroupDialog } from '@/modules/researchgroup/components/CreateResearchGroupDialog';
 import { ResearchGroupsListContent } from '@/modules/researchgroup/components/ResearchGroupsListContent';
@@ -11,8 +12,7 @@ import { useResearchGroupsPage } from '@/modules/researchgroup/hooks/useResearch
 
 export default function ResearchGroupsPage() {
   const { t } = useTranslation();
-  const { errorMessage, groups, invitations, isLoading, openResearchGroup } =
-    useResearchGroupsPage();
+  const { errorMessage, groups, invitations, isLoading } = useResearchGroupsPage();
 
   const actions = (
     <>
@@ -21,7 +21,11 @@ export default function ResearchGroupsPage() {
           <Button type="button" variant="outline">
             <Mail className="size-4" />
             {t('researchGroup.invitations')}
-            {invitations.length > 0 && <Badge>{invitations.length}</Badge>}
+            {invitations.length > 0 && (
+              <Badge className="min-w-4.5 bg-foreground px-1.25 text-background">
+                {invitations.length}
+              </Badge>
+            )}
           </Button>
         }
       />
@@ -41,12 +45,15 @@ export default function ResearchGroupsPage() {
     <PageContainer>
       <PageHeader actions={actions} title={t('researchGroup.title')} />
 
-      <ResearchGroupsListContent
-        errorMessage={errorMessage}
-        groups={groups}
-        isLoading={isLoading}
-        onOpenResearchGroup={openResearchGroup}
-      />
+      <Card>
+        <CardContent>
+          <ResearchGroupsListContent
+            errorMessage={errorMessage}
+            groups={groups}
+            isLoading={isLoading}
+          />
+        </CardContent>
+      </Card>
     </PageContainer>
   );
 }

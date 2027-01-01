@@ -1,19 +1,18 @@
-import { Download, ExternalLink, FileText } from 'lucide-react';
+import { Download, ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/button';
+import { CardScroll } from '@/components/common/CardScroll';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { FileRow } from '@/modules/project/shared/components/FileRow';
+import { FileAction, FileRow } from '@/modules/project/shared/components/FileRow';
+import { formatFileSize } from '@/modules/project/shared/utils/projectDisplayUtils';
 import { type ProjectDetail } from '@/modules/project/shared/types/project';
 
 type ProjectGuidelineSectionProps = Readonly<{
-  guidelinePdfMetadata: string;
   project: ProjectDetail;
   onDownloadGuidelinePdf: () => Promise<void>;
   onOpenGuidelinePdf: () => Promise<void>;
 }>;
 
 export function ProjectGuidelineSection({
-  guidelinePdfMetadata,
   project,
   onDownloadGuidelinePdf,
   onOpenGuidelinePdf,
@@ -24,42 +23,37 @@ export function ProjectGuidelineSection({
     <Card>
       <CardHeader>
         <CardTitle>
-          <h2 className="flex items-center gap-2">
-            <FileText className="size-5" />
-            {t('project.detail.guidelineTitle')}
-          </h2>
+          <h2>{t('project.detail.guidelineTitle')}</h2>
         </CardTitle>
       </CardHeader>
       <CardContent>
         {project.guidelineText && (
-          <p className="whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
-            {project.guidelineText}
-          </p>
+          <CardScroll>
+            <p className="max-w-3xl text-sm wrap-anywhere leading-relaxed whitespace-pre-wrap text-muted-foreground">
+              {project.guidelineText}
+            </p>
+          </CardScroll>
         )}
 
         {!project.guidelineText && project.guidelinePdfAvailable && (
           <FileRow
-            details={guidelinePdfMetadata || t('project.detail.guidelinePdfFile')}
+            details={
+              project.guidelinePdfSizeBytes > 0
+                ? `PDF, ${formatFileSize(project.guidelinePdfSizeBytes)}`
+                : 'PDF'
+            }
             name={t('project.detail.guidelineDocument')}
           >
-            <Button
-              onClick={() => void onDownloadGuidelinePdf()}
-              size="sm"
-              type="button"
-              variant="outline"
-            >
-              <Download />
-              {t('project.detail.downloadDatasetFile')}
-            </Button>
-            <Button
+            <FileAction
+              icon={<ExternalLink />}
+              label={t('project.detail.openDatasetFile')}
               onClick={() => void onOpenGuidelinePdf()}
-              size="sm"
-              type="button"
-              variant="outline"
-            >
-              <ExternalLink />
-              {t('project.detail.openDatasetFile')}
-            </Button>
+            />
+            <FileAction
+              icon={<Download />}
+              label={t('project.detail.downloadDatasetFile')}
+              onClick={() => void onDownloadGuidelinePdf()}
+            />
           </FileRow>
         )}
 

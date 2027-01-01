@@ -42,8 +42,6 @@ type FinalizeProjectWizardState = Readonly<{
   isFinalizingProject: boolean;
 }>;
 
-type WizardFailureStep = 'dataset_upload_failed' | 'setup_config_failed' | 'assignment_failed';
-
 export function useFinalizeProjectWizard(): FinalizeProjectWizardState {
   const projectCreateMutation = useProjectCreateMutation();
   const uploadDatasetMutation = useUploadProjectDatasetMutation();
@@ -143,35 +141,17 @@ export function useFinalizeProjectWizard(): FinalizeProjectWizardState {
       return { ok: false };
     }
 
-    try {
-      const uploadedDataset = await uploadDataset({ ...input, projectId });
-      if (!uploadedDataset) {
-        throw new Error('dataset_upload_failed' satisfies WizardFailureStep);
-      }
+    const isCompleted =
+      (await uploadDataset({ ...input, projectId })) &&
+      (await configureSetup({ ...input, projectId })) &&
+      (await assignParticipants({ ...input, projectId }));
 
-      const configuredSetup = await configureSetup({ ...input, projectId });
-      if (!configuredSetup) {
-        throw new Error('setup_config_failed' satisfies WizardFailureStep);
-      }
-
-      const assignedParticipants = await assignParticipants({ ...input, projectId });
-      if (!assignedParticipants) {
-        throw new Error('assignment_failed' satisfies WizardFailureStep);
-      }
-
-      return { ok: true, projectId };
-    } catch (error) {
-      const failureStep = (error as Error).message as WizardFailureStep;
-      if (
-        failureStep === 'dataset_upload_failed' ||
-        failureStep === 'setup_config_failed' ||
-        failureStep === 'assignment_failed'
-      ) {
-        await cleanupFailedProject(input.groupId, projectId);
-      }
-
+    if (!isCompleted) {
+      await cleanupFailedProject(input.groupId, projectId);
       return { ok: false };
     }
+
+    return { ok: true, projectId };
   };
 
   return {

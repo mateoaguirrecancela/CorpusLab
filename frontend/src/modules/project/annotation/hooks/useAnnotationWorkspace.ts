@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useToastMessages } from '@/shared/hooks/useToastMessages';
+import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 import {
   useProjectAnnotationWorkspaceQuery,
   useProjectDetailQuery,
@@ -33,6 +33,7 @@ type UseAnnotationWorkspaceResult = Readonly<{
   annotationWorkspace: ProjectAnnotationWorkspace | undefined;
   canRenderWorkspace: boolean;
   detailErrorMessage: string;
+  workspaceErrorMessage: string;
   isAnnotationWorkspaceLoading: boolean;
   isProjectLoading: boolean;
   labels: ProjectSetupLabel[];
@@ -49,12 +50,8 @@ export function useAnnotationWorkspace({
   reviewedParticipantUserId,
 }: UseAnnotationWorkspaceParams): UseAnnotationWorkspaceResult {
   const { t } = useTranslation();
-  const {
-    data: project,
-    isLoading: isProjectLoading,
-    isError: isProjectError,
-    error: projectError,
-  } = useProjectDetailQuery(numericProjectId);
+  const projectQuery = useProjectDetailQuery(numericProjectId);
+  const { data: project, isLoading: isProjectLoading } = projectQuery;
 
   const ownAnnotationWorkspaceQuery = useProjectAnnotationWorkspaceQuery(
     numericProjectId,
@@ -71,18 +68,11 @@ export function useAnnotationWorkspace({
     { enabled: isReviewMode },
   );
 
-  const annotationWorkspace = isReviewMode
-    ? participantAnnotationWorkspaceQuery.data
-    : ownAnnotationWorkspaceQuery.data;
-  const isAnnotationWorkspaceLoading = isReviewMode
-    ? participantAnnotationWorkspaceQuery.isLoading
-    : ownAnnotationWorkspaceQuery.isLoading;
-  const isAnnotationWorkspaceError = isReviewMode
-    ? participantAnnotationWorkspaceQuery.isError
-    : ownAnnotationWorkspaceQuery.isError;
-  const annotationWorkspaceError = isReviewMode
-    ? participantAnnotationWorkspaceQuery.error
-    : ownAnnotationWorkspaceQuery.error;
+  const annotationWorkspaceQuery = isReviewMode
+    ? participantAnnotationWorkspaceQuery
+    : ownAnnotationWorkspaceQuery;
+  const { data: annotationWorkspace, isLoading: isAnnotationWorkspaceLoading } =
+    annotationWorkspaceQuery;
 
   const reviewedParticipant = useMemo(() => {
     if (!project || reviewedParticipantUserId == null) {
@@ -96,35 +86,19 @@ export function useAnnotationWorkspace({
     );
   }, [project, reviewedParticipantUserId]);
 
-  const detailErrorMessage = useMemo(() => {
-    if (isInvalidProjectId) {
-      return t('project.annotationPage.errors.invalidId');
-    }
-
-    if (isProjectError) {
-      return getProjectDetailLoadErrorMessage(projectError);
-    }
-
-    return '';
-  }, [isInvalidProjectId, isProjectError, projectError, t]);
-
-  const annotationWorkspaceErrorMessage = useMemo(() => {
-    if (isInvalidProjectId || !isAnnotationWorkspaceError) {
-      return '';
-    }
-
-    return getProjectAnnotationLoadErrorMessage(annotationWorkspaceError);
-  }, [annotationWorkspaceError, isAnnotationWorkspaceError, isInvalidProjectId]);
-
-  useToastMessages({
-    errorMessage: detailErrorMessage,
-    errorToastId: 'project-annotation-detail-load-error',
-  });
-
-  useToastMessages({
-    errorMessage: annotationWorkspaceErrorMessage,
-    errorToastId: 'project-annotation-workspace-load-error',
-  });
+  const projectErrorMessage = useLoadErrorMessage(
+    projectQuery,
+    getProjectDetailLoadErrorMessage,
+    'project-annotation-detail-load-error',
+  );
+  const detailErrorMessage = isInvalidProjectId
+    ? t('project.annotationPage.errors.invalidId')
+    : projectErrorMessage;
+  const workspaceErrorMessage = useLoadErrorMessage(
+    annotationWorkspaceQuery,
+    getProjectAnnotationLoadErrorMessage,
+    'project-annotation-workspace-load-error',
+  );
 
   const annotationProjectType =
     annotationWorkspace?.projectType ?? project?.projectType ?? 'TEXT_CLASSIFICATION_SIMPLE';
@@ -154,5 +128,6 @@ export function useAnnotationWorkspace({
     project,
     reviewedParticipant,
     totalSteps,
+    workspaceErrorMessage,
   };
 }

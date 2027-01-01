@@ -126,10 +126,14 @@ class DashboardServiceImplTest {
         when(projectApiService.findActiveProjectsByUserId(userId)).thenReturn(List.of(
                 project(100L, 11L, "2026-05-01T10:15:30Z"),
                 project(101L, 11L, "2026-05-03T10:15:30Z"),
-                project(102L, 12L, "2026-05-02T10:15:30Z")));
+                project(102L, 12L, "2026-05-02T10:15:30Z"),
+                project(103L, 12L, "2026-05-05T10:15:30Z"),
+                project(104L, 12L, "2026-05-04T10:15:30Z")));
         when(projectApiService.getProjectCompletionPercentage(100L)).thenReturn(60);
         when(projectApiService.getProjectCompletionPercentage(101L)).thenReturn(90);
         when(projectApiService.getProjectCompletionPercentage(102L)).thenReturn(30);
+        when(projectApiService.getProjectCompletionPercentage(103L)).thenReturn(10);
+        when(projectApiService.getProjectCompletionPercentage(104L)).thenReturn(45);
         when(projectApiService.countPendingAnnotations(100L, userId)).thenReturn(1L);
         when(projectApiService.countPendingAnnotations(101L, userId)).thenReturn(0L);
         when(projectApiService.countPendingAnnotations(102L, userId)).thenReturn(2L);
@@ -137,9 +141,9 @@ class DashboardServiceImplTest {
         DashboardProjectsDto projects = dashboardService.getProjects("annotator@example.com");
 
         assertThat(projects.recentProjects()).extracting(project -> project.id())
-                .containsExactly(101L, 102L);
+                .containsExactly(103L, 104L, 101L, 102L);
         assertThat(projects.advancedProjects()).extracting(project -> project.id())
-                .containsExactly(101L, 100L);
+                .containsExactly(101L, 100L, 104L, 102L);
         assertThat(projects.advancedProjects().get(0).pendingAnnotations()).isZero();
         assertThat(projects.advancedProjects().get(1).pendingAnnotations()).isEqualTo(1L);
     }

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { XIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/shared/utils/cn';
 
 import { Button } from '@/components/ui/button';
@@ -26,7 +27,7 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) 
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
       className={cn(
-        'fixed inset-0 isolate z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0',
+        'fixed inset-0 isolate z-50 bg-black/35 duration-100 dark:bg-black/60 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0',
         className,
       )}
       {...props}
@@ -42,13 +43,15 @@ function DialogContent({
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean;
 }) {
+  const { t } = useTranslation();
+
   return (
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
-          'fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-(--dialog-spacing) rounded-xl bg-popover p-(--dialog-spacing) text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none [--dialog-spacing:--spacing(8)] sm:max-w-xl data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+          'fixed inset-x-0 bottom-0 z-50 grid max-h-[92dvh] w-full gap-(--dialog-spacing) overflow-y-auto scroll-inset rounded-t-2xl bg-popover p-(--dialog-spacing) max-sm:pb-[calc(var(--dialog-spacing)+env(safe-area-inset-bottom))] text-sm text-popover-foreground shadow-edge duration-100 outline-none [--dialog-spacing:--spacing(5)] sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:max-w-xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:[--dialog-spacing:--spacing(6)] data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
           className,
         )}
         {...props}
@@ -57,10 +60,10 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            render={<Button variant="ghost" className="absolute top-5 right-5" size="icon-sm" />}
+            render={<Button variant="ghost" className="absolute top-4 right-4" size="icon-sm" />}
           >
             <XIcon />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{t('common.actions.close')}</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Popup>
@@ -85,10 +88,7 @@ function DialogFooter({
   return (
     <div
       data-slot="dialog-footer"
-      className={cn(
-        '-mx-(--dialog-spacing) -mb-(--dialog-spacing) flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 px-(--dialog-spacing) py-4 sm:flex-row sm:justify-end',
-        className,
-      )}
+      className={cn('flex gap-2 *:flex-1 sm:justify-end sm:*:flex-none', className)}
       {...props}
     >
       {children}
@@ -104,7 +104,7 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
     <DialogPrimitive.Title
       data-slot="dialog-title"
       className={cn(
-        'font-heading text-2xl leading-none font-extrabold tracking-tight text-primary',
+        'pr-8 text-lg leading-tight font-semibold tracking-tight text-foreground',
         className,
       )}
       {...props}

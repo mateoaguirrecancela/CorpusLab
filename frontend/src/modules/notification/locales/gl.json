@@ -2,10 +2,12 @@
   "notification": {
     "title": "Notificacións",
     "empty": "Non tes notificacións",
+    "unread": "Sen ler",
     "markAllRead": "Leer todo",
     "loading": "Cargando notificacións...",
     "aria": {
-      "openMenu": "Abrir menu de notificacións"
+      "openMenu": "Abrir menú de notificacións",
+      "openMenuUnread": "Notificacións, {{unread}} sen ler"
     },
     "errors": {
       "loadFailed": "Non se puideron cargar as notificacións.",
@@ -18,12 +20,12 @@
         "description": "{{actor}} convidoute a {{group}}"
       },
       "RESEARCH_GROUP_INVITATION_ACCEPTED": {
-        "title": "Aceptaron a tua invitación",
-        "description": "{{actor}} aceptou a tua invitación a {{group}}"
+        "title": "Aceptaron a túa invitación",
+        "description": "{{actor}} aceptou a túa invitación a {{group}}"
       },
       "RESEARCH_GROUP_INVITATION_DECLINED": {
-        "title": "Rexeitouse a tua invitación",
-        "description": "{{actor}} rexeitou a tua invitación a {{group}}"
+        "title": "Rexeitouse a túa invitación",
+        "description": "{{actor}} rexeitou a túa invitación a {{group}}"
       },
       "RESEARCH_GROUP_MEMBER_JOINED_BY_CODE": {
         "title": "Un membro uniuse con código",
@@ -54,20 +56,20 @@
         "description": "{{actor}} eliminou o proxecto {{project}}"
       },
       "PROJECT_ANNOTATION_COMPLETED": {
-        "title": "Un investigador completou a anotacion",
-        "description": "{{actor}} completou a anotacion do proxecto {{project}}"
+        "title": "Un investigador completou a anotación",
+        "description": "{{actor}} completou a anotación do proxecto {{project}}"
       },
       "ANNOTATION_WARNING_MARKED": {
-        "title": "Alerta en anotacion",
-        "description": "{{actor}} marcou unha alerta na tua anotacion en {{project}}, arquivo {{file}}{{csvItemSuffix}}"
+        "title": "Alerta en anotación",
+        "description": "{{actor}} marcou unha alerta na túa anotación en {{project}}, arquivo {{file}}{{csvItemSuffix}}"
       },
       "ANNOTATION_WARNING_CLEARED": {
-        "title": "Alerta de anotacion desmarcada",
-        "description": "{{actor}} desmarcou unha alerta na tua anotacion en {{project}}, arquivo {{file}}{{csvItemSuffix}}"
+        "title": "Alerta de anotación desmarcada",
+        "description": "{{actor}} desmarcou unha alerta na túa anotación en {{project}}, arquivo {{file}}{{csvItemSuffix}}"
       },
       "ANNOTATION_WARNING_RESOLVED": {
-        "title": "Alerta de anotacion resolta",
-        "description": "{{actor}} resolveu a alerta de anotacion en {{project}}, arquivo {{file}}{{csvItemSuffix}}"
+        "title": "Alerta de anotación resolta",
+        "description": "{{actor}} resolveu a alerta de anotación en {{project}}, arquivo {{file}}{{csvItemSuffix}}"
       }
     },
     "unknownActor": "Alguén",
@@ -77,7 +79,7 @@
     "fallbackDatasetItemWithIndex": "#{{index}}",
     "fallbackDatasetFile": "un arquivo do dataset",
     "fallbackDatasetFileWithIndex": "arquivo #{{index}}",
-    "csvItemSuffix": " (item {{index}})",
+    "csvItemSuffix": " (ítem {{index}})",
     "fallbackAnnotationStep": "un paso"
   }
 }

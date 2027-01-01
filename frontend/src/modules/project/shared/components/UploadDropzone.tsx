@@ -1,5 +1,5 @@
-import { useCallback } from 'react';
-import { FileUp } from 'lucide-react';
+import { useCallback, useId } from 'react';
+import { Upload } from 'lucide-react';
 import { useDropzone, type Accept, type FileRejection } from 'react-dropzone';
 import { cn } from '@/shared/utils/cn';
 
@@ -8,7 +8,9 @@ export type UploadDropzoneFileRejection = FileRejection;
 
 type UploadDropzoneProps = Readonly<{
   accept: Accept;
-  description: string;
+  description?: string;
+  /** Element with the error of this field, when there is one. */
+  errorId?: string;
   multiple?: boolean;
   onFilesChange: (files: File[]) => void;
   onFilesRejected?: (fileRejections: FileRejection[]) => void;
@@ -18,11 +20,13 @@ type UploadDropzoneProps = Readonly<{
 export function UploadDropzone({
   accept,
   description,
+  errorId,
   multiple = false,
   onFilesChange,
   onFilesRejected,
   title,
 }: UploadDropzoneProps) {
+  const descriptionId = useId();
   const handleDrop = useCallback(
     (acceptedFiles: File[], fileRejections: FileRejection[]) => {
       if (acceptedFiles.length > 0) {
@@ -43,13 +47,15 @@ export function UploadDropzone({
     });
 
   const rootProps = getRootProps({
+    'aria-describedby':
+      [description && descriptionId, errorId].filter(Boolean).join(' ') || undefined,
     'aria-label': title,
     className: cn(
-      'block cursor-pointer rounded-lg border border-dashed border-border bg-background p-6 text-center transition-colors',
-      isDragAccept ? 'border-primary bg-accent/50' : 'hover:bg-accent/50',
+      'flex min-h-32 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-input bg-card/60 px-6 py-4 text-center transition-colors outline-none',
+      isDragAccept ? 'border-primary bg-accent' : 'hover:bg-accent',
       isDragReject ? 'border-destructive bg-destructive/10' : '',
-      isDragActive && !isDragAccept && !isDragReject ? 'border-primary bg-accent/50' : '',
-      isFocused ? 'outline-none ring-2 ring-ring/50' : '',
+      isDragActive && !isDragAccept && !isDragReject ? 'border-primary bg-accent' : '',
+      isFocused ? 'ring-3 ring-ring/50' : '',
     ),
     role: 'button',
   });
@@ -60,9 +66,17 @@ export function UploadDropzone({
 
   return (
     <div {...rootProps}>
-      <FileUp className="mx-auto size-8 text-primary" />
-      <p className="mt-3 text-sm font-semibold text-primary">{title}</p>
-      <p className="mt-1 text-xs text-muted-foreground">{description}</p>
+      <span className="mb-2.5 grid size-9 shrink-0 place-items-center rounded-md bg-card shadow-outline">
+        <Upload aria-hidden className="size-4.5" />
+      </span>
+      <div className="space-y-0.5">
+        <p className="text-sm font-medium">{title}</p>
+        {description && (
+          <p className="text-xs text-muted-foreground" id={descriptionId}>
+            {description}
+          </p>
+        )}
+      </div>
       <input {...inputProps} />
     </div>
   );

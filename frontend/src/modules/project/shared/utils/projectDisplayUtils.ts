@@ -2,7 +2,6 @@ import {
   type ProjectParticipantRole,
   type ProjectType,
 } from '@/modules/project/shared/types/project';
-import { isCsvFile as isCsvFileByNameAndMimeType } from '@/modules/project/shared/utils/projectFileUtils';
 
 export function projectTypeI18nKey(type: ProjectType): string {
   const map: Record<ProjectType, string> = {
@@ -20,13 +19,6 @@ export function participantRoleI18nKey(role: ProjectParticipantRole): string {
   }
 
   return 'project.list.roles.participant';
-}
-
-export function getPersonInitials(firstName: string, lastName: string): string {
-  const firstInitial = firstName.trim().charAt(0).toUpperCase();
-  const lastInitial = lastName.trim().charAt(0).toUpperCase();
-
-  return `${firstInitial}${lastInitial}`.trim();
 }
 
 export function formatFileSize(bytes: number): string {
@@ -48,8 +40,4 @@ export function formatFileSize(bytes: number): string {
   }
 
   return `${value.toFixed(1)} ${units[unitIndex]}`;
-}
-
-export function isCsvFile(mimeType: string, fileName: string): boolean {
-  return isCsvFileByNameAndMimeType(fileName, mimeType);
 }

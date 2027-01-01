@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { type FieldErrors, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -37,7 +37,7 @@ type UseProjectSetupStepParams = Readonly<{
   onCompleted: (payload: ConfigureProjectSetupPayload) => void | Promise<void>;
 }>;
 
-type UseProjectSetupStepResult = Readonly<{
+export type ProjectSetupStepState = Readonly<{
   annotationTargetColumn: string;
   canSaveSetup: boolean;
   canUseCsvColumnsAsLabels: boolean;
@@ -55,10 +55,13 @@ type UseProjectSetupStepResult = Readonly<{
   handleSaveProjectSetup: () => Promise<void>;
   handleUseCsvColumnsAsLabelsChange: (checked: boolean) => void;
   isCsvLabelModeEnabled: boolean;
+  /** The files have been read and there is a column to annotate, if they need it. */
+  isDatasetReady: boolean;
   isLoadingCsvHeaders: boolean;
   isNerDatasetCompatible: boolean;
   isNerProjectType: boolean;
   isPreparingSetup: boolean;
+  isTaskReady: boolean;
   labelEditor: ReturnType<typeof useProjectSetupLabelEditor>;
   labels: ProjectSetupLabel[];
   projectType: ProjectType;
@@ -71,7 +74,7 @@ type UseProjectSetupStepResult = Readonly<{
 export function useProjectSetupStep({
   datasetFiles,
   onCompleted,
-}: UseProjectSetupStepParams): UseProjectSetupStepResult {
+}: UseProjectSetupStepParams): ProjectSetupStepState {
   const { t } = useTranslation();
   const csvDatasetFiles = useMemo(
     () => datasetFiles.filter((file) => isCsvDatasetFile(file)),
@@ -110,6 +113,9 @@ export function useProjectSetupStep({
   const annotationTargetColumn = useWatch({ control, name: 'annotationTargetColumn' });
   const useCsvColumnsAsLabels = useWatch({ control, name: 'useCsvColumnsAsLabels' });
   const [isPreparingSetup, setIsPreparingSetup] = useState(false);
+  // Labels of the source that is not being used, to give them back when returning to it.
+  const customLabelsRef = useRef<ProjectSetupLabel[]>([]);
+  const csvLabelsRef = useRef<ProjectSetupLabel[]>([]);
 
   const datasetItems = useMemo(
     () =>
@@ -140,8 +146,15 @@ export function useProjectSetupStep({
     [setValue],
   );
   const disableCsvColumnsAsLabels = useCallback(() => {
+    if (getValues('useCsvColumnsAsLabels')) {
+      setValue(
+        'labels',
+        normalizeLabelsForProjectType(customLabelsRef.current, getValues('projectType')),
+        DIRTY_VALIDATED_FIELD_OPTIONS,
+      );
+    }
     setValue('useCsvColumnsAsLabels', false, DIRTY_VALIDATED_FIELD_OPTIONS);
-  }, [setValue]);
+  }, [getValues, setValue]);
   const pruneLabelsMatchingTargetColumn = useCallback(
     (targetColumn: string) => {
       setLabelsValue((previousLabels) => removeLabelMatchingName(previousLabels, targetColumn));
@@ -178,10 +191,8 @@ export function useProjectSetupStep({
   const labelEditor = useProjectSetupLabelEditor({
     annotationTargetColumn,
     csvHeaderOptions,
-    isCsvLabelModeEnabled,
     isNerProjectType,
     labels,
-    onDuplicateLabel: () => toast.error(t('project.create.labelsDuplicateError')),
     setLabelsValue,
   });
 
@@ -208,6 +219,21 @@ export function useProjectSetupStep({
     [applyProjectType, isNerDatasetCompatible, t],
   );
 
+  // The files can be changed after choosing the task, so what no longer fits them is discarded.
+  useEffect(() => {
+    if (!isNerDatasetCompatible && getValues('projectType') === 'NER') {
+      applyProjectType('TEXT_CLASSIFICATION_SIMPLE');
+    }
+  }, [applyProjectType, getValues, isNerDatasetCompatible]);
+
+  useEffect(() => {
+    if (!isLoadingCsvHeaders && getValues('useCsvColumnsAsLabels')) {
+      setLabelsValue((previousLabels) =>
+        previousLabels.filter((label) => csvHeaderOptions.includes(label.name)),
+      );
+    }
+  }, [csvHeaderOptions, getValues, isLoadingCsvHeaders, setLabelsValue]);
+
   const hasValidGuideline =
     guidelineMode === 'TEXT' ? guidelineText.trim().length > 0 : guidelinePdfFile !== null;
   const hasValidAnnotationTargetColumn =
@@ -218,12 +244,9 @@ export function useProjectSetupStep({
   const hasMinLabels = isClassificationProject ? labels.length >= 2 : labels.length > 0;
   const shouldShowClassificationLabelMinError =
     requiresLabels && isClassificationProject && labels.length > 0 && labels.length < 2;
-  const canSaveSetup =
-    hasValidGuideline &&
-    hasValidAnnotationTargetColumn &&
-    (!requiresLabels || hasMinLabels) &&
-    !isPreparingSetup &&
-    !isLoadingCsvHeaders;
+  const isDatasetReady = hasValidAnnotationTargetColumn && !isLoadingCsvHeaders;
+  const isTaskReady = !requiresLabels || (hasMinLabels && labelEditor.hasValidLabelNames);
+  const canSaveSetup = isDatasetReady && isTaskReady && hasValidGuideline && !isPreparingSetup;
 
   const showGuidelinePdfIssue = useCallback(
     (issue: GuidelinePdfSelectionIssue | { type: 'single-file' }) => {
@@ -252,15 +275,12 @@ export function useProjectSetupStep({
   const handleAnnotationTargetColumnChange = useCallback(
     (nextColumn: string) => {
       setAnnotationTargetColumn(nextColumn);
-      labelEditor.setDraftLabelName((currentValue) =>
-        currentValue.trim().toLowerCase() === nextColumn.trim().toLowerCase() ? '' : currentValue,
-      );
 
       if (isCsvLabelModeEnabled) {
         setLabelsValue((previousLabels) => removeLabelMatchingName(previousLabels, nextColumn));
       }
     },
-    [isCsvLabelModeEnabled, labelEditor, setAnnotationTargetColumn, setLabelsValue],
+    [isCsvLabelModeEnabled, setAnnotationTargetColumn, setLabelsValue],
   );
 
   const handleGuidelineModeChange = useCallback(
@@ -321,11 +341,20 @@ export function useProjectSetupStep({
 
   const handleUseCsvColumnsAsLabelsChange = useCallback(
     (checked: boolean) => {
+      const [currentLabelsRef, nextLabelsRef] = checked
+        ? [customLabelsRef, csvLabelsRef]
+        : [csvLabelsRef, customLabelsRef];
+      currentLabelsRef.current = getValues('labels');
+      // The columns can have changed since they were chosen.
+      const nextLabels = checked
+        ? nextLabelsRef.current.filter((label) => labelEditor.csvColumns.includes(label.name))
+        : nextLabelsRef.current;
+
       setValue('useCsvColumnsAsLabels', checked, DIRTY_VALIDATED_FIELD_OPTIONS);
-      labelEditor.resetLabelEditor();
-      setLabelsValue([]);
+      labelEditor.clearDraft();
+      setLabelsValue(normalizeLabelsForProjectType(nextLabels, getValues('projectType')));
     },
-    [labelEditor, setLabelsValue, setValue],
+    [getValues, labelEditor, setLabelsValue, setValue],
   );
 
   const handleSaveProjectSetup = useCallback(async () => {
@@ -388,10 +417,12 @@ export function useProjectSetupStep({
     handleSaveProjectSetup,
     handleUseCsvColumnsAsLabelsChange,
     isCsvLabelModeEnabled,
+    isDatasetReady,
     isLoadingCsvHeaders,
     isNerDatasetCompatible,
     isNerProjectType,
     isPreparingSetup,
+    isTaskReady,
     labelEditor,
     labels,
     projectType,

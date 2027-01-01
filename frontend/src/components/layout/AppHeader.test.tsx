@@ -3,6 +3,7 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppHeader } from '@/components/layout/AppHeader';
+import { useAppShellStore } from '@/components/layout/useAppShellStore';
 import { logout } from '@/modules/auth/services/authService';
 import { renderWithRouter } from '@/test/testUtils';
 
@@ -69,7 +70,7 @@ describe('AppHeader user menu', () => {
     renderHeader();
     await openMenuWithKeyboard(user);
 
-    await user.keyboard('{ArrowDown}{Enter}');
+    await user.keyboard('{ArrowDown}{ArrowDown}{Enter}');
 
     expect(
       await screen.findByRole('menuitem', { name: 'common.actions.loggingOut' }),
@@ -80,5 +81,23 @@ describe('AppHeader user menu', () => {
       expect(navigateMock).toHaveBeenCalledWith('/auth/login', { replace: true }),
     );
     expect(logout).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not log out while the page has changes that cannot be saved', async () => {
+    const user = userEvent.setup();
+    const saveBeforeLogout = vi.fn().mockResolvedValue(false);
+    useAppShellStore.setState({ saveBeforeLogout });
+    renderHeader();
+    await openMenuWithKeyboard(user);
+
+    await user.keyboard('{ArrowDown}{ArrowDown}{Enter}');
+
+    await waitFor(() => expect(saveBeforeLogout).toHaveBeenCalledTimes(1));
+    expect(
+      await screen.findByRole('menuitem', { name: 'common.actions.logout' }),
+    ).not.toHaveAttribute('aria-disabled', 'true');
+    expect(logout).not.toHaveBeenCalled();
+    expect(navigateMock).not.toHaveBeenCalled();
+    useAppShellStore.setState({ saveBeforeLogout: null });
   });
 });

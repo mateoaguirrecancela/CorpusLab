@@ -1,18 +1,17 @@
-import { useMemo, useState } from 'react';
-import { ChevronsUpDown } from 'lucide-react';
+import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
+import { useTranslation } from 'react-i18next';
 import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from '@/components/ui/command';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { cn } from '@/shared/utils/cn';
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from '@/components/ui/combobox';
 import { type CountryOption } from '@/modules/auth/types/signup';
 
 type CountryComboboxProps = Readonly<{
+  'aria-describedby'?: string;
   'aria-invalid'?: boolean;
   id: string;
   value: string;
@@ -21,71 +20,32 @@ type CountryComboboxProps = Readonly<{
   onChange: (value: string) => void;
 }>;
 
-export function CountryCombobox({
-  id,
-  value,
-  options,
-  placeholder = 'Select an option',
-  onChange,
-  'aria-invalid': isInvalid,
-}: CountryComboboxProps) {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const selectedOption = useMemo(
-    () => options.find((option) => option.value === value),
-    [options, value],
-  );
-
-  const selectOption = (option: CountryOption) => {
-    onChange(option.value);
-    setIsOpen(false);
-  };
+export function CountryCombobox({ value, options, onChange, ...inputProps }: CountryComboboxProps) {
+  const { t } = useTranslation();
+  // In Spanish "ñ" is a letter of its own, so "espana" would not find "España".
+  const { contains } = ComboboxPrimitive.useFilter({ locale: 'en' });
 
   return (
-    <Popover open={isOpen} onOpenChange={setIsOpen}>
-      <PopoverTrigger
-        render={
-          <button
-            className="flex h-10 w-full items-center justify-between rounded-lg border border-input bg-transparent px-2.5 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 dark:bg-input/30 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40"
-            type="button"
-          />
-        }
-      >
-        <span
-          aria-controls={`${id}-options`}
-          aria-expanded={isOpen}
-          aria-invalid={isInvalid}
-          className="flex w-full items-center justify-between"
-          id={id}
-          role="combobox"
-        >
-          <span className={cn('truncate text-left', !selectedOption && 'text-muted-foreground')}>
-            {selectedOption?.label ?? placeholder}
-          </span>
-          <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-60" />
-        </span>
-      </PopoverTrigger>
-
-      <PopoverContent align="start" className="w-(--anchor-width) p-0" sideOffset={6}>
-        <Command>
-          <CommandInput placeholder={placeholder} />
-          <CommandList id={`${id}-options`}>
-            <CommandEmpty>No countries found</CommandEmpty>
-            <CommandGroup>
-              {options.map((option) => (
-                <CommandItem
-                  data-checked={option.value === value}
-                  key={option.value}
-                  onSelect={() => selectOption(option)}
-                  value={`${option.label} ${option.value}`}
-                >
-                  {option.label}
-                </CommandItem>
-              ))}
-            </CommandGroup>
-          </CommandList>
-        </Command>
-      </PopoverContent>
-    </Popover>
+    <Combobox
+      autoHighlight
+      filter={(option: CountryOption, query) =>
+        contains(option.label, query) || contains(option.value, query)
+      }
+      items={options}
+      onValueChange={(option) => onChange(option?.value ?? '')}
+      value={options.find((option) => option.value === value) ?? null}
+    >
+      <ComboboxInput {...inputProps} />
+      <ComboboxContent>
+        <ComboboxEmpty>{t('auth.signup.noCountries')}</ComboboxEmpty>
+        <ComboboxList>
+          {(option: CountryOption) => (
+            <ComboboxItem key={option.value} value={option}>
+              {option.label}
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
   );
 }

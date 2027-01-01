@@ -5,12 +5,14 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
 import { LoadingButton } from '@/components/common/LoadingButton';
 import { ResearchGroupFormFields } from '@/modules/researchgroup/components/ResearchGroupFormFields';
 import { useCreateResearchGroupMutation } from '@/modules/researchgroup/hooks/useResearchGroupQueries';
@@ -74,7 +76,7 @@ export function CreateResearchGroupDialog({ trigger }: Readonly<CreateResearchGr
 
       setOpen(false);
       resetForm();
-      toast.success(t('researchGroup.create.submit'));
+      toast.success(t('researchGroup.create.success'));
     } catch (error) {
       toast.error(getCreateGroupErrorMessage(error));
     }
@@ -84,7 +86,7 @@ export function CreateResearchGroupDialog({ trigger }: Readonly<CreateResearchGr
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger render={trigger as React.JSX.Element} />
 
-      <DialogContent>
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t('researchGroup.create.title')}</DialogTitle>
         </DialogHeader>
@@ -93,12 +95,10 @@ export function CreateResearchGroupDialog({ trigger }: Readonly<CreateResearchGr
           description={description}
           descriptionId="create-group-description"
           descriptionLabel={t('researchGroup.create.descriptionLabel')}
-          descriptionPlaceholder={t('researchGroup.create.descriptionPlaceholder')}
           errors={errors}
           name={name}
           nameId="create-group-name"
           nameLabel={t('researchGroup.create.nameLabel')}
-          namePlaceholder={t('researchGroup.create.namePlaceholder')}
           onDescriptionChange={(nextDescription) =>
             setValue('description', nextDescription, DIRTY_VALIDATED_FIELD_OPTIONS)
           }
@@ -106,6 +106,9 @@ export function CreateResearchGroupDialog({ trigger }: Readonly<CreateResearchGr
         />
 
         <DialogFooter>
+          <DialogClose render={<Button type="button" variant="outline" />}>
+            {t('common.actions.cancel')}
+          </DialogClose>
           <LoadingButton
             disabled={!canSave}
             isLoading={isSaving}

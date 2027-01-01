@@ -4,11 +4,10 @@
     "noGroups": "You don't belong to any research group yet.",
     "memberCount_one": "{{count}} Member",
     "memberCount_other": "{{count}} Members",
-    "enter": "Enter",
     "invitations": "Invitations",
-    "newGroup": "New Research Group",
+    "newGroup": "New group",
     "errors": {
-      "loadFailed": "Could not load research groups. Please try again later.",
+      "loadFailed": "Could not load research groups.",
       "createFailed": "Could not create the research group. Please try again.",
       "updateFailed": "Could not update the research group. Please try again.",
       "deleteFailed": "Could not delete the research group. Please try again.",
@@ -38,20 +37,18 @@
       "nameRequired": "Name is required."
     },
     "create": {
-      "title": "New Research Group",
+      "title": "New research group",
       "nameLabel": "Name",
-      "namePlaceholder": "Name of the Research Group",
       "descriptionLabel": "Description",
-      "descriptionPlaceholder": "Briefly describe the group's purpose...",
-      "submit": "Create Research Group"
+      "submit": "Create group",
+      "success": "Research group created successfully."
     },
     "edit": {
-      "title": "Edit Research Group",
+      "title": "Edit group",
       "nameLabel": "Name",
-      "namePlaceholder": "Name of the Research Group",
       "descriptionLabel": "Description",
-      "descriptionPlaceholder": "Briefly describe the group's purpose...",
       "submit": "Save changes",
+      "updateSuccess": "Group updated successfully.",
       "delete": "Delete group",
       "deleting": "Deleting...",
       "deleteTitle": "Delete research group",
@@ -61,22 +58,17 @@
     "invite": {
       "title": "Invite researcher",
       "emailLabel": "Email",
-      "emailPlaceholder": "user@example.com",
       "invalidEmail": "The email format is invalid.",
       "roleLabel": "Role",
       "submit": "Send invitation",
       "success": "Invitation sent successfully."
     },
     "invitationsDialog": {
-      "title": "Invitations and join by code",
+      "title": "Invitations",
       "myInvitations": "My invitations",
       "loadingInvitations": "Loading invitations...",
       "noInvitations": "You have no pending invitations.",
-      "invitedBy": "Invited by {{name}}",
-      "expiresAt": "Expires: {{date}}",
-      "joinByCode": "Join with invitation code",
-      "codeLabel": "Invitation code",
-      "codePlaceholder": "Enter invitation code",
+      "codeLabel": "Join with a code",
       "joinSubmit": "Join",
       "joining": "Joining...",
       "joinSuccess": "You joined the group successfully.",
@@ -86,40 +78,31 @@
       "declineSuccess": "Invitation declined successfully."
     },
     "detail": {
-      "backToGroups": "Back to groups",
       "loading": "Loading group details...",
-      "totalMembers": "Total Members",
-      "activeProjects": "Active Projects",
       "projects": "Projects",
-      "newProject": "New Project",
-      "projectsListPending": "The full project listing will be integrated in the next epic step.",
+      "newProject": "New project",
       "researchers": "Researchers",
       "editGroup": "Edit group",
-      "inviteMember": "Invite Member",
+      "inviteMember": "Invite",
       "invitationCode": "Invitation code",
       "copyCode": "Copy code",
-      "copied": "Copied",
       "codeCopied": "Invitation code copied to clipboard.",
       "codeCopyFailed": "Could not copy the code automatically.",
       "memberActions": "Researcher actions",
       "manage": {
-        "title": "Manage researcher",
-        "researcher": "Researcher",
-        "roleLabel": "Role",
         "setRole": "Change to {{role}}",
-        "updateRole": "Update role",
         "remove": "Remove",
         "removing": "Removing...",
         "updateSuccess": "Role updated successfully.",
+        "removeSuccess": "Researcher removed from the group.",
         "confirmRemoveTitle": "Remove researcher",
         "confirmRemove": "Are you sure you want to remove {{name}} from the group?"
       },
-      "columns": {
-        "name": "Name",
-        "role": "Role",
-        "projects": "Projects",
-        "action": "Action"
-      }
+      "activeCount_one": "{{count}} active",
+      "activeCount_other": "{{count}} active",
+      "groupActions": "Group actions",
+      "memberProjects_one": "{{count}} active project",
+      "memberProjects_other": "{{count}} active projects"
     }
   }
 }

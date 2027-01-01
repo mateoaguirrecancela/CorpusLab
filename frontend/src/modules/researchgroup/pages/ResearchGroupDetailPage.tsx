@@ -1,5 +1,6 @@
 import { EmptyState } from '@/components/common/EmptyState';
 import { PageContainer } from '@/components/common/PageContainer';
+import { ResearchGroupDetailSkeleton } from '@/modules/researchgroup/components/ResearchGroupDetailSkeleton';
 import { ResearchGroupDetailToolbar } from '@/modules/researchgroup/components/ResearchGroupDetailToolbar';
 import { ResearchGroupMembersSection } from '@/modules/researchgroup/components/ResearchGroupMembersSection';
 import { ResearchGroupOverviewSection } from '@/modules/researchgroup/components/ResearchGroupOverviewSection';
@@ -9,7 +10,6 @@ import {
   type ResearchGroupAssignedProjectSummary,
   type ResearchGroupDetail,
 } from '@/modules/researchgroup/types/researchGroup';
-import { useTranslation } from 'react-i18next';
 
 type ResearchGroupDetailContentProps = Readonly<{
   assignedProjects: ResearchGroupAssignedProjectSummary[];
@@ -21,19 +21,13 @@ type ResearchGroupDetailContentProps = Readonly<{
   isFetchingNextProjectsPage: boolean;
   isLoading: boolean;
   isLoadingProjects: boolean;
+  projectsErrorMessage: string;
   showArchivedProjects: boolean;
   onCreateProject: () => void;
   onDeleteGroup: () => void;
   onLoadMoreProjects: () => void;
-  onOpenProject: (projectId: number) => void;
   onToggleArchivedProjects: () => void;
 }>;
-
-function ResearchGroupDetailLoading() {
-  const { t } = useTranslation();
-
-  return <EmptyState status="loading">{t('researchGroup.detail.loading')}</EmptyState>;
-}
 
 function ResearchGroupDetailContent({
   assignedProjects,
@@ -45,21 +39,13 @@ function ResearchGroupDetailContent({
   isFetchingNextProjectsPage,
   isLoading,
   isLoadingProjects,
+  projectsErrorMessage,
   showArchivedProjects,
   onCreateProject,
   onDeleteGroup,
   onLoadMoreProjects,
-  onOpenProject,
   onToggleArchivedProjects,
 }: ResearchGroupDetailContentProps) {
-  if (isLoading) {
-    return <ResearchGroupDetailLoading />;
-  }
-
-  if (errorMessage || !group) {
-    return null;
-  }
-
   return (
     <div className="space-y-4">
       <ResearchGroupDetailToolbar
@@ -68,22 +54,31 @@ function ResearchGroupDetailContent({
         onDeleted={onDeleteGroup}
       />
 
-      <ResearchGroupOverviewSection group={group} />
+      {isLoading && <ResearchGroupDetailSkeleton />}
 
-      <ResearchGroupProjectsSection
-        assignedProjects={assignedProjects}
-        canCreateProjects={canCreateProjects}
-        hasNextProjectsPage={hasNextProjectsPage}
-        isFetchingNextProjectsPage={isFetchingNextProjectsPage}
-        isLoadingProjects={isLoadingProjects}
-        onCreateProject={onCreateProject}
-        onLoadMoreProjects={onLoadMoreProjects}
-        onOpenProject={onOpenProject}
-        onToggleArchivedProjects={onToggleArchivedProjects}
-        showArchivedProjects={showArchivedProjects}
-      />
+      {errorMessage.length > 0 && <EmptyState status="error">{errorMessage}</EmptyState>}
 
-      <ResearchGroupMembersSection canManageResearchers={canManageResearchers} group={group} />
+      {group && (
+        <>
+          <ResearchGroupOverviewSection group={group} />
+
+          <ResearchGroupProjectsSection
+            activeProjects={group.activeProjects}
+            assignedProjects={assignedProjects}
+            canCreateProjects={canCreateProjects}
+            errorMessage={projectsErrorMessage}
+            hasNextProjectsPage={hasNextProjectsPage}
+            isFetchingNextProjectsPage={isFetchingNextProjectsPage}
+            isLoadingProjects={isLoadingProjects}
+            onCreateProject={onCreateProject}
+            onLoadMoreProjects={onLoadMoreProjects}
+            onToggleArchivedProjects={onToggleArchivedProjects}
+            showArchivedProjects={showArchivedProjects}
+          />
+
+          <ResearchGroupMembersSection canManageResearchers={canManageResearchers} group={group} />
+        </>
+      )}
     </div>
   );
 }
@@ -102,7 +97,7 @@ export default function ResearchGroupDetailPage() {
     isLoading,
     isLoadingProjects,
     loadMoreProjects,
-    openProject,
+    projectsErrorMessage,
     showArchivedProjects,
     toggleArchivedProjects,
   } = useResearchGroupDetailPage();
@@ -119,11 +114,11 @@ export default function ResearchGroupDetailPage() {
         isFetchingNextProjectsPage={isFetchingNextProjectsPage}
         isLoading={isLoading}
         isLoadingProjects={isLoadingProjects}
+        projectsErrorMessage={projectsErrorMessage}
         showArchivedProjects={showArchivedProjects}
         onCreateProject={createProject}
         onDeleteGroup={deleteGroup}
         onLoadMoreProjects={loadMoreProjects}
-        onOpenProject={openProject}
         onToggleArchivedProjects={toggleArchivedProjects}
       />
     </PageContainer>

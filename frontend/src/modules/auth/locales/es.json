@@ -1,9 +1,5 @@
 {
   "auth": {
-    "header": {
-      "login": "Iniciar Sesión",
-      "signup": "Crear Cuenta"
-    },
     "gender": {
       "select": "Selecciona género",
       "male": "Hombre",
@@ -18,21 +14,21 @@
       "nameMax": "El nombre no puede superar 128 caracteres."
     },
     "login": {
-      "title": "Iniciar Sesión",
+      "title": "Iniciar sesión",
       "email": "Correo electrónico",
       "password": "Contraseña",
       "forgotPassword": "¿Olvidaste tu contraseña?",
-      "submit": "Iniciar Sesión",
-      "submitting": "Iniciando Sesión...",
+      "submit": "Iniciar sesión",
+      "submitting": "Iniciando sesión...",
       "invalidEmail": "Introduce un correo electrónico válido.",
-      "orContinueWith": "O continua con",
+      "orContinueWith": "O continúa con",
       "newToLab": "¿Nuevo en CorpusLab?",
       "createAccount": "Crear una cuenta",
       "required": "Completa correo electrónico y contraseña antes de continuar.",
       "welcome": "Bienvenido de nuevo, {{name}}. Sesión iniciada correctamente."
     },
     "signup": {
-      "title": "Crear Cuenta",
+      "title": "Crear cuenta",
       "firstName": "Nombre",
       "lastName": "Apellidos",
       "email": "Correo electrónico",
@@ -47,66 +43,63 @@
       "passwordLength": "La contraseña debe tener al menos 8 caracteres.",
       "underAge": "Debes tener al menos 16 años.",
       "required": "Completa todos los campos obligatorios antes de continuar.",
-      "orContinueWith": "O continua con",
-      "alreadyInLab": "¿Ya formas parte de CorpusLab?",
-      "goToLogin": "Inicia sesión",
+      "orContinueWith": "O continúa con",
+      "alreadyInLab": "¿Ya tienes cuenta?",
+      "goToLogin": "Iniciar sesión",
       "success": "Cuenta creada para {{name}}.",
-      "searchCountry": "Buscar país"
+      "searchCountry": "Buscar país",
+      "noCountries": "No se ha encontrado ningún país."
     },
     "forgotPassword": {
       "title": "Recuperar contraseña",
       "email": "Correo electrónico",
       "submit": "Enviar código",
       "submitting": "Enviando código...",
-      "remembered": "¿Recordaste tu contraseña?",
-      "backToLogin": "Volver a iniciar sesión",
+      "remembered": "¿La has recordado?",
+      "backToLogin": "Iniciar sesión",
       "required": "Introduce un correo electrónico válido antes de continuar."
     },
     "resetPassword": {
-      "title": "Restablecer contraseña",
+      "title": "Nueva contraseña",
       "newPassword": "Nueva contraseña",
       "confirmPassword": "Confirmar contraseña",
       "submit": "Restablecer contraseña",
       "submitting": "Actualizando contraseña...",
-      "alreadyUpdated": "¿Contraseña ya actualizada?",
-      "goToLogin": "Ir a iniciar sesión",
-      "codeSent": "Si existe una cuenta para {{email}}, le hemos enviado un código de 6 dígitos.",
+      "codeSent": "Hemos enviado un código de 6 dígitos a",
       "code": "Código de verificación",
       "codeNotReceived": "¿No has recibido el código?",
-      "resend": "Enviar otro",
-      "resendIn": "Enviar otro en {{seconds}} s",
+      "resend": "Volver a enviar",
+      "resendIn": "Volver a enviar en {{seconds}} s",
       "resending": "Enviando...",
       "invalidCode": "Introduce los 6 dígitos del código.",
       "verify": "Continuar",
       "verifying": "Comprobando código...",
       "passwordMismatch": "La confirmación de la contraseña no coincide.",
-      "required": "Completa todos los campos obligatorios antes de continuar."
+      "required": "Completa todos los campos obligatorios antes de continuar.",
+      "codeTitle": "Introduce el código"
     },
     "oauth": {
-      "providerFallback": "OAuth",
-      "title": "Inicio con {{provider}}",
       "completing": "Completando autenticación...",
       "errors": {
-        "default": "No se pudo completar el inicio con OAuth. Intentalo de nuevo.",
-        "missingEmail": "El proveedor OAuth no devolvio un correo electronico. Usa otra cuenta.",
-        "authenticationFailed": "La autenticacion OAuth fallo. Intentalo de nuevo.",
-        "invalidPrincipal": "Respuesta OAuth inesperada. Intentalo de nuevo.",
-        "unverifiedEmail": "El proveedor OAuth no devolvio un correo verificado. Usa otra cuenta.",
-        "withCode": "El inicio OAuth fallo ({{code}}). Intentalo de nuevo.",
-        "missingCode": "El inicio OAuth volvio sin codigo de acceso. Intentalo de nuevo.",
-        "profileLoad": "El inicio OAuth se completo, pero no pudimos cargar tu perfil. Intentalo de nuevo."
+        "default": "No se pudo completar el inicio con OAuth. Inténtalo de nuevo.",
+        "missingEmail": "El proveedor OAuth no devolvió un correo electrónico. Usa otra cuenta.",
+        "authenticationFailed": "La autenticación OAuth falló. Inténtalo de nuevo.",
+        "invalidPrincipal": "Respuesta OAuth inesperada. Inténtalo de nuevo.",
+        "unverifiedEmail": "El proveedor OAuth no devolvió un correo verificado. Usa otra cuenta.",
+        "withCode": "El inicio OAuth falló ({{code}}). Inténtalo de nuevo.",
+        "missingCode": "El inicio OAuth volvió sin código de acceso. Inténtalo de nuevo.",
+        "profileLoad": "El inicio OAuth se completó, pero no pudimos cargar tu perfil. Inténtalo de nuevo."
       }
     },
     "errors": {
-      "emailExists": "Correo ya registrado: {{email}}",
       "unexpected": {
-        "login": "Error inesperado al iniciar sesión. Intentalo de nuevo.",
-        "signup": "Error inesperado al crear la cuenta. Intentalo de nuevo.",
-        "logout": "Error inesperado al cerrar sesión. Intentalo de nuevo.",
+        "login": "Error inesperado al iniciar sesión. Inténtalo de nuevo.",
+        "signup": "Error inesperado al crear la cuenta. Inténtalo de nuevo.",
+        "logout": "Error inesperado al cerrar sesión. Inténtalo de nuevo.",
         "accountRecovery": "Error inesperado al solicitar recuperación de contraseña. Inténtalo de nuevo.",
         "credentialUpdate": "Error inesperado al restablecer la contraseña. Inténtalo de nuevo.",
-        "profile": "Error inesperado al cargar tu perfil. Intentalo de nuevo.",
-        "updateProfile": "Error inesperado al actualizar tu perfil. Intentalo de nuevo."
+        "profile": "No se pudo cargar tu perfil.",
+        "updateProfile": "Error inesperado al actualizar tu perfil. Inténtalo de nuevo."
       }
     }
   }

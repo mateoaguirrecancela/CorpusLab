@@ -69,9 +69,6 @@ describe('useDashboardProjects', () => {
 
     result.current.openProjects();
     expect(navigateMock).toHaveBeenCalledWith('/home/projects');
-
-    result.current.openProject(42);
-    expect(navigateMock).toHaveBeenCalledWith('/home/projects/42');
   });
 
   it('maps a query error to the dashboard projects error message', () => {

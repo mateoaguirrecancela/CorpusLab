@@ -1,14 +1,13 @@
 {
   "researchGroup": {
-    "title": "Grupos de Investigación",
+    "title": "Grupos de investigación",
     "noGroups": "Aún no perteneces a ningún grupo de investigación.",
-    "memberCount_one": "{{count}} Miembro",
-    "memberCount_other": "{{count}} Miembros",
-    "enter": "Entrar",
+    "memberCount_one": "{{count}} miembro",
+    "memberCount_other": "{{count}} miembros",
     "invitations": "Invitaciones",
-    "newGroup": "Nuevo Grupo de Investigación",
+    "newGroup": "Nuevo grupo",
     "errors": {
-      "loadFailed": "No se pudieron cargar los grupos de investigación. Inténtalo más tarde.",
+      "loadFailed": "No se pudieron cargar los grupos de investigación.",
       "createFailed": "No se pudo crear el grupo de investigación. Inténtalo de nuevo.",
       "updateFailed": "No se pudo actualizar el grupo de investigación. Inténtalo de nuevo.",
       "deleteFailed": "No se pudo eliminar el grupo de investigación. Inténtalo de nuevo.",
@@ -29,29 +28,27 @@
       "ANNOTATOR": "Anotador"
     },
     "validation": {
-      "descriptionMax": "La descripcion no puede superar 2048 caracteres.",
+      "descriptionMax": "La descripción no puede superar 2048 caracteres.",
       "emailMax": "El email no puede superar 254 caracteres.",
       "emailRequired": "El email es obligatorio.",
-      "invitationCodeMax": "El codigo de invitacion no puede superar 64 caracteres.",
-      "invitationCodeRequired": "Introduce un codigo de invitacion.",
+      "invitationCodeMax": "El código de invitación no puede superar 64 caracteres.",
+      "invitationCodeRequired": "Introduce un código de invitación.",
       "nameMax": "El nombre no puede superar 256 caracteres.",
       "nameRequired": "El nombre es obligatorio."
     },
     "create": {
-      "title": "Nuevo Grupo de Investigación",
+      "title": "Nuevo grupo de investigación",
       "nameLabel": "Nombre",
-      "namePlaceholder": "Nombre del Grupo de Investigación",
       "descriptionLabel": "Descripción",
-      "descriptionPlaceholder": "Describe brevemente el propósito del grupo...",
-      "submit": "Crear Grupo de Investigación"
+      "submit": "Crear grupo",
+      "success": "Grupo de investigación creado correctamente."
     },
     "edit": {
-      "title": "Editar Grupo de Investigación",
+      "title": "Editar grupo",
       "nameLabel": "Nombre",
-      "namePlaceholder": "Nombre del Grupo de Investigación",
       "descriptionLabel": "Descripción",
-      "descriptionPlaceholder": "Describe brevemente el propósito del grupo...",
       "submit": "Guardar cambios",
+      "updateSuccess": "Grupo actualizado correctamente.",
       "delete": "Eliminar grupo",
       "deleting": "Eliminando...",
       "deleteTitle": "Eliminar grupo de investigación",
@@ -61,22 +58,17 @@
     "invite": {
       "title": "Invitar investigador",
       "emailLabel": "Email",
-      "emailPlaceholder": "usuario@ejemplo.com",
       "invalidEmail": "El email no tiene un formato válido.",
       "roleLabel": "Rol",
       "submit": "Enviar invitación",
       "success": "Invitación enviada correctamente."
     },
     "invitationsDialog": {
-      "title": "Invitaciones y unión por código",
+      "title": "Invitaciones",
       "myInvitations": "Mis invitaciones",
       "loadingInvitations": "Cargando invitaciones...",
       "noInvitations": "No tienes invitaciones pendientes.",
-      "invitedBy": "Invitado por {{name}}",
-      "expiresAt": "Expira: {{date}}",
-      "joinByCode": "Unirse mediante código",
-      "codeLabel": "Código de invitación",
-      "codePlaceholder": "Introduce el código de invitación",
+      "codeLabel": "Unirse con un código",
       "joinSubmit": "Unirme",
       "joining": "Uniéndome...",
       "joinSuccess": "Te has unido al grupo correctamente.",
@@ -86,40 +78,31 @@
       "declineSuccess": "Invitación rechazada correctamente."
     },
     "detail": {
-      "backToGroups": "Volver a grupos",
       "loading": "Cargando detalle del grupo...",
-      "totalMembers": "Total Miembros",
-      "activeProjects": "Proyectos Activos",
       "projects": "Proyectos",
-      "newProject": "Nuevo Proyecto",
-      "projectsListPending": "La visualización completa de proyectos se integrará en el siguiente paso del epic.",
+      "newProject": "Nuevo proyecto",
       "researchers": "Investigadores",
       "editGroup": "Editar grupo",
-      "inviteMember": "Invitar Miembro",
+      "inviteMember": "Invitar",
       "invitationCode": "Código de invitación",
       "copyCode": "Copiar código",
-      "copied": "Copiado",
       "codeCopied": "Código copiado al portapapeles.",
       "codeCopyFailed": "No se pudo copiar el código automáticamente.",
       "memberActions": "Acciones del investigador",
       "manage": {
-        "title": "Gestionar investigador",
-        "researcher": "Investigador",
-        "roleLabel": "Rol",
         "setRole": "Cambiar a {{role}}",
-        "updateRole": "Actualizar rol",
         "remove": "Eliminar",
         "removing": "Eliminando...",
         "updateSuccess": "Rol actualizado correctamente.",
+        "removeSuccess": "Investigador eliminado del grupo.",
         "confirmRemoveTitle": "Eliminar investigador",
         "confirmRemove": "¿Seguro que quieres eliminar a {{name}} del grupo?"
       },
-      "columns": {
-        "name": "Nombre",
-        "role": "Rol",
-        "projects": "Proyectos",
-        "action": "Acción"
-      }
+      "activeCount_one": "{{count}} activo",
+      "activeCount_other": "{{count}} activos",
+      "groupActions": "Acciones del grupo",
+      "memberProjects_one": "{{count}} proyecto activo",
+      "memberProjects_other": "{{count}} proyectos activos"
     }
   }
 }

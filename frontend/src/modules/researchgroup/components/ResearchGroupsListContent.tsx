@@ -1,56 +1,50 @@
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/common/EmptyState';
-import { EntitySummaryCard } from '@/components/common/EntitySummaryCard';
+import { EntityList, EntityListSkeleton, EntityRow } from '@/components/common/EntityList';
+import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
 import { type ResearchGroupSummary } from '@/modules/researchgroup/types/researchGroup';
 
 type ResearchGroupsListContentProps = Readonly<{
   errorMessage: string;
   groups: ResearchGroupSummary[];
   isLoading: boolean;
-  onOpenResearchGroup: (groupId: number) => void;
 }>;
 
 export function ResearchGroupsListContent({
   errorMessage,
   groups,
   isLoading,
-  onOpenResearchGroup,
 }: ResearchGroupsListContentProps) {
   const { t } = useTranslation();
 
   if (isLoading) {
     return (
-      <EmptyState className="mt-6" status="loading">
-        {t('researchGroup.loading')}
-      </EmptyState>
+      <LoadingSkeleton label={t('researchGroup.loading')}>
+        <EntityListSkeleton hasMeta />
+      </LoadingSkeleton>
     );
   }
 
   if (errorMessage.length > 0) {
-    return null;
+    return <EmptyState status="error">{errorMessage}</EmptyState>;
   }
 
   if (groups.length === 0) {
-    return <EmptyState className="mt-6">{t('researchGroup.noGroups')}</EmptyState>;
+    return <EmptyState>{t('researchGroup.noGroups')}</EmptyState>;
   }
 
   return (
-    <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <EntityList>
       {groups.map((group) => (
-        <EntitySummaryCard
-          actionLabel={t('researchGroup.enter')}
+        <EntityRow
           description={group.description}
-          footerMeta={{
-            kind: 'members',
-            text: t('researchGroup.memberCount', { count: group.memberCount }),
-          }}
           key={group.id}
-          onAction={() => onOpenResearchGroup(group.id)}
-          role={group.role}
+          meta={t('researchGroup.memberCount', { count: group.memberCount })}
           roleLabel={t(`researchGroup.roles.${group.role}`)}
           title={group.name}
+          to={`/home/research-groups/${group.id}`}
         />
       ))}
-    </div>
+    </EntityList>
   );
 }

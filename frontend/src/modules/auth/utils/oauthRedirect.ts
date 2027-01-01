@@ -1,5 +1,4 @@
 import { type TFunction } from 'i18next';
-import { OAUTH_PROVIDER_LABEL, type OAuthProvider } from '@/modules/auth/constants/session';
 
 const OAUTH_ERROR_KEYS: Record<string, string> = {
   authentication_failed: 'auth.oauth.errors.authenticationFailed',
@@ -28,18 +27,6 @@ export function getOAuthRedirectParams(searchParams: URLSearchParams): OAuthRedi
 
 export function hasOAuthRedirectParams(params: OAuthRedirectParams): boolean {
   return Boolean(params.code || params.errorCode || params.provider);
-}
-
-export function isOAuthProvider(provider: string): provider is OAuthProvider {
-  return provider === 'google' || provider === 'github';
-}
-
-export function getOAuthProviderLabel(provider: string, t: TFunction): string {
-  if (isOAuthProvider(provider)) {
-    return OAUTH_PROVIDER_LABEL[provider];
-  }
-
-  return t('auth.oauth.providerFallback');
 }
 
 export function getOAuthErrorMessage(errorCode: string, t: TFunction): string {

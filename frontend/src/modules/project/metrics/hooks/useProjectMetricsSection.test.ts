@@ -1,9 +1,6 @@
 import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import {
-  PROJECT_METRIC_ORDER,
-  useProjectMetricsSection,
-} from '@/modules/project/metrics/hooks/useProjectMetricsSection';
+import { useProjectMetricsSection } from '@/modules/project/metrics/hooks/useProjectMetricsSection';
 import { type ProjectMetric } from '@/modules/project/shared/types/project';
 
 // Controls whether a translation key that carries a `defaultValue` (i.e. one
@@ -71,7 +68,6 @@ describe('metricsSupported / emptyMessage', () => {
     );
 
     expect(result.current.metricsSupported).toBe(false);
-    expect(result.current.emptyMessage).toBe('project.detail.metrics.unsupported');
   });
 
   it('reports no progress when completion is 0', () => {
@@ -125,25 +121,8 @@ describe('skeletonMetricTypes', () => {
   });
 });
 
-describe('metricsGridClassName', () => {
-  it('uses one column per metric so the five NER metrics fit in a single row', () => {
-    const metrics = PROJECT_METRIC_ORDER.map((metricType) => metric({ metricType }));
-    const { result } = renderHook(() =>
-      useProjectMetricsSection(baseParams({ metrics, projectType: 'NER' })),
-    );
-
-    expect(result.current.metricItems).toHaveLength(5);
-    expect(result.current.metricsGridClassName).toContain('xl:grid-cols-5');
-  });
-
-  it('keeps four columns for classification projects', () => {
-    const metrics = PROJECT_METRIC_ORDER.slice(0, 4).map((metricType) => metric({ metricType }));
-    const { result } = renderHook(() => useProjectMetricsSection(baseParams({ metrics })));
-
-    expect(result.current.metricsGridClassName).toContain('lg:grid-cols-4');
-  });
-
-  it('sizes the grid from the skeleton while metrics are loading', () => {
+describe('loading', () => {
+  it('holds the place of the five NER metrics', () => {
     const { result } = renderHook(() =>
       useProjectMetricsSection(
         baseParams({ isLoading: true, metrics: undefined, projectType: 'NER' }),
@@ -151,7 +130,7 @@ describe('metricsGridClassName', () => {
     );
 
     expect(result.current.showLoading).toBe(true);
-    expect(result.current.metricsGridClassName).toContain('xl:grid-cols-5');
+    expect(result.current.skeletonMetricTypes).toHaveLength(5);
   });
 });
 
@@ -166,7 +145,7 @@ describe('metricItems ordering and formatting', () => {
     ]);
   });
 
-  it('formats a calculable value and tones it by magnitude', () => {
+  it('formats a calculable value', () => {
     const metrics = [
       metric({
         metricType: 'COHENS_KAPPA',
@@ -175,18 +154,33 @@ describe('metricItems ordering and formatting', () => {
         annotatorCount: 2,
         itemCount: 10,
       }),
-      metric({ metricType: 'FLEISS_KAPPA', value: 0.5, calculable: true }),
-      metric({ metricType: 'XRR', value: 0.1, calculable: true }),
-      metric({ metricType: 'SPAN_OVERLAP_F1', value: -0.2, calculable: true }),
     ];
     const { result } = renderHook(() => useProjectMetricsSection(baseParams({ metrics })));
 
-    const [kappa, fleiss, xrr, span] = result.current.metricItems;
-    expect(kappa.valueText).toBe('0.800');
-    expect(kappa.valueToneClassName).toBe('text-success');
-    expect(fleiss.valueToneClassName).toBe('text-info');
-    expect(xrr.valueToneClassName).toBe('text-warning');
-    expect(span.valueToneClassName).toBe('text-destructive');
+    expect(result.current.metricItems[0].valueText).toBe('0.800');
+  });
+
+  it.each([
+    [1.05, 'text-success'],
+    [0.8, 'text-success'],
+    [0.7996, 'text-success'],
+    [0.799, 'text-caution'],
+    [0.667, 'text-caution'],
+    [0.666, 'text-destructive'],
+    [-0.2, 'text-destructive'],
+  ])('colors %d with %s', (value, className) => {
+    const metrics = [metric({ value, calculable: true })];
+    const { result } = renderHook(() => useProjectMetricsSection(baseParams({ metrics })));
+
+    expect(result.current.metricItems[0].valueToneClassName).toBe(className);
+  });
+
+  it('leaves in gray the metrics without a value', () => {
+    const { result } = renderHook(() =>
+      useProjectMetricsSection(baseParams({ metrics: [metric()] })),
+    );
+
+    expect(result.current.metricItems[0].valueToneClassName).toBe('text-muted-foreground');
   });
 
   it('shows not-available and a reason for a non-calculable metric', () => {
@@ -204,39 +198,6 @@ describe('metricItems ordering and formatting', () => {
     expect(result.current.metricItems[0].valueText).toBe('project.detail.metrics.notAvailable');
     expect(result.current.metricItems[0].nonCalculableMessage).toBe(
       'project.detail.metrics.counts.missingAnnotator.one:{"count":1}',
-    );
-    expect(result.current.metricItems[0].valueToneClassName).toBe('text-muted-foreground');
-  });
-
-  it('surfaces a generic provisional message when nothing is inactive yet', () => {
-    const metrics = [
-      metric({
-        metricType: 'COHENS_KAPPA',
-        value: 0.5,
-        calculable: true,
-        details: { provisional: true },
-      }),
-    ];
-    const { result } = renderHook(() => useProjectMetricsSection(baseParams({ metrics })));
-
-    expect(result.current.metricItems[0].provisionalMessage).toBe(
-      'project.detail.metrics.provisional',
-    );
-  });
-
-  it('surfaces the active-annotator count once some annotators are inactive', () => {
-    const metrics = [
-      metric({
-        metricType: 'COHENS_KAPPA',
-        value: 0.5,
-        calculable: true,
-        details: { provisional: true, inactiveAnnotators: 1, activeAnnotators: 2 },
-      }),
-    ];
-    const { result } = renderHook(() => useProjectMetricsSection(baseParams({ metrics })));
-
-    expect(result.current.metricItems[0].provisionalMessage).toBe(
-      'project.detail.metrics.counts.activeAnnotator.other:{"count":2}',
     );
   });
 });

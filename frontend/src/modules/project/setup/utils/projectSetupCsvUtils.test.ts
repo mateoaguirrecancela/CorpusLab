@@ -19,7 +19,12 @@ describe('extractCsvHeadersFromFile', () => {
     expect(headers).toEqual(['text', 'column_2', 'label']);
   });
 
-  it('rejects an empty file since the parser cannot detect a delimiter', async () => {
+  it('accepts a file with a single column', async () => {
+    const headers = await extractCsvHeadersFromFile(csvFile('text\nhello\nbye\n'));
+    expect(headers).toEqual(['text']);
+  });
+
+  it('rejects an empty file', async () => {
     await expect(extractCsvHeadersFromFile(csvFile(''))).rejects.toThrow();
   });
 

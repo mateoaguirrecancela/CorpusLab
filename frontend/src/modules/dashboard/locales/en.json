@@ -3,22 +3,15 @@
     "nav": {
       "dashboard": "Dashboard",
       "researchGroups": "Research Groups",
-      "projects": "Projects",
-      "laboratories": "Laboratories",
-      "settings": "Settings"
+      "researchGroupsShort": "Groups",
+      "projects": "Projects"
     },
     "dashboard": {
       "title": "Dashboard",
-      "subtitle": "Your daily overview of active projects, annotations, and reviewer alerts.",
-      "actions": {
-        "viewProjects": "View projects",
-        "newProject": "New project"
-      },
       "loading": {
         "metrics": "Loading dashboard summary...",
         "trends": "Loading annotation trends...",
-        "projects": "Loading projects...",
-        "activity": "Loading activity..."
+        "projects": "Loading projects..."
       },
       "errors": {
         "metricsLoadFailed": "We could not load the dashboard summary.",
@@ -26,16 +19,15 @@
         "projectsLoadFailed": "We could not load dashboard projects."
       },
       "empty": {
-        "metrics": "There are no metrics to show yet.",
         "trends": "No annotations in the last 7 days.",
         "advancedProjects": "No projects with progress yet.",
-        "recentProjects": "No recent projects yet.",
-        "activity": "No recent activity."
+        "recentProjects": "No recent projects yet."
       },
       "kpis": {
         "activeProjects": {
           "title": "Active projects",
-          "supportingText": "Across {{count}} research groups"
+          "supportingText_one": "Across {{count}} research group",
+          "supportingText_other": "Across {{count}} research groups"
         },
         "annotationsToday": {
           "title": "Annotations today",
@@ -45,32 +37,31 @@
         },
         "pendingAnnotations": {
           "title": "Pending annotations",
-          "supportingText": "Across {{count}} assigned projects",
-          "trend": "less than yesterday"
+          "supportingText_one": "Across {{count}} assigned project",
+          "supportingText_other": "Across {{count}} assigned projects"
         },
         "openAlerts": {
           "title": "Open alerts",
           "supportingText": "Marked by reviewers",
-          "trend": "new since yesterday"
+          "trend_one": "new since yesterday",
+          "trend_other": "new since yesterday"
         }
       },
       "trends": {
         "title": "Weekly annotations",
-        "description": "Evolution of completed annotations during the last 7 days.",
         "filterLabel": "Filter research group",
-        "allGroups": "All research groups"
+        "allGroups": "All research groups",
+        "total_one": "{{count}} annotation",
+        "total_other": "{{count}} annotations"
       },
       "projects": {
-        "advancedTitle": "Most advanced projects",
-        "recentTitle": "Recent projects",
-        "open": "Open",
+        "advancedTitle": "Most advanced",
+        "recentTitle": "Recent",
         "viewAll": "View all",
-        "progress": "Progress",
-        "pendingAnnotations": "{{count}} pending"
+        "viewLabel": "Projects shown"
       },
       "activity": {
-        "title": "Notifications",
-        "description": "The same relevant updates available from the header."
+        "title": "Notifications"
       }
     },
     "profile": {
@@ -81,14 +72,9 @@
       "gender": "Gender",
       "country": "Country",
       "city": "City",
-      "firstNamePlaceholder": "Your first name",
-      "lastNamePlaceholder": "Your last name",
-      "cityPlaceholder": "Your city",
       "searchCountry": "Search country",
       "requiredFields": "Please complete all required fields.",
       "updated": "Profile updated successfully.",
-      "switchToDark": "Switch to dark mode",
-      "switchToLight": "Switch to light mode",
       "validation": {
         "cityMax": "City cannot exceed 128 characters.",
         "nameMax": "Name cannot exceed 128 characters."

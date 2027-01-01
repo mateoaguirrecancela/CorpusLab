@@ -1,17 +1,18 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { AnnotationStep, ProjectType } from '@/modules/project/shared/types/project';
 import {
   annotationStepKey,
   annotationValueToEditorValue,
+  annotationValueToLabels,
   annotationValueToNerEntities,
   annotationValueToNotes,
-  parseCommaSeparatedLabels,
   type AnnotationDraft,
   type AnnotationDraftByStep,
 } from '@/modules/project/annotation/utils/annotationPageUtils';
 
 const EMPTY_DRAFT: AnnotationDraft = {
   value: '',
+  labels: [],
   notes: '',
   entities: [],
 };
@@ -46,6 +47,7 @@ export function useAnnotationDraft(
 
       return {
         value: annotationValueToEditorValue(step.annotation, annotationProjectType),
+        labels: annotationValueToLabels(step.annotation, annotationProjectType),
         notes: annotationValueToNotes(step.annotation),
         entities: annotationValueToNerEntities(step.annotation),
       };
@@ -75,31 +77,26 @@ export function useAnnotationDraft(
 
   const toggleLabel = useCallback(
     (step: AnnotationStep, labelName: string) => {
-      const currentDraft = getDraft(step);
-      const labels = parseCommaSeparatedLabels(currentDraft.value);
+      const { labels } = getDraft(step);
       const hasLabel = labels.includes(labelName);
 
       const nextLabels = hasLabel
         ? labels.filter((existingLabel) => existingLabel !== labelName)
         : [...labels, labelName];
 
-      updateDraft(step, { value: nextLabels.join(', ') });
+      updateDraft(step, { labels: nextLabels });
     },
     [getDraft, updateDraft],
   );
 
   const currentDraft = currentStep ? getDraft(currentStep) : EMPTY_DRAFT;
-  const selectedLabels = useMemo(
-    () => parseCommaSeparatedLabels(currentDraft.value),
-    [currentDraft.value],
-  );
   const resetDrafts = useCallback(() => setDraftByStep({}), []);
 
   return {
     currentDraft,
     getDraft,
     resetDrafts,
-    selectedLabels,
+    selectedLabels: currentDraft.labels,
     toggleLabel,
     updateDraft,
   };

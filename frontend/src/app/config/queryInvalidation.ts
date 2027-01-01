@@ -4,10 +4,7 @@ import { notificationQueryKeys } from '@/modules/notification/queryKeys';
 import { projectQueryKeys } from '@/modules/project/shared/queryKeys';
 import { researchGroupQueryKeys } from '@/modules/researchgroup/queryKeys';
 
-export function invalidateQueryKeys(
-  queryClient: QueryClient,
-  queryKeys: readonly QueryKey[],
-): void {
+function invalidateQueryKeys(queryClient: QueryClient, queryKeys: readonly QueryKey[]): void {
   for (const queryKey of queryKeys) {
     void queryClient.invalidateQueries({ queryKey });
   }
@@ -40,7 +37,13 @@ export function invalidateProjectAnnotationSaveQueries(
     projectQueryKeys.myAssigned(),
     dashboardQueryKeys.all,
     projectQueryKeys.metrics(projectId),
+    projectQueryKeys.assignedByGroups(),
   ]);
+  // The annotation page also uses it: it is loaded again when opening the project, not on each save.
+  void queryClient.invalidateQueries({
+    queryKey: projectQueryKeys.detail(projectId),
+    refetchType: 'none',
+  });
 }
 
 export function invalidateProjectAnnotationWarningQueries(
@@ -56,7 +59,8 @@ export function invalidateResearchGroupWriteQueries(
 ): void {
   invalidateQueryKeys(queryClient, [
     researchGroupQueryKeys.all,
-    ...(groupId ? [researchGroupQueryKeys.detail(groupId)] : []),
+    dashboardQueryKeys.all,
+    ...(groupId ? [projectQueryKeys.assignmentContext(groupId)] : []),
   ]);
 }
 
@@ -66,17 +70,15 @@ export function invalidateResearchGroupProjectMembershipQueries(
 ): void {
   invalidateQueryKeys(queryClient, [
     researchGroupQueryKeys.all,
-    researchGroupQueryKeys.detail(groupId),
+    dashboardQueryKeys.all,
+    projectQueryKeys.assignmentContext(groupId),
     projectQueryKeys.assignedByGroup(groupId),
     projectQueryKeys.myAssigned(),
   ]);
 }
 
 export function invalidateResearchGroupInvitationQueries(queryClient: QueryClient): void {
-  invalidateQueryKeys(queryClient, [
-    researchGroupQueryKeys.all,
-    researchGroupQueryKeys.invitations,
-  ]);
+  invalidateQueryKeys(queryClient, [researchGroupQueryKeys.all, dashboardQueryKeys.all]);
 }
 
 export function invalidateNotificationChangeQueries(queryClient: QueryClient): void {

@@ -15,6 +15,7 @@ describe('FormFieldControl', () => {
     );
 
     expect(screen.getByLabelText('City')).toBeInvalid();
+    expect(screen.getByLabelText('City')).toHaveAccessibleDescription('Required field');
     expect(screen.getByRole('alert')).toHaveTextContent('Required field');
   });
 
@@ -22,6 +23,7 @@ describe('FormFieldControl', () => {
     render(<FormFieldControl id="city" label="City" onValueChange={vi.fn()} value="" />);
 
     expect(screen.getByLabelText('City')).toBeValid();
+    expect(screen.getByLabelText('City')).not.toHaveAttribute('aria-describedby');
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
@@ -37,5 +39,6 @@ describe('FormFieldControl', () => {
     );
 
     expect(screen.getByLabelText('Country')).toBeInvalid();
+    expect(screen.getByLabelText('Country')).toHaveAccessibleDescription('Required field');
   });
 });

@@ -1,5 +1,4 @@
-import { useNavigate } from 'react-router';
-import { useToastMessages } from '@/shared/hooks/useToastMessages';
+import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 import {
   useResearchGroupInvitationsQuery,
   useResearchGroupsQuery,
@@ -15,25 +14,22 @@ type ResearchGroupsPageState = Readonly<{
   groups: ResearchGroupSummary[];
   invitations: ResearchGroupInvitation[];
   isLoading: boolean;
-  openResearchGroup: (groupId: number) => void;
 }>;
 
 export function useResearchGroupsPage(): ResearchGroupsPageState {
-  const navigate = useNavigate();
-  const { data: groups = [], isLoading, isError, error } = useResearchGroupsQuery();
+  const groupsQuery = useResearchGroupsQuery();
+  const { data: groups = [], isLoading } = groupsQuery;
   const { data: invitations = [] } = useResearchGroupInvitationsQuery();
-  const errorMessage = isError ? getResearchGroupsErrorMessage(error) : '';
-
-  useToastMessages({
-    errorMessage,
-    errorToastId: 'research-groups-load-error',
-  });
+  const errorMessage = useLoadErrorMessage(
+    groupsQuery,
+    getResearchGroupsErrorMessage,
+    'research-groups-load-error',
+  );
 
   return {
     errorMessage,
     groups,
     invitations,
     isLoading,
-    openResearchGroup: (groupId: number) => navigate(`/home/research-groups/${groupId}`),
   };
 }

@@ -1,5 +1,5 @@
 import { api } from '@/app/config/axiosInstance';
-import { extractApiErrorMessage } from '@/shared/api/apiErrors';
+import { extractLoadErrorMessage } from '@/shared/api/apiErrors';
 import i18n from '@/app/config/i18n';
 import type { SliceResponse, SliceResponseDto } from '@/shared/types/slice';
 import type { ResearchGroupAssignedProjectSummary } from '@/modules/researchgroup/types/researchGroup';
@@ -25,5 +25,5 @@ export async function getAssignedProjectsByGroup(
 }
 
 export function getResearchGroupProjectsLoadErrorMessage(error: unknown): string {
-  return extractApiErrorMessage(error, i18n.t('project.errors.loadFailed'));
+  return extractLoadErrorMessage(error, i18n.t('project.errors.loadFailed'));
 }

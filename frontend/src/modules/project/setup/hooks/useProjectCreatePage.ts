@@ -24,7 +24,9 @@ import {
 import { useProjectSetupResearchGroupsQuery } from '@/modules/project/setup/hooks/useProjectSetupResearchGroupsQuery';
 import { type ProjectSetupResearchGroupSummary } from '@/modules/project/setup/types/projectSetup';
 
-export type WizardStep = 1 | 2 | 3 | 4;
+export type WizardStep = 1 | 2 | 3 | 4 | 5;
+import { getResearchGroupsErrorMessage } from '@/modules/researchgroup/services/researchGroupService';
+import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 
 type ProjectCreatePageState = Readonly<{
   backFallbackPath: string;
@@ -34,6 +36,7 @@ type ProjectCreatePageState = Readonly<{
   description: string;
   isFinalizingProject: boolean;
   isGroupLocked: boolean;
+  groupsErrorMessage: string;
   isLoadingGroups: boolean;
   manageableGroups: ProjectSetupResearchGroupSummary[];
   name: string;
@@ -63,7 +66,13 @@ export function useProjectCreatePage(): ProjectCreatePageState {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
-  const { data: groups = [], isLoading: isLoadingGroups } = useProjectSetupResearchGroupsQuery();
+  const groupsQuery = useProjectSetupResearchGroupsQuery();
+  const { data: groups = [], isLoading: isLoadingGroups } = groupsQuery;
+  const groupsErrorMessage = useLoadErrorMessage(
+    groupsQuery,
+    getResearchGroupsErrorMessage,
+    'research-groups-load-error',
+  );
   const { finalizeProjectWizard, isFinalizingProject } = useFinalizeProjectWizard();
   const projectInfoSchema = useMemo(() => createProjectInfoSchema(t), [t]);
   const projectInfoForm = useForm<ProjectCreateInfoFormValues>({
@@ -110,6 +119,11 @@ export function useProjectCreatePage(): ProjectCreatePageState {
   const description = useWatch({ control, name: 'description' });
 
   useEffect(() => {
+    // Validating before there are groups to choose from would show an error for a moment.
+    if (isLoadingGroups) {
+      return;
+    }
+
     if (isGroupLocked && lockedGroup) {
       setProjectInfoValue('selectedGroupId', String(lockedGroup.id), DIRTY_VALIDATED_FIELD_OPTIONS);
       return;
@@ -132,7 +146,14 @@ export function useProjectCreatePage(): ProjectCreatePageState {
     }
 
     setProjectInfoValue('selectedGroupId', '', DIRTY_VALIDATED_FIELD_OPTIONS);
-  }, [getProjectInfoValues, isGroupLocked, lockedGroup, manageableGroups, setProjectInfoValue]);
+  }, [
+    getProjectInfoValues,
+    isGroupLocked,
+    isLoadingGroups,
+    lockedGroup,
+    manageableGroups,
+    setProjectInfoValue,
+  ]);
 
   const numericGroupId = Number(selectedGroupId);
   const canCreateProject = isPositiveId(numericGroupId) && hasText(name) && isProjectInfoValid;
@@ -190,7 +211,7 @@ export function useProjectCreatePage(): ProjectCreatePageState {
 
   const setupCompleted = async (payload: ConfigureProjectSetupPayload) => {
     setProjectSetupPayload(payload);
-    setCurrentStep(4);
+    setCurrentStep(5);
   };
 
   const finalizeProject = async (participantAssignments: ProjectParticipantAssignment[]) => {
@@ -231,6 +252,7 @@ export function useProjectCreatePage(): ProjectCreatePageState {
     goToSetupStep,
     isFinalizingProject,
     isGroupLocked,
+    groupsErrorMessage,
     isLoadingGroups,
     manageableGroups,
     name,

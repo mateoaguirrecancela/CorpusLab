@@ -8,7 +8,7 @@ import {
   type ProjectType,
 } from '@/modules/project/shared/types/project';
 
-export const PROJECT_METRIC_ORDER: ProjectMetricType[] = [
+const PROJECT_METRIC_ORDER: ProjectMetricType[] = [
   'COHENS_KAPPA',
   'KRIPPENDORFFS_ALPHA',
   'FLEISS_KAPPA',
@@ -44,7 +44,6 @@ export type ProjectMetricDisplayItem = Readonly<{
   labelKey: string;
   metricType: ProjectMetricType;
   nonCalculableMessage: string | null;
-  provisionalMessage: string | null;
   valueText: string;
   valueToneClassName: string;
 }>;
@@ -53,23 +52,10 @@ type UseProjectMetricsSectionResult = Readonly<{
   coverage: ProjectMetricCoverage | null;
   emptyMessage: string;
   metricItems: ProjectMetricDisplayItem[];
-  metricsGridClassName: string;
   metricsSupported: boolean;
   showLoading: boolean;
   skeletonMetricTypes: ProjectMetricType[];
 }>;
-
-const METRICS_GRID_COLUMN_CLASS_NAMES: Record<number, string> = {
-  1: '',
-  2: 'sm:grid-cols-2',
-  3: 'sm:grid-cols-2 lg:grid-cols-3',
-  4: 'sm:grid-cols-2 lg:grid-cols-4',
-  5: 'sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5',
-};
-
-function metricsGridClassName(metricCount: number): string {
-  return METRICS_GRID_COLUMN_CLASS_NAMES[metricCount] ?? METRICS_GRID_COLUMN_CLASS_NAMES[4];
-}
 
 function metricLabelKey(metricType: ProjectMetricType): string {
   return `project.detail.metrics.labels.${metricType}`;
@@ -89,24 +75,26 @@ function metricValue(metric: ProjectMetric): number | null {
   return Number.isFinite(numericValue) ? numericValue : null;
 }
 
-function valueTone(value: number | null, calculable: boolean): string {
-  if (!calculable || value == null) {
+/*
+ * Krippendorff's limits: reliable from 0.8, only tentative conclusions from 0.667.
+ * They are the usual ones for kappa and alpha (Artstein and Poesio, 2008). XRR and F1 have no
+ * agreed limits, so there they are only a guide.
+ */
+const RELIABLE_VALUE = 0.8;
+const TENTATIVE_VALUE = 0.667;
+
+function valueToneClassName(value: number | null): string {
+  if (value == null) {
     return 'text-muted-foreground';
   }
 
-  if (value >= 0.67) {
+  // As shown, with three decimals: 0.7996 reads as 0.800.
+  const shownValue = Math.round(value * 1000) / 1000;
+  if (shownValue >= RELIABLE_VALUE) {
     return 'text-success';
   }
 
-  if (value >= 0.33) {
-    return 'text-info';
-  }
-
-  if (value >= 0) {
-    return 'text-warning';
-  }
-
-  return 'text-destructive';
+  return shownValue >= TENTATIVE_VALUE ? 'text-caution' : 'text-destructive';
 }
 
 function metricCoverage(metrics: ProjectMetric[]): ProjectMetricCoverage | null {
@@ -129,10 +117,6 @@ function detailFiniteNumber(metric: ProjectMetric, key: string): number | null {
   const value = metric.details?.[key];
   const numericValue = typeof value === 'number' ? value : Number(value);
   return Number.isFinite(numericValue) ? numericValue : null;
-}
-
-function detailBoolean(metric: ProjectMetric, key: string): boolean {
-  return metric.details?.[key] === true;
 }
 
 function countKey(key: string, count: number): string {
@@ -217,24 +201,6 @@ function countedNonCalculableMessage(metric: ProjectMetric, t: TFunction): strin
   return null;
 }
 
-function provisionalMessage(metric: ProjectMetric, t: TFunction): string | null {
-  if (!detailBoolean(metric, 'provisional')) {
-    return null;
-  }
-
-  const inactiveAnnotators = Number(metric.details?.inactiveAnnotators ?? 0);
-  if (!Number.isFinite(inactiveAnnotators) || inactiveAnnotators <= 0) {
-    return t('project.detail.metrics.provisional');
-  }
-
-  const activeAnnotators = detailNumber(metric, 'activeAnnotators');
-  if (activeAnnotators == null) {
-    return t('project.detail.metrics.provisional');
-  }
-
-  return t(countKey('activeAnnotator', activeAnnotators), { count: activeAnnotators });
-}
-
 function nonCalculableMessage(metric: ProjectMetric, t: TFunction): string {
   const countedMessage = countedNonCalculableMessage(metric, t);
   if (countedMessage != null) {
@@ -295,9 +261,7 @@ export function useProjectMetricsSection({
   const skeletonMetricTypes = PROJECT_METRIC_ORDER.slice(0, projectType === 'NER' ? 5 : 4);
 
   let emptyMessage = '';
-  if (!metricsSupported) {
-    emptyMessage = t('project.detail.metrics.unsupported');
-  } else if (completionPercentage <= 0) {
+  if (completionPercentage <= 0) {
     emptyMessage = t('project.detail.metrics.emptyNoProgress');
   } else if (isError) {
     emptyMessage = t('project.detail.metrics.unavailable');
@@ -314,9 +278,8 @@ export function useProjectMetricsSection({
       labelKey: metricLabelKey(metric.metricType),
       metricType: metric.metricType,
       nonCalculableMessage: calculable ? null : nonCalculableMessage(metric, t),
-      provisionalMessage: calculable ? provisionalMessage(metric, t) : null,
       valueText: calculable ? formatter.format(value) : t('project.detail.metrics.notAvailable'),
-      valueToneClassName: valueTone(value, calculable),
+      valueToneClassName: valueToneClassName(calculable ? value : null),
     };
   });
 
@@ -324,9 +287,6 @@ export function useProjectMetricsSection({
     coverage,
     emptyMessage,
     metricItems,
-    metricsGridClassName: metricsGridClassName(
-      showLoading ? skeletonMetricTypes.length : metricItems.length,
-    ),
     metricsSupported,
     showLoading,
     skeletonMetricTypes,

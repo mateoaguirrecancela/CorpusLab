@@ -1,43 +1,31 @@
-import { MoreVertical, Plus, Users } from 'lucide-react';
+import { MoreVertical, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { RoleBadge } from '@/components/common/RoleBadge';
+import { EntityList, EntityRow } from '@/components/common/EntityList';
 import { Button } from '@/components/ui/button';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
+import { Card, CardContent } from '@/components/ui/card';
 import { InviteResearchGroupMemberDialog } from '@/modules/researchgroup/components/InviteResearchGroupMemberDialog';
 import { ManageResearchGroupMemberDialog } from '@/modules/researchgroup/components/ManageResearchGroupMemberDialog';
 import {
   type ResearchGroupDetail,
   type ResearchGroupMember,
 } from '@/modules/researchgroup/types/researchGroup';
-import { getResearchGroupMemberInitials } from '@/modules/researchgroup/utils/researchGroupUtils';
+import { getUserInitials } from '@/shared/utils/user';
 
 type ResearchGroupMembersSectionProps = Readonly<{
   canManageResearchers: boolean;
   group: ResearchGroupDetail;
 }>;
 
-type ResearchGroupMemberRowProps = Readonly<{
-  canManageResearchers: boolean;
+type ResearchGroupMemberActionsProps = Readonly<{
   groupId: number;
   member: ResearchGroupMember;
 }>;
 
-function ResearchGroupMemberActions({
-  canManageResearchers,
-  groupId,
-  member,
-}: ResearchGroupMemberRowProps) {
+function ResearchGroupMemberActions({ groupId, member }: ResearchGroupMemberActionsProps) {
   const { t } = useTranslation();
 
-  if (!canManageResearchers || member.role === 'OWNER') {
+  if (member.role === 'OWNER') {
     return null;
   }
 
@@ -59,46 +47,6 @@ function ResearchGroupMemberActions({
   );
 }
 
-function ResearchGroupMemberRow({
-  canManageResearchers,
-  groupId,
-  member,
-}: ResearchGroupMemberRowProps) {
-  const { t } = useTranslation();
-
-  return (
-    <TableRow>
-      <TableCell>
-        <div className="flex items-center gap-3">
-          <Avatar>
-            <AvatarFallback>{getResearchGroupMemberInitials(member)}</AvatarFallback>
-          </Avatar>
-          <div>
-            <p className="text-sm font-semibold text-primary">
-              {member.firstName} {member.lastName}
-            </p>
-            <p className="text-xs text-muted-foreground">{member.email}</p>
-          </div>
-        </div>
-      </TableCell>
-
-      <TableCell>
-        <RoleBadge label={t(`researchGroup.roles.${member.role}`)} role={member.role} />
-      </TableCell>
-
-      <TableCell>{member.activeProjectsCount}</TableCell>
-
-      <TableCell className="text-right">
-        <ResearchGroupMemberActions
-          canManageResearchers={canManageResearchers}
-          groupId={groupId}
-          member={member}
-        />
-      </TableCell>
-    </TableRow>
-  );
-}
-
 export function ResearchGroupMembersSection({
   canManageResearchers,
   group,
@@ -106,50 +54,51 @@ export function ResearchGroupMembersSection({
   const { t } = useTranslation();
 
   return (
-    <section>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-heading">
-          <Users className="size-7" />
-          {t('researchGroup.detail.researchers')}
-        </h2>
+    <Card>
+      <CardContent>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="text-heading">
+            {t('researchGroup.detail.researchers')}{' '}
+            <span className="ml-2 font-normal text-muted-foreground">{group.totalMembers}</span>
+          </h2>
 
-        <InviteResearchGroupMemberDialog
-          groupId={group.id}
-          invitationCode={group.invitationCode}
-          trigger={
-            <Button type="button">
-              <Plus className="size-4" />
-              {t('researchGroup.detail.inviteMember')}
-            </Button>
-          }
-        />
-      </div>
+          <InviteResearchGroupMemberDialog
+            canInviteByEmail={canManageResearchers}
+            groupId={group.id}
+            invitationCode={group.invitationCode}
+            trigger={
+              <Button type="button" variant="outline">
+                <Plus className="size-4" />
+                {t('researchGroup.detail.inviteMember')}
+              </Button>
+            }
+          />
+        </div>
 
-      <div className="overflow-hidden rounded-xl border bg-card">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>{t('researchGroup.detail.columns.name')}</TableHead>
-              <TableHead>{t('researchGroup.detail.columns.role')}</TableHead>
-              <TableHead>{t('researchGroup.detail.columns.projects')}</TableHead>
-              <TableHead className="text-right">
-                {t('researchGroup.detail.columns.action')}
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-
-          <TableBody>
-            {group.members.map((member) => (
-              <ResearchGroupMemberRow
-                canManageResearchers={canManageResearchers}
-                groupId={group.id}
-                key={member.userId}
-                member={member}
-              />
-            ))}
-          </TableBody>
-        </Table>
-      </div>
-    </section>
+        <EntityList>
+          {group.members.map((member) => (
+            <EntityRow
+              description={member.email}
+              key={member.userId}
+              leading={
+                <Avatar className="size-9">
+                  <AvatarFallback>{getUserInitials(member)}</AvatarFallback>
+                </Avatar>
+              }
+              meta={t('researchGroup.detail.memberProjects', {
+                count: member.activeProjectsCount,
+              })}
+              roleLabel={t(`researchGroup.roles.${member.role}`)}
+              title={`${member.firstName} ${member.lastName}`}
+              trailing={
+                canManageResearchers ? (
+                  <ResearchGroupMemberActions groupId={group.id} member={member} />
+                ) : undefined
+              }
+            />
+          ))}
+        </EntityList>
+      </CardContent>
+    </Card>
   );
 }

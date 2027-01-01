@@ -15,3 +15,13 @@ export function getApiErrorStatus(error: unknown): number | undefined {
 
   return undefined;
 }
+
+/**
+ * Message for something that could not be loaded. The API answers its internal errors with a
+ * generic text, so the given one is used instead, which says what is missing.
+ */
+export function extractLoadErrorMessage(error: unknown, fallbackMessage: string): string {
+  const isServerError = (getApiErrorStatus(error) ?? 0) >= 500;
+
+  return isServerError ? fallbackMessage : extractApiErrorMessage(error, fallbackMessage);
+}

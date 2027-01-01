@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { toast } from 'sonner';
 import { InviteResearchGroupMemberDialog } from '@/modules/researchgroup/components/InviteResearchGroupMemberDialog';
 import { useInviteResearchGroupMemberMutation } from '@/modules/researchgroup/hooks/useResearchGroupQueries';
@@ -26,13 +26,14 @@ vi.mock('@/modules/researchgroup/services/researchGroupService', () => ({
 const mutateAsync = vi.fn();
 let writeText: ReturnType<typeof vi.spyOn>;
 
-async function openDialog() {
+async function openDialog(canInviteByEmail = true) {
   // @testing-library/user-event stubs navigator.clipboard as part of its own
   // setup(), so it only exists to spy on after this call runs.
   const user = userEvent.setup();
   writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
   render(
     <InviteResearchGroupMemberDialog
+      canInviteByEmail={canInviteByEmail}
       groupId={1}
       invitationCode="ABC123"
       trigger={<button type="button">Open</button>}
@@ -41,6 +42,18 @@ async function openDialog() {
   await user.click(screen.getByRole('button', { name: 'Open' }));
   return user;
 }
+
+beforeAll(() => {
+  // The selector uses it, and jsdom does not have it.
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      disconnect() {}
+      observe() {}
+      unobserve() {}
+    },
+  );
+});
 
 beforeEach(() => {
   mutateAsync.mockReset().mockResolvedValue(undefined);
@@ -62,6 +75,16 @@ describe('InviteResearchGroupMemberDialog', () => {
 
     expect(screen.getByText('researchGroup.invite.title')).toBeInTheDocument();
     expect(screen.getByText('ABC123')).toBeInTheDocument();
+  });
+
+  it('only shows the code to those who cannot invite by email', async () => {
+    await openDialog(false);
+
+    expect(screen.getByText('ABC123')).toBeInTheDocument();
+    expect(screen.queryByLabelText('researchGroup.invite.emailLabel')).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'researchGroup.invite.submit' }),
+    ).not.toBeInTheDocument();
   });
 
   it('cannot submit until a valid email and role are set', async () => {
@@ -92,6 +115,32 @@ describe('InviteResearchGroupMemberDialog', () => {
     expect(screen.getByRole('button', { name: 'researchGroup.invite.submit' })).toBeDisabled();
     expect(email).toHaveAttribute('aria-invalid', 'false');
     expect(screen.queryByText('researchGroup.invite.invalidEmail')).not.toBeInTheDocument();
+  });
+
+  it('shows the email error after leaving the field and removes it once corrected', async () => {
+    const user = await openDialog();
+    const email = screen.getByLabelText('researchGroup.invite.emailLabel');
+
+    await user.type(email, 'a@b');
+    await user.tab();
+
+    expect(await screen.findByText('researchGroup.invite.invalidEmail')).toBeInTheDocument();
+    expect(email).toHaveAttribute('aria-invalid', 'true');
+
+    await user.type(email, '.com');
+
+    await waitFor(() => expect(email).toHaveAttribute('aria-invalid', 'false'));
+    expect(screen.queryByText('researchGroup.invite.invalidEmail')).not.toBeInTheDocument();
+  });
+
+  it('does not complain about an empty email when leaving the field', async () => {
+    const user = await openDialog();
+    const email = screen.getByLabelText('researchGroup.invite.emailLabel');
+
+    await user.click(email);
+    await user.tab();
+
+    expect(email).toHaveAttribute('aria-invalid', 'false');
   });
 
   it('copies the invitation code and shows a success toast', async () => {
@@ -161,7 +210,7 @@ describe('InviteResearchGroupMemberDialog', () => {
       ).toHaveValue('a@b.com'),
     );
 
-    await user.click(screen.getByRole('button', { name: 'Close' }));
+    await user.click(screen.getByRole('button', { name: 'common.actions.close' }));
     await user.click(screen.getByRole('button', { name: 'Open' }));
 
     expect(screen.getByLabelText('researchGroup.invite.emailLabel', { exact: false })).toHaveValue(
@@ -177,5 +226,16 @@ describe('InviteResearchGroupMemberDialog', () => {
     await openDialog();
 
     expect(screen.getByRole('button', { name: 'common.actions.saving' })).toBeDisabled();
+  });
+
+  it('links the label of the code to its button', async () => {
+    await openDialog();
+
+    expect(
+      screen.getByText('researchGroup.detail.invitationCode').closest('label'),
+    ).toHaveAttribute(
+      'for',
+      screen.getByRole('button', { name: 'researchGroup.detail.copyCode' }).id,
+    );
   });
 });

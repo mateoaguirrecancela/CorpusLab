@@ -2,75 +2,66 @@
   "home": {
     "nav": {
       "dashboard": "Panel",
-      "researchGroups": "Grupos de Investigación",
-      "projects": "Proyectos",
-      "laboratories": "Laboratorios",
-      "settings": "Configuración"
+      "researchGroups": "Grupos de investigación",
+      "researchGroupsShort": "Grupos",
+      "projects": "Proyectos"
     },
     "dashboard": {
       "title": "Panel",
-      "subtitle": "Resumen diario de tus proyectos activos, anotaciones y alertas de revisores.",
-      "actions": {
-        "viewProjects": "Ver proyectos",
-        "newProject": "Nuevo proyecto"
-      },
       "loading": {
         "metrics": "Cargando resumen del panel...",
-        "trends": "Cargando tendencias de anotacion...",
-        "projects": "Cargando proyectos...",
-        "activity": "Cargando actividad..."
+        "trends": "Cargando tendencias de anotación...",
+        "projects": "Cargando proyectos..."
       },
       "errors": {
         "metricsLoadFailed": "No se pudo cargar el resumen del panel.",
-        "trendsLoadFailed": "No se pudieron cargar las tendencias de anotacion.",
+        "trendsLoadFailed": "No se pudieron cargar las tendencias de anotación.",
         "projectsLoadFailed": "No se pudieron cargar los proyectos del panel."
       },
       "empty": {
-        "metrics": "Todavia no hay metricas para mostrar.",
-        "trends": "No hay anotaciones en los ultimos 7 dias.",
-        "advancedProjects": "Todavia no hay proyectos con progreso.",
-        "recentProjects": "Todavia no hay proyectos recientes.",
-        "activity": "No hay actividad reciente."
+        "trends": "No hay anotaciones en los últimos 7 días.",
+        "advancedProjects": "Todavía no hay proyectos con progreso.",
+        "recentProjects": "Todavía no hay proyectos recientes."
       },
       "kpis": {
         "activeProjects": {
           "title": "Proyectos activos",
-          "supportingText": "En {{count}} grupos de investigacion"
+          "supportingText_one": "En {{count}} grupo de investigación",
+          "supportingText_other": "En {{count}} grupos de investigación"
         },
         "annotationsToday": {
           "title": "Anotaciones de hoy",
           "supportingText": "Completadas por ti hoy",
-          "trend": "mas que ayer",
+          "trend": "más que ayer",
           "trendDown": "menos que ayer"
         },
         "pendingAnnotations": {
           "title": "Anotaciones pendientes",
-          "supportingText": "En {{count}} proyectos asignados",
-          "trend": "menos que ayer"
+          "supportingText_one": "En {{count}} proyecto asignado",
+          "supportingText_other": "En {{count}} proyectos asignados"
         },
         "openAlerts": {
           "title": "Alertas abiertas",
           "supportingText": "Marcadas por revisores",
-          "trend": "nuevas desde ayer"
+          "trend_one": "nueva desde ayer",
+          "trend_other": "nuevas desde ayer"
         }
       },
       "trends": {
         "title": "Anotaciones semanales",
-        "description": "Evolucion de anotaciones completadas durante los ultimos 7 dias.",
-        "filterLabel": "Filtrar grupo de investigacion",
-        "allGroups": "Todos los grupos"
+        "filterLabel": "Filtrar grupo de investigación",
+        "allGroups": "Todos los grupos",
+        "total_one": "{{count}} anotación",
+        "total_other": "{{count}} anotaciones"
       },
       "projects": {
-        "advancedTitle": "Proyectos mas avanzados",
-        "recentTitle": "Proyectos recientes",
-        "open": "Abrir",
+        "advancedTitle": "Más avanzados",
+        "recentTitle": "Recientes",
         "viewAll": "Ver todo",
-        "progress": "Progreso",
-        "pendingAnnotations": "{{count}} pendientes"
+        "viewLabel": "Proyectos que se muestran"
       },
       "activity": {
-        "title": "Notificaciones",
-        "description": "Las mismas actualizaciones relevantes del header."
+        "title": "Notificaciones"
       }
     },
     "profile": {
@@ -81,14 +72,9 @@
       "gender": "Género",
       "country": "País",
       "city": "Ciudad",
-      "firstNamePlaceholder": "Tu nombre",
-      "lastNamePlaceholder": "Tus apellidos",
-      "cityPlaceholder": "Tu ciudad",
       "searchCountry": "Buscar país",
       "requiredFields": "Completa todos los campos obligatorios.",
       "updated": "Perfil actualizado correctamente.",
-      "switchToDark": "Cambiar a modo oscuro",
-      "switchToLight": "Cambiar a modo claro",
       "validation": {
         "cityMax": "La ciudad no puede superar 128 caracteres.",
         "nameMax": "El nombre no puede superar 128 caracteres."

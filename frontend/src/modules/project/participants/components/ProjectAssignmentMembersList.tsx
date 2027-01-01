@@ -9,13 +9,14 @@ import {
 } from '@/modules/project/shared/types/project';
 import {
   assignmentGroupForUser,
-  memberInitials,
   type AssignmentByUserId,
 } from '@/modules/project/participants/utils/projectAssignmentUtils';
+import { getUserInitials } from '@/shared/utils/user';
 
 type ProjectAssignmentMembersListProps = Readonly<{
   assignmentByUserId: AssignmentByUserId;
   creatorUserId: number | null;
+  errorMessage: string;
   isLoading: boolean;
   members: ProjectAssignableMember[];
   onToggleSelection: (userId: number) => void;
@@ -25,19 +26,20 @@ function membersSelectionCardClassName(
   group: ProjectParticipantAssignmentGroup | undefined,
 ): string {
   if (group === 'GROUP_A') {
-    return 'border-primary bg-primary/5 ring-2 ring-primary/20';
+    return 'bg-secondary ring-2 ring-link ring-inset';
   }
 
   if (group === 'GROUP_B') {
-    return 'border-sky-500/70 bg-sky-50 ring-2 ring-sky-500/20 dark:bg-sky-400/10';
+    return 'bg-success/10 ring-2 ring-success ring-inset';
   }
 
-  return 'hover:bg-muted/50';
+  return 'bg-card shadow-outline hover:bg-muted';
 }
 
 export function ProjectAssignmentMembersList({
   assignmentByUserId,
   creatorUserId,
+  errorMessage,
   isLoading,
   members,
   onToggleSelection,
@@ -48,12 +50,16 @@ export function ProjectAssignmentMembersList({
     return <EmptyState status="loading">{t('project.create.loadingMembers')}</EmptyState>;
   }
 
+  if (errorMessage.length > 0) {
+    return <EmptyState status="error">{errorMessage}</EmptyState>;
+  }
+
   if (members.length === 0) {
     return <EmptyState>{t('project.create.noAssignableMembers')}</EmptyState>;
   }
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-2 sm:grid-cols-2">
       {members.map((member) => {
         const group = assignmentGroupForUser(assignmentByUserId, member.userId, creatorUserId);
         const memberName = `${member.firstName} ${member.lastName}`;
@@ -67,7 +73,7 @@ export function ProjectAssignmentMembersList({
                 : t('project.create.assignmentGroups.unassigned'),
             })}
             className={cn(
-              'rounded-lg border p-3 text-left transition-colors',
+              'cursor-pointer rounded-lg p-3 text-left transition-colors outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring/50',
               membersSelectionCardClassName(group),
             )}
             key={member.userId}
@@ -75,15 +81,15 @@ export function ProjectAssignmentMembersList({
             type="button"
           >
             <div className="flex items-center gap-3">
-              <Avatar size="lg">
-                <AvatarFallback>{memberInitials(member.firstName, member.lastName)}</AvatarFallback>
+              <Avatar className="size-9 bg-card">
+                <AvatarFallback>{getUserInitials(member)}</AvatarFallback>
               </Avatar>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-primary">{memberName}</p>
+                <p className="truncate text-sm font-semibold">{memberName}</p>
                 <p className="truncate text-xs text-muted-foreground">{member.email}</p>
               </div>
               {group ? (
-                <Badge variant={group === 'GROUP_A' ? 'default' : 'info'}>
+                <Badge className={group === 'GROUP_B' ? 'bg-success text-card' : undefined}>
                   {t(`project.create.assignmentGroups.${group}`)}
                 </Badge>
               ) : null}

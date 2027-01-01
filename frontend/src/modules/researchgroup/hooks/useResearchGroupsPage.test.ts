@@ -8,12 +8,6 @@ import {
 } from '@/modules/researchgroup/hooks/useResearchGroupQueries';
 import { getResearchGroupsErrorMessage } from '@/modules/researchgroup/services/researchGroupService';
 
-const navigateMock = vi.fn();
-
-vi.mock('react-router', () => ({
-  useNavigate: () => navigateMock,
-}));
-
 vi.mock('sonner', () => ({
   toast: { error: vi.fn() },
 }));
@@ -28,7 +22,6 @@ vi.mock('@/modules/researchgroup/services/researchGroupService', () => ({
 }));
 
 beforeEach(() => {
-  navigateMock.mockClear();
   vi.mocked(toast.error).mockClear();
   vi.mocked(useResearchGroupInvitationsQuery).mockReturnValue({ data: [] } as never);
   vi.mocked(useResearchGroupsQuery).mockReturnValue({
@@ -55,15 +48,7 @@ describe('useResearchGroupsPage', () => {
     expect(result.current.invitations).toEqual([{ id: 2 }]);
   });
 
-  it('navigates to the selected research group', () => {
-    const { result } = renderHook(() => useResearchGroupsPage());
-
-    result.current.openResearchGroup(7);
-
-    expect(navigateMock).toHaveBeenCalledWith('/home/research-groups/7');
-  });
-
-  it('shows a load-error toast when the groups query fails', () => {
+  it('returns the message, without a toast, when the groups cannot be loaded', () => {
     vi.mocked(useResearchGroupsQuery).mockReturnValue({
       data: undefined,
       isLoading: false,
@@ -71,9 +56,10 @@ describe('useResearchGroupsPage', () => {
       error: new Error('boom'),
     } as never);
 
-    renderHook(() => useResearchGroupsPage());
+    const { result } = renderHook(() => useResearchGroupsPage());
 
     expect(getResearchGroupsErrorMessage).toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledWith('groups-error', { id: 'research-groups-load-error' });
+    expect(result.current.errorMessage).toBe('groups-error');
+    expect(toast.error).not.toHaveBeenCalled();
   });
 });

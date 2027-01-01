@@ -4,8 +4,11 @@ import {
   type ProjectParticipantAssignmentGroup,
 } from '@/modules/project/shared/types/project';
 
-export const PROJECT_ASSIGNMENT_GROUP_SEQUENCE: ReadonlyArray<ProjectParticipantAssignmentGroup | null> =
-  ['GROUP_A', 'GROUP_B', null];
+const PROJECT_ASSIGNMENT_GROUP_SEQUENCE: ReadonlyArray<ProjectParticipantAssignmentGroup | null> = [
+  'GROUP_A',
+  'GROUP_B',
+  null,
+];
 
 export type AssignmentByUserId = Record<string, ProjectParticipantAssignmentGroup>;
 
@@ -100,10 +103,4 @@ export function haveSameAssignments(
     normalizedLeft.length === normalizedRight.length &&
     normalizedLeft.every((assignment, index) => assignment === normalizedRight[index])
   );
-}
-
-export function memberInitials(firstName: string, lastName: string): string {
-  const first = firstName.trim().charAt(0);
-  const last = lastName.trim().charAt(0);
-  return `${first}${last}`.toUpperCase();
 }

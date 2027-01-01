@@ -1,9 +1,5 @@
 import { type CSSProperties } from 'react';
-import {
-  type AnnotationStep,
-  type ProjectSetupLabel,
-  type ProjectType,
-} from '@/modules/project/shared/types/project';
+import { type AnnotationStep, type ProjectType } from '@/modules/project/shared/types/project';
 import { getFileExtension } from '@/modules/project/shared/utils/projectFileUtils';
 
 export const ANNOTATION_PAGE_SIZE = 50;
@@ -17,6 +13,8 @@ export type NerAnnotationEntity = {
 
 export type AnnotationDraft = {
   value: string;
+  /** Only in multilabel projects. */
+  labels: string[];
   notes: string;
   entities: NerAnnotationEntity[];
 };
@@ -37,6 +35,7 @@ export type PersistCurrentStepResult = 'saved' | 'skipped' | 'error';
 export type NerTextSegment = {
   key: string;
   text: string;
+  endOffset: number;
   entities: NerAnnotationEntity[];
 };
 
@@ -169,11 +168,7 @@ export function annotationValueToEditorValue(
     return annotation;
   }
 
-  if (Array.isArray(annotation)) {
-    return normalizeStringArray(annotation).join(', ');
-  }
-
-  if (typeof annotation === 'object') {
+  if (typeof annotation === 'object' && !Array.isArray(annotation)) {
     const value = annotation as Record<string, unknown>;
 
     if (projectType === 'SEQ2SEQ' && typeof value.text === 'string') {
@@ -187,13 +182,26 @@ export function annotationValueToEditorValue(
     if (typeof value.label === 'string') {
       return value.label;
     }
-
-    if (Array.isArray(value.labels)) {
-      return normalizeStringArray(value.labels).join(', ');
-    }
   }
 
   return '';
+}
+
+export function annotationValueToLabels(annotation: unknown, projectType: ProjectType): string[] {
+  if (projectType !== 'TEXT_CLASSIFICATION_MULTILABEL') {
+    return [];
+  }
+
+  if (Array.isArray(annotation)) {
+    return normalizeStringArray(annotation);
+  }
+
+  const labels = (annotation as { labels?: unknown } | null)?.labels;
+  if (Array.isArray(labels)) {
+    return normalizeStringArray(labels);
+  }
+
+  return parseCommaSeparatedLabels(annotationValueToEditorValue(annotation, projectType));
 }
 
 export function annotationValueToNotes(annotation: unknown): string {
@@ -216,70 +224,42 @@ export function parseCommaSeparatedLabels(rawValue: string): string[] {
   );
 }
 
+function buildAnnotationValue(
+  projectType: ProjectType,
+  rawValue: string,
+  nerEntities: NerAnnotationEntity[],
+  labels: string[],
+): Record<string, unknown> | null {
+  if (projectType === 'NER') {
+    const entities = normalizeNerEntities(nerEntities).map(
+      ({ label, text, startOffset, endOffset }) => ({ label, text, startOffset, endOffset }),
+    );
+    return entities.length > 0 ? { entities } : null;
+  }
+
+  if (projectType === 'TEXT_CLASSIFICATION_MULTILABEL') {
+    return labels.length > 0 ? { labels } : null;
+  }
+
+  const value = rawValue.trim();
+  if (value.length === 0) {
+    return null;
+  }
+
+  return projectType === 'SEQ2SEQ' ? { text: value } : { label: value };
+}
+
 export function buildAnnotationPayload(
   projectType: ProjectType,
   rawValue: string,
   rawNotes: string,
   nerEntities: NerAnnotationEntity[] = [],
+  labels: string[] = [],
 ): Record<string, unknown> | null {
+  const value = buildAnnotationValue(projectType, rawValue, nerEntities, labels);
   const notes = rawNotes.trim();
 
-  if (projectType === 'NER') {
-    const entities = normalizeNerEntities(nerEntities);
-    if (entities.length === 0) {
-      return null;
-    }
-
-    const payload: Record<string, unknown> = {
-      entities: entities.map((entity) => ({
-        label: entity.label,
-        text: entity.text,
-        startOffset: entity.startOffset,
-        endOffset: entity.endOffset,
-      })),
-    };
-
-    if (notes.length > 0) {
-      payload.notes = notes;
-    }
-
-    return payload;
-  }
-
-  const trimmedValue = rawValue.trim();
-  if (trimmedValue.length === 0) {
-    return null;
-  }
-
-  if (projectType === 'SEQ2SEQ') {
-    const payload: Record<string, unknown> = { text: trimmedValue };
-    if (notes.length > 0) {
-      payload.notes = notes;
-    }
-
-    return payload;
-  }
-
-  if (projectType === 'TEXT_CLASSIFICATION_MULTILABEL') {
-    const labels = parseCommaSeparatedLabels(trimmedValue);
-    if (labels.length === 0) {
-      return null;
-    }
-
-    const payload: Record<string, unknown> = { labels };
-    if (notes.length > 0) {
-      payload.notes = notes;
-    }
-
-    return payload;
-  }
-
-  const payload: Record<string, unknown> = { label: trimmedValue };
-  if (notes.length > 0) {
-    payload.notes = notes;
-  }
-
-  return payload;
+  return value && notes.length > 0 ? { ...value, notes } : value;
 }
 
 export function getNerSourceText(
@@ -334,6 +314,7 @@ export function buildNerTextSegments(
       {
         key: 'text-full',
         text: sourceText,
+        endOffset: sourceText.length,
         entities: [],
       },
     ];
@@ -366,6 +347,7 @@ export function buildNerTextSegments(
     segments.push({
       key: `seg-${segStart}-${segEnd}`,
       text: sourceText.slice(segStart, segEnd),
+      endOffset: segEnd,
       entities: coveringEntities,
     });
   }
@@ -512,26 +494,4 @@ export function findCsvColumnValue(
   }
 
   return null;
-}
-
-export function getLabelStyle(
-  label: ProjectSetupLabel,
-  selected: boolean,
-): CSSProperties | undefined {
-  if (!label.color) {
-    return undefined;
-  }
-
-  if (selected) {
-    return {
-      borderColor: label.color,
-      backgroundColor: `${label.color}1A`,
-      color: label.color,
-    };
-  }
-
-  return {
-    borderColor: `${label.color}66`,
-    color: label.color,
-  };
 }

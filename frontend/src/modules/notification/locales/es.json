@@ -2,60 +2,62 @@
   "notification": {
     "title": "Notificaciones",
     "empty": "No tienes notificaciones",
+    "unread": "Sin leer",
     "markAllRead": "Leer todo",
     "loading": "Cargando notificaciones...",
     "aria": {
-      "openMenu": "Abrir menu de notificaciones"
+      "openMenu": "Abrir menú de notificaciones",
+      "openMenuUnread": "Notificaciones, {{unread}} sin leer"
     },
     "errors": {
       "loadFailed": "No se pudieron cargar las notificaciones.",
-      "markReadFailed": "No se pudo marcar la notificación como leida.",
-      "markAllReadFailed": "No se pudieron marcar todas las notificaciones como leidas."
+      "markReadFailed": "No se pudo marcar la notificación como leída.",
+      "markAllReadFailed": "No se pudieron marcar todas las notificaciones como leídas."
     },
     "types": {
       "RESEARCH_GROUP_INVITATION_RECEIVED": {
         "title": "Recibiste una invitación",
-        "description": "{{actor}} te invito a {{group}}"
+        "description": "{{actor}} te invitó a {{group}}"
       },
       "RESEARCH_GROUP_INVITATION_ACCEPTED": {
         "title": "Aceptaron tu invitación",
-        "description": "{{actor}} acepto tu invitación a {{group}}"
+        "description": "{{actor}} aceptó tu invitación a {{group}}"
       },
       "RESEARCH_GROUP_INVITATION_DECLINED": {
         "title": "Rechazaron tu invitación",
-        "description": "{{actor}} rechazo tu invitación a {{group}}"
+        "description": "{{actor}} rechazó tu invitación a {{group}}"
       },
       "RESEARCH_GROUP_MEMBER_JOINED_BY_CODE": {
         "title": "Un miembro se unió con código",
         "description": "{{actor}} se unió a {{group}} usando el código de invitación"
       },
       "RESEARCH_GROUP_MEMBER_ROLE_UPDATED": {
-        "title": "Cambio tu rol en un grupo",
-        "description": "{{actor}} actualizo tu rol en {{group}}"
+        "title": "Cambió tu rol en un grupo",
+        "description": "{{actor}} actualizó tu rol en {{group}}"
       },
       "RESEARCH_GROUP_MEMBER_REMOVED": {
         "title": "Te eliminaron de un grupo",
-        "description": "{{actor}} te elimino de {{group}}"
+        "description": "{{actor}} te eliminó de {{group}}"
       },
       "PROJECT_PARTICIPANT_ASSIGNED": {
         "title": "Fuiste asignado a un proyecto",
-        "description": "{{actor}} te asigno al proyecto {{project}}"
+        "description": "{{actor}} te asignó al proyecto {{project}}"
       },
       "PROJECT_PARTICIPANT_UNASSIGNED": {
         "title": "Te quitaron de un proyecto",
-        "description": "{{actor}} te quito del proyecto {{project}}"
+        "description": "{{actor}} te quitó del proyecto {{project}}"
       },
       "PROJECT_ARCHIVED": {
         "title": "Archivaron un proyecto",
-        "description": "{{actor}} archivo el proyecto {{project}}"
+        "description": "{{actor}} archivó el proyecto {{project}}"
       },
       "PROJECT_DELETED": {
         "title": "Eliminaron un proyecto",
-        "description": "{{actor}} elimino el proyecto {{project}}"
+        "description": "{{actor}} eliminó el proyecto {{project}}"
       },
       "PROJECT_ANNOTATION_COMPLETED": {
-        "title": "Un investigador completo su anotacion",
-        "description": "{{actor}} completo la anotacion del proyecto {{project}}"
+        "title": "Un investigador completó su anotación",
+        "description": "{{actor}} completó la anotación del proyecto {{project}}"
       },
       "ANNOTATION_WARNING_MARKED": {
         "title": "Alerta en anotación",
@@ -77,7 +79,7 @@
     "fallbackDatasetItemWithIndex": "#{{index}}",
     "fallbackDatasetFile": "un archivo del dataset",
     "fallbackDatasetFileWithIndex": "archivo #{{index}}",
-    "csvItemSuffix": " (item {{index}})",
+    "csvItemSuffix": " (ítem {{index}})",
     "fallbackAnnotationStep": "un paso"
   }
 }

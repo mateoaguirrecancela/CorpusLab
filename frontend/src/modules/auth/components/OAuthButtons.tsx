@@ -21,7 +21,7 @@ const OAUTH_PROVIDERS: readonly {
 
 export function OAuthButtons({ disabled, onProviderClick }: Readonly<OAuthButtonsProps>) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid grid-cols-2 gap-2">
       {OAUTH_PROVIDERS.map(({ label, logo, logoClassName, provider }) => (
         <Button
           disabled={disabled}

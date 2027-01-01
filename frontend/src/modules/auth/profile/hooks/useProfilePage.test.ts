@@ -71,7 +71,7 @@ describe('useProfilePage', () => {
     expect(result.current.isLoading).toBe(true);
   });
 
-  it('surfaces a load-error toast when the profile query fails', () => {
+  it('returns the message, without a toast, when the profile cannot be loaded', () => {
     vi.mocked(useProfileQuery).mockReturnValue({
       data: undefined,
       error: new Error('network error'),
@@ -79,9 +79,10 @@ describe('useProfilePage', () => {
       isLoading: false,
     } as never);
 
-    renderHook(() => useProfilePage());
+    const { result } = renderHook(() => useProfilePage());
 
     expect(getProfileErrorMessage).toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledWith('profile-load-error', { id: 'profile-load-error' });
+    expect(result.current.errorMessage).toBe('profile-load-error');
+    expect(toast.error).not.toHaveBeenCalled();
   });
 });

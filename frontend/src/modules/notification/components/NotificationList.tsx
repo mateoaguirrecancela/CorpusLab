@@ -1,5 +1,8 @@
+import { Check, Folder, TriangleAlert, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { EmptyState } from '@/components/common/EmptyState';
+import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
+import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/shared/utils/cn';
 import { type NotificationItem } from '@/modules/notification/types/notification';
 import {
@@ -10,6 +13,7 @@ import {
 import { type NotificationListStatus } from '@/modules/notification/utils/notificationMenu';
 
 type NotificationListProps = Readonly<{
+  errorMessage: string;
   locale: string;
   notifications: NotificationItem[];
   status: NotificationListStatus;
@@ -22,10 +26,41 @@ type NotificationListItemProps = Readonly<{
   onClick: (notification: NotificationItem) => void;
 }>;
 
+function NotificationIcon({ type }: Readonly<{ type: NotificationItem['type'] }>) {
+  if (type === 'ANNOTATION_WARNING_MARKED') {
+    return <TriangleAlert aria-hidden />;
+  }
+
+  if (type.startsWith('RESEARCH_GROUP')) {
+    return <Users aria-hidden />;
+  }
+
+  if (type.startsWith('ANNOTATION') || type === 'PROJECT_ANNOTATION_COMPLETED') {
+    return <Check aria-hidden />;
+  }
+
+  return <Folder aria-hidden />;
+}
+
+const SKELETON_ITEMS = ['first', 'second', 'third', 'fourth'];
+
 function NotificationLoadingState() {
   const { t } = useTranslation();
 
-  return <EmptyState status="loading">{t('notification.loading')}</EmptyState>;
+  return (
+    <LoadingSkeleton className="-mx-2 flex flex-col gap-1" label={t('notification.loading')}>
+      {SKELETON_ITEMS.map((item) => (
+        <div className="flex gap-3 p-2" key={item}>
+          <Skeleton className="size-8 shrink-0 rounded-full" />
+          <div className="flex-1">
+            <Skeleton className="my-0.5 h-4 w-1/2" />
+            <Skeleton className="mt-1.5 h-4 w-full" />
+            <Skeleton className="mt-2 h-3 w-1/3" />
+          </div>
+        </div>
+      ))}
+    </LoadingSkeleton>
+  );
 }
 
 function NotificationEmptyState() {
@@ -36,30 +71,44 @@ function NotificationEmptyState() {
 
 function NotificationListItem({ locale, notification, onClick }: NotificationListItemProps) {
   const { t } = useTranslation();
+  const isWarning = notification.type === 'ANNOTATION_WARNING_MARKED';
 
   return (
     <button
-      className={cn(
-        'block w-full rounded-lg border px-3 py-2 text-left transition-colors hover:bg-accent',
-        notification.read ? 'border-transparent' : 'border-primary/30 bg-accent/50',
-      )}
+      className="flex w-full cursor-pointer gap-3 rounded-lg p-2 text-left outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
       onClick={() => onClick(notification)}
       type="button"
     >
-      <p className="text-sm font-semibold text-foreground">
-        {getNotificationTitle(notification, t)}
-      </p>
-      <p className="mt-0.5 text-sm text-muted-foreground">
-        {getNotificationDescription(notification, t)}
-      </p>
-      <p className="mt-1 text-xs text-muted-foreground">
-        {formatNotificationDate(notification.createdAt, locale)}
-      </p>
+      <span
+        className={cn(
+          'grid size-8 shrink-0 place-items-center rounded-full [&_svg]:size-4',
+          isWarning ? 'bg-warning/10 text-warning' : 'bg-accent text-muted-foreground',
+        )}
+      >
+        <NotificationIcon type={notification.type} />
+      </span>
+      <span className="min-w-0 flex-1 text-sm leading-snug text-muted-foreground">
+        <span className="flex justify-between gap-3 font-semibold text-foreground">
+          {getNotificationTitle(notification, t)}
+          {!notification.read && (
+            <span className="mt-1.5 size-2 shrink-0 rounded-full bg-link">
+              <span className="sr-only">{t('notification.unread')}</span>
+            </span>
+          )}
+        </span>
+        <span className="mt-0.5 block wrap-anywhere">
+          {getNotificationDescription(notification, t)}
+        </span>
+        <span className="mt-1 block text-xs">
+          {formatNotificationDate(notification.createdAt, locale)}
+        </span>
+      </span>
     </button>
   );
 }
 
 export function NotificationList({
+  errorMessage,
   locale,
   notifications,
   status,
@@ -74,11 +123,11 @@ export function NotificationList({
   }
 
   if (status === 'error') {
-    return null;
+    return <EmptyState status="error">{errorMessage}</EmptyState>;
   }
 
   return (
-    <div className="space-y-1">
+    <div className="-mx-2 flex flex-col gap-1">
       {notifications.map((notification) => (
         <NotificationListItem
           key={notification.id}

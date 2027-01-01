@@ -26,7 +26,7 @@ import es.udc.fic.corpuslab.modules.project.api.dtos.UserProjectInfo;
 @Service
 public class DashboardServiceImpl implements DashboardService {
 
-    private static final int DASHBOARD_PROJECT_LIMIT = 2;
+    private static final int DASHBOARD_PROJECT_LIMIT = 4;
     private static final int TREND_DAYS = 7;
     private static final String[] TREND_SERIES_COLORS = {
             "#312e81",

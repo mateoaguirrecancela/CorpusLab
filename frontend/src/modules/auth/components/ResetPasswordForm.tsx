@@ -1,8 +1,7 @@
-import { Lock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { FormFieldControl } from '@/components/common/FormFieldControl';
 import { useToastMessages } from '@/shared/hooks/useToastMessages';
-import { AuthLinkPrompt, AuthSubmitButton } from '@/modules/auth/components/AuthFormActions';
+import { AuthSubmitButton } from '@/modules/auth/components/AuthFormActions';
 import { useResetPasswordForm } from '@/modules/auth/hooks/useResetPasswordForm';
 
 type ResetPasswordFormProps = {
@@ -26,9 +25,8 @@ export function ResetPasswordForm({
     <form className="space-y-4" onSubmit={handleSubmit}>
       <FormFieldControl
         hidePasswordLabel={t('common.aria.hidePassword')}
-        icon={<Lock className="size-4" />}
         id="newPassword"
-        inputProps={{ autoFocus: true, minLength: 8, placeholder: '********' }}
+        inputProps={{ autoComplete: 'new-password', autoFocus: true, minLength: 8 }}
         inputType="password"
         label={t('auth.resetPassword.newPassword')}
         message={fieldErrors.newPassword}
@@ -40,9 +38,8 @@ export function ResetPasswordForm({
 
       <FormFieldControl
         hidePasswordLabel={t('common.aria.hidePassword')}
-        icon={<Lock className="size-4" />}
         id="confirmPassword"
-        inputProps={{ minLength: 8, placeholder: '********' }}
+        inputProps={{ autoComplete: 'new-password', minLength: 8 }}
         inputType="password"
         label={t('auth.resetPassword.confirmPassword')}
         message={fieldErrors.confirmPassword}
@@ -57,12 +54,6 @@ export function ResetPasswordForm({
         idleLabel={t('auth.resetPassword.submit')}
         isSubmitting={isSubmitting}
         submittingLabel={t('auth.resetPassword.submitting')}
-      />
-
-      <AuthLinkPrompt
-        linkLabel={t('auth.resetPassword.goToLogin')}
-        message={t('auth.resetPassword.alreadyUpdated')}
-        to="/auth/login"
       />
     </form>
   );

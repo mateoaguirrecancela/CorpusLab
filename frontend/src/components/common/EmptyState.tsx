@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react';
+import { CircleAlert } from 'lucide-react';
 import { Empty, EmptyDescription } from '@/components/ui/empty';
 import { Spinner } from '@/components/ui/spinner';
 import { cn } from '@/shared/utils/cn';
@@ -21,9 +22,15 @@ export function EmptyState({
   return (
     <Empty className={cn(boxed ? 'border' : 'items-start p-0 text-left', className)}>
       <EmptyDescription
-        className={cn('flex items-center gap-2', status === 'error' && 'text-destructive')}
+        className={cn(
+          'flex items-center gap-2',
+          status === 'error' && 'text-destructive',
+          status === 'error' && boxed && 'flex-col',
+        )}
+        role={status === 'error' ? 'alert' : undefined}
       >
         {status === 'loading' && <Spinner aria-hidden />}
+        {status === 'error' && <CircleAlert aria-hidden className="size-4 shrink-0" />}
         {children}
       </EmptyDescription>
     </Empty>

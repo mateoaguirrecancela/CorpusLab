@@ -1,30 +1,27 @@
-import { AlertTriangle, CheckCircle2, CircleDashed } from 'lucide-react';
-import { type RefObject, type ReactNode } from 'react';
+import { TriangleAlert } from 'lucide-react';
+import { type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/common/EmptyState';
 import { Badge } from '@/components/ui/badge';
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import { cn } from '@/shared/utils/cn';
+import { Button } from '@/components/ui/button';
+import { AnnotationCsvSourceContent } from '@/modules/project/annotation/components/AnnotationCsvSourceContent';
 import { AnnotationNerTextSegments } from '@/modules/project/annotation/components/AnnotationNerTextSegments';
+import { PdfViewer } from '@/modules/project/annotation/components/PdfViewer';
 import { type AnnotationStep, type ProjectType } from '@/modules/project/shared/types/project';
 import {
   isCsvMimeType,
+  isJsonSourceMimeType,
+  type CsvLabelColumnValue,
   type NerAnnotationEntity,
   type NerTextSegment,
 } from '@/modules/project/annotation/utils/annotationPageUtils';
 
+const SOURCE_TEXT_CLASS_NAME = 'text-lg leading-[1.8] wrap-anywhere whitespace-pre-wrap';
+
 type AnnotationSourcePanelProps = Readonly<{
   annotationProjectType: ProjectType;
-  csvSourceContent: ReactNode;
-  currentGlobalStepIndex: number;
+  csvLabelColumnValues: CsvLabelColumnValue[];
+  csvTargetColumnValue: string | null;
   currentStep: AnnotationStep;
   isReviewMode: boolean;
   isSourceLoading: boolean;
@@ -38,15 +35,15 @@ type AnnotationSourcePanelProps = Readonly<{
   sourceMimeType: string;
   sourceTextContent: string | null;
   sourceUrl: string | null;
-  totalSteps: number;
   onRemoveNerEntity: (step: AnnotationStep | null, entityToRemove: NerAnnotationEntity) => void;
   onToggleWarning: () => void;
 }>;
 
+/** File, state and content of the element to annotate. */
 export function AnnotationSourcePanel({
   annotationProjectType,
-  csvSourceContent,
-  currentGlobalStepIndex,
+  csvLabelColumnValues,
+  csvTargetColumnValue,
   currentStep,
   isReviewMode,
   isSourceLoading,
@@ -60,140 +57,116 @@ export function AnnotationSourcePanel({
   sourceMimeType,
   sourceTextContent,
   sourceUrl,
-  totalSteps,
   onRemoveNerEntity,
   onToggleWarning,
 }: AnnotationSourcePanelProps) {
   const { t } = useTranslation();
-  const canToggleWarning = isReviewMode || currentStep.warning;
+  const isNer = annotationProjectType === 'NER';
+
+  const renderContent = () => {
+    if (isSourceLoading) {
+      return (
+        <EmptyState className="flex-none" status="loading">
+          {t('project.annotationPage.sourceLoading')}
+        </EmptyState>
+      );
+    }
+
+    if (sourceLoadError.length > 0) {
+      return (
+        <EmptyState className="flex-none" status="error">
+          {sourceLoadError}
+        </EmptyState>
+      );
+    }
+
+    const nerText = (
+      <AnnotationNerTextSegments
+        currentStep={currentStep}
+        isReviewMode={isReviewMode}
+        nerLabelColorMap={nerLabelColorMap}
+        nerSourceSelectionRef={nerSourceSelectionRef}
+        nerTextSegments={nerTextSegments}
+        onRemoveNerEntity={onRemoveNerEntity}
+      />
+    );
+
+    if (isCsvMimeType(currentStep.sourceMimeType)) {
+      return (
+        <AnnotationCsvSourceContent csvLabelColumnValues={csvLabelColumnValues}>
+          {isNer ? nerText : <p className={SOURCE_TEXT_CLASS_NAME}>{csvTargetColumnValue}</p>}
+        </AnnotationCsvSourceContent>
+      );
+    }
+
+    return (
+      <div className="flex flex-1 flex-col gap-6">
+        {sourceUrl != null && sourceMimeType.toLowerCase().startsWith('image/') && (
+          <img
+            alt={t('project.annotationPage.sourceImageAlt')}
+            className="mx-auto max-w-full rounded-lg"
+            src={sourceUrl}
+          />
+        )}
+
+        {sourceUrl != null && sourceMimeType.toLowerCase().includes('pdf') && (
+          <PdfViewer title={sourceFileName ?? currentStep.sourceName} url={sourceUrl} />
+        )}
+
+        {isNer && nerSourceText.length > 0 && nerText}
+
+        {!isNer &&
+          sourceTextContent != null &&
+          (isJsonSourceMimeType(sourceMimeType, sourceFileName) ? (
+            <pre className="text-sm leading-relaxed wrap-anywhere whitespace-pre-wrap">
+              {sourceTextContent}
+            </pre>
+          ) : (
+            <p className={SOURCE_TEXT_CLASS_NAME}>{sourceTextContent}</p>
+          ))}
+
+        {!isNer && sourceUrl == null && sourceTextContent == null && (
+          <div className="space-y-4">
+            <EmptyState>{t('project.annotationPage.sourceNotSupported')}</EmptyState>
+            <p className={SOURCE_TEXT_CLASS_NAME}>{currentStep.preview}</p>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const warningLabelKey = isReviewMode ? 'warningRemove' : 'warningResolve';
 
   return (
-    <Card className="min-w-0">
-      <CardHeader>
-        <CardTitle>
-          <h2>{t('project.annotationPage.sourceTitle')}</h2>
-        </CardTitle>
-        <CardDescription>{sourceFileName ?? currentStep.sourceName}</CardDescription>
-        <CardAction className="flex items-center gap-2">
-          {currentStep.completed && (isReviewMode || currentStep.warning) && (
-            <Button
-              aria-label={t('project.annotationPage.warningToggleLabel')}
-              className={cn(
-                // In review mode it is a read-only indicator, so it keeps its colour and tooltip.
-                'disabled:pointer-events-auto disabled:cursor-default disabled:bg-transparent disabled:opacity-100',
-                currentStep.warning
-                  ? 'text-destructive hover:text-destructive'
-                  : 'text-muted-foreground/40 disabled:hover:text-muted-foreground/40',
-              )}
-              disabled={!canToggleWarning || isWarningUpdating}
-              onClick={onToggleWarning}
-              size="icon-sm"
-              title={t(
-                isReviewMode
-                  ? 'project.annotationPage.warningTooltip'
-                  : 'project.annotationPage.warningResolveTooltip',
-              )}
-              type="button"
-              variant="ghost"
-            >
-              <AlertTriangle aria-hidden className="size-5" />
-            </Button>
-          )}
-          <span className="text-xs text-muted-foreground">
-            {currentGlobalStepIndex}/{totalSteps}
-          </span>
-          <Badge variant={currentStep.completed ? 'success' : 'warning'}>
-            {currentStep.completed ? <CheckCircle2 aria-hidden /> : <CircleDashed aria-hidden />}
+    <section
+      aria-label={t('project.annotationPage.sourceTitle')}
+      className="flex flex-col p-4 max-md:order-1 max-md:mx-2 max-md:rounded-xl max-md:bg-card max-md:shadow-card md:flex-1 md:px-0 md:pt-5"
+    >
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col md:px-8">
+        <div className="mb-3.5 flex min-h-9 flex-wrap items-center gap-1.5">
+          <Badge className="max-w-full" variant="neutral">
+            <span className="truncate">{sourceFileName ?? currentStep.sourceName}</span>
+          </Badge>
+          <Badge variant={currentStep.completed ? 'success' : 'neutral'}>
             {currentStep.completed
               ? t('project.annotationPage.status.completed')
               : t('project.annotationPage.status.pending')}
           </Badge>
-        </CardAction>
-      </CardHeader>
-
-      <CardContent className="min-w-0 xl:min-h-64">
-        {isSourceLoading && (
-          <EmptyState boxed className="h-95" status="loading">
-            {t('project.annotationPage.sourceLoading')}
-          </EmptyState>
-        )}
-
-        {!isSourceLoading && sourceLoadError.length > 0 && (
-          <p className="p-3 text-sm text-destructive">{sourceLoadError}</p>
-        )}
-
-        {!isSourceLoading &&
-          sourceLoadError.length === 0 &&
-          isCsvMimeType(currentStep.sourceMimeType) && (
-            <div className="max-h-130 w-full overflow-y-auto">{csvSourceContent}</div>
+          {currentStep.completed && (isReviewMode || currentStep.warning) && (
+            <Button
+              className="ml-auto"
+              disabled={isWarningUpdating}
+              onClick={onToggleWarning}
+              type="button"
+              variant={currentStep.warning ? 'destructive' : 'outline'}
+            >
+              <TriangleAlert aria-hidden />
+              {t(`project.annotationPage.${currentStep.warning ? warningLabelKey : 'warningMark'}`)}
+            </Button>
           )}
-
-        {!isSourceLoading &&
-          sourceLoadError.length === 0 &&
-          sourceTextContent != null &&
-          annotationProjectType !== 'NER' && (
-            <pre className="max-h-130 overflow-auto whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
-              {sourceTextContent}
-            </pre>
-          )}
-
-        {!isSourceLoading &&
-          sourceLoadError.length === 0 &&
-          sourceUrl != null &&
-          sourceMimeType.toLowerCase().startsWith('image/') && (
-            <div className="flex h-full min-h-95 items-center justify-center overflow-auto">
-              <img
-                alt={t('project.annotationPage.sourceImageAlt')}
-                className="max-h-130 w-auto rounded-lg"
-                src={sourceUrl}
-              />
-            </div>
-          )}
-
-        {!isSourceLoading &&
-          sourceLoadError.length === 0 &&
-          sourceUrl != null &&
-          sourceMimeType.toLowerCase().includes('pdf') && (
-            <iframe
-              className="h-140 w-full rounded-lg border border-border bg-background"
-              src={sourceUrl}
-              title={sourceFileName ?? currentStep.sourceName}
-            />
-          )}
-
-        {!isSourceLoading &&
-          sourceLoadError.length === 0 &&
-          !isCsvMimeType(currentStep.sourceMimeType) &&
-          annotationProjectType === 'NER' &&
-          nerSourceText.length > 0 && (
-            <div className="mt-4 space-y-2">
-              <AnnotationNerTextSegments
-                currentStep={currentStep}
-                isReviewMode={isReviewMode}
-                nerLabelColorMap={nerLabelColorMap}
-                nerSourceSelectionRef={nerSourceSelectionRef}
-                nerTextSegments={nerTextSegments}
-                onRemoveNerEntity={onRemoveNerEntity}
-              />
-            </div>
-          )}
-
-        {!isSourceLoading &&
-          sourceLoadError.length === 0 &&
-          sourceUrl == null &&
-          sourceTextContent == null &&
-          annotationProjectType !== 'NER' &&
-          !isCsvMimeType(currentStep.sourceMimeType) && (
-            <div className="space-y-2 p-3">
-              <p className="text-sm text-muted-foreground">
-                {t('project.annotationPage.sourceNotSupported')}
-              </p>
-              <p className="rounded-lg border border-border bg-background p-3 text-sm text-foreground/90 wrap-break-word">
-                {currentStep.preview}
-              </p>
-            </div>
-          )}
-      </CardContent>
-    </Card>
+        </div>
+        {renderContent()}
+      </div>
+    </section>
   );
 }

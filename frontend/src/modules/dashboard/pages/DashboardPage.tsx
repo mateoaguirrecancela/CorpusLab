@@ -5,31 +5,31 @@ import { ActivityFeedAside } from '@/modules/dashboard/components/ActivityFeedAs
 import { AnnotationTrendsChart } from '@/modules/dashboard/components/AnnotationTrendsChart';
 import { DashboardKPIs } from '@/modules/dashboard/components/DashboardKPIs';
 import { DashboardProjectsSection } from '@/modules/dashboard/components/DashboardProjectsSection';
-import { useActivityFeed } from '@/modules/dashboard/hooks/useActivityFeed';
 import { useAnnotationTrends } from '@/modules/dashboard/hooks/useAnnotationTrends';
 import { useDashboardMetrics } from '@/modules/dashboard/hooks/useDashboardMetrics';
 import { useDashboardProjects } from '@/modules/dashboard/hooks/useDashboardProjects';
+import { useNotificationMenu } from '@/modules/notification/hooks/useNotificationMenu';
 
 export default function DashboardPage() {
   const { t } = useTranslation();
   const metricsState = useDashboardMetrics();
   const trendsState = useAnnotationTrends();
   const projectsState = useDashboardProjects();
-  const activityState = useActivityFeed();
+  const notificationsState = useNotificationMenu();
 
   return (
-    <PageContainer className="space-y-6">
+    <PageContainer className="space-y-4">
       <PageHeader title={t('home.dashboard.title')} />
 
-      <div className="space-y-5">
+      <div className="space-y-3">
         <DashboardKPIs
           errorMessage={metricsState.errorMessage}
           isLoading={metricsState.isLoading}
           metrics={metricsState.metrics}
         />
 
-        <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
-          <div className="min-w-0 space-y-5">
+        <div className="grid gap-3 xl:grid-cols-3">
+          <div className="min-w-0 space-y-3 xl:col-span-2">
             <AnnotationTrendsChart
               data={trendsState.data}
               errorMessage={trendsState.errorMessage}
@@ -45,7 +45,6 @@ export default function DashboardPage() {
               errorMessage={projectsState.errorMessage}
               isLoading={projectsState.isLoading}
               recentProjects={projectsState.recentProjects}
-              onOpenProject={projectsState.openProject}
               onOpenProjects={projectsState.openProjects}
             />
           </div>
@@ -53,10 +52,14 @@ export default function DashboardPage() {
           <div className="min-h-0 xl:relative">
             <div className="xl:absolute xl:inset-0">
               <ActivityFeedAside
-                listStatus={activityState.listStatus}
-                locale={activityState.locale}
-                notifications={activityState.notifications}
-                onNotificationClick={activityState.markNotificationAsRead}
+                canMarkAllAsRead={notificationsState.canMarkAllAsRead}
+                errorMessage={notificationsState.errorMessage}
+                listStatus={notificationsState.listStatus}
+                locale={notificationsState.locale}
+                notifications={notificationsState.notifications}
+                unreadCount={notificationsState.unreadCount}
+                onMarkAllAsRead={notificationsState.markAllNotificationsAsRead}
+                onNotificationClick={notificationsState.markNotificationAsRead}
               />
             </div>
           </div>

@@ -1,19 +1,18 @@
 import { type ReactNode } from 'react';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { cn } from '@/shared/utils/cn';
 
 type AuthCardProps = {
   title: string;
   children: ReactNode;
+  /** For forms with fields side by side. */
+  isWide?: boolean;
 };
 
-export function AuthCard({ title, children }: Readonly<AuthCardProps>) {
+export function AuthCard({ title, children, isWide = false }: Readonly<AuthCardProps>) {
   return (
-    <Card className="w-full max-w-lg [--card-spacing:--spacing(6)] sm:[--card-spacing:--spacing(8)]">
-      <CardHeader>
-        <h1 className="text-center text-title">{title}</h1>
-      </CardHeader>
-
-      <CardContent>{children}</CardContent>
-    </Card>
+    <div className={cn('w-full', isWide ? 'max-w-md' : 'max-w-sm')}>
+      <h1 className="mb-5 text-title">{title}</h1>
+      {children}
+    </div>
   );
 }

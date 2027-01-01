@@ -1,9 +1,12 @@
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router';
 import { EmptyState } from '@/components/common/EmptyState';
-import { EntitySummaryCard } from '@/components/common/EntitySummaryCard';
+import { EntityList, EntityListSkeleton, EntityRow } from '@/components/common/EntityList';
+import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
 import { LoadingButton } from '@/components/common/LoadingButton';
 import { type ProjectAssignedSummary } from '@/modules/project/shared/types/project';
 import { participantRoleI18nKey } from '@/modules/project/shared/utils/projectDisplayUtils';
+import { type BackState } from '@/shared/hooks/useBackDestination';
 
 type ProjectsListContentProps = Readonly<{
   errorMessage: string;
@@ -12,8 +15,9 @@ type ProjectsListContentProps = Readonly<{
   isLoading: boolean;
   projects: ProjectAssignedSummary[];
   showArchived: boolean;
+  /** Off inside a group, where every project belongs to it. */
+  showGroup?: boolean;
   onLoadMore: () => void;
-  onOpenProject: (projectId: number) => void;
 }>;
 
 export function ProjectsListContent({
@@ -23,61 +27,63 @@ export function ProjectsListContent({
   isLoading,
   projects,
   showArchived,
+  showGroup = true,
   onLoadMore,
-  onOpenProject,
 }: ProjectsListContentProps) {
   const { t } = useTranslation();
+  const { pathname, search, state } = useLocation();
+  const backState: BackState = { from: pathname + search, fromState: state };
+
+  if (isLoading) {
+    return (
+      <LoadingSkeleton label={t('project.list.loading')}>
+        <EntityListSkeleton hasMeta={showGroup} hasProgress />
+      </LoadingSkeleton>
+    );
+  }
+
+  if (errorMessage.length > 0) {
+    return <EmptyState status="error">{errorMessage}</EmptyState>;
+  }
+
+  if (projects.length === 0) {
+    return (
+      <EmptyState>
+        {showArchived ? t('project.list.emptyArchived') : t('project.list.empty')}
+      </EmptyState>
+    );
+  }
 
   return (
-    <div className="mt-6">
-      {isLoading && <EmptyState status="loading">{t('project.list.loading')}</EmptyState>}
+    <>
+      <EntityList>
+        {projects.map((project) => (
+          <EntityRow
+            completionPercentage={project.completionPercentage}
+            description={project.description}
+            key={project.id}
+            linkState={backState}
+            meta={showGroup ? project.researchGroupName : undefined}
+            roleLabel={t(participantRoleI18nKey(project.participantRole))}
+            title={project.name}
+            to={`/home/projects/${project.id}`}
+          />
+        ))}
+      </EntityList>
 
-      {!isLoading && errorMessage.length === 0 && projects.length === 0 && (
-        <EmptyState>
-          {showArchived ? t('project.list.emptyArchived') : t('project.list.empty')}
-        </EmptyState>
+      {hasNextPage && (
+        <div className="mt-3 flex justify-center">
+          <LoadingButton
+            isLoading={isFetchingNextPage}
+            loadingLabel={t('project.list.loadingMore')}
+            onClick={onLoadMore}
+            size="sm"
+            variant="ghost"
+          >
+            {t('project.list.loadMore')}
+          </LoadingButton>
+        </div>
       )}
-
-      {!isLoading && projects.length > 0 && (
-        <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {projects.map((project) => {
-              const roleLabel = t(participantRoleI18nKey(project.participantRole));
-
-              return (
-                <EntitySummaryCard
-                  actionLabel={t('project.list.openProject')}
-                  completionPercentage={project.completionPercentage}
-                  description={project.description}
-                  footerMeta={{
-                    kind: 'research-group',
-                    text: project.researchGroupName,
-                  }}
-                  key={project.id}
-                  onAction={() => onOpenProject(project.id)}
-                  roleLabel={roleLabel}
-                  role={project.participantRole}
-                  title={project.name}
-                />
-              );
-            })}
-          </div>
-
-          {hasNextPage && (
-            <div className="mt-6 flex justify-center">
-              <LoadingButton
-                isLoading={isFetchingNextPage}
-                loadingLabel={t('project.list.loadingMore')}
-                onClick={onLoadMore}
-                size="sm"
-                variant="ghost"
-              >
-                {t('project.list.loadMore')}
-              </LoadingButton>
-            </div>
-          )}
-        </>
-      )}
-    </div>
+    </>
   );
 }

@@ -60,7 +60,6 @@ export function ProjectSetupAnnotationTargetField({
       label={t('project.create.annotationTargetColumnLabel')}
       onValueChange={onChange}
       inputProps={{
-        placeholder: t('project.create.annotationTargetColumnPlaceholder'),
         required: true,
       }}
       message={errorMessage}

@@ -157,9 +157,7 @@ describe('useAnnotationWorkspace', () => {
 
     expect(result.current.detailErrorMessage).toBe('project.annotationPage.errors.invalidId');
     expect(getProjectDetailLoadErrorMessage).not.toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledWith('project.annotationPage.errors.invalidId', {
-      id: 'project-annotation-detail-load-error',
-    });
+    expect(toast.error).not.toHaveBeenCalled();
   });
 
   it('maps a project detail query error to the mapped error message', () => {
@@ -190,7 +188,7 @@ describe('useAnnotationWorkspace', () => {
     );
     vi.mocked(useProjectParticipantAnnotationWorkspaceQuery).mockReturnValue(idleQuery() as never);
 
-    renderHook(() =>
+    const { result } = renderHook(() =>
       useAnnotationWorkspace({
         annotationOffset: 0,
         isInvalidProjectId: false,
@@ -201,9 +199,8 @@ describe('useAnnotationWorkspace', () => {
     );
 
     expect(getProjectAnnotationLoadErrorMessage).toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledWith('workspace-load-error', {
-      id: 'project-annotation-workspace-load-error',
-    });
+    expect(result.current.workspaceErrorMessage).toBe('workspace-load-error');
+    expect(toast.error).not.toHaveBeenCalled();
   });
 
   it('is not ready to render while the project or the workspace is still loading', () => {

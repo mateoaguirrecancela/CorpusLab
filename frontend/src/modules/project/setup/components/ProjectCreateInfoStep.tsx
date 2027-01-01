@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { FormFieldControl } from '@/components/common/FormFieldControl';
-import { Button } from '@/components/ui/button';
+import { ProjectCreateStepLayout } from '@/modules/project/setup/components/ProjectCreateStepLayout';
 
 type GroupOption = Readonly<{
   id: number;
@@ -41,57 +41,57 @@ export function ProjectCreateInfoStep({
   const { t } = useTranslation();
 
   return (
-    <div className="mt-8 space-y-4">
-      <FormFieldControl
-        controlType="select"
-        id="create-project-group"
-        label={t('project.create.groupLabel')}
-        onValueChange={onGroupChange}
-        options={groups.map((group) => ({
-          label: group.name,
-          value: String(group.id),
-        }))}
-        required
-        selectProps={{
-          disabled: isGroupLocked,
-          required: true,
-        }}
-        message={selectedGroupErrorMessage}
-        value={selectedGroupId}
-      />
+    <ProjectCreateStepLayout
+      canContinue={canContinue}
+      onContinue={onContinue}
+      title={t('project.create.steps.info')}
+    >
+      <div className="space-y-4">
+        <FormFieldControl
+          controlType="select"
+          id="create-project-group"
+          label={t('project.create.groupLabel')}
+          onValueChange={onGroupChange}
+          options={groups.map((group) => ({
+            label: group.name,
+            value: String(group.id),
+          }))}
+          required
+          selectProps={{
+            disabled: isGroupLocked,
+            required: true,
+          }}
+          message={selectedGroupErrorMessage}
+          value={selectedGroupId}
+        />
 
-      <FormFieldControl
-        id="create-project-name-page"
-        inputProps={{
-          maxLength: 256,
-          placeholder: t('project.create.namePlaceholder'),
-          required: true,
-        }}
-        label={t('project.create.nameLabel')}
-        message={nameErrorMessage}
-        onValueChange={onNameChange}
-        required
-        value={name}
-      />
+        <FormFieldControl
+          id="create-project-name-page"
+          inputProps={{
+            maxLength: 256,
+            required: true,
+          }}
+          label={t('project.create.nameLabel')}
+          message={nameErrorMessage}
+          onValueChange={onNameChange}
+          required
+          value={name}
+        />
 
-      <FormFieldControl
-        controlType="textarea"
-        id="create-project-description-page"
-        label={t('project.create.descriptionLabel')}
-        onValueChange={onDescriptionChange}
-        textareaProps={{
-          maxLength: 2048,
-          placeholder: t('project.create.descriptionPlaceholder'),
-        }}
-        value={description}
-        message={descriptionErrorMessage}
-      />
-
-      <div className="flex justify-end gap-3">
-        <Button disabled={!canContinue} onClick={onContinue} type="button">
-          {t('project.create.nextStepSimple')}
-        </Button>
+        <FormFieldControl
+          controlType="textarea"
+          id="create-project-description-page"
+          optional
+          label={t('project.create.descriptionLabel')}
+          onValueChange={onDescriptionChange}
+          textareaProps={{
+            className: 'min-h-28',
+            maxLength: 2048,
+          }}
+          value={description}
+          message={descriptionErrorMessage}
+        />
       </div>
-    </div>
+    </ProjectCreateStepLayout>
   );
 }

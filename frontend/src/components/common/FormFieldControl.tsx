@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { OptionSelect, type SelectOption } from '@/components/common/OptionSelect';
 import { Button } from '@/components/ui/button';
@@ -10,7 +11,8 @@ import { Textarea } from '@/components/ui/textarea';
 type BaseProps = {
   id: string;
   label: string;
-  icon?: ReactNode;
+  /** Tells apart the few fields that can be left empty. */
+  optional?: boolean;
   required?: boolean;
   message?: string;
   className?: string;
@@ -35,7 +37,7 @@ type TextareaControlProps = {
   onValueChange: (value: string) => void;
   textareaProps?: Omit<
     React.ComponentProps<'textarea'>,
-    'id' | 'value' | 'onChange' | 'className' | 'aria-invalid'
+    'id' | 'value' | 'onChange' | 'aria-invalid'
   >;
 };
 
@@ -52,7 +54,11 @@ type SelectControlProps = {
 
 type CustomControlProps = {
   controlType: 'custom';
-  renderControl: (props: { 'aria-invalid': boolean; id: string }) => ReactNode;
+  renderControl: (props: {
+    'aria-describedby'?: string;
+    'aria-invalid': boolean;
+    id: string;
+  }) => ReactNode;
 };
 
 type FormFieldControlProps =
@@ -63,14 +69,21 @@ type FormFieldControlProps =
 
 export function FormFieldControl(props: FormFieldControlProps) {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-  const { className, icon, id, label, message, required } = props;
+  const { className, id, label, message, optional, required } = props;
+  const { t } = useTranslation();
   const isInvalid = Boolean(message);
+  const errorId = `${id}-error`;
+  // So that a screen reader says what is wrong when the field is focused.
+  const errorProps = {
+    'aria-describedby': isInvalid ? errorId : undefined,
+    'aria-invalid': isInvalid,
+  };
 
   function renderControl() {
     if (props.controlType === 'textarea') {
       return (
         <Textarea
-          aria-invalid={isInvalid}
+          {...errorProps}
           id={id}
           onChange={(event) => props.onValueChange(event.currentTarget.value)}
           value={props.value}
@@ -82,7 +95,7 @@ export function FormFieldControl(props: FormFieldControlProps) {
     if (props.controlType === 'select') {
       return (
         <OptionSelect
-          aria-invalid={isInvalid}
+          {...errorProps}
           id={id}
           onValueChange={props.onValueChange}
           options={props.options}
@@ -93,7 +106,7 @@ export function FormFieldControl(props: FormFieldControlProps) {
     }
 
     if (props.controlType === 'custom') {
-      return props.renderControl({ 'aria-invalid': isInvalid, id });
+      return props.renderControl({ ...errorProps, id });
     }
 
     const inputType = props.inputType ?? 'text';
@@ -106,7 +119,7 @@ export function FormFieldControl(props: FormFieldControlProps) {
       return (
         <div className="relative">
           <Input
-            aria-invalid={isInvalid}
+            {...errorProps}
             id={id}
             onChange={(event) => props.onValueChange(event.currentTarget.value)}
             type={isPasswordVisible ? 'text' : 'password'}
@@ -129,7 +142,7 @@ export function FormFieldControl(props: FormFieldControlProps) {
 
     return (
       <Input
-        aria-invalid={isInvalid}
+        {...errorProps}
         id={id}
         onChange={(event) => props.onValueChange(event.currentTarget.value)}
         type={inputType}
@@ -142,11 +155,16 @@ export function FormFieldControl(props: FormFieldControlProps) {
   return (
     <Field className={className} data-invalid={isInvalid}>
       <FieldLabel htmlFor={id}>
-        {icon}
-        {required ? `${label} *` : label}
+        <span>
+          {label}
+          {required && <span className="sr-only"> *</span>}
+          {optional && (
+            <span className="font-normal text-muted-foreground"> {t('common.optional')}</span>
+          )}
+        </span>
       </FieldLabel>
       {renderControl()}
-      <FieldError>{message}</FieldError>
+      <FieldError id={errorId}>{message}</FieldError>
     </Field>
   );
 }

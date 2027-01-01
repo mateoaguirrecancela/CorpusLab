@@ -1,15 +1,15 @@
-import { act, renderHook } from '@testing-library/react';
+import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useParams } from 'react-router';
 import { useResearchGroupDetailPage } from '@/modules/researchgroup/hooks/useResearchGroupDetailPage';
 import { useResearchGroupDetailQuery } from '@/modules/researchgroup/hooks/useResearchGroupQueries';
 import { useResearchGroupAssignedProjectsQuery } from '@/modules/researchgroup/hooks/useResearchGroupProjectQueries';
 import { getResearchGroupDetailErrorMessage } from '@/modules/researchgroup/services/researchGroupService';
-import { useResearchGroupUIStore } from '@/modules/researchgroup/stores/useResearchGroupUIStore';
 import { type ResearchGroupDetail } from '@/modules/researchgroup/types/researchGroup';
 
 const navigateMock = vi.fn();
 const fetchNextProjectsPage = vi.fn();
+const toggleArchived = vi.fn();
 
 vi.mock('react-i18next', () => {
   const t = (key: string) => key;
@@ -19,6 +19,10 @@ vi.mock('react-i18next', () => {
 vi.mock('react-router', () => ({
   useNavigate: () => navigateMock,
   useParams: vi.fn(),
+}));
+
+vi.mock('@/modules/project/shared/hooks/useArchivedFilter', () => ({
+  useArchivedFilter: () => ({ showArchived: true, toggleArchived }),
 }));
 
 vi.mock('@/modules/researchgroup/hooks/useResearchGroupQueries', () => ({
@@ -76,7 +80,6 @@ function mockProjectsQuery(overrides: Record<string, unknown> = {}) {
 beforeEach(() => {
   navigateMock.mockClear();
   fetchNextProjectsPage.mockClear();
-  useResearchGroupUIStore.setState({ archivedProjectsByGroupId: {} });
   vi.mocked(useParams).mockReturnValue({ id: '1' } as never);
   mockDetailQuery();
   mockProjectsQuery();
@@ -115,12 +118,12 @@ describe('useResearchGroupDetailPage', () => {
     expect(result.current.errorMessage).toBe('detail-error');
   });
 
-  it('toggles the archived-projects flag per group in the shared store', () => {
+  it('loads the projects of the archived filter', () => {
     const { result } = renderHook(() => useResearchGroupDetailPage());
 
-    expect(result.current.showArchivedProjects).toBe(false);
-    act(() => result.current.toggleArchivedProjects());
+    expect(useResearchGroupAssignedProjectsQuery).toHaveBeenCalledWith(1, true);
     expect(result.current.showArchivedProjects).toBe(true);
+    expect(result.current.toggleArchivedProjects).toBe(toggleArchived);
   });
 
   it('navigates to create a project scoped to the current group', () => {
@@ -146,5 +149,15 @@ describe('useResearchGroupDetailPage', () => {
     result.current.loadMoreProjects();
 
     expect(fetchNextProjectsPage).toHaveBeenCalled();
+  });
+
+  it('leaves the deleted group out of the browser history', () => {
+    mockDetailQuery();
+    mockProjectsQuery();
+    const { result } = renderHook(() => useResearchGroupDetailPage());
+
+    result.current.deleteGroup();
+
+    expect(navigateMock).toHaveBeenCalledWith('/home/research-groups', { replace: true });
   });
 });

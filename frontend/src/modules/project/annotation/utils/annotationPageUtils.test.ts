@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   annotationStepKey,
   annotationValueToEditorValue,
+  annotationValueToLabels,
   annotationValueToNerEntities,
   annotationValueToNotes,
   buildAnnotationPayload,
@@ -9,7 +10,6 @@ import {
   clearTextSelection,
   findCsvColumnValue,
   formatTextSourceContent,
-  getLabelStyle,
   getNerEntityStyle,
   getNerSourceText,
   isCsvMimeType,
@@ -163,10 +163,6 @@ describe('annotationValueToEditorValue', () => {
     expect(annotationValueToEditorValue('label', 'TEXT_CLASSIFICATION_SIMPLE')).toBe('label');
   });
 
-  it('joins array annotations with commas', () => {
-    expect(annotationValueToEditorValue(['a', 'b'], 'TEXT_CLASSIFICATION_MULTILABEL')).toBe('a, b');
-  });
-
   it('reads text for SEQ2SEQ objects', () => {
     expect(annotationValueToEditorValue({ text: 'generated' }, 'SEQ2SEQ')).toBe('generated');
   });
@@ -181,14 +177,26 @@ describe('annotationValueToEditorValue', () => {
     );
   });
 
-  it('reads labels array for multilabel objects', () => {
-    expect(
-      annotationValueToEditorValue({ labels: ['a', 'b'] }, 'TEXT_CLASSIFICATION_MULTILABEL'),
-    ).toBe('a, b');
-  });
-
   it('falls back to empty string for unrecognized shapes', () => {
     expect(annotationValueToEditorValue({ foo: 'bar' }, 'TEXT_CLASSIFICATION_SIMPLE')).toBe('');
+  });
+});
+
+describe('annotationValueToLabels', () => {
+  const multilabel = 'TEXT_CLASSIFICATION_MULTILABEL';
+
+  it('reads the labels of an object or an array, commas included', () => {
+    expect(annotationValueToLabels({ labels: ['a, b', 'c'] }, multilabel)).toEqual(['a, b', 'c']);
+    expect(annotationValueToLabels(['a', 'b'], multilabel)).toEqual(['a', 'b']);
+  });
+
+  it('splits an old annotation saved as text', () => {
+    expect(annotationValueToLabels('a, b', multilabel)).toEqual(['a', 'b']);
+  });
+
+  it('is empty without an annotation or in other types of project', () => {
+    expect(annotationValueToLabels(null, multilabel)).toEqual([]);
+    expect(annotationValueToLabels({ label: 'a' }, 'TEXT_CLASSIFICATION_SIMPLE')).toEqual([]);
   });
 });
 
@@ -245,21 +253,20 @@ describe('buildAnnotationPayload', () => {
     });
   });
 
-  it('builds a multilabel payload from comma separated labels', () => {
-    expect(buildAnnotationPayload('TEXT_CLASSIFICATION_MULTILABEL', 'a, b', '')).toEqual({
-      labels: ['a', 'b'],
-    });
+  it('builds a multilabel payload that keeps the commas of the labels', () => {
+    expect(
+      buildAnnotationPayload('TEXT_CLASSIFICATION_MULTILABEL', '', '', [], ['a, b', 'c']),
+    ).toEqual({ labels: ['a, b', 'c'] });
   });
 
-  it('returns null for multilabel when no labels parse out', () => {
-    expect(buildAnnotationPayload('TEXT_CLASSIFICATION_MULTILABEL', ' , ,', '')).toBeNull();
+  it('returns null for multilabel without labels', () => {
+    expect(buildAnnotationPayload('TEXT_CLASSIFICATION_MULTILABEL', '', 'note')).toBeNull();
   });
 
   it('includes notes in a multilabel payload when present', () => {
-    expect(buildAnnotationPayload('TEXT_CLASSIFICATION_MULTILABEL', 'a, b', 'note')).toEqual({
-      labels: ['a', 'b'],
-      notes: 'note',
-    });
+    expect(
+      buildAnnotationPayload('TEXT_CLASSIFICATION_MULTILABEL', '', 'note', [], ['a', 'b']),
+    ).toEqual({ labels: ['a', 'b'], notes: 'note' });
   });
 
   it('builds a simple classification payload with a label', () => {
@@ -308,7 +315,9 @@ describe('mergeNerEntity', () => {
 describe('buildNerTextSegments', () => {
   it('returns a single full-text segment when there are no entities', () => {
     const segments = buildNerTextSegments('Hello world', []);
-    expect(segments).toEqual([{ key: 'text-full', text: 'Hello world', entities: [] }]);
+    expect(segments).toEqual([
+      { key: 'text-full', text: 'Hello world', endOffset: 11, entities: [] },
+    ]);
   });
 
   it('splits text into segments at entity boundaries', () => {
@@ -318,6 +327,7 @@ describe('buildNerTextSegments', () => {
     ]);
 
     expect(segments.map((s) => s.text)).toEqual(['Ana', ' went to ', 'Vigo']);
+    expect(segments.map((s) => s.endOffset)).toEqual([3, 12, 16]);
     expect(segments[0].entities).toHaveLength(1);
     expect(segments[1].entities).toHaveLength(0);
   });
@@ -327,7 +337,7 @@ describe('buildNerTextSegments', () => {
       entity({ startOffset: 0, endOffset: 999, text: 'x'.repeat(999) }),
     ]);
 
-    expect(segments).toEqual([{ key: 'text-full', text: 'short', entities: [] }]);
+    expect(segments).toEqual([{ key: 'text-full', text: 'short', endOffset: 5, entities: [] }]);
   });
 });
 
@@ -403,27 +413,6 @@ describe('findCsvColumnValue', () => {
 
   it('returns an empty string rather than a falsy raw value for an empty cell', () => {
     expect(findCsvColumnValue('text', { text: '' })).toBe('');
-  });
-});
-
-describe('getLabelStyle', () => {
-  it('returns undefined when the label has no color', () => {
-    expect(getLabelStyle({ name: 'a', color: null }, true)).toBeUndefined();
-  });
-
-  it('builds a filled style when selected', () => {
-    expect(getLabelStyle({ name: 'a', color: '#00ff00' }, true)).toEqual({
-      borderColor: '#00ff00',
-      backgroundColor: '#00ff001A',
-      color: '#00ff00',
-    });
-  });
-
-  it('builds a subtle border style when not selected', () => {
-    expect(getLabelStyle({ name: 'a', color: '#00ff00' }, false)).toEqual({
-      borderColor: '#00ff0066',
-      color: '#00ff00',
-    });
   });
 });
 

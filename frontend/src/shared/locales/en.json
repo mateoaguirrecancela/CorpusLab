@@ -5,18 +5,23 @@
     "actions": {
       "selectDate": "Select date",
       "cancel": "Cancel",
+      "close": "Close",
       "saveChanges": "Save changes",
       "saving": "Saving...",
       "goBack": "Go back",
       "editProfile": "Edit profile",
       "viewProfile": "View Profile",
+      "darkMode": "Dark mode",
+      "lightMode": "Light mode",
       "logout": "Log out",
-      "loggingOut": "Logging out..."
+      "loggingOut": "Logging out...",
+      "reload": "Reload",
+      "backToHome": "Back to home"
     },
     "aria": {
       "expandSidebar": "Expand sidebar",
       "collapseSidebar": "Collapse sidebar",
-      "closeSidebar": "Close sidebar",
+      "mainNavigation": "Main",
       "showPassword": "Show password",
       "hidePassword": "Hide password"
     },
@@ -27,11 +32,13 @@
       "required": "This field is required."
     },
     "notFound": {
-      "documentTitle": "Page not found | CorpusLab",
       "code": "Error 404",
-      "name": "Not Found",
-      "primaryAction": "Back to home",
-      "imageAlt": "404 not found illustration"
-    }
+      "name": "Page not found"
+    },
+    "pageError": {
+      "title": "Something went wrong"
+    },
+    "pageLoadError": "The page could not be opened. Reload it.",
+    "optional": "(optional)"
   }
 }

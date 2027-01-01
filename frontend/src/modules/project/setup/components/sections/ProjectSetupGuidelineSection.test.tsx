@@ -8,16 +8,16 @@ vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
-function GuidelineSection() {
+function GuidelineSection({ errorMessage }: Readonly<{ errorMessage?: string }>) {
   const [mode, setMode] = useState<'TEXT' | 'PDF'>('TEXT');
 
   return (
     <ProjectSetupGuidelineSection
       guidelineMode={mode}
-      guidelinePdfErrorMessage={undefined}
+      guidelinePdfErrorMessage={errorMessage}
       guidelinePdfFile={null}
       guidelineText="My guideline"
-      guidelineTextErrorMessage={undefined}
+      guidelineTextErrorMessage={errorMessage}
       onGuidelineModeChange={setMode}
       onGuidelinePdfRejected={vi.fn()}
       onGuidelinePdfRemove={vi.fn()}
@@ -46,5 +46,18 @@ describe('ProjectSetupGuidelineSection', () => {
     expect(pdfTab).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByText('project.create.guidelineUploadTitle')).toBeInTheDocument();
     expect(screen.queryByDisplayValue('My guideline')).not.toBeInTheDocument();
+  });
+
+  it('links each error to its field', async () => {
+    const user = userEvent.setup();
+    render(<GuidelineSection errorMessage="Required" />);
+
+    expect(screen.getByDisplayValue('My guideline')).toHaveAccessibleDescription('Required');
+
+    await user.click(screen.getByRole('tab', { name: 'project.create.guidelineUploadTab' }));
+
+    expect(
+      screen.getByRole('button', { name: 'project.create.guidelineUploadTitle' }),
+    ).toHaveAccessibleDescription('Required');
   });
 });

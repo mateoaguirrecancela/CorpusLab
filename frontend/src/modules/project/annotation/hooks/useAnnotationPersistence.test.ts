@@ -60,7 +60,7 @@ function renderPersistence(
       annotationOffset: 0,
       annotationProjectType: 'TEXT_CLASSIFICATION_SIMPLE',
       currentStep: step(),
-      getDraft: () => ({ value: 'positive', notes: '', entities: [] }),
+      getDraft: () => ({ value: 'positive', labels: [], notes: '', entities: [] }),
       isReviewMode: false,
       numericProjectId: 1,
       reviewedParticipantUserId: null,
@@ -115,6 +115,29 @@ describe('runAfterPersist', () => {
     expect(onSuccess).not.toHaveBeenCalled();
   });
 
+  it('goes on without saving when nothing has changed', async () => {
+    const { result } = renderPersistence({
+      currentStep: step({ annotation: { label: 'positive' } }),
+    });
+    const onSuccess = vi.fn();
+
+    await act(() => result.current.runAfterPersist(onSuccess));
+
+    expect(saveMutateAsync).not.toHaveBeenCalled();
+    expect(onSuccess).toHaveBeenCalled();
+  });
+
+  it('saves when the annotation is removed', async () => {
+    const { result } = renderPersistence({
+      currentStep: step({ annotation: { label: 'positive' } }),
+      getDraft: () => ({ value: '', labels: [], notes: '', entities: [] }),
+    });
+
+    await act(() => result.current.runAfterPersist(vi.fn()));
+
+    expect(saveMutateAsync).toHaveBeenCalledWith(expect.objectContaining({ annotation: null }));
+  });
+
   it('calls onSuccess without saving when there is no current step', async () => {
     const { result } = renderPersistence({ currentStep: null });
     const onSuccess = vi.fn();
@@ -143,6 +166,18 @@ describe('handleBackNavigation', () => {
 
     expect(canNavigateBack).toBe(true);
     expect(toast.success).toHaveBeenCalledWith('project.annotationPage.autoSaved');
+  });
+
+  it('does not say that it was saved when nothing has changed', async () => {
+    const { result } = renderPersistence({
+      currentStep: step({ annotation: { label: 'positive' } }),
+    });
+
+    const canNavigateBack = await act(() => result.current.handleBackNavigation());
+
+    expect(canNavigateBack).toBe(true);
+    expect(saveMutateAsync).not.toHaveBeenCalled();
+    expect(toast.success).not.toHaveBeenCalled();
   });
 
   it('returns false and shows an error toast when saving fails', async () => {

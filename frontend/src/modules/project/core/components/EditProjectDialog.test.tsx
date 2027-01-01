@@ -17,9 +17,6 @@ vi.mock('@/modules/project/core/hooks/useEditProjectDialog', () => ({
 }));
 
 const handleUpdateProject = vi.fn();
-const handleDeleteRequest = vi.fn();
-const handleDeleteProject = vi.fn();
-const handleOpenChange = vi.fn();
 const setName = vi.fn();
 const setDescription = vi.fn();
 const toggleSelection = vi.fn();
@@ -28,22 +25,15 @@ function baseHookState(overrides: Partial<ReturnType<typeof useEditProjectDialog
   return {
     assignmentByUserId: {},
     canSave: true,
-    confirmDeleteOpen: false,
     creatorUserId: 9,
     description: 'Some description',
     errors: {},
-    handleDeleteProject,
-    handleDeleteRequest,
-    handleOpenChange,
     handleUpdateProject,
-    isBusy: false,
-    isDeleting: false,
     isLoadingMembers: false,
     isUpdating: false,
     members: [{ userId: 9, firstName: 'Jane', lastName: 'Doe', email: 'a@b.com' }],
+    membersErrorMessage: '',
     name: 'My project',
-    open: true,
-    setConfirmDeleteOpen: vi.fn(),
     setDescription,
     setName,
     toggleSelection,
@@ -58,6 +48,8 @@ function baseProps(overrides: Partial<Parameters<typeof EditProjectDialog>[0]> =
     initialName: 'My project',
     initialDescription: 'Some description',
     initialParticipantAssignments: [],
+    onOpenChange: vi.fn(),
+    open: true,
     ...overrides,
   };
 }
@@ -106,21 +98,6 @@ describe('EditProjectDialog', () => {
     expect(screen.getByText('common.actions.saving')).toBeInTheDocument();
   });
 
-  it('hides the delete button unless showDeleteButton is set', () => {
-    renderWithRouter(<EditProjectDialog {...baseProps()} />);
-
-    expect(screen.queryByRole('button', { name: 'project.edit.delete' })).not.toBeInTheDocument();
-  });
-
-  it('shows the delete button and wires it to handleDeleteRequest', async () => {
-    const user = userEvent.setup();
-    renderWithRouter(<EditProjectDialog {...baseProps({ showDeleteButton: true })} />);
-
-    await user.click(screen.getByRole('button', { name: 'project.edit.delete' }));
-
-    expect(handleDeleteRequest).toHaveBeenCalled();
-  });
-
   it('surfaces a name validation error from the hook', () => {
     vi.mocked(useEditProjectDialog).mockReturnValue(
       baseHookState({ errors: { name: { type: 'too_small', message: 'Name is required' } } }),
@@ -128,31 +105,6 @@ describe('EditProjectDialog', () => {
     renderWithRouter(<EditProjectDialog {...baseProps()} />);
 
     expect(screen.getByText('Name is required')).toBeInTheDocument();
-  });
-
-  it('opens the confirm-delete dialog and wires it to the hook handlers', async () => {
-    const user = userEvent.setup();
-    // Mirrors the real hook: handleDeleteRequest closes the edit dialog
-    // before opening the confirm dialog, so the two are never both "open".
-    vi.mocked(useEditProjectDialog).mockReturnValue(
-      baseHookState({ open: false, confirmDeleteOpen: true }),
-    );
-    renderWithRouter(<EditProjectDialog {...baseProps()} />);
-
-    expect(screen.getByText('project.edit.deleteTitle')).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'project.edit.delete' }));
-
-    expect(handleDeleteProject).toHaveBeenCalled();
-  });
-
-  it('shows a spinner and disables the confirm button while deleting', () => {
-    vi.mocked(useEditProjectDialog).mockReturnValue(
-      baseHookState({ open: false, confirmDeleteOpen: true, isDeleting: true }),
-    );
-    renderWithRouter(<EditProjectDialog {...baseProps()} />);
-
-    expect(screen.getByRole('button', { name: 'project.edit.deleting' })).toBeDisabled();
   });
 
   it('shows the loading state for the assignable members list', () => {

@@ -1,11 +1,8 @@
 import { REGEXP_ONLY_DIGITS } from 'input-otp';
-import { KeyRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { FormFieldControl } from '@/components/common/FormFieldControl';
-import { Button } from '@/components/ui/button';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
 import { useToastMessages } from '@/shared/hooks/useToastMessages';
-import { AuthLinkPrompt, AuthSubmitButton } from '@/modules/auth/components/AuthFormActions';
+import { AuthSubmitButton } from '@/modules/auth/components/AuthFormActions';
 import { PASSWORD_RESET_CODE_LENGTH } from '@/modules/auth/constants/resetPassword';
 import { useVerifyResetCodeForm } from '@/modules/auth/hooks/useVerifyResetCodeForm';
 
@@ -42,48 +39,32 @@ export function VerifyResetCodeForm(props: Readonly<VerifyResetCodeFormProps>) {
 
   return (
     <form className="space-y-4" onSubmit={handleSubmit}>
-      <p className="text-sm text-muted-foreground">{t('auth.resetPassword.codeSent', { email })}</p>
+      <p className="-mt-2 text-sm text-muted-foreground">
+        {t('auth.resetPassword.codeSent')}{' '}
+        <strong className="font-semibold wrap-anywhere text-foreground">{email}</strong>.
+      </p>
 
-      <div className="space-y-1.5">
-        <FormFieldControl
-          controlType="custom"
-          icon={<KeyRound className="size-4" />}
+      <div>
+        <label className="sr-only" htmlFor="code">
+          {t('auth.resetPassword.code')} *
+        </label>
+        <InputOTP
+          aria-invalid={false}
+          autoComplete="one-time-code"
+          autoFocus
           id="code"
-          label={t('auth.resetPassword.code')}
-          renderControl={(controlProps) => (
-            <InputOTP
-              {...controlProps}
-              autoFocus
-              autoComplete="one-time-code"
-              maxLength={PASSWORD_RESET_CODE_LENGTH}
-              onChange={(value) => updateField('code', value)}
-              pasteTransformer={(pasted) => pasted.replaceAll(/\D/g, '')}
-              pattern={REGEXP_ONLY_DIGITS}
-              value={form.code}
-            >
-              <InputOTPGroup className="w-full">
-                {Array.from({ length: PASSWORD_RESET_CODE_LENGTH }, (_, index) => (
-                  <InputOTPSlot className="h-10 flex-1 text-base" index={index} key={index} />
-                ))}
-              </InputOTPGroup>
-            </InputOTP>
-          )}
-          required
-        />
-
-        <div className="flex items-center justify-end gap-1.5 text-xs text-muted-foreground">
-          <span className="font-semibold">{t('auth.resetPassword.codeNotReceived')}</span>
-          <Button
-            className="h-auto p-0 text-xs hover:no-underline"
-            disabled={isResending || isSubmitting || resendCooldown > 0}
-            onClick={handleResend}
-            size="sm"
-            type="button"
-            variant="link"
-          >
-            {resendLabel}
-          </Button>
-        </div>
+          maxLength={PASSWORD_RESET_CODE_LENGTH}
+          onChange={(value) => updateField('code', value)}
+          pasteTransformer={(pasted) => pasted.replaceAll(/\D/g, '')}
+          pattern={REGEXP_ONLY_DIGITS}
+          value={form.code}
+        >
+          <InputOTPGroup className="w-full">
+            {Array.from({ length: PASSWORD_RESET_CODE_LENGTH }, (_, index) => (
+              <InputOTPSlot index={index} key={index} />
+            ))}
+          </InputOTPGroup>
+        </InputOTP>
       </div>
 
       <AuthSubmitButton
@@ -93,11 +74,17 @@ export function VerifyResetCodeForm(props: Readonly<VerifyResetCodeFormProps>) {
         submittingLabel={t('auth.resetPassword.verifying')}
       />
 
-      <AuthLinkPrompt
-        linkLabel={t('auth.forgotPassword.backToLogin')}
-        message={t('auth.forgotPassword.remembered')}
-        to="/auth/login"
-      />
+      <p className="pt-2 text-center text-sm text-muted-foreground">
+        {t('auth.resetPassword.codeNotReceived')}{' '}
+        <button
+          className="cursor-pointer font-medium text-link outline-none hover:underline focus-visible:underline disabled:cursor-default disabled:text-muted-foreground disabled:no-underline"
+          disabled={isResending || isSubmitting || resendCooldown > 0}
+          onClick={handleResend}
+          type="button"
+        >
+          {resendLabel}
+        </button>
+      </p>
     </form>
   );
 }

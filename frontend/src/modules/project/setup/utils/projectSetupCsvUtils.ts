@@ -9,11 +9,13 @@ export async function extractCsvHeadersFromFile(file: File): Promise<string[]> {
     skipEmptyLines: 'greedy',
   });
 
-  if (parseResult.errors.length > 0) {
-    throw new Error(parseResult.errors[0]?.message ?? 'Could not parse CSV headers');
-  }
+  // A file with a single column has no delimiter to detect, and it is valid.
+  const parseError = parseResult.errors.find((error) => error.code !== 'UndetectableDelimiter');
+  const headers = parseResult.data[0];
 
-  const headers = parseResult.data[0] ?? [];
+  if (parseError || !headers) {
+    throw new Error(parseError?.message ?? 'Could not parse CSV headers');
+  }
 
   return headers
     .map((header, index) => header.trim() || `column_${index + 1}`)

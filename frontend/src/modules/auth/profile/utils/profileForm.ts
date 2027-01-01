@@ -14,7 +14,7 @@ export const EMPTY_PROFILE_FORM: ProfileFormValues = {
   lastName: '',
 };
 
-export const PROFILE_FORM_FIELDS = [
+const PROFILE_FORM_FIELDS = [
   'birth',
   'city',
   'countryCode',

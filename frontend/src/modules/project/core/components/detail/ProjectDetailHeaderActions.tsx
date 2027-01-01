@@ -1,13 +1,15 @@
+import { useState } from 'react';
 import {
   Archive,
   ArchiveRestore,
   Download,
   FilePenLine,
   MoreVertical,
-  PenSquare,
+  Pencil,
+  Trash2,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { BackButton } from '@/components/common/BackButton';
 import { Button } from '@/components/ui/button';
 import { buttonVariants } from '@/components/ui/buttonVariants';
@@ -18,8 +20,10 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Spinner } from '@/components/ui/spinner';
+import { DeleteProjectDialog } from '@/modules/project/core/components/DeleteProjectDialog';
 import { EditProjectDialog } from '@/modules/project/core/components/EditProjectDialog';
 import { type ProjectDetail } from '@/modules/project/shared/types/project';
+import { useBackDestination } from '@/shared/hooks/useBackDestination';
 
 type ArchiveMenuItemProps = Readonly<{
   isArchived: boolean;
@@ -77,16 +81,23 @@ export function ProjectDetailHeaderActions({
 }: ProjectDetailHeaderActionsProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { state } = useLocation();
+  const backDestination = useBackDestination('/home/projects');
+  const [deleteOpen, setDeleteOpen] = useState(false);
   const canOpenAnnotationWorkspace = project != null && project.setupCompleted && !project.archived;
 
   return (
     <div className="flex items-center justify-between gap-4">
-      <BackButton fallbackTo="/home/projects" />
+      <BackButton {...backDestination} />
       {!isLoading && !detailErrorMessage && project && (
         <div className="flex items-center gap-2">
           {canOpenAnnotationWorkspace && (
-            <Link className={buttonVariants()} to={`/home/projects/${project.id}/annotate`}>
-              <PenSquare className="size-4" />
+            <Link
+              className={buttonVariants()}
+              state={state}
+              to={`/home/projects/${project.id}/annotate`}
+            >
+              <Pencil className="size-4" />
               {t('project.detail.openAnnotationWorkspace')}
             </Link>
           )}
@@ -101,7 +112,7 @@ export function ProjectDetailHeaderActions({
                   <MoreVertical />
                 </DropdownMenuTrigger>
 
-                <DropdownMenuContent align="end" className="w-48">
+                <DropdownMenuContent align="end" className="w-60">
                   <ArchiveMenuItem
                     isArchived={project.archived}
                     isUpdating={isArchiveStateUpdating}
@@ -117,6 +128,11 @@ export function ProjectDetailHeaderActions({
                     <Download />
                     {t('project.detail.exportAnnotationsCsv')}
                   </DropdownMenuItem>
+
+                  <DropdownMenuItem onClick={() => setDeleteOpen(true)} variant="destructive">
+                    <Trash2 />
+                    {t('project.edit.delete')}
+                  </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
 
@@ -128,11 +144,20 @@ export function ProjectDetailHeaderActions({
                   userId: participant.userId,
                   iaaGroup: participant.iaaGroup ?? 'GROUP_A',
                 }))}
-                onDeleted={() => navigate(`/home/research-groups/${project.researchGroupId}`)}
                 onOpenChange={onEditProjectOpenChange}
                 open={editProjectOpen}
                 projectId={project.id}
-                showDeleteButton
+              />
+
+              <DeleteProjectDialog
+                groupId={project.researchGroupId}
+                onDeleted={() =>
+                  navigate(`/home/research-groups/${project.researchGroupId}`, { replace: true })
+                }
+                onOpenChange={setDeleteOpen}
+                open={deleteOpen}
+                projectId={project.id}
+                projectName={project.name}
               />
             </>
           )}

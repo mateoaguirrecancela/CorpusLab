@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next';
+import { EmptyState } from '@/components/common/EmptyState';
+import { PdfViewer } from '@/modules/project/annotation/components/PdfViewer';
 
 type AnnotationGuidelineContentProps = Readonly<{
   guidelinePdfAvailable: boolean | undefined;
@@ -14,36 +16,45 @@ export function AnnotationGuidelineContent({
   guidelineText,
 }: AnnotationGuidelineContentProps) {
   const { t } = useTranslation();
+  const title = t('project.annotationPage.guidelineTitle');
 
-  if (guidelineText) {
+  if (!guidelineText && guidelinePdfUrl != null) {
     return (
-      <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
-        {guidelineText}
-      </p>
-    );
-  }
-
-  if (guidelinePdfUrl != null) {
-    return (
-      <iframe
-        className="h-120 w-full rounded-lg border border-border bg-background"
-        src={guidelinePdfUrl}
-        title={t('project.annotationPage.guidelineTitle')}
+      <PdfViewer
+        heading={<h2 className="min-w-0 truncate text-heading">{title}</h2>}
+        title={title}
+        url={guidelinePdfUrl}
       />
     );
   }
 
-  if (guidelinePdfError.length > 0) {
-    return <p className="text-sm text-destructive">{guidelinePdfError}</p>;
+  return (
+    <section>
+      <h2 className="mb-3 text-heading">{title}</h2>
+      {guidelineText ? (
+        <p className="text-base leading-relaxed wrap-anywhere whitespace-pre-wrap">
+          {guidelineText}
+        </p>
+      ) : (
+        <GuidelinePlaceholder error={guidelinePdfError} isLoading={guidelinePdfAvailable} />
+      )}
+    </section>
+  );
+}
+
+function GuidelinePlaceholder({
+  error,
+  isLoading,
+}: Readonly<{ error: string; isLoading?: boolean }>) {
+  const { t } = useTranslation();
+
+  if (error.length > 0) {
+    return <EmptyState status="error">{error}</EmptyState>;
   }
 
-  if (guidelinePdfAvailable) {
-    return (
-      <p className="text-sm text-muted-foreground">
-        {t('project.annotationPage.guidelinePdfLoading')}
-      </p>
-    );
-  }
-
-  return <p className="text-sm text-muted-foreground">{t('project.detail.noGuideline')}</p>;
+  return isLoading ? (
+    <EmptyState status="loading">{t('project.annotationPage.guidelinePdfLoading')}</EmptyState>
+  ) : (
+    <EmptyState>{t('project.detail.noGuideline')}</EmptyState>
+  );
 }

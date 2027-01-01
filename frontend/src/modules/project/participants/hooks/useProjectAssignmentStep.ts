@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { toast } from 'sonner';
+import { useCallback, useMemo, useState } from 'react';
 import { useProjectAssignmentContextQuery } from '@/modules/project/shared/hooks/useProjectQueries';
 import { getProjectAssignmentContextErrorMessage } from '@/modules/project/shared/services/projectService';
 import {
@@ -12,17 +11,18 @@ import {
   participantAssignmentsFromMembers,
   type AssignmentByUserId,
 } from '@/modules/project/participants/utils/projectAssignmentUtils';
+import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 
 type UseProjectAssignmentStepParams = Readonly<{
   groupId: number;
   onCompleted: (participantAssignments: ProjectParticipantAssignment[]) => void | Promise<void>;
 }>;
 
-type UseProjectAssignmentStepResult = Readonly<{
+export type ProjectAssignmentStepState = Readonly<{
   assignmentByUserId: AssignmentByUserId;
   creatorUserId: number | null;
+  errorMessage: string;
   handleAssign: () => Promise<void>;
-  isError: boolean;
   isLoading: boolean;
   members: ProjectAssignableMember[];
   toggleSelection: (userId: number) => void;
@@ -31,14 +31,19 @@ type UseProjectAssignmentStepResult = Readonly<{
 export function useProjectAssignmentStep({
   groupId,
   onCompleted,
-}: UseProjectAssignmentStepParams): UseProjectAssignmentStepResult {
-  const {
-    data: assignmentContext,
-    isLoading,
-    isError,
-    error,
-  } = useProjectAssignmentContextQuery(groupId);
-  const [assignmentByUserId, setAssignmentByUserId] = useState<AssignmentByUserId>({});
+}: UseProjectAssignmentStepParams): ProjectAssignmentStepState {
+  const assignmentContextQuery = useProjectAssignmentContextQuery(groupId);
+  const { data: assignmentContext, isLoading } = assignmentContextQuery;
+  const errorMessage = useLoadErrorMessage(
+    assignmentContextQuery,
+    getProjectAssignmentContextErrorMessage,
+    'project-assignment-context-load-error',
+  );
+  // By group, so that changing the group of the project does not carry its researchers over.
+  const [assignmentsByGroupId, setAssignmentsByGroupId] = useState<
+    Record<number, AssignmentByUserId>
+  >({});
+  const assignmentByUserId = assignmentsByGroupId[groupId];
 
   const creatorUserId = assignmentContext?.currentUserId ?? null;
   const members = useMemo(() => assignmentContext?.members ?? [], [assignmentContext?.members]);
@@ -54,14 +59,6 @@ export function useProjectAssignmentStep({
     [assignmentByUserId, defaultAssignmentByUserId],
   );
 
-  useEffect(() => {
-    if (isError) {
-      toast.error(getProjectAssignmentContextErrorMessage(error), {
-        id: `project-assignment-context-${groupId}`,
-      });
-    }
-  }, [error, groupId, isError]);
-
   const participantAssignments = useMemo(
     () => participantAssignmentsFromMembers(members, effectiveAssignmentByUserId, creatorUserId),
     [creatorUserId, effectiveAssignmentByUserId, members],
@@ -69,9 +66,12 @@ export function useProjectAssignmentStep({
 
   const toggleSelection = useCallback(
     (userId: number) => {
-      setAssignmentByUserId((previous) => nextAssignmentByUserId(previous, userId, creatorUserId));
+      setAssignmentsByGroupId((previous) => ({
+        ...previous,
+        [groupId]: nextAssignmentByUserId(previous[groupId] ?? {}, userId, creatorUserId),
+      }));
     },
-    [creatorUserId],
+    [creatorUserId, groupId],
   );
 
   const handleAssign = useCallback(async () => {
@@ -81,8 +81,8 @@ export function useProjectAssignmentStep({
   return {
     assignmentByUserId: effectiveAssignmentByUserId,
     creatorUserId,
+    errorMessage,
     handleAssign,
-    isError,
     isLoading,
     members,
     toggleSelection,

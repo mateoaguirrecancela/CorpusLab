@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useToastMessages } from '@/shared/hooks/useToastMessages';
+import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 import { getUserInitials } from '@/shared/utils/user';
 import { useProfileQuery } from '@/modules/auth/hooks/useProfileQuery';
 import { getProfileErrorMessage } from '@/modules/auth/services/authService';
@@ -8,6 +8,7 @@ import { useProfileEditor } from '@/modules/auth/profile/hooks/useProfileEditor'
 
 type ProfilePageState = Readonly<{
   canSave: boolean;
+  errorMessage: string;
   fieldErrors: Partial<Record<keyof ProfileFormState, string>>;
   form: ProfileFormState;
   isEditing: boolean;
@@ -23,23 +24,19 @@ type ProfilePageState = Readonly<{
 
 export function useProfilePage(): ProfilePageState {
   const { t } = useTranslation();
-  const {
-    data: profile,
-    error: profileError,
-    isError: isProfileError,
-    isLoading,
-  } = useProfileQuery();
+  const profileQuery = useProfileQuery();
+  const { data: profile, isLoading } = profileQuery;
   const editor = useProfileEditor(profile);
-  const profileLoadErrorMessage = isProfileError ? getProfileErrorMessage(profileError) : '';
+  const errorMessage = useLoadErrorMessage(
+    profileQuery,
+    getProfileErrorMessage,
+    'profile-load-error',
+  );
   const userInitials = profile ? getUserInitials(profile) : t('common.user').charAt(0);
-
-  useToastMessages({
-    errorMessage: profileLoadErrorMessage,
-    errorToastId: 'profile-load-error',
-  });
 
   return {
     ...editor,
+    errorMessage,
     isLoading,
     profile,
     userInitials,

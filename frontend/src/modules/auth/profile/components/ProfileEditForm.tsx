@@ -1,15 +1,19 @@
-import { CalendarDays, Globe, MapPin, UserRound } from 'lucide-react';
-import { type ReactNode, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DatePicker } from '@/components/common/DatePicker';
 import { FormFieldControl } from '@/components/common/FormFieldControl';
-import { Button } from '@/components/ui/button';
-import { LoadingButton } from '@/components/common/LoadingButton';
 import { buildCountryOptions } from '@/shared/constants/countries';
+import { cn } from '@/shared/utils/cn';
 import { getResolvedLanguage } from '@/app/config/i18n';
 import { CountryCombobox } from '@/modules/auth/components/CountryCombobox';
+import { PROFILE_ROW_CLASS_NAME } from '@/modules/auth/profile/constants';
 import { type ProfileFormState } from '@/modules/auth/types/profile';
 import { getProfileGenderOptions } from '@/modules/auth/profile/utils/profileOptions';
+
+const FIELD_ROW_CLASS_NAME = cn(
+  PROFILE_ROW_CLASS_NAME,
+  '[&>[data-slot=field-error]]:col-start-2 [&>label]:text-muted-foreground',
+);
 
 type ProfileFieldChangeHandler = <K extends keyof ProfileFormState>(
   field: K,
@@ -17,48 +21,26 @@ type ProfileFieldChangeHandler = <K extends keyof ProfileFormState>(
 ) => void;
 
 type ProfileEditFormProps = Readonly<{
-  canSave: boolean;
   fieldErrors?: Partial<Record<keyof ProfileFormState, string>>;
   form: ProfileFormState;
-  isSaving: boolean;
-  onCancel: () => void;
-  onSave: () => void;
   onFieldChange: ProfileFieldChangeHandler;
 }>;
 
 type ProfileInputFieldProps = Readonly<{
   field: keyof ProfileFormState;
   form: ProfileFormState;
-  icon: ReactNode;
   label: string;
   message?: string;
-  placeholder?: string;
   onFieldChange: ProfileFieldChangeHandler;
 }>;
 
-type ProfileEditActionsProps = Readonly<{
-  canSave: boolean;
-  isSaving: boolean;
-  onCancel: () => void;
-  onSave: () => void;
-}>;
-
-function ProfileInputField({
-  field,
-  form,
-  icon,
-  label,
-  message,
-  placeholder,
-  onFieldChange,
-}: ProfileInputFieldProps) {
+function ProfileInputField({ field, form, label, message, onFieldChange }: ProfileInputFieldProps) {
   return (
     <FormFieldControl
-      icon={icon}
+      className={FIELD_ROW_CLASS_NAME}
       id={field}
       inputProps={{
         autoComplete: 'off',
-        placeholder,
       }}
       label={label}
       message={message}
@@ -69,126 +51,83 @@ function ProfileInputField({
   );
 }
 
-function ProfileEditActions({ canSave, isSaving, onCancel, onSave }: ProfileEditActionsProps) {
-  const { t } = useTranslation();
-
-  return (
-    <div className="mt-5 flex flex-wrap justify-center gap-3">
-      <Button onClick={onCancel} type="button" variant="outline">
-        {t('common.actions.cancel')}
-      </Button>
-      <LoadingButton
-        disabled={!canSave}
-        onClick={onSave}
-        isLoading={isSaving}
-        loadingLabel={t('common.actions.saving')}
-      >
-        {t('common.actions.saveChanges')}
-      </LoadingButton>
-    </div>
-  );
-}
-
-export function ProfileEditForm({
-  canSave,
-  fieldErrors = {},
-  form,
-  isSaving,
-  onCancel,
-  onSave,
-  onFieldChange,
-}: ProfileEditFormProps) {
+export function ProfileEditForm({ fieldErrors = {}, form, onFieldChange }: ProfileEditFormProps) {
   const { i18n, t } = useTranslation();
   const language = getResolvedLanguage(i18n);
   const genderOptions = getProfileGenderOptions(t);
   const countryOptions = useMemo(() => buildCountryOptions(language), [language]);
 
   return (
-    <div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <ProfileInputField
-          field="firstName"
-          form={form}
-          icon={<UserRound className="size-4" />}
-          label={t('home.profile.firstName')}
-          message={fieldErrors.firstName}
-          placeholder={t('home.profile.firstNamePlaceholder')}
-          onFieldChange={onFieldChange}
-        />
+    <div className="rounded-xl bg-card px-5 py-2 shadow-card">
+      <ProfileInputField
+        field="firstName"
+        form={form}
+        label={t('home.profile.firstName')}
+        message={fieldErrors.firstName}
+        onFieldChange={onFieldChange}
+      />
 
-        <ProfileInputField
-          field="lastName"
-          form={form}
-          icon={<UserRound className="size-4" />}
-          label={t('home.profile.lastName')}
-          message={fieldErrors.lastName}
-          placeholder={t('home.profile.lastNamePlaceholder')}
-          onFieldChange={onFieldChange}
-        />
+      <ProfileInputField
+        field="lastName"
+        form={form}
+        label={t('home.profile.lastName')}
+        message={fieldErrors.lastName}
+        onFieldChange={onFieldChange}
+      />
 
-        <FormFieldControl
-          controlType="custom"
-          icon={<CalendarDays className="size-4" />}
-          id="birth"
-          label={t('home.profile.birthDate')}
-          message={fieldErrors.birth}
-          renderControl={(controlProps) => (
-            <DatePicker
-              {...controlProps}
-              maxDate={new Date()}
-              onValueChange={(value) => onFieldChange('birth', value)}
-              value={form.birth}
-            />
-          )}
-          required
-        />
+      <FormFieldControl
+        className={FIELD_ROW_CLASS_NAME}
+        controlType="custom"
+        id="birth"
+        label={t('home.profile.birthDate')}
+        message={fieldErrors.birth}
+        renderControl={(controlProps) => (
+          <DatePicker
+            {...controlProps}
+            maxDate={new Date()}
+            onValueChange={(value) => onFieldChange('birth', value)}
+            value={form.birth}
+          />
+        )}
+        required
+      />
 
-        <FormFieldControl
-          controlType="select"
-          icon={<UserRound className="size-4" />}
-          id="gender"
-          label={t('home.profile.gender')}
-          message={fieldErrors.gender}
-          onValueChange={(value) => onFieldChange('gender', value)}
-          options={genderOptions}
-          required
-          value={form.gender}
-        />
+      <FormFieldControl
+        className={FIELD_ROW_CLASS_NAME}
+        controlType="select"
+        id="gender"
+        label={t('home.profile.gender')}
+        message={fieldErrors.gender}
+        onValueChange={(value) => onFieldChange('gender', value)}
+        options={genderOptions}
+        required
+        value={form.gender}
+      />
 
-        <FormFieldControl
-          controlType="custom"
-          icon={<Globe className="size-4" />}
-          id="countryCode"
-          label={t('home.profile.country')}
-          message={fieldErrors.countryCode}
-          renderControl={(controlProps) => (
-            <CountryCombobox
-              {...controlProps}
-              options={countryOptions}
-              placeholder={t('home.profile.searchCountry')}
-              value={form.countryCode}
-              onChange={(value) => onFieldChange('countryCode', value)}
-            />
-          )}
-          required
-        />
+      <FormFieldControl
+        className={FIELD_ROW_CLASS_NAME}
+        controlType="custom"
+        id="countryCode"
+        label={t('home.profile.country')}
+        message={fieldErrors.countryCode}
+        renderControl={(controlProps) => (
+          <CountryCombobox
+            {...controlProps}
+            options={countryOptions}
+            placeholder={t('home.profile.searchCountry')}
+            value={form.countryCode}
+            onChange={(value) => onFieldChange('countryCode', value)}
+          />
+        )}
+        required
+      />
 
-        <ProfileInputField
-          field="city"
-          form={form}
-          icon={<MapPin className="size-4" />}
-          label={t('home.profile.city')}
-          message={fieldErrors.city}
-          placeholder={t('home.profile.cityPlaceholder')}
-          onFieldChange={onFieldChange}
-        />
-      </div>
-
-      <ProfileEditActions
-        canSave={canSave}
-        isSaving={isSaving}
-        onCancel={onCancel}
-        onSave={onSave}
+      <ProfileInputField
+        field="city"
+        form={form}
+        label={t('home.profile.city')}
+        message={fieldErrors.city}
+        onFieldChange={onFieldChange}
       />
     </div>
   );

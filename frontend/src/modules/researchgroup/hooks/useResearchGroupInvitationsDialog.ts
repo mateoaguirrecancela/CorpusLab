@@ -3,7 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { useToastMessages } from '@/shared/hooks/useToastMessages';
+import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 import {
   useAcceptResearchGroupInvitationMutation,
   useDeclineResearchGroupInvitationMutation,
@@ -26,10 +26,7 @@ import {
   DIRTY_VALIDATED_FIELD_OPTIONS,
   toJoinByCodePayload,
 } from '@/modules/researchgroup/utils/researchGroupForm';
-import {
-  getInvitationListStatus,
-  getPendingInvitationId,
-} from '@/modules/researchgroup/utils/researchGroupInvitations';
+import { getInvitationListStatus } from '@/modules/researchgroup/utils/researchGroupInvitations';
 
 type InvitationActionConfig = {
   invitationId: number;
@@ -55,31 +52,31 @@ export function useResearchGroupInvitationsDialog() {
     setValue,
   } = joinByCodeForm;
   const invitationCode = useWatch({ control, name: 'invitationCode' });
-  const { data: invitations = [], isLoading, isError, error } = useResearchGroupInvitationsQuery();
+  const invitationsQuery = useResearchGroupInvitationsQuery();
+  const { data: invitations = [], isLoading } = invitationsQuery;
   const joinByCodeMutation = useJoinResearchGroupByCodeMutation();
   const acceptInvitationMutation = useAcceptResearchGroupInvitationMutation();
   const declineInvitationMutation = useDeclineResearchGroupInvitationMutation();
-  const invitationsErrorMessage = isError ? getInvitationsErrorMessage(error) : '';
+  const errorMessage = useLoadErrorMessage(
+    invitationsQuery,
+    getInvitationsErrorMessage,
+    'research-group-invitations-load-error',
+  );
   const isInvitationActionPending =
     acceptInvitationMutation.isPending || declineInvitationMutation.isPending;
   const listStatus = getInvitationListStatus({
     invitations,
-    isError,
+    isError: errorMessage.length > 0,
     isLoading,
   });
-  const pendingInvitationId = getPendingInvitationId(
-    acceptInvitationMutation.variables,
-    declineInvitationMutation.variables,
-  );
+  // A finished mutation keeps its variables, so only the one in progress counts.
+  const pendingInvitationId = [acceptInvitationMutation, declineInvitationMutation].find(
+    (mutation) => mutation.isPending,
+  )?.variables;
   const canJoinByCode = canSubmitJoinByCode({
     invitationCode,
     isPending: joinByCodeMutation.isPending,
     isValid,
-  });
-
-  useToastMessages({
-    errorMessage: invitationsErrorMessage,
-    errorToastId: 'research-group-invitations-load-error',
   });
 
   const resetJoinByCodeForm = () => reset(DEFAULT_JOIN_BY_CODE_FORM);
@@ -144,6 +141,7 @@ export function useResearchGroupInvitationsDialog() {
     acceptInvitation,
     canJoinByCode,
     declineInvitation,
+    errorMessage,
     invitationCode,
     invitations,
     isAcceptingInvitation: acceptInvitationMutation.isPending,

@@ -9,7 +9,8 @@ import {
 } from '@/modules/notification/services/notificationService';
 import { notificationQueryKeys } from '@/modules/notification/queryKeys';
 
-export function useNotificationsQuery(limit = 10) {
+/** Keeps the notifications up to date. Each use opens a connection: only the menu needs it. */
+export function useNotificationEvents(): void {
   const queryClient = useQueryClient();
 
   useEffect(() => {
@@ -17,7 +18,9 @@ export function useNotificationsQuery(limit = 10) {
       invalidateNotificationChangeQueries(queryClient);
     });
   }, [queryClient]);
+}
 
+export function useNotificationsQuery(limit = 10) {
   return useQuery({
     queryKey: notificationQueryKeys.list(limit),
     queryFn: () => getMyNotifications(limit),

@@ -13,6 +13,7 @@ import {
   type AnnotationTrendSeries,
   type AnnotationTrendsResponse,
 } from '@/modules/dashboard/types/dashboard';
+import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 
 type AnnotationTrendsState = Readonly<{
   data: AnnotationTrendDatum[];
@@ -28,7 +29,7 @@ const ALL_GROUPS_FILTER = 'all';
 const EMPTY_SERIES: AnnotationTrendSeries[] = [];
 
 function formatTrendDayLabel(isoDate: string, locale: string): string {
-  return new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(
+  return new Intl.DateTimeFormat(locale, { timeZone: 'UTC', weekday: 'short' }).format(
     new Date(`${isoDate}T00:00:00Z`),
   );
 }
@@ -93,10 +94,15 @@ export function useAnnotationTrends(): AnnotationTrendsState {
     return allSeries.filter((item) => item.dataKey === effectiveSelectedGroupFilter);
   }, [allSeries, effectiveSelectedGroupFilter]);
   const data = useMemo(() => toChartData(query.data, locale), [locale, query.data]);
+  const errorMessage = useLoadErrorMessage(
+    query,
+    getAnnotationTrendsErrorMessage,
+    'dashboard-trends-load-error',
+  );
 
   return {
     data,
-    errorMessage: query.isError ? getAnnotationTrendsErrorMessage(query.error) : '',
+    errorMessage,
     filterOptions,
     isLoading: query.isLoading,
     selectedGroupFilter: effectiveSelectedGroupFilter,

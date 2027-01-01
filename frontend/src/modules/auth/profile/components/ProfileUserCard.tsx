@@ -1,4 +1,3 @@
-import { useTranslation } from 'react-i18next';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { type ProfileResponse } from '@/modules/auth/types/profile';
 import { formatProfileValue } from '@/modules/auth/profile/utils/profileFormatters';
@@ -9,17 +8,21 @@ type ProfileUserCardProps = Readonly<{
 }>;
 
 export function ProfileUserCard({ profile, userInitials }: ProfileUserCardProps) {
-  const { t } = useTranslation();
+  const fullName = `${profile.firstName ?? ''} ${profile.lastName ?? ''}`.trim();
 
   return (
-    <div className="mb-4 flex items-center gap-4 rounded-lg border px-4 py-3">
-      <Avatar size="xl">
-        <AvatarFallback>{userInitials}</AvatarFallback>
+    <div className="flex items-center gap-3.5 pb-2 md:gap-5">
+      <Avatar className="size-14 md:size-20">
+        <AvatarFallback className="text-xl md:text-2xl" variant="own">
+          {userInitials}
+        </AvatarFallback>
       </Avatar>
 
-      <div>
-        <p className="text-label">{t('common.user')}</p>
-        <p className="text-lg font-semibold text-primary">{formatProfileValue(profile.email)}</p>
+      <div className="min-w-0">
+        <h2 className="text-title wrap-anywhere">{formatProfileValue(fullName)}</h2>
+        <p className="truncate text-sm text-muted-foreground">
+          {formatProfileValue(profile.email)}
+        </p>
       </div>
     </div>
   );

@@ -1,12 +1,23 @@
-import { Outlet } from 'react-router';
-import { AuthHeader } from '@/modules/auth/components/AuthHeader';
+import { useTranslation } from 'react-i18next';
+import { Link, Outlet } from 'react-router';
+import { Logo } from '@/components/common/Logo';
 
 export default function AuthLayout() {
-  return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <AuthHeader />
+  const { t } = useTranslation();
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 items-center justify-center px-4 py-10 sm:py-14">
+  return (
+    <div className="flex min-h-dvh flex-col bg-card px-4 pt-4 pb-7 md:px-8 md:pt-7 md:pb-8">
+      <header>
+        <Link
+          className="inline-flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          to="/auth/login"
+        >
+          <Logo />
+          <span className="font-semibold tracking-tight">{t('common.appName')}</span>
+        </Link>
+      </header>
+
+      <main className="flex flex-1 justify-center pt-9 md:items-center md:py-6">
         <Outlet />
       </main>
     </div>

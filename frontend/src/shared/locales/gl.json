@@ -5,18 +5,23 @@
     "actions": {
       "selectDate": "Seleccionar data",
       "cancel": "Cancelar",
+      "close": "Pechar",
       "saveChanges": "Gardar cambios",
       "saving": "Gardando...",
       "goBack": "Volver",
       "editProfile": "Editar perfil",
       "viewProfile": "Ver perfil",
+      "darkMode": "Modo escuro",
+      "lightMode": "Modo claro",
       "logout": "Pechar sesión",
-      "loggingOut": "Pechando sesión..."
+      "loggingOut": "Pechando sesión...",
+      "reload": "Recargar",
+      "backToHome": "Volver ao inicio"
     },
     "aria": {
       "expandSidebar": "Expandir barra lateral",
       "collapseSidebar": "Contraer barra lateral",
-      "closeSidebar": "Pechar barra lateral",
+      "mainNavigation": "Principal",
       "showPassword": "Mostrar contrasinal",
       "hidePassword": "Ocultar contrasinal"
     },
@@ -27,11 +32,13 @@
       "required": "Este campo é obrigatorio."
     },
     "notFound": {
-      "documentTitle": "Paxina non atopada | CorpusLab",
       "code": "Erro 404",
-      "name": "Paxina non atopada",
-      "primaryAction": "Volver ao inicio",
-      "imageAlt": "Ilustracion de paxina non atopada"
-    }
+      "name": "Páxina non atopada"
+    },
+    "pageError": {
+      "title": "Algo fallou"
+    },
+    "pageLoadError": "Non se puido abrir a páxina. Recárgaa.",
+    "optional": "(opcional)"
   }
 }

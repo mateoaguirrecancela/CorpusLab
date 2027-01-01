@@ -1,10 +1,12 @@
-import { Database, Download, ExternalLink } from 'lucide-react';
+import { Download, ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/button';
+import { CardScroll } from '@/components/common/CardScroll';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { FileRow } from '@/modules/project/shared/components/FileRow';
+import { FileAction, FileRow } from '@/modules/project/shared/components/FileRow';
 import { type ProjectDetail } from '@/modules/project/shared/types/project';
-import { formatFileSize, isCsvFile } from '@/modules/project/shared/utils/projectDisplayUtils';
+import { getFileExtension, isCsvFile } from '@/modules/project/shared/utils/projectFileUtils';
+import { formatFileSize } from '@/modules/project/shared/utils/projectDisplayUtils';
+import { cn } from '@/shared/utils/cn';
 
 type ProjectDatasetSectionProps = Readonly<{
   project: ProjectDetail;
@@ -23,9 +25,13 @@ export function ProjectDatasetSection({
     <Card>
       <CardHeader>
         <CardTitle>
-          <h2 className="flex items-center gap-2">
-            <Database className="size-5" />
-            {t('project.detail.datasetTitle')}
+          <h2>
+            {t('project.detail.datasetTitle')}{' '}
+            {project.datasetItems.length > 0 && (
+              <span className="ml-2 font-normal text-muted-foreground">
+                {project.datasetItems.length}
+              </span>
+            )}
           </h2>
         </CardTitle>
       </CardHeader>
@@ -33,36 +39,40 @@ export function ProjectDatasetSection({
         {project.datasetItems.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t('project.detail.datasetEmpty')}</p>
         ) : (
-          <div className="space-y-3">
-            {project.datasetItems.map((item) => (
-              <FileRow
-                details={`${item.mimeType || 'application/octet-stream'} - ${formatFileSize(item.sizeBytes)}`}
-                key={item.id}
-                name={item.fileName}
-              >
-                <Button
-                  onClick={() => onDownloadDatasetFile(item.id, item.fileName)}
-                  size="sm"
-                  type="button"
-                  variant="outline"
+          <CardScroll>
+            <div
+              className={cn(
+                'grid grid-cols-1 gap-x-6 gap-y-2',
+                project.datasetItems.length > 1 && 'lg:grid-cols-2',
+              )}
+            >
+              {project.datasetItems.map((item) => (
+                <FileRow
+                  details={[
+                    getFileExtension(item.fileName).toUpperCase(),
+                    formatFileSize(item.sizeBytes),
+                  ]
+                    .filter(Boolean)
+                    .join(', ')}
+                  key={item.id}
+                  name={item.fileName}
                 >
-                  <Download />
-                  {t('project.detail.downloadDatasetFile')}
-                </Button>
-                {!isCsvFile(item.mimeType || '', item.fileName) && (
-                  <Button
-                    onClick={() => onOpenDatasetFile(item.id)}
-                    size="sm"
-                    type="button"
-                    variant="outline"
-                  >
-                    <ExternalLink />
-                    {t('project.detail.openDatasetFile')}
-                  </Button>
-                )}
-              </FileRow>
-            ))}
-          </div>
+                  {!isCsvFile(item.fileName, item.mimeType) && (
+                    <FileAction
+                      icon={<ExternalLink />}
+                      label={t('project.detail.openDatasetFile')}
+                      onClick={() => onOpenDatasetFile(item.id)}
+                    />
+                  )}
+                  <FileAction
+                    icon={<Download />}
+                    label={t('project.detail.downloadDatasetFile')}
+                    onClick={() => onDownloadDatasetFile(item.id, item.fileName)}
+                  />
+                </FileRow>
+              ))}
+            </div>
+          </CardScroll>
         )}
       </CardContent>
     </Card>

@@ -1,9 +1,5 @@
 {
   "auth": {
-    "header": {
-      "login": "Iniciar Sesión",
-      "signup": "Crear Conta"
-    },
     "gender": {
       "select": "Selecciona xénero",
       "male": "Home",
@@ -18,21 +14,21 @@
       "nameMax": "O nome non pode superar 128 caracteres."
     },
     "login": {
-      "title": "Iniciar Sesión",
+      "title": "Iniciar sesión",
       "email": "Correo electrónico",
       "password": "Contrasinal",
       "forgotPassword": "Esqueciches o contrasinal?",
-      "submit": "Iniciar Sesión",
-      "submitting": "Iniciando Sesión...",
-      "invalidEmail": "Introduce un correo electrónico valido.",
-      "orContinueWith": "Ou continua con",
+      "submit": "Iniciar sesión",
+      "submitting": "Iniciando sesión...",
+      "invalidEmail": "Introduce un correo electrónico válido.",
+      "orContinueWith": "Ou continúa con",
       "newToLab": "Novo en CorpusLab?",
       "createAccount": "Crear unha conta",
       "required": "Completa correo e contrasinal antes de continuar.",
-      "welcome": "Benvido de novo, {{name}}. Sesion iniciada correctamente."
+      "welcome": "Benvido de novo, {{name}}. Sesión iniciada correctamente."
     },
     "signup": {
-      "title": "Crear Conta",
+      "title": "Crear conta",
       "firstName": "Nome",
       "lastName": "Apelidos",
       "email": "Correo electrónico",
@@ -43,70 +39,67 @@
       "city": "Cidade",
       "submit": "Crear conta",
       "submitting": "Creando conta...",
-      "invalidEmail": "Introduce un correo electrónico valido.",
+      "invalidEmail": "Introduce un correo electrónico válido.",
       "passwordLength": "O contrasinal debe ter polo menos 8 caracteres.",
       "underAge": "Debes ter polo menos 16 anos.",
       "required": "Completa todos os campos obrigatorios antes de continuar.",
-      "orContinueWith": "Ou continua con",
-      "alreadyInLab": "Xa formas parte de CorpusLab?",
-      "goToLogin": "Inicia sesión",
+      "orContinueWith": "Ou continúa con",
+      "alreadyInLab": "Xa tes conta?",
+      "goToLogin": "Iniciar sesión",
       "success": "Conta creada para {{name}}.",
-      "searchCountry": "Buscar país"
+      "searchCountry": "Buscar país",
+      "noCountries": "Non se atopou ningún país."
     },
     "forgotPassword": {
-      "title": "Recuperar Contrasinal",
+      "title": "Recuperar contrasinal",
       "email": "Correo electrónico",
       "submit": "Enviar código",
       "submitting": "Enviando código...",
-      "remembered": "Lembraches o contrasinal?",
-      "backToLogin": "Volver a iniciar sesión",
+      "remembered": "Xa a lembraches?",
+      "backToLogin": "Iniciar sesión",
       "required": "Introduce un correo electrónico válido antes de continuar."
     },
     "resetPassword": {
-      "title": "Restablecer Contrasinal",
+      "title": "Novo contrasinal",
       "newPassword": "Novo contrasinal",
       "confirmPassword": "Confirmar contrasinal",
       "submit": "Restablecer contrasinal",
       "submitting": "Actualizando contrasinal...",
-      "alreadyUpdated": "Contrasinal xa actualizado?",
-      "goToLogin": "Ir a iniciar sesión",
-      "codeSent": "Se existe unha conta para {{email}}, enviámoslle un código de 6 díxitos.",
+      "codeSent": "Enviamos un código de 6 díxitos a",
       "code": "Código de verificación",
       "codeNotReceived": "Non recibiches o código?",
-      "resend": "Enviar outro",
-      "resendIn": "Enviar outro en {{seconds}} s",
+      "resend": "Volver enviar",
+      "resendIn": "Volver enviar en {{seconds}} s",
       "resending": "Enviando...",
       "invalidCode": "Introduce os 6 díxitos do código.",
       "verify": "Continuar",
       "verifying": "Comprobando código...",
       "passwordMismatch": "A confirmación do contrasinal non coincide.",
-      "required": "Completa todos os campos obrigatorios antes de continuar."
+      "required": "Completa todos os campos obrigatorios antes de continuar.",
+      "codeTitle": "Introduce o código"
     },
     "oauth": {
-      "providerFallback": "OAuth",
-      "title": "Inicio con {{provider}}",
-      "completing": "Completando autenticacion...",
+      "completing": "Completando autenticación...",
       "errors": {
-        "default": "Non se puido completar o inicio con OAuth. Intentalo de novo.",
-        "missingEmail": "O provedor OAuth non devolveu un correo electronico. Usa outra conta.",
-        "authenticationFailed": "A autenticacion OAuth fallou. Intentalo de novo.",
-        "invalidPrincipal": "Resposta OAuth inesperada. Intentalo de novo.",
+        "default": "Non se puido completar o inicio con OAuth. Téntao de novo.",
+        "missingEmail": "O provedor OAuth non devolveu un correo electrónico. Usa outra conta.",
+        "authenticationFailed": "A autenticación OAuth fallou. Téntao de novo.",
+        "invalidPrincipal": "Resposta OAuth inesperada. Téntao de novo.",
         "unverifiedEmail": "O provedor OAuth non devolveu un correo verificado. Usa outra conta.",
-        "withCode": "O inicio OAuth fallou ({{code}}). Intentalo de novo.",
-        "missingCode": "O inicio OAuth volveu sen codigo de acceso. Intentalo de novo.",
-        "profileLoad": "O inicio OAuth completouse, pero non puidemos cargar o teu perfil. Intentalo de novo."
+        "withCode": "O inicio OAuth fallou ({{code}}). Téntao de novo.",
+        "missingCode": "O inicio OAuth volveu sen código de acceso. Téntao de novo.",
+        "profileLoad": "O inicio OAuth completouse, pero non puidemos cargar o teu perfil. Téntao de novo."
       }
     },
     "errors": {
-      "emailExists": "Correo xa rexistrado: {{email}}",
       "unexpected": {
-        "login": "Erro inesperado ao iniciar sesión. Intentalo de novo.",
-        "signup": "Erro inesperado ao crear a conta. Intentalo de novo.",
-        "logout": "Erro inesperado ao pechar sesión. Intentalo de novo.",
+        "login": "Erro inesperado ao iniciar sesión. Téntao de novo.",
+        "signup": "Erro inesperado ao crear a conta. Téntao de novo.",
+        "logout": "Erro inesperado ao pechar sesión. Téntao de novo.",
         "accountRecovery": "Erro inesperado ao solicitar recuperación de contrasinal. Inténtao de novo.",
         "credentialUpdate": "Erro inesperado ao restablecer o contrasinal. Inténtao de novo.",
-        "profile": "Erro inesperado ao cargar o teu perfil. Intentalo de novo.",
-        "updateProfile": "Erro inesperado ao actualizar o teu perfil. Intentalo de novo."
+        "profile": "Non se puido cargar o teu perfil.",
+        "updateProfile": "Erro inesperado ao actualizar o teu perfil. Téntao de novo."
       }
     }
   }

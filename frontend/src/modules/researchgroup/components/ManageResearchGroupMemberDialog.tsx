@@ -74,7 +74,7 @@ export function ManageResearchGroupMemberDialog({
       await removeMemberMutation.mutateAsync(member.userId);
       setConfirmRemoveOpen(false);
       setOpen(false);
-      toast.success(t('researchGroup.detail.manage.remove'));
+      toast.success(t('researchGroup.detail.manage.removeSuccess'));
     } catch (error) {
       toast.error(getRemoveMemberErrorMessage(error));
     }
@@ -85,7 +85,7 @@ export function ManageResearchGroupMemberDialog({
       <DropdownMenu open={open} onOpenChange={setOpen}>
         <DropdownMenuTrigger render={trigger} />
 
-        <DropdownMenuContent align="end" className="w-48">
+        <DropdownMenuContent align="end" className="w-60">
           <DropdownMenuItem
             closeOnClick={false}
             disabled={isBusy}

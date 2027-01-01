@@ -90,7 +90,7 @@ describe('useResearchGroupInvitationsDialog', () => {
     expect(result.current.invitations).toEqual([invitation]);
   });
 
-  it('maps an invitations query error and shows a load-error toast', () => {
+  it('returns the message, without a toast, when the invitations cannot be loaded', () => {
     vi.mocked(useResearchGroupInvitationsQuery).mockReturnValue({
       data: undefined,
       isLoading: false,
@@ -102,9 +102,8 @@ describe('useResearchGroupInvitationsDialog', () => {
 
     expect(getInvitationsErrorMessage).toHaveBeenCalled();
     expect(result.current.listStatus).toBe('error');
-    expect(toast.error).toHaveBeenCalledWith('invitations-error', {
-      id: 'research-group-invitations-load-error',
-    });
+    expect(result.current.errorMessage).toBe('invitations-error');
+    expect(toast.error).not.toHaveBeenCalled();
   });
 
   it('cannot join by code until a valid code is entered', async () => {
@@ -193,5 +192,22 @@ describe('useResearchGroupInvitationsDialog', () => {
     act(() => result.current.onOpenChange(false));
 
     await waitFor(() => expect(result.current.invitationCode).toBe(''));
+  });
+
+  it('marks the invitation being declined, not the one accepted before', () => {
+    vi.mocked(useAcceptResearchGroupInvitationMutation).mockReturnValue({
+      mutateAsync: acceptMutateAsync,
+      isPending: false,
+      variables: 1,
+    } as never);
+    vi.mocked(useDeclineResearchGroupInvitationMutation).mockReturnValue({
+      mutateAsync: declineMutateAsync,
+      isPending: true,
+      variables: 2,
+    } as never);
+
+    const { result } = renderHook(() => useResearchGroupInvitationsDialog());
+
+    expect(result.current.pendingInvitationId).toBe(2);
   });
 });

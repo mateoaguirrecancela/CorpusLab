@@ -1,10 +1,4 @@
-import {
-  type LucideIcon,
-  CheckCircle2,
-  ListChecks,
-  Highlighter,
-  TextCursorInput,
-} from 'lucide-react';
+import { type LucideIcon, CircleCheck, ListChecks, Highlighter, WrapText } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/shared/utils/cn';
 import { type ProjectType } from '@/modules/project/shared/types/project';
@@ -13,33 +7,28 @@ interface ProjectTypeOption {
   type: ProjectType;
   icon: LucideIcon;
   titleKey: string;
-  descriptionKey: string;
 }
 
 const PROJECT_TYPES: ProjectTypeOption[] = [
   {
     type: 'TEXT_CLASSIFICATION_SIMPLE',
-    icon: CheckCircle2,
+    icon: CircleCheck,
     titleKey: 'project.create.projectTypes.textClassificationSimple',
-    descriptionKey: 'project.create.projectTypesDescriptions.textClassificationSimple',
   },
   {
     type: 'TEXT_CLASSIFICATION_MULTILABEL',
     icon: ListChecks,
     titleKey: 'project.create.projectTypes.textClassificationMultiLabel',
-    descriptionKey: 'project.create.projectTypesDescriptions.textClassificationMultiLabel',
   },
   {
     type: 'NER',
     icon: Highlighter,
     titleKey: 'project.create.projectTypes.ner',
-    descriptionKey: 'project.create.projectTypesDescriptions.ner',
   },
   {
     type: 'SEQ2SEQ',
-    icon: TextCursorInput,
+    icon: WrapText,
     titleKey: 'project.create.projectTypes.seq2seq',
-    descriptionKey: 'project.create.projectTypesDescriptions.seq2seq',
   },
 ];
 
@@ -57,7 +46,11 @@ export function ProjectTypeSelector({
   const { t } = useTranslation();
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div
+      aria-label={t('project.create.projectTypeLabel')}
+      className="grid grid-cols-1 gap-2 sm:grid-cols-2"
+      role="group"
+    >
       {PROJECT_TYPES.map((option) => {
         const isSelected = value === option.type;
         const isDisabled = disabledTypes.includes(option.type);
@@ -65,34 +58,37 @@ export function ProjectTypeSelector({
 
         return (
           <button
+            aria-pressed={isSelected}
             key={option.type}
             className={cn(
-              'flex items-center gap-4 rounded-lg border-2 p-4 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50',
-              isSelected ? 'border-primary bg-primary/5' : 'enabled:hover:bg-muted/50',
+              'flex min-h-16 items-center gap-3 rounded-lg p-3 text-left transition-colors outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring/50 disabled:cursor-not-allowed',
+              isSelected ? 'bg-secondary ring-2 ring-link ring-inset' : 'shadow-outline',
+              !isSelected && !isDisabled && 'bg-card hover:bg-muted',
             )}
             disabled={isDisabled}
-            onClick={() => !isDisabled && onChange(option.type)}
+            onClick={() => onChange(option.type)}
             type="button"
           >
-            <div
+            <span
               className={cn(
-                'flex size-10 shrink-0 items-center justify-center rounded-lg',
+                'grid size-10 shrink-0 place-items-center rounded-md',
                 isSelected
                   ? 'bg-primary text-primary-foreground'
-                  : 'bg-muted text-muted-foreground',
+                  : 'bg-accent text-muted-foreground',
+                isDisabled && 'opacity-40',
               )}
             >
-              <Icon className="size-5" />
-            </div>
+              <Icon aria-hidden className="size-4.5" />
+            </span>
 
-            <div className="flex flex-col gap-0.5">
-              <span className={cn('text-sm font-bold', isSelected && 'text-primary')}>
-                {t(option.titleKey)}
-              </span>
-              <span className="line-clamp-2 text-xs text-muted-foreground">
-                {t(option.descriptionKey)}
-              </span>
-            </div>
+            <span className="min-w-0 text-sm font-semibold">
+              <span className={cn(isDisabled && 'opacity-40')}>{t(option.titleKey)}</span>
+              {isDisabled && (
+                <span className="block font-normal text-muted-foreground">
+                  {t('project.create.nerDatasetIncompatibleHint')}
+                </span>
+              )}
+            </span>
           </button>
         );
       })}

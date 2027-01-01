@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 import { toast } from 'sonner';
@@ -23,14 +23,9 @@ import {
   type ProjectDetail,
 } from '@/modules/project/shared/types/project';
 import { triggerBlobDownload } from '@/modules/project/shared/utils/fileDownloadUtils';
-import { formatFileSize } from '@/modules/project/shared/utils/projectDisplayUtils';
-import {
-  completionColor,
-  normalizeCompletionPercentage,
-} from '@/modules/project/shared/utils/projectUtils';
+import { normalizeCompletionPercentage } from '@/shared/utils/percentage';
 import { isPositiveId } from '@/modules/project/shared/utils/projectFormUtils';
-
-type CompletionColors = ReturnType<typeof completionColor>;
+import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 
 function openBlobInNewTab(blob: Blob): void {
   const blobUrl = URL.createObjectURL(blob);
@@ -46,16 +41,13 @@ function getDownloadFileName(file: ProjectDatasetItemContent, fallbackFileName: 
 }
 
 type ProjectDetailPageState = Readonly<{
-  colors: CompletionColors;
   completionPercentage: number;
   detailErrorMessage: string;
   editProjectOpen: boolean;
-  guidelinePdfMetadata: string;
   isArchiveStateUpdating: boolean;
   isLoading: boolean;
   project: ProjectDetail | undefined;
   projectActionsOpen: boolean;
-  closeProjectActions: () => void;
   downloadAnnotationResultsCsv: () => Promise<void>;
   downloadDatasetFile: (datasetItemId: number, fallbackFileName: string) => Promise<void>;
   downloadGuidelinePdf: () => Promise<void>;
@@ -77,41 +69,21 @@ export function useProjectDetailPage(): ProjectDetailPageState {
   const numericProjectId = useMemo(() => Number(projectId), [projectId]);
   const isInvalidProjectId = !isPositiveId(numericProjectId);
 
-  const { data: project, isLoading, isError, error } = useProjectDetailQuery(numericProjectId);
+  const projectQuery = useProjectDetailQuery(numericProjectId);
+  const { data: project, isLoading } = projectQuery;
   const archiveProjectMutation = useArchiveProjectMutation();
   const unarchiveProjectMutation = useUnarchiveProjectMutation();
   const isArchiveStateUpdating =
     archiveProjectMutation.isPending || unarchiveProjectMutation.isPending;
 
-  const detailErrorMessage = useMemo(() => {
-    if (isInvalidProjectId) {
-      return t('project.detail.invalidId');
-    }
-
-    if (isError) {
-      return getProjectDetailLoadErrorMessage(error);
-    }
-
-    return '';
-  }, [error, isError, isInvalidProjectId, t]);
-
-  useEffect(() => {
-    if (detailErrorMessage.length > 0) {
-      toast.error(detailErrorMessage, { id: 'project-detail-load-error' });
-    }
-  }, [detailErrorMessage]);
+  const loadErrorMessage = useLoadErrorMessage(
+    projectQuery,
+    getProjectDetailLoadErrorMessage,
+    'project-detail-load-error',
+  );
+  const detailErrorMessage = isInvalidProjectId ? t('project.detail.invalidId') : loadErrorMessage;
 
   const completionPercentage = normalizeCompletionPercentage(project?.completionPercentage ?? 0);
-  const colors = completionColor(completionPercentage);
-
-  let guidelinePdfMetadata = '';
-  if (project?.guidelinePdfAvailable) {
-    const mimeType = project.guidelinePdfMimeType ?? 'application/pdf';
-    guidelinePdfMetadata =
-      project.guidelinePdfSizeBytes > 0
-        ? `${mimeType} - ${formatFileSize(project.guidelinePdfSizeBytes)}`
-        : mimeType;
-  }
 
   const openGuidelinePdf = async () => {
     if (!project?.guidelinePdfAvailable) {
@@ -221,16 +193,13 @@ export function useProjectDetailPage(): ProjectDetailPageState {
   };
 
   return {
-    colors,
     completionPercentage,
     detailErrorMessage,
     editProjectOpen,
-    guidelinePdfMetadata,
     isArchiveStateUpdating,
     isLoading,
     project,
     projectActionsOpen,
-    closeProjectActions: () => setProjectActionsOpen(false),
     downloadAnnotationResultsCsv,
     downloadDatasetFile,
     downloadGuidelinePdf,

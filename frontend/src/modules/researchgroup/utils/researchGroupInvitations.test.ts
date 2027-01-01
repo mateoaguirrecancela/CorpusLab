@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  getInvitationListStatus,
-  getPendingInvitationId,
-} from '@/modules/researchgroup/utils/researchGroupInvitations';
+import { getInvitationListStatus } from '@/modules/researchgroup/utils/researchGroupInvitations';
 import { type ResearchGroupInvitation } from '@/modules/researchgroup/types/researchGroup';
 
 const invitation: ResearchGroupInvitation = {
@@ -31,19 +28,5 @@ describe('getInvitationListStatus', () => {
     expect(
       getInvitationListStatus({ invitations: [invitation], isError: false, isLoading: false }),
     ).toBe('ready');
-  });
-});
-
-describe('getPendingInvitationId', () => {
-  it('prefers the accepting id over the declining id', () => {
-    expect(getPendingInvitationId(1, 2)).toBe(1);
-  });
-
-  it('falls back to the declining id', () => {
-    expect(getPendingInvitationId(undefined, 2)).toBe(2);
-  });
-
-  it('is undefined when neither is set', () => {
-    expect(getPendingInvitationId(undefined, undefined)).toBeUndefined();
   });
 });

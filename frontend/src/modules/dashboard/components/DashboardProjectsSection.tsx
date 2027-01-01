@@ -1,101 +1,96 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { EntitySummaryCard } from '@/components/common/EntitySummaryCard';
+import { EntityList, EntityListSkeleton, EntityRow } from '@/components/common/EntityList';
+import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
+import { SegmentedControl } from '@/components/common/SegmentedControl';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/common/EmptyState';
-import { DashboardPanel } from '@/modules/dashboard/components/DashboardPanel';
 import { type DashboardProject } from '@/modules/dashboard/types/dashboard';
 import { participantRoleI18nKey } from '@/modules/project/shared/utils/projectDisplayUtils';
+import { type BackState } from '@/shared/hooks/useBackDestination';
 
 type DashboardProjectsSectionProps = Readonly<{
   advancedProjects: DashboardProject[];
   errorMessage: string;
   isLoading: boolean;
   recentProjects: DashboardProject[];
-  onOpenProject: (projectId: number) => void;
   onOpenProjects: () => void;
 }>;
 
-type ProjectGridProps = Readonly<{
-  emptyLabel: string;
-  projects: DashboardProject[];
-  onOpenProject: (projectId: number) => void;
-}>;
-
-function ProjectGrid({ emptyLabel, projects, onOpenProject }: ProjectGridProps) {
-  const { t } = useTranslation();
-
-  if (projects.length === 0) {
-    return <EmptyState>{emptyLabel}</EmptyState>;
-  }
-
-  return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      {projects.map((project) => {
-        const roleLabel = t(participantRoleI18nKey(project.participantRole));
-
-        return (
-          <EntitySummaryCard
-            actionLabel={t('project.list.openProject')}
-            completionPercentage={project.completionPercentage}
-            description={project.description}
-            footerMeta={{
-              kind: 'research-group',
-              text: project.researchGroupName,
-            }}
-            key={project.id}
-            onAction={() => onOpenProject(project.id)}
-            roleLabel={roleLabel}
-            role={project.participantRole}
-            title={project.name}
-          />
-        );
-      })}
-    </div>
-  );
-}
+type ProjectsView = 'recent' | 'advanced';
 
 export function DashboardProjectsSection({
   advancedProjects,
   errorMessage,
   isLoading,
   recentProjects,
-  onOpenProject,
   onOpenProjects,
 }: DashboardProjectsSectionProps) {
   const { t } = useTranslation();
+  const [view, setView] = useState<ProjectsView>('recent');
+  const projects = view === 'recent' ? recentProjects : advancedProjects;
 
-  if (isLoading) {
-    return <EmptyState status="loading">{t('home.dashboard.loading.projects')}</EmptyState>;
-  }
+  function renderProjects() {
+    if (isLoading) {
+      return (
+        <LoadingSkeleton label={t('home.dashboard.loading.projects')}>
+          <EntityListSkeleton hasProgress />
+        </LoadingSkeleton>
+      );
+    }
 
-  if (errorMessage.length > 0) {
-    return <EmptyState status="error">{errorMessage}</EmptyState>;
+    if (errorMessage.length > 0) {
+      return <EmptyState status="error">{errorMessage}</EmptyState>;
+    }
+
+    if (projects.length === 0) {
+      return (
+        <EmptyState>
+          {view === 'recent'
+            ? t('home.dashboard.empty.recentProjects')
+            : t('home.dashboard.empty.advancedProjects')}
+        </EmptyState>
+      );
+    }
+
+    return (
+      <EntityList>
+        {projects.map((project) => (
+          <EntityRow
+            completionPercentage={project.completionPercentage}
+            description={project.researchGroupName}
+            key={project.id}
+            linkState={{ from: '/home' } satisfies BackState}
+            roleLabel={t(participantRoleI18nKey(project.participantRole))}
+            title={project.name}
+            to={`/home/projects/${project.id}`}
+          />
+        ))}
+      </EntityList>
+    );
   }
 
   return (
-    <div className="space-y-4">
-      <DashboardPanel
-        action={
-          <Button onClick={onOpenProjects} size="sm" type="button" variant="link">
+    <Card>
+      <CardContent>
+        <div className="mb-5 flex items-center justify-between gap-3">
+          <SegmentedControl
+            label={t('home.dashboard.projects.viewLabel')}
+            onValueChange={setView}
+            options={[
+              { label: t('home.dashboard.projects.recentTitle'), value: 'recent' },
+              { label: t('home.dashboard.projects.advancedTitle'), value: 'advanced' },
+            ]}
+            value={view}
+          />
+          <Button onClick={onOpenProjects} type="button" variant="ghost">
             {t('home.dashboard.projects.viewAll')}
           </Button>
-        }
-        title={t('home.dashboard.projects.recentTitle')}
-      >
-        <ProjectGrid
-          emptyLabel={t('home.dashboard.empty.recentProjects')}
-          projects={recentProjects}
-          onOpenProject={onOpenProject}
-        />
-      </DashboardPanel>
+        </div>
 
-      <DashboardPanel title={t('home.dashboard.projects.advancedTitle')}>
-        <ProjectGrid
-          emptyLabel={t('home.dashboard.empty.advancedProjects')}
-          projects={advancedProjects}
-          onOpenProject={onOpenProject}
-        />
-      </DashboardPanel>
-    </div>
+        <div>{renderProjects()}</div>
+      </CardContent>
+    </Card>
   );
 }

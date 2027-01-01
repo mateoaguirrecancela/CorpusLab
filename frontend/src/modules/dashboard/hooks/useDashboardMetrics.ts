@@ -12,6 +12,7 @@ import {
   type DashboardMetricTrendDirection,
   type DashboardMetricsResponse,
 } from '@/modules/dashboard/types/dashboard';
+import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 
 type DashboardMetricsState = Readonly<{
   errorMessage: string;
@@ -36,13 +37,6 @@ function buildMetrics(data: DashboardMetricsResponse | undefined, t: TFunction):
   const alertsSinceYesterday = data?.alertsSinceYesterday ?? 0;
 
   return [
-    {
-      kind: 'active-projects',
-      supportingText: t('home.dashboard.kpis.activeProjects.supportingText', {
-        count: data?.activeResearchGroups ?? 0,
-      }),
-      value: data?.activeProjects ?? 0,
-    },
     {
       kind: 'annotations-today',
       supportingText: t('home.dashboard.kpis.annotationsToday.supportingText'),
@@ -69,10 +63,17 @@ function buildMetrics(data: DashboardMetricsResponse | undefined, t: TFunction):
       supportingText: t('home.dashboard.kpis.openAlerts.supportingText'),
       trend: {
         direction: alertsSinceYesterday > 0 ? 'up' : 'neutral',
-        label: t('home.dashboard.kpis.openAlerts.trend'),
+        label: t('home.dashboard.kpis.openAlerts.trend', { count: alertsSinceYesterday }),
         value: alertsSinceYesterday,
       },
       value: data?.openAlerts ?? 0,
+    },
+    {
+      kind: 'active-projects',
+      supportingText: t('home.dashboard.kpis.activeProjects.supportingText', {
+        count: data?.activeResearchGroups ?? 0,
+      }),
+      value: data?.activeProjects ?? 0,
     },
   ] satisfies DashboardMetric[];
 }
@@ -85,9 +86,14 @@ export function useDashboardMetrics(): DashboardMetricsState {
   });
 
   const metrics = useMemo<DashboardMetric[]>(() => buildMetrics(query.data, t), [query.data, t]);
+  const errorMessage = useLoadErrorMessage(
+    query,
+    getDashboardMetricsErrorMessage,
+    'dashboard-metrics-load-error',
+  );
 
   return {
-    errorMessage: query.isError ? getDashboardMetricsErrorMessage(query.error) : '',
+    errorMessage,
     isLoading: query.isLoading,
     metrics,
   };

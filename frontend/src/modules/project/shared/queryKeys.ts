@@ -3,6 +3,7 @@ export const projectQueryKeys = {
   myAssigned: () => ['projects', 'my'] as const,
   myAssignedList: (showArchived: boolean) =>
     ['projects', 'my', showArchived ? 'archived' : 'active'] as const,
+  assignedByGroups: () => ['projects', 'group'] as const,
   assignedByGroup: (groupId: number) => ['projects', 'group', groupId, 'my'] as const,
   assignedByGroupList: (groupId: number, showArchived: boolean) =>
     ['projects', 'group', groupId, 'my', showArchived ? 'archived' : 'active'] as const,

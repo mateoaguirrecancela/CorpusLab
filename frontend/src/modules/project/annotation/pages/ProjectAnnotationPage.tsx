@@ -1,28 +1,30 @@
+import { useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PageContainer } from '@/components/common/PageContainer';
 import { EmptyState } from '@/components/common/EmptyState';
-import { AnnotationCsvSourceContent } from '@/modules/project/annotation/components/AnnotationCsvSourceContent';
-import { AnnotationEditorSidebar } from '@/modules/project/annotation/components/AnnotationEditorSidebar';
+import { useCollapsedSidebar, useHideMobileNavigation } from '@/components/layout/useAppShellStore';
+import { AnnotationEditor } from '@/modules/project/annotation/components/AnnotationEditor';
+import { AnnotationEntityList } from '@/modules/project/annotation/components/AnnotationEntityList';
 import { AnnotationFooterActions } from '@/modules/project/annotation/components/AnnotationFooterActions';
 import { AnnotationGuidelineContent } from '@/modules/project/annotation/components/AnnotationGuidelineContent';
-import { AnnotationGuidelinePanel } from '@/modules/project/annotation/components/AnnotationGuidelinePanel';
+import { AnnotationSidePanel } from '@/modules/project/annotation/components/AnnotationSidePanel';
 import { AnnotationSourcePanel } from '@/modules/project/annotation/components/AnnotationSourcePanel';
 import { AnnotationWorkspaceHeader } from '@/modules/project/annotation/components/AnnotationWorkspaceHeader';
 import { useProjectAnnotationPage } from '@/modules/project/annotation/hooks/useProjectAnnotationPage';
+import {
+  annotationStepKey,
+  projectTypeI18nKey,
+} from '@/modules/project/annotation/utils/annotationPageUtils';
 
 export default function ProjectAnnotationPage() {
   const { t } = useTranslation();
   const {
     activeNerLabel,
     annotationProjectType,
-    annotationTargetColumn,
     annotationWorkspace,
     areStepActionsDisabled,
     canMoveNext,
     canMovePrevious,
     canRenderWorkspace,
-    classificationHeading,
-    completionColors,
     completionPercentage,
     csvLabelColumnValues,
     csvTargetColumnValue,
@@ -36,10 +38,7 @@ export default function ProjectAnnotationPage() {
     handleNextAction,
     handlePreviousAction,
     handleToggleWarning,
-    hasRenderableStep,
     isAnnotationWorkspaceLoading,
-    isFirstStep,
-    isGuidelineCollapsed,
     isInvalidProjectId,
     isLastStep,
     isProjectLoading,
@@ -48,6 +47,7 @@ export default function ProjectAnnotationPage() {
     isSourceLoading,
     isWarningUpdating,
     labels,
+    loadErrorMessage,
     nerLabelColorMap,
     nerSourceSelectionRef,
     nerSourceText,
@@ -57,10 +57,12 @@ export default function ProjectAnnotationPage() {
     removeNerEntity,
     reviewedParticipantLabel,
     reviewedParticipantUserId,
+    savedChangesCount,
     selectedLabels,
     setActiveNerLabel,
-    setIsGuidelineCollapsed,
+    setSidePanelView,
     shouldShowHeaderProgress,
+    sidePanelView,
     sourceFileName,
     sourceLoadError,
     sourceMimeType,
@@ -71,86 +73,96 @@ export default function ProjectAnnotationPage() {
     updateDraft,
   } = useProjectAnnotationPage();
 
+  useCollapsedSidebar();
+  useHideMobileNavigation();
+
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const currentStepKey = currentStep ? annotationStepKey(currentStep) : null;
+
+  // Each element starts from the top: the card scrolls on desktop and the page on mobile.
+  useLayoutEffect(() => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = 0;
+    }
+    document.documentElement.scrollTop = 0;
+  }, [currentStepKey]);
+
+  const projectName = project?.name ?? '';
+  const projectTypeName = project ? t(projectTypeI18nKey(project.projectType)) : '';
+
   return (
-    <PageContainer className="mb-16">
+    <div className="flex flex-col max-md:min-h-[calc(100dvh-4rem)] md:h-dvh md:p-2.5">
       <AnnotationWorkspaceHeader
         annotationCompletedSteps={annotationWorkspace?.completedSteps ?? 0}
         annotationTotalSteps={annotationWorkspace?.totalSteps ?? 0}
         areStepActionsDisabled={areStepActionsDisabled}
-        completionBarClassName={completionColors.bar}
         completionPercentage={completionPercentage}
-        completionTextClassName={completionColors.text}
         fallbackTo={isInvalidProjectId ? '/home/projects' : `/home/projects/${numericProjectId}`}
-        isReviewMode={isReviewMode}
         onBeforeNavigate={handleBackNavigation}
-        reviewedParticipantLabel={reviewedParticipantLabel}
-        reviewedParticipantUserId={reviewedParticipantUserId}
         shouldShowHeaderProgress={shouldShowHeaderProgress}
+        subtitle={isReviewMode ? projectName : projectTypeName}
+        title={
+          isReviewMode
+            ? t('project.annotationPage.reviewTitle', {
+                name: reviewedParticipantLabel ?? String(reviewedParticipantUserId),
+              })
+            : projectName
+        }
       />
 
       {(isProjectLoading || isAnnotationWorkspaceLoading) && (
-        <EmptyState status="loading">{t('project.annotationPage.loading')}</EmptyState>
+        <EmptyState className="flex-none px-3.5" status="loading">
+          {t('project.annotationPage.loading')}
+        </EmptyState>
       )}
 
-      {canRenderWorkspace && (
-        <div className="space-y-4">
-          {currentStep == null ? (
-            <EmptyState>{t('project.annotationPage.emptySteps')}</EmptyState>
-          ) : (
-            <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
-              <div className="min-w-0 space-y-4">
-                <AnnotationGuidelinePanel
-                  isCollapsed={isGuidelineCollapsed}
-                  onToggleCollapsed={() => setIsGuidelineCollapsed((previous) => !previous)}
-                >
-                  <AnnotationGuidelineContent
-                    guidelinePdfAvailable={project?.guidelinePdfAvailable}
-                    guidelinePdfError={guidelinePdfError}
-                    guidelinePdfUrl={guidelinePdfUrl}
-                    guidelineText={project?.guidelineText}
-                  />
-                </AnnotationGuidelinePanel>
+      {loadErrorMessage.length > 0 && (
+        <EmptyState className="flex-none px-3.5" status="error">
+          {loadErrorMessage}
+        </EmptyState>
+      )}
 
-                <AnnotationSourcePanel
-                  annotationProjectType={annotationProjectType}
-                  csvSourceContent={
-                    <AnnotationCsvSourceContent
-                      annotationProjectType={annotationProjectType}
-                      annotationTargetColumn={annotationTargetColumn}
-                      csvLabelColumnValues={csvLabelColumnValues}
-                      csvTargetColumnValue={csvTargetColumnValue}
-                      currentStep={currentStep}
-                      isReviewMode={isReviewMode}
-                      nerLabelColorMap={nerLabelColorMap}
-                      nerSourceSelectionRef={nerSourceSelectionRef}
-                      nerTextSegments={nerTextSegments}
-                      onRemoveNerEntity={removeNerEntity}
-                    />
-                  }
-                  currentGlobalStepIndex={currentGlobalStepIndex}
-                  currentStep={currentStep}
-                  isReviewMode={isReviewMode}
-                  isSourceLoading={isSourceLoading}
-                  isWarningUpdating={isWarningUpdating}
-                  nerLabelColorMap={nerLabelColorMap}
-                  nerSourceSelectionRef={nerSourceSelectionRef}
-                  nerSourceText={nerSourceText}
-                  nerTextSegments={nerTextSegments}
-                  onRemoveNerEntity={removeNerEntity}
-                  onToggleWarning={handleToggleWarning}
-                  sourceFileName={sourceFileName}
-                  sourceLoadError={sourceLoadError}
-                  sourceMimeType={sourceMimeType}
-                  sourceTextContent={sourceTextContent}
-                  sourceUrl={sourceUrl}
-                  totalSteps={totalSteps}
-                />
-              </div>
+      {canRenderWorkspace && currentStep == null && (
+        <EmptyState className="flex-none px-3.5">
+          {t('project.annotationPage.emptySteps')}
+        </EmptyState>
+      )}
 
-              <AnnotationEditorSidebar
+      {canRenderWorkspace && currentStep != null && (
+        <div className="flex min-h-0 flex-1 gap-2.5 max-md:flex-col">
+          {/* On mobile this box disappears, so that the side panel goes between text and labels. */}
+          <div
+            className="flex min-w-0 flex-1 flex-col scroll-inset max-md:contents md:overflow-y-auto md:rounded-xl md:bg-card md:shadow-card"
+            ref={scrollContainerRef}
+          >
+            <AnnotationSourcePanel
+              annotationProjectType={annotationProjectType}
+              csvLabelColumnValues={csvLabelColumnValues}
+              csvTargetColumnValue={csvTargetColumnValue}
+              currentStep={currentStep}
+              isReviewMode={isReviewMode}
+              isSourceLoading={isSourceLoading}
+              isWarningUpdating={isWarningUpdating}
+              nerLabelColorMap={nerLabelColorMap}
+              nerSourceSelectionRef={nerSourceSelectionRef}
+              nerSourceText={nerSourceText}
+              nerTextSegments={nerTextSegments}
+              onRemoveNerEntity={removeNerEntity}
+              onToggleWarning={handleToggleWarning}
+              sourceFileName={sourceFileName}
+              sourceLoadError={sourceLoadError}
+              sourceMimeType={sourceMimeType}
+              sourceTextContent={sourceTextContent}
+              sourceUrl={sourceUrl}
+            />
+
+            <section
+              aria-label={t('project.annotationPage.annotationTitle')}
+              className="sticky bottom-4 z-20 mx-auto mb-4 w-[calc(100%-3rem)] max-w-7xl rounded-3xl p-3 glass-bar max-md:order-3 max-md:bottom-[calc(0.5rem+env(safe-area-inset-bottom))] max-md:mt-auto max-md:mb-2 max-md:w-[calc(100%-1rem)] max-md:rounded-4xl max-md:p-2.5"
+            >
+              <AnnotationEditor
                 activeNerLabel={activeNerLabel}
                 annotationProjectType={annotationProjectType}
-                classificationHeading={classificationHeading}
                 currentDraft={currentDraft}
                 currentStep={currentStep}
                 isReviewMode={isReviewMode}
@@ -158,27 +170,51 @@ export default function ProjectAnnotationPage() {
                 onActiveNerLabelChange={setActiveNerLabel}
                 onToggleLabel={toggleLabel}
                 onUpdateDraft={updateDraft}
-                project={project}
                 selectedLabels={selectedLabels}
               />
-            </div>
-          )}
+              <AnnotationFooterActions
+                areStepActionsDisabled={areStepActionsDisabled}
+                canMoveNext={canMoveNext}
+                canMovePrevious={canMovePrevious}
+                currentGlobalStepIndex={currentGlobalStepIndex}
+                isLastStep={isLastStep}
+                isSavingCurrentStep={isSavingCurrentStep}
+                onFinish={() => void handleFinishAction()}
+                onNext={() => void handleNextAction()}
+                onPrevious={() => void handlePreviousAction()}
+                savedChangesCount={savedChangesCount}
+                totalSteps={totalSteps}
+              />
+            </section>
+          </div>
+
+          <AnnotationSidePanel
+            entityList={
+              annotationProjectType === 'NER' ? (
+                <AnnotationEntityList
+                  entities={currentDraft.entities}
+                  isReviewMode={isReviewMode}
+                  nerLabelColorMap={nerLabelColorMap}
+                  onRemove={(entity) => removeNerEntity(currentStep, entity)}
+                />
+              ) : null
+            }
+            guideline={
+              <AnnotationGuidelineContent
+                guidelinePdfAvailable={project?.guidelinePdfAvailable}
+                guidelinePdfError={guidelinePdfError}
+                guidelinePdfUrl={guidelinePdfUrl}
+                guidelineText={project?.guidelineText}
+              />
+            }
+            isReviewMode={isReviewMode}
+            notes={currentDraft.notes}
+            onNotesChange={(notes) => updateDraft(currentStep, { notes })}
+            onViewChange={setSidePanelView}
+            view={sidePanelView}
+          />
         </div>
       )}
-
-      {hasRenderableStep && canRenderWorkspace && (
-        <AnnotationFooterActions
-          areStepActionsDisabled={areStepActionsDisabled}
-          canMoveNext={canMoveNext}
-          canMovePrevious={canMovePrevious}
-          isFirstStep={isFirstStep}
-          isLastStep={isLastStep}
-          isSavingCurrentStep={isSavingCurrentStep}
-          onFinish={() => void handleFinishAction()}
-          onNext={() => void handleNextAction()}
-          onPrevious={() => void handlePreviousAction()}
-        />
-      )}
-    </PageContainer>
+    </div>
   );
 }

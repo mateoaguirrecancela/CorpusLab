@@ -1,7 +1,4 @@
-import type {
-  ProjectAssignedSummary,
-  ProjectParticipantRole,
-} from '@/modules/project/shared/types/project';
+import type { ProjectAssignedSummary } from '@/modules/project/shared/types/project';
 
 export type ResearchGroupMemberRole = 'OWNER' | 'ADMIN' | 'ANNOTATOR';
 
@@ -75,7 +72,5 @@ export type ResearchGroupInvitation = {
   createdAt: string;
   expiresAt: string;
 };
-
-export type ResearchGroupProjectParticipantRole = ProjectParticipantRole;
 
 export type ResearchGroupAssignedProjectSummary = ProjectAssignedSummary;

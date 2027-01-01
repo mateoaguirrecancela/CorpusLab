@@ -1,7 +1,6 @@
 import axios from 'axios';
 import i18n, { getResolvedLanguage } from '@/app/config/i18n';
-import { SESSION_AUTH_TOKEN_STORAGE_KEY } from '@/modules/auth/constants/session';
-import { getSessionToken } from '@/modules/auth/services/sessionService';
+import { clearSession, getSessionToken } from '@/modules/auth/services/sessionService';
 
 export const api = axios.create({
   baseURL: '/api',
@@ -34,7 +33,7 @@ api.interceptors.response.use(
         : undefined;
 
     if (status === 401) {
-      localStorage.removeItem(SESSION_AUTH_TOKEN_STORAGE_KEY);
+      clearSession();
 
       if (globalThis.location.pathname !== '/auth/login') {
         globalThis.location.assign('/auth/login');

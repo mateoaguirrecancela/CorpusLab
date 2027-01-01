@@ -6,12 +6,10 @@ import {
   type UseEditProjectDialogParams,
 } from '@/modules/project/core/hooks/useEditProjectDialog';
 import {
-  useDeleteProjectMutation,
   useProjectAssignmentContextQuery,
   useUpdateProjectMutation,
 } from '@/modules/project/shared/hooks/useProjectQueries';
 import {
-  getDeleteProjectErrorMessage,
   getProjectAssignmentContextErrorMessage,
   getUpdateProjectErrorMessage,
 } from '@/modules/project/shared/services/projectService';
@@ -26,13 +24,11 @@ vi.mock('sonner', () => ({
 }));
 
 vi.mock('@/modules/project/shared/hooks/useProjectQueries', () => ({
-  useDeleteProjectMutation: vi.fn(),
   useProjectAssignmentContextQuery: vi.fn(),
   useUpdateProjectMutation: vi.fn(),
 }));
 
 vi.mock('@/modules/project/shared/services/projectService', () => ({
-  getDeleteProjectErrorMessage: vi.fn(() => 'delete-error'),
   getProjectAssignmentContextErrorMessage: vi.fn(() => 'assignment-context-error'),
   getUpdateProjectErrorMessage: vi.fn(() => 'update-error'),
 }));
@@ -48,7 +44,7 @@ const assignmentContext: ProjectAssignmentContext = {
 };
 
 const updateMutateAsync = vi.fn();
-const deleteMutateAsync = vi.fn();
+const onOpenChange = vi.fn();
 
 // A fresh object every call would change identity on every re-render (since
 // renderHook re-invokes its callback), which retriggers the hook's
@@ -62,6 +58,8 @@ function baseParams(
     initialDescription: 'desc',
     initialName: 'Project',
     initialParticipantAssignments: [{ userId: 9, iaaGroup: 'GROUP_A' }],
+    onOpenChange,
+    open: true,
     projectId: 10,
     ...overrides,
   };
@@ -69,15 +67,11 @@ function baseParams(
 
 beforeEach(() => {
   updateMutateAsync.mockReset().mockResolvedValue(undefined);
-  deleteMutateAsync.mockReset().mockResolvedValue(undefined);
+  onOpenChange.mockClear();
   vi.mocked(toast.error).mockClear();
   vi.mocked(toast.success).mockClear();
   vi.mocked(useUpdateProjectMutation).mockReturnValue({
     mutateAsync: updateMutateAsync,
-    isPending: false,
-  } as never);
-  vi.mocked(useDeleteProjectMutation).mockReturnValue({
-    mutateAsync: deleteMutateAsync,
     isPending: false,
   } as never);
   vi.mocked(useProjectAssignmentContextQuery).mockReturnValue({
@@ -118,7 +112,7 @@ describe('useEditProjectDialog', () => {
   });
 
   it('updates the project and closes the dialog on success', async () => {
-    const params = baseParams({ controlledOpen: true });
+    const params = baseParams();
     const { result } = renderHook(() => useEditProjectDialog(params));
     await waitFor(() => expect(result.current.members).toHaveLength(2));
     act(() => result.current.setName('New name'));
@@ -135,6 +129,7 @@ describe('useEditProjectDialog', () => {
         payload: expect.objectContaining({ name: 'New name' }),
       }),
     );
+    expect(onOpenChange).toHaveBeenCalledWith(false);
     expect(toast.success).toHaveBeenCalledWith('project.edit.updateSuccess');
   });
 
@@ -166,60 +161,16 @@ describe('useEditProjectDialog', () => {
     expect(toast.error).toHaveBeenCalledWith('update-error');
   });
 
-  it('deletes the project, notifies onDeleted, and shows a success toast', async () => {
-    const onDeleted = vi.fn();
-    const params = baseParams({ onDeleted });
-    const { result } = renderHook(() => useEditProjectDialog(params));
-
-    await act(async () => {
-      await result.current.handleDeleteProject();
-    });
-
-    expect(deleteMutateAsync).toHaveBeenCalledWith({ groupId: 1, projectId: 10 });
-    expect(onDeleted).toHaveBeenCalled();
-    expect(toast.success).toHaveBeenCalledWith('project.edit.deleteSuccess');
-  });
-
-  it('shows an error toast when deletion fails', async () => {
-    deleteMutateAsync.mockRejectedValue(new Error('boom'));
+  it('resets the form when closed', async () => {
     const params = baseParams();
-    const { result } = renderHook(() => useEditProjectDialog(params));
-
-    await act(async () => {
-      await result.current.handleDeleteProject();
-    });
-
-    expect(getDeleteProjectErrorMessage).toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledWith('delete-error');
-  });
-
-  it('ignores a second delete request while one is already in flight', async () => {
-    vi.mocked(useDeleteProjectMutation).mockReturnValue({
-      mutateAsync: deleteMutateAsync,
-      isPending: true,
-    } as never);
-    const params = baseParams();
-    const { result } = renderHook(() => useEditProjectDialog(params));
-
-    await act(async () => {
-      await result.current.handleDeleteProject();
-    });
-
-    expect(deleteMutateAsync).not.toHaveBeenCalled();
-  });
-
-  it('resets the form and closes the confirm-delete dialog when closed', async () => {
-    const params = baseParams();
-    const { result } = renderHook(() => useEditProjectDialog(params));
+    const { result, rerender } = renderHook(useEditProjectDialog, { initialProps: params });
     await waitFor(() => expect(result.current.members).toHaveLength(2));
     act(() => result.current.setName('New name'));
     await waitFor(() => expect(result.current.name).toBe('New name'));
-    act(() => result.current.setConfirmDeleteOpen(true));
 
-    act(() => result.current.handleOpenChange(false));
+    rerender({ ...params, open: false });
 
     await waitFor(() => expect(result.current.name).toBe('Project'));
-    expect(result.current.confirmDeleteOpen).toBe(false);
   });
 
   it('defaults a null initial description to an empty string', () => {
@@ -229,7 +180,7 @@ describe('useEditProjectDialog', () => {
     expect(result.current.description).toBe('');
   });
 
-  it('shows an error toast when the assignment context fails to load', () => {
+  it('returns the message, without a toast, when the assignable researchers cannot be loaded', () => {
     vi.mocked(useProjectAssignmentContextQuery).mockReturnValue({
       data: undefined,
       isLoading: false,
@@ -238,11 +189,10 @@ describe('useEditProjectDialog', () => {
     } as never);
     const params = baseParams();
 
-    renderHook(() => useEditProjectDialog(params));
+    const { result } = renderHook(() => useEditProjectDialog(params));
 
     expect(getProjectAssignmentContextErrorMessage).toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledWith('assignment-context-error', {
-      id: 'edit-project-assignment-context-1',
-    });
+    expect(result.current.membersErrorMessage).toBe('assignment-context-error');
+    expect(toast.error).not.toHaveBeenCalled();
   });
 });

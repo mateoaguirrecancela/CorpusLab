@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import {
@@ -11,6 +11,10 @@ import type { AnnotationStep, ProjectType } from '@/modules/project/shared/types
 import {
   ANNOTATION_PAGE_SIZE,
   annotationStepKey,
+  annotationValueToEditorValue,
+  annotationValueToLabels,
+  annotationValueToNerEntities,
+  annotationValueToNotes,
   buildAnnotationPayload,
   type AnnotationDraft,
   type PersistCurrentStepResult,
@@ -29,10 +33,13 @@ type UseAnnotationPersistenceParams = Readonly<{
 type UseAnnotationPersistenceResult = Readonly<{
   handleBackNavigation: () => Promise<boolean>;
   handleToggleWarning: () => Promise<void>;
+  hasUnsavedChanges: () => boolean;
   isSavingCurrentStep: boolean;
   isStepSavePending: boolean;
   isWarningUpdating: boolean;
   runAfterPersist: (onSuccess: () => void) => Promise<void>;
+  /** Changes each time that some changes are saved. Zero until the first time. */
+  savedChangesCount: number;
 }>;
 
 export function useAnnotationPersistence({
@@ -46,6 +53,9 @@ export function useAnnotationPersistence({
 }: UseAnnotationPersistenceParams): UseAnnotationPersistenceResult {
   const { t } = useTranslation();
   const [savingStepId, setSavingStepId] = useState<string | null>(null);
+  const [savedChangesCount, setSavedChangesCount] = useState(0);
+  // What was saved last: the step has it only after the next render, too late to leave the page.
+  const lastSavedRef = useRef<{ content: string; stepId: string } | null>(null);
   const saveProjectAnnotationStepMutation = useSaveProjectAnnotationStepMutation();
   const toggleProjectAnnotationWarningMutation = useToggleProjectAnnotationWarningMutation(
     annotationOffset,
@@ -56,23 +66,39 @@ export function useAnnotationPersistence({
     ANNOTATION_PAGE_SIZE,
   );
 
+  const buildPayload = ({ entities, labels, notes, value }: AnnotationDraft) =>
+    buildAnnotationPayload(annotationProjectType, value, notes, entities, labels);
+
+  const getSavedContent = (step: AnnotationStep): string => {
+    if (lastSavedRef.current?.stepId === annotationStepKey(step)) {
+      return lastSavedRef.current.content;
+    }
+
+    return JSON.stringify(
+      buildPayload({
+        entities: annotationValueToNerEntities(step.annotation),
+        labels: annotationValueToLabels(step.annotation, annotationProjectType),
+        notes: annotationValueToNotes(step.annotation),
+        value: annotationValueToEditorValue(step.annotation, annotationProjectType),
+      }),
+    );
+  };
+
+  const hasUnsavedChanges = () =>
+    !isReviewMode &&
+    currentStep !== null &&
+    JSON.stringify(buildPayload(getDraft(currentStep))) !== getSavedContent(currentStep);
+
   const persistCurrentStep = async (): Promise<PersistCurrentStepResult> => {
     if (isReviewMode) {
       return 'skipped';
     }
 
-    if (!currentStep) {
+    if (!currentStep || !hasUnsavedChanges()) {
       return 'skipped';
     }
 
-    const draft = getDraft(currentStep);
-    const payload = buildAnnotationPayload(
-      annotationProjectType,
-      draft.value,
-      draft.notes,
-      draft.entities,
-    );
-
+    const payload = buildPayload(getDraft(currentStep));
     const stepId = annotationStepKey(currentStep);
     setSavingStepId(stepId);
 
@@ -83,6 +109,9 @@ export function useAnnotationPersistence({
         stepIndex: currentStep.stepIndex,
         annotation: payload,
       });
+
+      lastSavedRef.current = { content: JSON.stringify(payload), stepId };
+      setSavedChangesCount((count) => count + 1);
 
       return 'saved';
     } catch (error) {
@@ -165,6 +194,7 @@ export function useAnnotationPersistence({
   return {
     handleBackNavigation,
     handleToggleWarning,
+    hasUnsavedChanges,
     isSavingCurrentStep:
       saveProjectAnnotationStepMutation.isPending && savingStepId === currentStepId,
     isStepSavePending: saveProjectAnnotationStepMutation.isPending,
@@ -172,5 +202,6 @@ export function useAnnotationPersistence({
       toggleProjectAnnotationWarningMutation.isPending ||
       resolveOwnProjectAnnotationWarningMutation.isPending,
     runAfterPersist,
+    savedChangesCount,
   };
 }

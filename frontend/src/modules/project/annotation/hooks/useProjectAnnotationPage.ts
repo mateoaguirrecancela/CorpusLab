@@ -1,6 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams, useSearchParams } from 'react-router';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useAnnotationDraft } from '@/modules/project/annotation/hooks/useAnnotationDraft';
 import { useAnnotationNavigation } from '@/modules/project/annotation/hooks/useAnnotationNavigation';
 import { useAnnotationPersistence } from '@/modules/project/annotation/hooks/useAnnotationPersistence';
@@ -8,6 +7,7 @@ import { useAnnotationWorkspace } from '@/modules/project/annotation/hooks/useAn
 import { useGuidelinePdf } from '@/modules/project/annotation/hooks/useGuidelinePdf';
 import { useNerSelection } from '@/modules/project/annotation/hooks/useNerSelection';
 import { useAnnotationSourcePreview } from '@/modules/project/annotation/hooks/useAnnotationSourcePreview';
+import { useSaveBeforeLeaving } from '@/modules/project/annotation/hooks/useSaveBeforeLeaving';
 import { useAnnotationUIStore } from '@/modules/project/annotation/stores/useAnnotationUIStore';
 import {
   findCsvColumnValue,
@@ -15,14 +15,12 @@ import {
   type CsvLabelColumnValue,
 } from '@/modules/project/annotation/utils/annotationPageUtils';
 import { isPositiveId } from '@/modules/project/shared/utils/projectFormUtils';
-import {
-  completionColor,
-  normalizeCompletionPercentage,
-} from '@/modules/project/shared/utils/projectUtils';
+import { normalizeCompletionPercentage } from '@/shared/utils/percentage';
 
 export function useProjectAnnotationPage() {
-  const { t } = useTranslation();
   const navigate = useNavigate();
+  // Where the project was opened from: it goes back with the user to the project page.
+  const { state: projectBackState } = useLocation();
   const { projectId } = useParams();
   const [searchParams] = useSearchParams();
 
@@ -47,14 +45,14 @@ export function useProjectAnnotationPage() {
     activeNerLabel,
     annotationOffset,
     hasResolvedResumeStep,
-    isGuidelineCollapsed,
     resetAnnotationUI,
     resumeGlobalStepIndex,
     setActiveNerLabel,
     setAnnotationOffset,
     setHasResolvedResumeStep,
-    setIsGuidelineCollapsed,
     setResumeGlobalStepIndex,
+    setSidePanelView,
+    sidePanelView,
   } = useAnnotationUIStore();
 
   const {
@@ -62,12 +60,14 @@ export function useProjectAnnotationPage() {
     annotationTargetColumn,
     annotationWorkspace,
     canRenderWorkspace,
+    detailErrorMessage,
     isAnnotationWorkspaceLoading,
     isProjectLoading,
     labels,
     project,
     reviewedParticipant,
     totalSteps,
+    workspaceErrorMessage,
   } = useAnnotationWorkspace({
     annotationOffset,
     isInvalidProjectId,
@@ -83,7 +83,6 @@ export function useProjectAnnotationPage() {
     currentStep,
     goToNextStep,
     goToPreviousStep,
-    isFirstStep,
     isLastStep,
   } = useAnnotationNavigation({
     annotationOffset,
@@ -115,7 +114,16 @@ export function useProjectAnnotationPage() {
   useEffect(() => {
     resetAnnotationUI();
     resetDrafts();
-  }, [numericProjectId, resetAnnotationUI, resetDrafts, reviewedParticipantUserId]);
+    if (reviewedParticipantUserId != null) {
+      setSidePanelView('notes');
+    }
+  }, [
+    numericProjectId,
+    resetAnnotationUI,
+    resetDrafts,
+    reviewedParticipantUserId,
+    setSidePanelView,
+  ]);
 
   const { guidelinePdfError, guidelinePdfUrl } = useGuidelinePdf(project);
 
@@ -142,10 +150,12 @@ export function useProjectAnnotationPage() {
   const {
     handleBackNavigation,
     handleToggleWarning,
+    hasUnsavedChanges,
     isSavingCurrentStep,
     isStepSavePending,
     isWarningUpdating,
     runAfterPersist,
+    savedChangesCount,
   } = useAnnotationPersistence({
     annotationOffset,
     annotationProjectType,
@@ -156,6 +166,8 @@ export function useProjectAnnotationPage() {
     reviewedParticipantUserId,
   });
 
+  useSaveBeforeLeaving({ hasUnsavedChanges, save: handleBackNavigation });
+
   const handlePreviousAction = async () => {
     await runAfterPersist(goToPreviousStep);
   };
@@ -165,13 +177,14 @@ export function useProjectAnnotationPage() {
   };
 
   const handleFinishAction = async () => {
-    await runAfterPersist(() => navigate(`/home/projects/${numericProjectId}`));
+    if (await handleBackNavigation()) {
+      navigate(`/home/projects/${numericProjectId}`, { state: projectBackState });
+    }
   };
 
   const completionPercentage = normalizeCompletionPercentage(
     annotationWorkspace?.completionPercentage ?? 0,
   );
-  const completionColors = completionColor(completionPercentage);
 
   const csvTargetColumnValue = useMemo(() => {
     if (!currentStep || !isCsvMimeType(currentStep.sourceMimeType)) {
@@ -212,16 +225,12 @@ export function useProjectAnnotationPage() {
       });
   }, [annotationTargetColumn, currentStep, labels]);
 
-  const hasRenderableStep = currentStep != null;
   const areStepActionsDisabled =
     isAnnotationWorkspaceLoading || (!isReviewMode && isStepSavePending);
   const shouldShowHeaderProgress = !isInvalidProjectId && canRenderWorkspace;
   const reviewedParticipantLabel = reviewedParticipant
     ? `${reviewedParticipant.firstName} ${reviewedParticipant.lastName}`
     : null;
-  const classificationHeading = isReviewMode
-    ? t('project.annotationPage.classificationTitle')
-    : `${t('project.annotationPage.classificationTitle')} *`;
 
   return {
     activeNerLabel,
@@ -232,8 +241,6 @@ export function useProjectAnnotationPage() {
     canMoveNext,
     canMovePrevious,
     canRenderWorkspace,
-    classificationHeading,
-    completionColors,
     completionPercentage,
     csvLabelColumnValues,
     csvTargetColumnValue,
@@ -247,10 +254,7 @@ export function useProjectAnnotationPage() {
     handleNextAction,
     handlePreviousAction,
     handleToggleWarning,
-    hasRenderableStep,
     isAnnotationWorkspaceLoading,
-    isFirstStep,
-    isGuidelineCollapsed,
     isInvalidProjectId,
     isLastStep,
     isProjectLoading,
@@ -259,6 +263,7 @@ export function useProjectAnnotationPage() {
     isSourceLoading,
     isWarningUpdating,
     labels,
+    loadErrorMessage: detailErrorMessage || workspaceErrorMessage,
     nerLabelColorMap,
     nerSourceSelectionRef,
     nerSourceText,
@@ -268,10 +273,12 @@ export function useProjectAnnotationPage() {
     removeNerEntity,
     reviewedParticipantLabel,
     reviewedParticipantUserId,
+    savedChangesCount,
     selectedLabels,
     setActiveNerLabel,
-    setIsGuidelineCollapsed,
+    setSidePanelView,
     shouldShowHeaderProgress,
+    sidePanelView,
     sourceFileName,
     sourceLoadError,
     sourceMimeType,

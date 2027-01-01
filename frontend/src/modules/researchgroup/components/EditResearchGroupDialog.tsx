@@ -1,32 +1,25 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { ConfirmDestructiveDialog } from '@/components/common/ConfirmDestructiveDialog';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from '@/components/ui/dialog';
 import { LoadingButton } from '@/components/common/LoadingButton';
 import { ResearchGroupFormFields } from '@/modules/researchgroup/components/ResearchGroupFormFields';
-import {
-  useDeleteResearchGroupMutation,
-  useUpdateResearchGroupMutation,
-} from '@/modules/researchgroup/hooks/useResearchGroupQueries';
+import { useUpdateResearchGroupMutation } from '@/modules/researchgroup/hooks/useResearchGroupQueries';
 import {
   createResearchGroupFormSchema,
   type ResearchGroupFormValues,
 } from '@/modules/researchgroup/schemas/researchGroupFormSchemas';
-import {
-  getDeleteGroupErrorMessage,
-  getUpdateGroupErrorMessage,
-} from '@/modules/researchgroup/services/researchGroupService';
+import { getUpdateGroupErrorMessage } from '@/modules/researchgroup/services/researchGroupService';
 import {
   buildResearchGroupFormValues,
   canSubmitResearchGroupForm,
@@ -38,22 +31,19 @@ type EditResearchGroupDialogProps = {
   groupId: number;
   initialName: string;
   initialDescription: string | null;
-  trigger: React.ReactNode;
-  showDeleteButton?: boolean;
-  onDeleted?: () => void;
+  onOpenChange: (open: boolean) => void;
+  open: boolean;
 };
 
 export function EditResearchGroupDialog({
   groupId,
   initialName,
   initialDescription,
-  trigger,
-  showDeleteButton = false,
-  onDeleted,
+  onOpenChange,
+  open,
 }: Readonly<EditResearchGroupDialogProps>) {
   const { t } = useTranslation();
   const updateGroupMutation = useUpdateResearchGroupMutation(groupId);
-  const deleteGroupMutation = useDeleteResearchGroupMutation(groupId);
   const researchGroupSchema = useMemo(() => createResearchGroupFormSchema(t), [t]);
   const defaultFormValues = useMemo<ResearchGroupFormValues>(
     () => buildResearchGroupFormValues(initialName, initialDescription),
@@ -71,12 +61,9 @@ export function EditResearchGroupDialog({
     reset,
     setValue,
   } = form;
-  const [open, setOpen] = useState(false);
-  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const name = useWatch({ control, name: 'name' });
   const description = useWatch({ control, name: 'description' });
   const isSaving = updateGroupMutation.isPending;
-  const isDeleting = deleteGroupMutation.isPending;
   const values = { description, name };
   const canSave = canSubmitResearchGroupForm({
     initialValues: defaultFormValues,
@@ -85,111 +72,58 @@ export function EditResearchGroupDialog({
     values,
   });
 
-  const resetForm = () => {
-    reset(defaultFormValues);
-  };
-
-  const handleOpenChange = (nextOpen: boolean) => {
-    resetForm();
-
-    if (!nextOpen) {
-      setConfirmDeleteOpen(false);
+  // It is opened from outside, so while closed it keeps the values of the group, saved ones included.
+  useEffect(() => {
+    if (!open) {
+      reset(defaultFormValues);
     }
-
-    setOpen(nextOpen);
-  };
+  }, [defaultFormValues, open, reset]);
 
   const submitForm = async (values: ResearchGroupFormValues) => {
     try {
       await updateGroupMutation.mutateAsync(toResearchGroupPayload(values));
-      setOpen(false);
-      resetForm();
-      toast.success(t('common.actions.saveChanges'));
+      onOpenChange(false);
+      toast.success(t('researchGroup.edit.updateSuccess'));
     } catch (error) {
       toast.error(getUpdateGroupErrorMessage(error));
     }
   };
 
-  const handleDeleteGroup = async () => {
-    if (isDeleting) {
-      return;
-    }
-
-    try {
-      await deleteGroupMutation.mutateAsync();
-      setConfirmDeleteOpen(false);
-      setOpen(false);
-      toast.success(t('researchGroup.edit.deleteSuccess'));
-      onDeleted?.();
-    } catch (error) {
-      toast.error(getDeleteGroupErrorMessage(error));
-    }
-  };
-
   return (
-    <>
-      <Dialog open={open} onOpenChange={handleOpenChange}>
-        <DialogTrigger render={trigger as React.JSX.Element} />
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>{t('researchGroup.edit.title')}</DialogTitle>
+        </DialogHeader>
 
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t('researchGroup.edit.title')}</DialogTitle>
-          </DialogHeader>
+        <ResearchGroupFormFields
+          description={description}
+          descriptionId="edit-group-description"
+          descriptionLabel={t('researchGroup.edit.descriptionLabel')}
+          errors={errors}
+          name={name}
+          nameId="edit-group-name"
+          nameLabel={t('researchGroup.edit.nameLabel')}
+          onDescriptionChange={(nextDescription) =>
+            setValue('description', nextDescription, DIRTY_VALIDATED_FIELD_OPTIONS)
+          }
+          onNameChange={(nextName) => setValue('name', nextName, DIRTY_VALIDATED_FIELD_OPTIONS)}
+        />
 
-          <ResearchGroupFormFields
-            description={description}
-            descriptionId="edit-group-description"
-            descriptionLabel={t('researchGroup.edit.descriptionLabel')}
-            descriptionPlaceholder={t('researchGroup.edit.descriptionPlaceholder')}
-            errors={errors}
-            name={name}
-            nameId="edit-group-name"
-            nameLabel={t('researchGroup.edit.nameLabel')}
-            namePlaceholder={t('researchGroup.edit.namePlaceholder')}
-            onDescriptionChange={(nextDescription) =>
-              setValue('description', nextDescription, DIRTY_VALIDATED_FIELD_OPTIONS)
-            }
-            onNameChange={(nextName) => setValue('name', nextName, DIRTY_VALIDATED_FIELD_OPTIONS)}
-          />
-
-          <DialogFooter>
-            {showDeleteButton ? (
-              <Button
-                disabled={isDeleting || isSaving}
-                onClick={() => {
-                  setOpen(false);
-                  setConfirmDeleteOpen(true);
-                }}
-                type="button"
-                variant="destructive"
-              >
-                {t('researchGroup.edit.delete')}
-              </Button>
-            ) : undefined}
-            <LoadingButton
-              disabled={!canSave}
-              isLoading={isSaving}
-              loadingLabel={t('common.actions.saving')}
-              onClick={() => void handleSubmit(submitForm)()}
-            >
-              {t('researchGroup.edit.submit')}
-            </LoadingButton>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      <ConfirmDestructiveDialog
-        confirmLabel={t('researchGroup.edit.delete')}
-        confirmingLabel={t('researchGroup.edit.deleting')}
-        description={t('researchGroup.edit.deleteConfirm', {
-          groupName: name.trim() || initialName,
-        })}
-        isConfirming={isDeleting}
-        onConfirm={handleDeleteGroup}
-        onOpenChange={setConfirmDeleteOpen}
-        open={confirmDeleteOpen}
-        title={t('researchGroup.edit.deleteTitle')}
-      />
-    </>
+        <DialogFooter>
+          <DialogClose render={<Button type="button" variant="outline" />}>
+            {t('common.actions.cancel')}
+          </DialogClose>
+          <LoadingButton
+            disabled={!canSave}
+            isLoading={isSaving}
+            loadingLabel={t('common.actions.saving')}
+            onClick={() => void handleSubmit(submitForm)()}
+          >
+            {t('researchGroup.edit.submit')}
+          </LoadingButton>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
