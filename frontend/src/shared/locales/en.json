@@ -5,6 +5,7 @@
     "actions": {
       "selectDate": "Select date",
       "cancel": "Cancel",
+      "close": "Close",
       "saveChanges": "Save changes",
       "saving": "Saving...",
       "goBack": "Go back",

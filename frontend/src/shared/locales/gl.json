@@ -5,6 +5,7 @@
     "actions": {
       "selectDate": "Seleccionar data",
       "cancel": "Cancelar",
+      "close": "Pechar",
       "saveChanges": "Gardar cambios",
       "saving": "Gardando...",
       "goBack": "Volver",

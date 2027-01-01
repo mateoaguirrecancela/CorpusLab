@@ -210,7 +210,7 @@ describe('InviteResearchGroupMemberDialog', () => {
       ).toHaveValue('a@b.com'),
     );
 
-    await user.click(screen.getByRole('button', { name: 'Close' }));
+    await user.click(screen.getByRole('button', { name: 'common.actions.close' }));
     await user.click(screen.getByRole('button', { name: 'Open' }));
 
     expect(screen.getByLabelText('researchGroup.invite.emailLabel', { exact: false })).toHaveValue(

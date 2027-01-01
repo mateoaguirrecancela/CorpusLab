@@ -106,7 +106,7 @@ describe('ConfirmDestructiveDialog', () => {
         title="Delete project"
       />,
     );
-    expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'common.actions.close' })).toBeInTheDocument();
 
     rerender(
       <ConfirmDestructiveDialog
@@ -120,6 +120,6 @@ describe('ConfirmDestructiveDialog', () => {
       />,
     );
 
-    expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'common.actions.close' })).not.toBeInTheDocument();
   });
 });
