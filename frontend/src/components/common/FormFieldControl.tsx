@@ -54,7 +54,11 @@ type SelectControlProps = {
 
 type CustomControlProps = {
   controlType: 'custom';
-  renderControl: (props: { 'aria-invalid': boolean; id: string }) => ReactNode;
+  renderControl: (props: {
+    'aria-describedby'?: string;
+    'aria-invalid': boolean;
+    id: string;
+  }) => ReactNode;
 };
 
 type FormFieldControlProps =
@@ -68,12 +72,18 @@ export function FormFieldControl(props: FormFieldControlProps) {
   const { className, id, label, message, optional, required } = props;
   const { t } = useTranslation();
   const isInvalid = Boolean(message);
+  const errorId = `${id}-error`;
+  // So that a screen reader says what is wrong when the field is focused.
+  const errorProps = {
+    'aria-describedby': isInvalid ? errorId : undefined,
+    'aria-invalid': isInvalid,
+  };
 
   function renderControl() {
     if (props.controlType === 'textarea') {
       return (
         <Textarea
-          aria-invalid={isInvalid}
+          {...errorProps}
           id={id}
           onChange={(event) => props.onValueChange(event.currentTarget.value)}
           value={props.value}
@@ -85,7 +95,7 @@ export function FormFieldControl(props: FormFieldControlProps) {
     if (props.controlType === 'select') {
       return (
         <OptionSelect
-          aria-invalid={isInvalid}
+          {...errorProps}
           id={id}
           onValueChange={props.onValueChange}
           options={props.options}
@@ -96,7 +106,7 @@ export function FormFieldControl(props: FormFieldControlProps) {
     }
 
     if (props.controlType === 'custom') {
-      return props.renderControl({ 'aria-invalid': isInvalid, id });
+      return props.renderControl({ ...errorProps, id });
     }
 
     const inputType = props.inputType ?? 'text';
@@ -109,7 +119,7 @@ export function FormFieldControl(props: FormFieldControlProps) {
       return (
         <div className="relative">
           <Input
-            aria-invalid={isInvalid}
+            {...errorProps}
             id={id}
             onChange={(event) => props.onValueChange(event.currentTarget.value)}
             type={isPasswordVisible ? 'text' : 'password'}
@@ -132,7 +142,7 @@ export function FormFieldControl(props: FormFieldControlProps) {
 
     return (
       <Input
-        aria-invalid={isInvalid}
+        {...errorProps}
         id={id}
         onChange={(event) => props.onValueChange(event.currentTarget.value)}
         type={inputType}
@@ -154,7 +164,7 @@ export function FormFieldControl(props: FormFieldControlProps) {
         </span>
       </FieldLabel>
       {renderControl()}
-      <FieldError>{message}</FieldError>
+      <FieldError id={errorId}>{message}</FieldError>
     </Field>
   );
 }

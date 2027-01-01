@@ -11,6 +11,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 const CALENDAR_LOCALES: Record<string, Locale> = { es, gl };
 
 type DatePickerProps = Readonly<{
+  'aria-describedby'?: string;
   'aria-invalid'?: boolean;
   id: string;
   maxDate?: Date;
@@ -30,6 +31,7 @@ export function DatePicker({
   maxDate,
   onValueChange,
   value,
+  'aria-describedby': describedBy,
   'aria-invalid': isInvalid,
 }: DatePickerProps) {
   const { i18n, t } = useTranslation();
@@ -43,6 +45,7 @@ export function DatePicker({
       <PopoverTrigger
         render={
           <Button
+            aria-describedby={describedBy}
             aria-invalid={isInvalid}
             className="h-11 justify-between rounded-md border-input bg-card px-3 text-base font-normal shadow-none! active:not-aria-[haspopup]:scale-100 md:h-9 md:text-sm dark:bg-card data-[empty=true]:text-muted-foreground"
             data-empty={!date}

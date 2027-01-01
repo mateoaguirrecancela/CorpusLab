@@ -21,6 +21,7 @@ type OptionSelectProps = Readonly<{
   autoFocus?: boolean;
   disabled?: boolean;
   required?: boolean;
+  'aria-describedby'?: string;
   'aria-invalid'?: boolean;
   'aria-label'?: string;
 }>;
