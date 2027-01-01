@@ -151,7 +151,9 @@ export function ProjectDetailHeaderActions({
 
               <DeleteProjectDialog
                 groupId={project.researchGroupId}
-                onDeleted={() => navigate(`/home/research-groups/${project.researchGroupId}`)}
+                onDeleted={() =>
+                  navigate(`/home/research-groups/${project.researchGroupId}`, { replace: true })
+                }
                 onOpenChange={setDeleteOpen}
                 open={deleteOpen}
                 projectId={project.id}

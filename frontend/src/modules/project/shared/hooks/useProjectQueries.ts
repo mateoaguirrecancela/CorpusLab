@@ -83,11 +83,13 @@ export function useDeleteProjectMutation() {
   return useMutation({
     mutationFn: ({ groupId, projectId }: DeleteProjectMutationInput) =>
       deleteProject(groupId, projectId),
-    onSuccess: (_, variables) => {
-      invalidateProjectWriteQueries(queryClient, {
-        groupId: variables.groupId,
-        projectId: variables.projectId,
+    onSuccess: (_, { groupId, projectId }) => {
+      // Its page is still open, and loading the project again would only return an error.
+      void queryClient.invalidateQueries({
+        queryKey: projectQueryKeys.detail(projectId),
+        refetchType: 'none',
       });
+      invalidateProjectWriteQueries(queryClient, { groupId });
     },
   });
 }

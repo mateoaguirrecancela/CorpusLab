@@ -62,7 +62,8 @@ export function invalidateResearchGroupWriteQueries(
 ): void {
   invalidateQueryKeys(queryClient, [
     researchGroupQueryKeys.all,
-    ...(groupId ? [researchGroupQueryKeys.detail(groupId)] : []),
+    dashboardQueryKeys.all,
+    ...(groupId ? [projectQueryKeys.assignmentContext(groupId)] : []),
   ]);
 }
 
@@ -72,17 +73,15 @@ export function invalidateResearchGroupProjectMembershipQueries(
 ): void {
   invalidateQueryKeys(queryClient, [
     researchGroupQueryKeys.all,
-    researchGroupQueryKeys.detail(groupId),
+    dashboardQueryKeys.all,
+    projectQueryKeys.assignmentContext(groupId),
     projectQueryKeys.assignedByGroup(groupId),
     projectQueryKeys.myAssigned(),
   ]);
 }
 
 export function invalidateResearchGroupInvitationQueries(queryClient: QueryClient): void {
-  invalidateQueryKeys(queryClient, [
-    researchGroupQueryKeys.all,
-    researchGroupQueryKeys.invitations,
-  ]);
+  invalidateQueryKeys(queryClient, [researchGroupQueryKeys.all, dashboardQueryKeys.all]);
 }
 
 export function invalidateNotificationChangeQueries(queryClient: QueryClient): void {

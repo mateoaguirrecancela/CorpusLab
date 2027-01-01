@@ -1,7 +1,14 @@
 import { QueryClient, QueryObserver } from '@tanstack/react-query';
 import { describe, expect, it, vi } from 'vitest';
-import { invalidateProjectAnnotationSaveQueries } from '@/app/config/queryInvalidation';
+import {
+  invalidateProjectAnnotationSaveQueries,
+  invalidateResearchGroupInvitationQueries,
+  invalidateResearchGroupProjectMembershipQueries,
+  invalidateResearchGroupWriteQueries,
+} from '@/app/config/queryInvalidation';
+import { dashboardQueryKeys } from '@/modules/dashboard/queryKeys';
 import { projectQueryKeys } from '@/modules/project/shared/queryKeys';
+import { researchGroupQueryKeys } from '@/modules/researchgroup/queryKeys';
 
 describe('invalidateProjectAnnotationSaveQueries', () => {
   it('marks as outdated the project and the lists of its group, but not other projects', () => {
@@ -35,5 +42,36 @@ describe('invalidateProjectAnnotationSaveQueries', () => {
 
     expect(queryFn).not.toHaveBeenCalled();
     unsubscribe();
+  });
+});
+
+describe('research group changes', () => {
+  const keys = [
+    researchGroupQueryKeys.detail(3),
+    researchGroupQueryKeys.invitations,
+    dashboardQueryKeys.metrics,
+    projectQueryKeys.assignmentContext(3),
+  ];
+
+  it.each([
+    ['saving', (client: QueryClient) => invalidateResearchGroupWriteQueries(client, 3), true],
+    [
+      'removing a member',
+      (client: QueryClient) => invalidateResearchGroupProjectMembershipQueries(client, 3),
+      true,
+    ],
+    ['joining', invalidateResearchGroupInvitationQueries, false],
+  ])('marks as outdated what depends on the group when %s', (_, invalidate, changesMembers) => {
+    const queryClient = new QueryClient();
+    keys.forEach((key) => queryClient.setQueryData(key, {}));
+
+    invalidate(queryClient);
+
+    expect(keys.map((key) => queryClient.getQueryState(key)?.isInvalidated)).toEqual([
+      true,
+      true,
+      true,
+      changesMembers,
+    ]);
   });
 });

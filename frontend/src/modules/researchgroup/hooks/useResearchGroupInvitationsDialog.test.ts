@@ -193,4 +193,21 @@ describe('useResearchGroupInvitationsDialog', () => {
 
     await waitFor(() => expect(result.current.invitationCode).toBe(''));
   });
+
+  it('marks the invitation being declined, not the one accepted before', () => {
+    vi.mocked(useAcceptResearchGroupInvitationMutation).mockReturnValue({
+      mutateAsync: acceptMutateAsync,
+      isPending: false,
+      variables: 1,
+    } as never);
+    vi.mocked(useDeclineResearchGroupInvitationMutation).mockReturnValue({
+      mutateAsync: declineMutateAsync,
+      isPending: true,
+      variables: 2,
+    } as never);
+
+    const { result } = renderHook(() => useResearchGroupInvitationsDialog());
+
+    expect(result.current.pendingInvitationId).toBe(2);
+  });
 });

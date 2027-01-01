@@ -87,7 +87,7 @@ export function useResearchGroupDetailPage(): ResearchGroupDetailPageState {
         navigate(`/home/projects/create?groupId=${group.id}`);
       }
     },
-    deleteGroup: () => navigate('/home/research-groups'),
+    deleteGroup: () => navigate('/home/research-groups', { replace: true }),
     loadMoreProjects: () => {
       void fetchNextProjectsPage();
     },

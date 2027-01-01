@@ -20,6 +20,11 @@ import rgEn from '@/modules/researchgroup/locales/en.json';
 import rgEs from '@/modules/researchgroup/locales/es.json';
 import rgGl from '@/modules/researchgroup/locales/gl.json';
 
+// index.html cannot know the language that will be shown.
+i18n.on('languageChanged', () => {
+  document.documentElement.lang = getResolvedLanguage();
+});
+
 void i18n
   .use(LanguageDetector)
   .use(initReactI18next)

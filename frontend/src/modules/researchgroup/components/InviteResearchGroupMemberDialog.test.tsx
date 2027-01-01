@@ -227,4 +227,15 @@ describe('InviteResearchGroupMemberDialog', () => {
 
     expect(screen.getByRole('button', { name: 'common.actions.saving' })).toBeDisabled();
   });
+
+  it('links the label of the code to its button', async () => {
+    await openDialog();
+
+    expect(
+      screen.getByText('researchGroup.detail.invitationCode').closest('label'),
+    ).toHaveAttribute(
+      'for',
+      screen.getByRole('button', { name: 'researchGroup.detail.copyCode' }).id,
+    );
+  });
 });

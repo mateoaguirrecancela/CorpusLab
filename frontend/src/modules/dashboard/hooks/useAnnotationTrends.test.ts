@@ -115,4 +115,14 @@ describe('useAnnotationTrends', () => {
     expect(getAnnotationTrendsErrorMessage).toHaveBeenCalled();
     expect(result.current.errorMessage).toBe('trends-error');
   });
+
+  it('shows the day of the data west of Greenwich too', () => {
+    vi.stubEnv('TZ', 'America/Bogota');
+    mockQuery({ data: response });
+
+    const { result } = renderHook(() => useAnnotationTrends());
+
+    expect(result.current.data.map(({ dayLabel }) => dayLabel)).toEqual(['Mon', 'Tue']);
+    vi.unstubAllEnvs();
+  });
 });

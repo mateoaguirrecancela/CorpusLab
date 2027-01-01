@@ -127,7 +127,7 @@ export function InviteResearchGroupMemberDialog({
             controlType="custom"
             id="invite-member-code"
             label={t('researchGroup.detail.invitationCode')}
-            renderControl={() => (
+            renderControl={({ id }) => (
               <button
                 aria-label={t('researchGroup.detail.copyCode')}
                 className={cn(
@@ -135,6 +135,7 @@ export function InviteResearchGroupMemberDialog({
                   FIELD_HEIGHT,
                   'flex items-center justify-between gap-1.5 bg-muted font-medium hover:bg-border',
                 )}
+                id={id}
                 onClick={() => void handleCopyInvitationCode()}
                 type="button"
               >

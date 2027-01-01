@@ -24,6 +24,7 @@ import {
   type InviteResearchGroupMemberPayload,
   type UpdateResearchGroupPayload,
 } from '@/modules/researchgroup/types/researchGroup';
+import { projectQueryKeys } from '@/modules/project/shared/queryKeys';
 import { researchGroupQueryKeys } from '@/modules/researchgroup/queryKeys';
 
 export function useResearchGroupsQuery() {
@@ -76,6 +77,9 @@ export function useDeleteResearchGroupMutation(groupId: number) {
   return useMutation({
     mutationFn: () => deleteResearchGroup(groupId),
     onSuccess: () => {
+      // Its page is still open, and loading the group again would only return an error.
+      queryClient.removeQueries({ queryKey: researchGroupQueryKeys.detail(groupId) });
+      queryClient.removeQueries({ queryKey: projectQueryKeys.assignedByGroup(groupId) });
       invalidateResearchGroupProjectMembershipQueries(queryClient, groupId);
     },
   });

@@ -34,6 +34,8 @@ export function formatProfileBirth(value: string | null, language: string): stri
     day: '2-digit',
     fallback: value,
     month: 'long',
+    // The date has no time, so it is read as UTC: another zone could show the day before.
+    timeZone: 'UTC',
     year: 'numeric',
   });
 }

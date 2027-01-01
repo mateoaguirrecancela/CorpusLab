@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { type TFunction } from 'i18next';
 import {
   formatProfileBirth,
@@ -48,5 +48,12 @@ describe('formatProfileBirth', () => {
 
   it('formats a valid date', () => {
     expect(formatProfileBirth('2000-01-01', 'en')).not.toBe('2000-01-01');
+  });
+
+  it('shows the same day west of Greenwich', () => {
+    vi.stubEnv('TZ', 'America/Bogota');
+
+    expect(formatProfileBirth('2000-05-10', 'en')).toBe('May 10, 2000');
+    vi.unstubAllEnvs();
   });
 });

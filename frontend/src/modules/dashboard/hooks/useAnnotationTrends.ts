@@ -29,7 +29,7 @@ const ALL_GROUPS_FILTER = 'all';
 const EMPTY_SERIES: AnnotationTrendSeries[] = [];
 
 function formatTrendDayLabel(isoDate: string, locale: string): string {
-  return new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(
+  return new Intl.DateTimeFormat(locale, { timeZone: 'UTC', weekday: 'short' }).format(
     new Date(`${isoDate}T00:00:00Z`),
   );
 }

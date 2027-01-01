@@ -10,6 +10,9 @@ import {
 } from '@/modules/project/shared/components/UploadDropzone';
 import { GUIDELINE_PDF_ACCEPT } from '@/modules/project/setup/utils/projectSetupGuidelineUtils';
 
+const TEXT_ERROR_ID = 'project-guideline-text-error';
+const PDF_ERROR_ID = 'project-guideline-pdf-error';
+
 type GuidelineMode = 'TEXT' | 'PDF';
 
 type ProjectSetupGuidelineSectionProps = Readonly<{
@@ -49,6 +52,7 @@ export function ProjectSetupGuidelineSection({
       <TabsContent value="TEXT">
         <Field data-invalid={Boolean(guidelineTextErrorMessage)}>
           <Textarea
+            aria-describedby={guidelineTextErrorMessage ? TEXT_ERROR_ID : undefined}
             aria-invalid={Boolean(guidelineTextErrorMessage)}
             aria-label={t('project.create.guidelineSectionTitle')}
             className="max-h-none min-h-80 leading-relaxed"
@@ -58,7 +62,7 @@ export function ProjectSetupGuidelineSection({
             required
             value={guidelineText}
           />
-          <FieldError>{guidelineTextErrorMessage}</FieldError>
+          <FieldError id={TEXT_ERROR_ID}>{guidelineTextErrorMessage}</FieldError>
         </Field>
       </TabsContent>
 
@@ -70,13 +74,14 @@ export function ProjectSetupGuidelineSection({
         ) : (
           <UploadDropzone
             accept={GUIDELINE_PDF_ACCEPT}
+            errorId={guidelinePdfErrorMessage ? PDF_ERROR_ID : undefined}
             onFilesChange={onGuidelinePdfSelected}
             onFilesRejected={onGuidelinePdfRejected}
             title={t('project.create.guidelineUploadTitle')}
           />
         )}
 
-        <FieldError>{guidelinePdfErrorMessage}</FieldError>
+        <FieldError id={PDF_ERROR_ID}>{guidelinePdfErrorMessage}</FieldError>
       </TabsContent>
     </Tabs>
   );

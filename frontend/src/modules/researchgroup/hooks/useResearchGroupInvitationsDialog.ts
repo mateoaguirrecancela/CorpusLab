@@ -26,10 +26,7 @@ import {
   DIRTY_VALIDATED_FIELD_OPTIONS,
   toJoinByCodePayload,
 } from '@/modules/researchgroup/utils/researchGroupForm';
-import {
-  getInvitationListStatus,
-  getPendingInvitationId,
-} from '@/modules/researchgroup/utils/researchGroupInvitations';
+import { getInvitationListStatus } from '@/modules/researchgroup/utils/researchGroupInvitations';
 
 type InvitationActionConfig = {
   invitationId: number;
@@ -72,10 +69,10 @@ export function useResearchGroupInvitationsDialog() {
     isError: errorMessage.length > 0,
     isLoading,
   });
-  const pendingInvitationId = getPendingInvitationId(
-    acceptInvitationMutation.variables,
-    declineInvitationMutation.variables,
-  );
+  // A finished mutation keeps its variables, so only the one in progress counts.
+  const pendingInvitationId = [acceptInvitationMutation, declineInvitationMutation].find(
+    (mutation) => mutation.isPending,
+  )?.variables;
   const canJoinByCode = canSubmitJoinByCode({
     invitationCode,
     isPending: joinByCodeMutation.isPending,

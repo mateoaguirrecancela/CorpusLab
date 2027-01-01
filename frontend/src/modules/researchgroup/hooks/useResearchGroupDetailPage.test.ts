@@ -150,4 +150,14 @@ describe('useResearchGroupDetailPage', () => {
 
     expect(fetchNextProjectsPage).toHaveBeenCalled();
   });
+
+  it('leaves the deleted group out of the browser history', () => {
+    mockDetailQuery();
+    mockProjectsQuery();
+    const { result } = renderHook(() => useResearchGroupDetailPage());
+
+    result.current.deleteGroup();
+
+    expect(navigateMock).toHaveBeenCalledWith('/home/research-groups', { replace: true });
+  });
 });

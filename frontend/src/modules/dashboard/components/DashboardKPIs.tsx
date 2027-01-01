@@ -55,7 +55,7 @@ function formatMetricValue(value: number, locale: string): string {
 }
 
 function getTrendClassName(metricKind: DashboardMetricKind, trend: DashboardMetricTrend): string {
-  if (trend.direction === 'neutral') {
+  if (trend.direction !== 'up') {
     return '';
   }
 

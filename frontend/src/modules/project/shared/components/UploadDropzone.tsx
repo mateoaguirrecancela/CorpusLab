@@ -9,6 +9,8 @@ export type UploadDropzoneFileRejection = FileRejection;
 type UploadDropzoneProps = Readonly<{
   accept: Accept;
   description?: string;
+  /** Element with the error of this field, when there is one. */
+  errorId?: string;
   multiple?: boolean;
   onFilesChange: (files: File[]) => void;
   onFilesRejected?: (fileRejections: FileRejection[]) => void;
@@ -18,6 +20,7 @@ type UploadDropzoneProps = Readonly<{
 export function UploadDropzone({
   accept,
   description,
+  errorId,
   multiple = false,
   onFilesChange,
   onFilesRejected,
@@ -44,7 +47,8 @@ export function UploadDropzone({
     });
 
   const rootProps = getRootProps({
-    'aria-describedby': description ? descriptionId : undefined,
+    'aria-describedby':
+      [description && descriptionId, errorId].filter(Boolean).join(' ') || undefined,
     'aria-label': title,
     className: cn(
       'flex min-h-32 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-input bg-card/60 px-6 py-4 text-center transition-colors outline-none',

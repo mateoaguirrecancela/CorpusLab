@@ -23,10 +23,3 @@ export function getInvitationListStatus({
 
   return invitations.length > 0 ? 'ready' : 'empty';
 }
-
-export function getPendingInvitationId(
-  acceptingInvitationId: number | undefined,
-  decliningInvitationId: number | undefined,
-): number | undefined {
-  return acceptingInvitationId ?? decliningInvitationId;
-}
