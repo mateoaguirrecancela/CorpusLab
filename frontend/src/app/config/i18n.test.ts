@@ -17,4 +17,17 @@ describe('i18n', () => {
 
     expect(document.documentElement.lang).toBe(shownLanguage);
   });
+
+  it.each([
+    ['en', 'Across 1 research group', 'Across 1 assigned project'],
+    ['es', 'En 1 grupo de investigación', 'En 1 proyecto asignado'],
+    ['gl', 'En 1 grupo de investigación', 'En 1 proxecto asignado'],
+  ])('uses the singular in the dashboard in %s', async (language, groups, projects) => {
+    await i18n.changeLanguage(language);
+
+    expect(i18n.t('home.dashboard.kpis.activeProjects.supportingText', { count: 1 })).toBe(groups);
+    expect(i18n.t('home.dashboard.kpis.pendingAnnotations.supportingText', { count: 1 })).toBe(
+      projects,
+    );
+  });
 });

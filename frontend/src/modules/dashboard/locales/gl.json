@@ -26,7 +26,8 @@
       "kpis": {
         "activeProjects": {
           "title": "Proxectos activos",
-          "supportingText": "En {{count}} grupos de investigación"
+          "supportingText_one": "En {{count}} grupo de investigación",
+          "supportingText_other": "En {{count}} grupos de investigación"
         },
         "annotationsToday": {
           "title": "Anotacións de hoxe",
@@ -36,7 +37,8 @@
         },
         "pendingAnnotations": {
           "title": "Anotacións pendentes",
-          "supportingText": "En {{count}} proxectos asignados"
+          "supportingText_one": "En {{count}} proxecto asignado",
+          "supportingText_other": "En {{count}} proxectos asignados"
         },
         "openAlerts": {
           "title": "Alertas abertas",

@@ -26,7 +26,8 @@
       "kpis": {
         "activeProjects": {
           "title": "Active projects",
-          "supportingText": "Across {{count}} research groups"
+          "supportingText_one": "Across {{count}} research group",
+          "supportingText_other": "Across {{count}} research groups"
         },
         "annotationsToday": {
           "title": "Annotations today",
@@ -36,7 +37,8 @@
         },
         "pendingAnnotations": {
           "title": "Pending annotations",
-          "supportingText": "Across {{count}} assigned projects"
+          "supportingText_one": "Across {{count}} assigned project",
+          "supportingText_other": "Across {{count}} assigned projects"
         },
         "openAlerts": {
           "title": "Open alerts",
