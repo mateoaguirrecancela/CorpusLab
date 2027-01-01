@@ -1,4 +1,3 @@
-import { type ReactElement, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FormFieldControl } from '@/components/common/FormFieldControl';
 import { Button } from '@/components/ui/button';
@@ -9,7 +8,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from '@/components/ui/dialog';
 import { LoadingButton } from '@/components/common/LoadingButton';
 import { ProjectAssignmentMembersList } from '@/modules/project/participants/components/ProjectAssignmentMembersList';
@@ -22,9 +20,8 @@ type EditProjectDialogProps = Readonly<{
   initialName: string;
   initialDescription: string | null;
   initialParticipantAssignments: ProjectParticipantAssignment[];
-  trigger?: ReactNode;
-  open?: boolean;
-  onOpenChange?: (open: boolean) => void;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 }>;
 
 export function EditProjectDialog({
@@ -33,8 +30,7 @@ export function EditProjectDialog({
   initialName,
   initialDescription,
   initialParticipantAssignments,
-  trigger,
-  open: controlledOpen,
+  open,
   onOpenChange,
 }: EditProjectDialogProps) {
   const { t } = useTranslation();
@@ -44,31 +40,27 @@ export function EditProjectDialog({
     creatorUserId,
     description,
     errors,
-    handleOpenChange,
     handleUpdateProject,
     isLoadingMembers,
     isUpdating,
     members,
     membersErrorMessage,
     name,
-    open,
     setDescription,
     setName,
     toggleSelection,
   } = useEditProjectDialog({
-    controlledOpen,
     groupId,
     initialDescription,
     initialName,
     initialParticipantAssignments,
     onOpenChange,
+    open,
     projectId,
   });
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      {trigger ? <DialogTrigger render={trigger as ReactElement} /> : undefined}
-
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>{t('project.edit.title')}</DialogTitle>

@@ -44,6 +44,7 @@ const assignmentContext: ProjectAssignmentContext = {
 };
 
 const updateMutateAsync = vi.fn();
+const onOpenChange = vi.fn();
 
 // A fresh object every call would change identity on every re-render (since
 // renderHook re-invokes its callback), which retriggers the hook's
@@ -57,6 +58,8 @@ function baseParams(
     initialDescription: 'desc',
     initialName: 'Project',
     initialParticipantAssignments: [{ userId: 9, iaaGroup: 'GROUP_A' }],
+    onOpenChange,
+    open: true,
     projectId: 10,
     ...overrides,
   };
@@ -64,6 +67,7 @@ function baseParams(
 
 beforeEach(() => {
   updateMutateAsync.mockReset().mockResolvedValue(undefined);
+  onOpenChange.mockClear();
   vi.mocked(toast.error).mockClear();
   vi.mocked(toast.success).mockClear();
   vi.mocked(useUpdateProjectMutation).mockReturnValue({
@@ -108,7 +112,7 @@ describe('useEditProjectDialog', () => {
   });
 
   it('updates the project and closes the dialog on success', async () => {
-    const params = baseParams({ controlledOpen: true });
+    const params = baseParams();
     const { result } = renderHook(() => useEditProjectDialog(params));
     await waitFor(() => expect(result.current.members).toHaveLength(2));
     act(() => result.current.setName('New name'));
@@ -125,6 +129,7 @@ describe('useEditProjectDialog', () => {
         payload: expect.objectContaining({ name: 'New name' }),
       }),
     );
+    expect(onOpenChange).toHaveBeenCalledWith(false);
     expect(toast.success).toHaveBeenCalledWith('project.edit.updateSuccess');
   });
 
@@ -158,12 +163,12 @@ describe('useEditProjectDialog', () => {
 
   it('resets the form when closed', async () => {
     const params = baseParams();
-    const { result } = renderHook(() => useEditProjectDialog(params));
+    const { result, rerender } = renderHook(useEditProjectDialog, { initialProps: params });
     await waitFor(() => expect(result.current.members).toHaveLength(2));
     act(() => result.current.setName('New name'));
     await waitFor(() => expect(result.current.name).toBe('New name'));
 
-    act(() => result.current.handleOpenChange(false));
+    rerender({ ...params, open: false });
 
     await waitFor(() => expect(result.current.name).toBe('Project'));
   });

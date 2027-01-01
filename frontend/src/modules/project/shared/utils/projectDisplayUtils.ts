@@ -2,7 +2,6 @@ import {
   type ProjectParticipantRole,
   type ProjectType,
 } from '@/modules/project/shared/types/project';
-import { isCsvFile as isCsvFileByNameAndMimeType } from '@/modules/project/shared/utils/projectFileUtils';
 
 export function projectTypeI18nKey(type: ProjectType): string {
   const map: Record<ProjectType, string> = {
@@ -41,8 +40,4 @@ export function formatFileSize(bytes: number): string {
   }
 
   return `${value.toFixed(1)} ${units[unitIndex]}`;
-}
-
-export function isCsvFile(mimeType: string, fileName: string): boolean {
-  return isCsvFileByNameAndMimeType(fileName, mimeType);
 }

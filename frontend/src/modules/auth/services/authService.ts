@@ -125,7 +125,7 @@ export function getUpdateProfileErrorMessage(error: unknown): string {
   return getAuthErrorMessage(error, 'updateProfile');
 }
 
-export function getOAuthAuthorizationUrl(provider: OAuthProvider): string {
+function getOAuthAuthorizationUrl(provider: OAuthProvider): string {
   return `/oauth2/authorization/${provider}`;
 }
 

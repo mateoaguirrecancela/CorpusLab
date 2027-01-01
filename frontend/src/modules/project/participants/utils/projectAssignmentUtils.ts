@@ -4,8 +4,11 @@ import {
   type ProjectParticipantAssignmentGroup,
 } from '@/modules/project/shared/types/project';
 
-export const PROJECT_ASSIGNMENT_GROUP_SEQUENCE: ReadonlyArray<ProjectParticipantAssignmentGroup | null> =
-  ['GROUP_A', 'GROUP_B', null];
+const PROJECT_ASSIGNMENT_GROUP_SEQUENCE: ReadonlyArray<ProjectParticipantAssignmentGroup | null> = [
+  'GROUP_A',
+  'GROUP_B',
+  null,
+];
 
 export type AssignmentByUserId = Record<string, ProjectParticipantAssignmentGroup>;
 

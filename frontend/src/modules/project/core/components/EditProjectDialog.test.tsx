@@ -17,7 +17,6 @@ vi.mock('@/modules/project/core/hooks/useEditProjectDialog', () => ({
 }));
 
 const handleUpdateProject = vi.fn();
-const handleOpenChange = vi.fn();
 const setName = vi.fn();
 const setDescription = vi.fn();
 const toggleSelection = vi.fn();
@@ -29,14 +28,12 @@ function baseHookState(overrides: Partial<ReturnType<typeof useEditProjectDialog
     creatorUserId: 9,
     description: 'Some description',
     errors: {},
-    handleOpenChange,
     handleUpdateProject,
     isLoadingMembers: false,
     isUpdating: false,
     members: [{ userId: 9, firstName: 'Jane', lastName: 'Doe', email: 'a@b.com' }],
     membersErrorMessage: '',
     name: 'My project',
-    open: true,
     setDescription,
     setName,
     toggleSelection,
@@ -51,6 +48,8 @@ function baseProps(overrides: Partial<Parameters<typeof EditProjectDialog>[0]> =
     initialName: 'My project',
     initialDescription: 'Some description',
     initialParticipantAssignments: [],
+    onOpenChange: vi.fn(),
+    open: true,
     ...overrides,
   };
 }

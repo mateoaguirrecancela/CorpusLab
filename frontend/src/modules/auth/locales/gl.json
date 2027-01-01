@@ -79,7 +79,6 @@
       "codeTitle": "Introduce o código"
     },
     "oauth": {
-      "providerFallback": "OAuth",
       "completing": "Completando autenticación...",
       "errors": {
         "default": "Non se puido completar o inicio con OAuth. Téntao de novo.",

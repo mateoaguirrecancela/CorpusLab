@@ -19,7 +19,6 @@
         "projectsLoadFailed": "Non se puideron cargar os proxectos do panel."
       },
       "empty": {
-        "metrics": "Aínda non hai métricas para mostrar.",
         "trends": "Non hai anotacións nos últimos 7 días.",
         "advancedProjects": "Aínda non hai proxectos con progreso.",
         "recentProjects": "Aínda non hai proxectos recentes."

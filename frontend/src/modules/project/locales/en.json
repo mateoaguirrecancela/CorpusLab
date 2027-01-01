@@ -29,7 +29,6 @@
         "loading": "Calculating",
         "empty": "No metrics are available yet.",
         "emptyNoProgress": "Metrics will appear after the first annotations are completed.",
-        "unsupported": "This project type does not have metrics configured.",
         "unavailable": "Metrics could not be loaded.",
         "notAvailable": "N/A",
         "sample": "{{items}} items, {{annotators}} annotators",

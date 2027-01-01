@@ -4,8 +4,8 @@ import { CardScroll } from '@/components/common/CardScroll';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { FileAction, FileRow } from '@/modules/project/shared/components/FileRow';
 import { type ProjectDetail } from '@/modules/project/shared/types/project';
-import { getFileExtension } from '@/modules/project/shared/utils/projectFileUtils';
-import { formatFileSize, isCsvFile } from '@/modules/project/shared/utils/projectDisplayUtils';
+import { getFileExtension, isCsvFile } from '@/modules/project/shared/utils/projectFileUtils';
+import { formatFileSize } from '@/modules/project/shared/utils/projectDisplayUtils';
 import { cn } from '@/shared/utils/cn';
 
 type ProjectDatasetSectionProps = Readonly<{
@@ -57,7 +57,7 @@ export function ProjectDatasetSection({
                   key={item.id}
                   name={item.fileName}
                 >
-                  {!isCsvFile(item.mimeType || '', item.fileName) && (
+                  {!isCsvFile(item.fileName, item.mimeType) && (
                     <FileAction
                       icon={<ExternalLink />}
                       label={t('project.detail.openDatasetFile')}

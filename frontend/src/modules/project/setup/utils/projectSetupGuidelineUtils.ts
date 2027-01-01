@@ -3,7 +3,7 @@ import {
   getFileExtension,
 } from '@/modules/project/shared/utils/projectFileUtils';
 
-export const MAX_GUIDELINE_SIZE_MB = 10;
+const MAX_GUIDELINE_SIZE_MB = 10;
 export const GUIDELINE_PDF_ACCEPT: Record<string, string[]> = {
   'application/pdf': ['.pdf'],
 };

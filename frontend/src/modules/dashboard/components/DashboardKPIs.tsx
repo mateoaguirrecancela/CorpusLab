@@ -124,8 +124,6 @@ function DashboardKPIsSkeleton() {
 }
 
 export function DashboardKPIs({ errorMessage, isLoading, metrics }: DashboardKPIsProps) {
-  const { t } = useTranslation();
-
   if (isLoading) {
     return <DashboardKPIsSkeleton />;
   }
@@ -138,10 +136,6 @@ export function DashboardKPIs({ errorMessage, isLoading, metrics }: DashboardKPI
         </CardContent>
       </Card>
     );
-  }
-
-  if (metrics.length === 0) {
-    return <EmptyState>{t('home.dashboard.empty.metrics')}</EmptyState>;
   }
 
   return (

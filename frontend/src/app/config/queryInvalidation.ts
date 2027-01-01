@@ -4,10 +4,7 @@ import { notificationQueryKeys } from '@/modules/notification/queryKeys';
 import { projectQueryKeys } from '@/modules/project/shared/queryKeys';
 import { researchGroupQueryKeys } from '@/modules/researchgroup/queryKeys';
 
-export function invalidateQueryKeys(
-  queryClient: QueryClient,
-  queryKeys: readonly QueryKey[],
-): void {
+function invalidateQueryKeys(queryClient: QueryClient, queryKeys: readonly QueryKey[]): void {
   for (const queryKey of queryKeys) {
     void queryClient.invalidateQueries({ queryKey });
   }

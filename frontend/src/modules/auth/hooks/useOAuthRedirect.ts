@@ -8,7 +8,6 @@ import { clearSession, storeAuthenticatedSession } from '@/modules/auth/services
 import { type LoginResponse } from '@/modules/auth/types/login';
 import {
   getOAuthErrorMessage,
-  getOAuthProviderLabel,
   getOAuthRedirectParams,
   hasOAuthRedirectParams,
 } from '@/modules/auth/utils/oauthRedirect';
@@ -32,10 +31,6 @@ export function useOAuthRedirect(searchParams: URLSearchParams) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const params = useMemo(() => getOAuthRedirectParams(searchParams), [searchParams]);
-  const providerLabel = useMemo(
-    () => getOAuthProviderLabel(params.provider, t),
-    [params.provider, t],
-  );
 
   useEffect(() => {
     let isCurrent = true;
@@ -85,8 +80,4 @@ export function useOAuthRedirect(searchParams: URLSearchParams) {
       isCurrent = false;
     };
   }, [navigate, params, queryClient, t]);
-
-  return {
-    providerLabel,
-  };
 }

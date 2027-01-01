@@ -79,7 +79,6 @@
       "codeTitle": "Enter the code"
     },
     "oauth": {
-      "providerFallback": "OAuth",
       "completing": "Completing authentication...",
       "errors": {
         "default": "OAuth sign-in could not be completed. Please try again.",

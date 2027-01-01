@@ -35,6 +35,7 @@ export type PersistCurrentStepResult = 'saved' | 'skipped' | 'error';
 export type NerTextSegment = {
   key: string;
   text: string;
+  endOffset: number;
   entities: NerAnnotationEntity[];
 };
 
@@ -223,6 +224,31 @@ export function parseCommaSeparatedLabels(rawValue: string): string[] {
   );
 }
 
+function buildAnnotationValue(
+  projectType: ProjectType,
+  rawValue: string,
+  nerEntities: NerAnnotationEntity[],
+  labels: string[],
+): Record<string, unknown> | null {
+  if (projectType === 'NER') {
+    const entities = normalizeNerEntities(nerEntities).map(
+      ({ label, text, startOffset, endOffset }) => ({ label, text, startOffset, endOffset }),
+    );
+    return entities.length > 0 ? { entities } : null;
+  }
+
+  if (projectType === 'TEXT_CLASSIFICATION_MULTILABEL') {
+    return labels.length > 0 ? { labels } : null;
+  }
+
+  const value = rawValue.trim();
+  if (value.length === 0) {
+    return null;
+  }
+
+  return projectType === 'SEQ2SEQ' ? { text: value } : { label: value };
+}
+
 export function buildAnnotationPayload(
   projectType: ProjectType,
   rawValue: string,
@@ -230,63 +256,10 @@ export function buildAnnotationPayload(
   nerEntities: NerAnnotationEntity[] = [],
   labels: string[] = [],
 ): Record<string, unknown> | null {
+  const value = buildAnnotationValue(projectType, rawValue, nerEntities, labels);
   const notes = rawNotes.trim();
 
-  if (projectType === 'NER') {
-    const entities = normalizeNerEntities(nerEntities);
-    if (entities.length === 0) {
-      return null;
-    }
-
-    const payload: Record<string, unknown> = {
-      entities: entities.map((entity) => ({
-        label: entity.label,
-        text: entity.text,
-        startOffset: entity.startOffset,
-        endOffset: entity.endOffset,
-      })),
-    };
-
-    if (notes.length > 0) {
-      payload.notes = notes;
-    }
-
-    return payload;
-  }
-
-  if (projectType === 'TEXT_CLASSIFICATION_MULTILABEL') {
-    if (labels.length === 0) {
-      return null;
-    }
-
-    const payload: Record<string, unknown> = { labels };
-    if (notes.length > 0) {
-      payload.notes = notes;
-    }
-
-    return payload;
-  }
-
-  const trimmedValue = rawValue.trim();
-  if (trimmedValue.length === 0) {
-    return null;
-  }
-
-  if (projectType === 'SEQ2SEQ') {
-    const payload: Record<string, unknown> = { text: trimmedValue };
-    if (notes.length > 0) {
-      payload.notes = notes;
-    }
-
-    return payload;
-  }
-
-  const payload: Record<string, unknown> = { label: trimmedValue };
-  if (notes.length > 0) {
-    payload.notes = notes;
-  }
-
-  return payload;
+  return value && notes.length > 0 ? { ...value, notes } : value;
 }
 
 export function getNerSourceText(
@@ -341,6 +314,7 @@ export function buildNerTextSegments(
       {
         key: 'text-full',
         text: sourceText,
+        endOffset: sourceText.length,
         entities: [],
       },
     ];
@@ -373,6 +347,7 @@ export function buildNerTextSegments(
     segments.push({
       key: `seg-${segStart}-${segEnd}`,
       text: sourceText.slice(segStart, segEnd),
+      endOffset: segEnd,
       entities: coveringEntities,
     });
   }

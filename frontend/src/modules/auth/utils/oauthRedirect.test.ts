@@ -2,10 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { type TFunction } from 'i18next';
 import {
   getOAuthErrorMessage,
-  getOAuthProviderLabel,
   getOAuthRedirectParams,
   hasOAuthRedirectParams,
-  isOAuthProvider,
 } from '@/modules/auth/utils/oauthRedirect';
 
 const t = ((key: string, opts?: Record<string, unknown>) =>
@@ -35,28 +33,6 @@ describe('hasOAuthRedirectParams', () => {
 
   it('is false when all fields are empty', () => {
     expect(hasOAuthRedirectParams({ code: '', errorCode: '', provider: '' })).toBe(false);
-  });
-});
-
-describe('isOAuthProvider', () => {
-  it('accepts known providers', () => {
-    expect(isOAuthProvider('google')).toBe(true);
-    expect(isOAuthProvider('github')).toBe(true);
-  });
-
-  it('rejects unknown providers', () => {
-    expect(isOAuthProvider('facebook')).toBe(false);
-    expect(isOAuthProvider('')).toBe(false);
-  });
-});
-
-describe('getOAuthProviderLabel', () => {
-  it('returns the mapped label for known providers', () => {
-    expect(getOAuthProviderLabel('google', t)).not.toBe('auth.oauth.providerFallback');
-  });
-
-  it('falls back for unknown providers', () => {
-    expect(getOAuthProviderLabel('twitter', t)).toBe('auth.oauth.providerFallback');
   });
 });
 

@@ -29,7 +29,6 @@
         "loading": "Calculando",
         "empty": "Aínda non hai métricas dispoñibles.",
         "emptyNoProgress": "As métricas aparecerán cando haxa anotacións completadas.",
-        "unsupported": "Este tipo de proxecto non ten métricas configuradas.",
         "unavailable": "Non se puideron cargar as métricas.",
         "notAvailable": "N/D",
         "sample": "{{items}} ítems, {{annotators}} anotadores",

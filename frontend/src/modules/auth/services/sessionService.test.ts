@@ -4,7 +4,6 @@ import { authQueryKeys } from '@/modules/auth/queryKeys';
 import {
   clearSession,
   getSessionToken,
-  hasSessionToken,
   storeAuthenticatedSession,
   storeSessionToken,
 } from '@/modules/auth/services/sessionService';
@@ -38,6 +37,6 @@ describe('clearSession', () => {
 
     clearSession();
 
-    expect(hasSessionToken()).toBe(false);
+    expect(getSessionToken()).toBeNull();
   });
 });

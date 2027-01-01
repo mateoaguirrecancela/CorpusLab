@@ -11,10 +11,6 @@ export function getSessionToken(): string | null {
   return localStorage.getItem(SESSION_AUTH_TOKEN_STORAGE_KEY);
 }
 
-export function hasSessionToken(): boolean {
-  return (getSessionToken()?.trim().length ?? 0) > 0;
-}
-
 export function storeSessionToken(token: string): void {
   localStorage.setItem(SESSION_AUTH_TOKEN_STORAGE_KEY, token);
 }

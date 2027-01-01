@@ -315,7 +315,9 @@ describe('mergeNerEntity', () => {
 describe('buildNerTextSegments', () => {
   it('returns a single full-text segment when there are no entities', () => {
     const segments = buildNerTextSegments('Hello world', []);
-    expect(segments).toEqual([{ key: 'text-full', text: 'Hello world', entities: [] }]);
+    expect(segments).toEqual([
+      { key: 'text-full', text: 'Hello world', endOffset: 11, entities: [] },
+    ]);
   });
 
   it('splits text into segments at entity boundaries', () => {
@@ -325,6 +327,7 @@ describe('buildNerTextSegments', () => {
     ]);
 
     expect(segments.map((s) => s.text)).toEqual(['Ana', ' went to ', 'Vigo']);
+    expect(segments.map((s) => s.endOffset)).toEqual([3, 12, 16]);
     expect(segments[0].entities).toHaveLength(1);
     expect(segments[1].entities).toHaveLength(0);
   });
@@ -334,7 +337,7 @@ describe('buildNerTextSegments', () => {
       entity({ startOffset: 0, endOffset: 999, text: 'x'.repeat(999) }),
     ]);
 
-    expect(segments).toEqual([{ key: 'text-full', text: 'short', entities: [] }]);
+    expect(segments).toEqual([{ key: 'text-full', text: 'short', endOffset: 5, entities: [] }]);
   });
 });
 

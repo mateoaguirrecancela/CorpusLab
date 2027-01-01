@@ -8,7 +8,7 @@ import {
   type ProjectType,
 } from '@/modules/project/shared/types/project';
 
-export const PROJECT_METRIC_ORDER: ProjectMetricType[] = [
+const PROJECT_METRIC_ORDER: ProjectMetricType[] = [
   'COHENS_KAPPA',
   'KRIPPENDORFFS_ALPHA',
   'FLEISS_KAPPA',
@@ -261,9 +261,7 @@ export function useProjectMetricsSection({
   const skeletonMetricTypes = PROJECT_METRIC_ORDER.slice(0, projectType === 'NER' ? 5 : 4);
 
   let emptyMessage = '';
-  if (!metricsSupported) {
-    emptyMessage = t('project.detail.metrics.unsupported');
-  } else if (completionPercentage <= 0) {
+  if (completionPercentage <= 0) {
     emptyMessage = t('project.detail.metrics.emptyNoProgress');
   } else if (isError) {
     emptyMessage = t('project.detail.metrics.unavailable');

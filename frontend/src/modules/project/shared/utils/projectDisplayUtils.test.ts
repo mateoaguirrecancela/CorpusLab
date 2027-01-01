@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   formatFileSize,
-  isCsvFile,
   participantRoleI18nKey,
   projectTypeI18nKey,
 } from '@/modules/project/shared/utils/projectDisplayUtils';
@@ -41,13 +40,5 @@ describe('formatFileSize', () => {
 
   it('caps at the largest unit (TB)', () => {
     expect(formatFileSize(1024 ** 5)).toBe('1024.0 TB');
-  });
-});
-
-describe('isCsvFile', () => {
-  it('delegates to the shared file utils', () => {
-    expect(isCsvFile('text/csv', 'a.txt')).toBe(true);
-    expect(isCsvFile('application/octet-stream', 'a.csv')).toBe(true);
-    expect(isCsvFile('text/plain', 'a.txt')).toBe(false);
   });
 });

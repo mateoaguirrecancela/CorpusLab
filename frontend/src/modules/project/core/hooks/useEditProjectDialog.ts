@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { type FieldErrors, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -34,12 +34,12 @@ import {
 import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 
 export type UseEditProjectDialogParams = Readonly<{
-  controlledOpen?: boolean;
   groupId: number;
   initialDescription: string | null;
   initialName: string;
   initialParticipantAssignments: ProjectParticipantAssignment[];
-  onOpenChange?: (open: boolean) => void;
+  onOpenChange: (open: boolean) => void;
+  open: boolean;
   projectId: number;
 }>;
 
@@ -49,26 +49,24 @@ type UseEditProjectDialogResult = Readonly<{
   creatorUserId: number | null;
   description: string;
   errors: FieldErrors<EditProjectFormValues>;
-  handleOpenChange: (nextOpen: boolean) => void;
   handleUpdateProject: () => Promise<void>;
   isLoadingMembers: boolean;
   isUpdating: boolean;
   members: ProjectAssignableMember[];
   membersErrorMessage: string;
   name: string;
-  open: boolean;
   setDescription: (nextDescription: string) => void;
   setName: (nextName: string) => void;
   toggleSelection: (userId: number) => void;
 }>;
 
 export function useEditProjectDialog({
-  controlledOpen,
   groupId,
   initialDescription,
   initialName,
   initialParticipantAssignments,
   onOpenChange,
+  open,
   projectId,
 }: UseEditProjectDialogParams): UseEditProjectDialogResult {
   const { t } = useTranslation();
@@ -102,13 +100,11 @@ export function useEditProjectDialog({
     setValue,
   } = editProjectForm;
 
-  const [internalOpen, setInternalOpen] = useState(false);
   const name = useWatch({ control, name: 'name' });
   const description = useWatch({ control, name: 'description' });
   const assignmentByUserId = useWatch({ control, name: 'assignmentByUserId' });
 
   const isUpdating = updateProjectMutation.isPending;
-  const open = controlledOpen ?? internalOpen;
   const creatorUserId = assignmentContext?.currentUserId ?? null;
   const members = assignmentContext?.members ?? [];
 
@@ -126,26 +122,11 @@ export function useEditProjectDialog({
     participantsChanged;
   const canSave = isValid && hasText(name) && hasChanges && !isUpdating;
 
-  const resetForm = useCallback(() => {
-    reset(defaultFormValues);
-  }, [defaultFormValues, reset]);
-
-  const setDialogOpen = useCallback(
-    (nextOpen: boolean) => {
-      onOpenChange?.(nextOpen);
-
-      if (controlledOpen === undefined) {
-        setInternalOpen(nextOpen);
-      }
-    },
-    [controlledOpen, onOpenChange],
-  );
-
   useEffect(() => {
     if (!open) {
-      resetForm();
+      reset(defaultFormValues);
     }
-  }, [open, resetForm]);
+  }, [defaultFormValues, open, reset]);
 
   useEffect(() => {
     if (creatorUserId === null) {
@@ -166,17 +147,6 @@ export function useEditProjectDialog({
       DIRTY_VALIDATED_FIELD_OPTIONS,
     );
   }, [creatorUserId, getValues, setValue]);
-
-  const handleOpenChange = useCallback(
-    (nextOpen: boolean) => {
-      if (!nextOpen) {
-        resetForm();
-      }
-
-      setDialogOpen(nextOpen);
-    },
-    [resetForm, setDialogOpen],
-  );
 
   const setName = useCallback(
     (nextName: string) => {
@@ -219,8 +189,7 @@ export function useEditProjectDialog({
         },
       });
 
-      setDialogOpen(false);
-      resetForm();
+      onOpenChange(false);
       toast.success(t('project.edit.updateSuccess'));
     } catch (error) {
       toast.error(getUpdateProjectErrorMessage(error));
@@ -230,10 +199,9 @@ export function useEditProjectDialog({
     description,
     groupId,
     name,
+    onOpenChange,
     participantAssignments,
     projectId,
-    resetForm,
-    setDialogOpen,
     t,
     updateProjectMutation,
   ]);
@@ -244,14 +212,12 @@ export function useEditProjectDialog({
     creatorUserId,
     description,
     errors,
-    handleOpenChange,
     handleUpdateProject,
     isLoadingMembers,
     isUpdating,
     members,
     membersErrorMessage,
     name,
-    open,
     setDescription,
     setName,
     toggleSelection,

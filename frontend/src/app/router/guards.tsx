@@ -1,7 +1,6 @@
 import { type ReactNode } from 'react';
 import { Navigate } from 'react-router';
-import { SESSION_AUTH_TOKEN_STORAGE_KEY } from '@/modules/auth/constants/session';
-import { getSessionToken } from '@/modules/auth/services/sessionService';
+import { clearSession, getSessionToken } from '@/modules/auth/services/sessionService';
 
 type GuardProps = {
   children: ReactNode;
@@ -32,13 +31,13 @@ function getValidToken(): string | null {
 
   const payload = decodeJwtPayload(token);
   if (!payload || typeof payload.exp !== 'number') {
-    localStorage.removeItem(SESSION_AUTH_TOKEN_STORAGE_KEY);
+    clearSession();
     return null;
   }
 
   const nowInSeconds = Math.floor(Date.now() / 1000);
   if (payload.exp <= nowInSeconds) {
-    localStorage.removeItem(SESSION_AUTH_TOKEN_STORAGE_KEY);
+    clearSession();
     return null;
   }
 

@@ -167,12 +167,4 @@ describe('useOAuthRedirect', () => {
     expect(clearSession).not.toHaveBeenCalled();
     expect(navigateMock).not.toHaveBeenCalled();
   });
-
-  it('resolves the display label for a known provider and falls back otherwise', () => {
-    const known = renderHook(() => useOAuthRedirect(new URLSearchParams('provider=google')));
-    expect(known.result.current.providerLabel).not.toBe('auth.oauth.providerFallback');
-
-    const unknown = renderHook(() => useOAuthRedirect(new URLSearchParams('provider=twitter')));
-    expect(unknown.result.current.providerLabel).toBe('auth.oauth.providerFallback');
-  });
 });

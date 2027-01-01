@@ -28,17 +28,11 @@ const METRICS_CLASS_NAME = 'grid grid-cols-2 gap-x-6 gap-y-4 md:flex md:flex-wra
 
 type ProjectMetricsHeaderProps = Readonly<{
   coverage: ProjectMetricCoverage | null;
-  metricsSupported: boolean;
   showCoverage: boolean;
   showLoading: boolean;
 }>;
 
-function ProjectMetricsHeader({
-  coverage,
-  metricsSupported,
-  showCoverage,
-  showLoading,
-}: ProjectMetricsHeaderProps) {
+function ProjectMetricsHeader({ coverage, showCoverage, showLoading }: ProjectMetricsHeaderProps) {
   const { t } = useTranslation();
 
   return (
@@ -49,7 +43,7 @@ function ProjectMetricsHeader({
           {t('project.detail.metrics.sample', coverage)}
         </p>
       )}
-      {showLoading && metricsSupported && (
+      {showLoading && (
         <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
           <Spinner aria-hidden className="size-3.5" />
           {t('project.detail.metrics.loading')}
@@ -167,7 +161,6 @@ export function ProjectMetricsSection({
     <div className="pt-6">
       <ProjectMetricsHeader
         coverage={coverage}
-        metricsSupported={metricsSupported}
         showCoverage={emptyMessage.length === 0}
         showLoading={showLoading}
       />

@@ -68,7 +68,6 @@ describe('metricsSupported / emptyMessage', () => {
     );
 
     expect(result.current.metricsSupported).toBe(false);
-    expect(result.current.emptyMessage).toBe('project.detail.metrics.unsupported');
   });
 
   it('reports no progress when completion is 0', () => {

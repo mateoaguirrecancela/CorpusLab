@@ -38,8 +38,6 @@ export function AnnotationNerTextSegments({
           return <span key={segment.key}>{segment.text}</span>;
         }
 
-        const segEnd = Number.parseInt(segment.key.split('-')[2], 10);
-
         const nestedMarks = segment.entities.reduce(
           (acc, entity) => (
             <mark
@@ -59,7 +57,7 @@ export function AnnotationNerTextSegments({
             {nestedMarks}
             {!isReviewMode &&
               segment.entities
-                .filter((entity) => entity.endOffset === segEnd)
+                .filter((entity) => entity.endOffset === segment.endOffset)
                 .map((entity, index) => (
                   <button
                     aria-label={t('project.annotationPage.removeEntityNamed', {

@@ -19,7 +19,6 @@
         "projectsLoadFailed": "We could not load dashboard projects."
       },
       "empty": {
-        "metrics": "There are no metrics to show yet.",
         "trends": "No annotations in the last 7 days.",
         "advancedProjects": "No projects with progress yet.",
         "recentProjects": "No recent projects yet."
