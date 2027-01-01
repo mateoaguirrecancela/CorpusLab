@@ -48,6 +48,7 @@
       "nameLabel": "Nome",
       "descriptionLabel": "Descrición",
       "submit": "Gardar cambios",
+      "updateSuccess": "Grupo actualizado correctamente.",
       "delete": "Eliminar grupo",
       "deleting": "Eliminando...",
       "deleteTitle": "Eliminar grupo de investigación",
@@ -93,6 +94,7 @@
         "remove": "Eliminar",
         "removing": "Eliminando...",
         "updateSuccess": "Rol actualizado correctamente.",
+        "removeSuccess": "Investigador eliminado do grupo.",
         "confirmRemoveTitle": "Eliminar investigador",
         "confirmRemove": "Seguro que queres eliminar a {{name}} do grupo?"
       },

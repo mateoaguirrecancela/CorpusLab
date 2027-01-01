@@ -48,7 +48,7 @@ function DialogContent({
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
-          'fixed inset-x-0 bottom-0 z-50 grid max-h-[92dvh] w-full gap-(--dialog-spacing) overflow-y-auto scroll-inset rounded-t-2xl bg-popover p-(--dialog-spacing) text-sm text-popover-foreground shadow-edge duration-100 outline-none [--dialog-spacing:--spacing(5)] sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:max-w-xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:[--dialog-spacing:--spacing(6)] data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
+          'fixed inset-x-0 bottom-0 z-50 grid max-h-[92dvh] w-full gap-(--dialog-spacing) overflow-y-auto scroll-inset rounded-t-2xl bg-popover p-(--dialog-spacing) max-sm:pb-[calc(var(--dialog-spacing)+env(safe-area-inset-bottom))] text-sm text-popover-foreground shadow-edge duration-100 outline-none [--dialog-spacing:--spacing(5)] sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:max-w-xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:[--dialog-spacing:--spacing(6)] data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95',
           className,
         )}
         {...props}

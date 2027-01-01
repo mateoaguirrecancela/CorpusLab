@@ -63,6 +63,7 @@ export function ResearchGroupMembersSection({
           </h2>
 
           <InviteResearchGroupMemberDialog
+            canInviteByEmail={canManageResearchers}
             groupId={group.id}
             invitationCode={group.invitationCode}
             trigger={

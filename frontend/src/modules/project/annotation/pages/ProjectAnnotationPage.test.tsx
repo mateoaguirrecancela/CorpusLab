@@ -153,7 +153,9 @@ describe('ProjectAnnotationPage', () => {
       [`PUT ${STEPS}`]: savedStep,
     });
 
-    await user.click(await screen.findByRole('button', { name: 'Finish annotation' }));
+    await user.click(await screen.findByRole('button', { name: 'Place' }));
+    selectText('Vigo');
+    await user.click(screen.getByRole('button', { name: 'Finish annotation' }));
 
     await waitFor(() => expect(pathname()).toBe('/home/projects/1'));
     expect(notify).toHaveBeenCalledWith('Annotation was saved automatically.');

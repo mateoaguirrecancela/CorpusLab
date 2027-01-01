@@ -83,7 +83,7 @@ export function EditResearchGroupDialog({
     try {
       await updateGroupMutation.mutateAsync(toResearchGroupPayload(values));
       onOpenChange(false);
-      toast.success(t('common.actions.saveChanges'));
+      toast.success(t('researchGroup.edit.updateSuccess'));
     } catch (error) {
       toast.error(getUpdateGroupErrorMessage(error));
     }

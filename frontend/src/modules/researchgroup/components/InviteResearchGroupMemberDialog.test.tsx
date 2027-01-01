@@ -26,13 +26,14 @@ vi.mock('@/modules/researchgroup/services/researchGroupService', () => ({
 const mutateAsync = vi.fn();
 let writeText: ReturnType<typeof vi.spyOn>;
 
-async function openDialog() {
+async function openDialog(canInviteByEmail = true) {
   // @testing-library/user-event stubs navigator.clipboard as part of its own
   // setup(), so it only exists to spy on after this call runs.
   const user = userEvent.setup();
   writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
   render(
     <InviteResearchGroupMemberDialog
+      canInviteByEmail={canInviteByEmail}
       groupId={1}
       invitationCode="ABC123"
       trigger={<button type="button">Open</button>}
@@ -74,6 +75,16 @@ describe('InviteResearchGroupMemberDialog', () => {
 
     expect(screen.getByText('researchGroup.invite.title')).toBeInTheDocument();
     expect(screen.getByText('ABC123')).toBeInTheDocument();
+  });
+
+  it('only shows the code to those who cannot invite by email', async () => {
+    await openDialog(false);
+
+    expect(screen.getByText('ABC123')).toBeInTheDocument();
+    expect(screen.queryByLabelText('researchGroup.invite.emailLabel')).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'researchGroup.invite.submit' }),
+    ).not.toBeInTheDocument();
   });
 
   it('cannot submit until a valid email and role are set', async () => {

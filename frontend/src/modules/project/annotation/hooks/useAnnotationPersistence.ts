@@ -94,12 +94,11 @@ export function useAnnotationPersistence({
       return 'skipped';
     }
 
-    if (!currentStep) {
+    if (!currentStep || !hasUnsavedChanges()) {
       return 'skipped';
     }
 
     const payload = buildPayload(getDraft(currentStep));
-    const hadChanges = hasUnsavedChanges();
     const stepId = annotationStepKey(currentStep);
     setSavingStepId(stepId);
 
@@ -112,9 +111,7 @@ export function useAnnotationPersistence({
       });
 
       lastSavedRef.current = { content: JSON.stringify(payload), stepId };
-      if (hadChanges) {
-        setSavedChangesCount((count) => count + 1);
-      }
+      setSavedChangesCount((count) => count + 1);
 
       return 'saved';
     } catch (error) {

@@ -227,6 +227,8 @@
   body {
     @apply bg-background text-foreground;
     min-height: 100vh;
+    /* The notch, with the phone in landscape. */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   }
   /* Colour behind the menu, so the glass shows. Fixed, and drawn over the page background. */
   body::before {

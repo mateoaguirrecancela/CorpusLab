@@ -32,12 +32,15 @@ import {
 } from '@/modules/researchgroup/utils/researchGroupForm';
 
 type InviteResearchGroupMemberDialogProps = {
+  /** The rest of the members can only share the code. */
+  canInviteByEmail: boolean;
   groupId: number;
   invitationCode: string;
   trigger: React.ReactNode;
 };
 
 export function InviteResearchGroupMemberDialog({
+  canInviteByEmail,
   groupId,
   invitationCode,
   trigger,
@@ -137,55 +140,61 @@ export function InviteResearchGroupMemberDialog({
             )}
           />
 
-          <Separator />
+          {canInviteByEmail && (
+            <>
+              <Separator />
 
-          <FormFieldControl
-            id="invite-member-email"
-            inputProps={{
-              autoFocus: true,
-              maxLength: 254,
-              // The error waits until the field is left, not to flag an email still being typed.
-              onBlur: () => {
-                if (email) {
-                  setValue('email', email, { shouldTouch: true, shouldValidate: true });
+              <FormFieldControl
+                id="invite-member-email"
+                inputProps={{
+                  autoFocus: true,
+                  maxLength: 254,
+                  // The error waits until the field is left, not to flag an email still being typed.
+                  onBlur: () => {
+                    if (email) {
+                      setValue('email', email, { shouldTouch: true, shouldValidate: true });
+                    }
+                  },
+                  required: true,
+                }}
+                inputType="email"
+                label={t('researchGroup.invite.emailLabel')}
+                message={touchedFields.email ? errors.email?.message : undefined}
+                onValueChange={(nextEmail) =>
+                  setValue('email', nextEmail, DIRTY_VALIDATED_FIELD_OPTIONS)
                 }
-              },
-              required: true,
-            }}
-            inputType="email"
-            label={t('researchGroup.invite.emailLabel')}
-            message={touchedFields.email ? errors.email?.message : undefined}
-            onValueChange={(nextEmail) =>
-              setValue('email', nextEmail, DIRTY_VALIDATED_FIELD_OPTIONS)
-            }
-            value={email}
-          />
+                value={email}
+              />
 
-          <div className="space-y-2">
-            <p className="text-sm font-medium">{t('researchGroup.invite.roleLabel')}</p>
-            <SegmentedControl
-              className="flex w-full"
-              label={t('researchGroup.invite.roleLabel')}
-              onValueChange={(value) => setValue('role', value, DIRTY_VALIDATED_FIELD_OPTIONS)}
-              options={INVITABLE_ROLES.map((roleOption) => ({
-                label: t(`researchGroup.roles.${roleOption}`),
-                value: roleOption,
-              })).reverse()}
-              value={role}
-            />
-          </div>
+              <div className="space-y-2">
+                <p className="text-sm font-medium">{t('researchGroup.invite.roleLabel')}</p>
+                <SegmentedControl
+                  className="flex w-full"
+                  label={t('researchGroup.invite.roleLabel')}
+                  onValueChange={(value) => setValue('role', value, DIRTY_VALIDATED_FIELD_OPTIONS)}
+                  options={INVITABLE_ROLES.map((roleOption) => ({
+                    label: t(`researchGroup.roles.${roleOption}`),
+                    value: roleOption,
+                  })).reverse()}
+                  value={role}
+                />
+              </div>
+            </>
+          )}
         </div>
 
-        <DialogFooter className="sm:*:flex-1">
-          <LoadingButton
-            disabled={!canSave}
-            isLoading={isSaving}
-            loadingLabel={t('common.actions.saving')}
-            onClick={() => void handleSubmit(submitForm)()}
-          >
-            {t('researchGroup.invite.submit')}
-          </LoadingButton>
-        </DialogFooter>
+        {canInviteByEmail && (
+          <DialogFooter className="sm:*:flex-1">
+            <LoadingButton
+              disabled={!canSave}
+              isLoading={isSaving}
+              loadingLabel={t('common.actions.saving')}
+              onClick={() => void handleSubmit(submitForm)()}
+            >
+              {t('researchGroup.invite.submit')}
+            </LoadingButton>
+          </DialogFooter>
+        )}
       </DialogContent>
     </Dialog>
   );

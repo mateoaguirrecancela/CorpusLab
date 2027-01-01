@@ -48,6 +48,7 @@
       "nameLabel": "Name",
       "descriptionLabel": "Description",
       "submit": "Save changes",
+      "updateSuccess": "Group updated successfully.",
       "delete": "Delete group",
       "deleting": "Deleting...",
       "deleteTitle": "Delete research group",
@@ -93,6 +94,7 @@
         "remove": "Remove",
         "removing": "Removing...",
         "updateSuccess": "Role updated successfully.",
+        "removeSuccess": "Researcher removed from the group.",
         "confirmRemoveTitle": "Remove researcher",
         "confirmRemove": "Are you sure you want to remove {{name}} from the group?"
       },

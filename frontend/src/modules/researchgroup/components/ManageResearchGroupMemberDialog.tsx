@@ -74,7 +74,7 @@ export function ManageResearchGroupMemberDialog({
       await removeMemberMutation.mutateAsync(member.userId);
       setConfirmRemoveOpen(false);
       setOpen(false);
-      toast.success(t('researchGroup.detail.manage.remove'));
+      toast.success(t('researchGroup.detail.manage.removeSuccess'));
     } catch (error) {
       toast.error(getRemoveMemberErrorMessage(error));
     }
