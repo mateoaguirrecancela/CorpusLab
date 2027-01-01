@@ -4,6 +4,7 @@ import AuthLayout from '@/modules/auth/layouts/AuthLayout';
 import AppShell from '@/components/layout/AppShell';
 import { PublicOnly, RequireSession } from '@/app/router/guards';
 import { loadPage } from '@/app/router/loadPage';
+import { ErrorPage } from '@/app/router/ErrorPage';
 import NotFoundPage from '@/app/router/NotFoundPage';
 
 // The code of each page is downloaded on its own, so that opening the application does not need all.
@@ -35,6 +36,7 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <RootLayout />,
+    errorElement: <ErrorPage />,
     // Nothing to show while the code of the first page arrives.
     HydrateFallback: () => null,
     children: [
@@ -81,40 +83,46 @@ export const router = createBrowserRouter([
         ),
         children: [
           {
-            index: true,
-            lazy: () => loadPage(pages.dashboard),
-          },
-          {
-            path: 'research-groups',
-            lazy: () => loadPage(pages.researchGroups),
-          },
-          {
-            path: 'research-groups/:id',
-            lazy: () => loadPage(pages.researchGroupDetail),
-          },
-          {
-            path: 'projects',
-            lazy: () => loadPage(pages.projects),
-          },
-          {
-            path: 'projects/create',
-            lazy: () => loadPage(pages.projectCreate),
-          },
-          {
-            path: 'projects/:projectId',
-            lazy: () => loadPage(pages.projectDetail),
-          },
-          {
-            path: 'projects/:projectId/annotate',
-            lazy: () => loadPage(pages.projectAnnotation),
-          },
-          {
-            path: 'profile',
-            lazy: () => loadPage(pages.profile),
-          },
-          {
-            path: '*',
-            element: <NotFoundPage embedded />,
+            // On its own route, so that the menu is still there when a page fails.
+            errorElement: <ErrorPage embedded />,
+            children: [
+              {
+                index: true,
+                lazy: () => loadPage(pages.dashboard),
+              },
+              {
+                path: 'research-groups',
+                lazy: () => loadPage(pages.researchGroups),
+              },
+              {
+                path: 'research-groups/:id',
+                lazy: () => loadPage(pages.researchGroupDetail),
+              },
+              {
+                path: 'projects',
+                lazy: () => loadPage(pages.projects),
+              },
+              {
+                path: 'projects/create',
+                lazy: () => loadPage(pages.projectCreate),
+              },
+              {
+                path: 'projects/:projectId',
+                lazy: () => loadPage(pages.projectDetail),
+              },
+              {
+                path: 'projects/:projectId/annotate',
+                lazy: () => loadPage(pages.projectAnnotation),
+              },
+              {
+                path: 'profile',
+                lazy: () => loadPage(pages.profile),
+              },
+              {
+                path: '*',
+                element: <NotFoundPage embedded />,
+              },
+            ],
           },
         ],
       },

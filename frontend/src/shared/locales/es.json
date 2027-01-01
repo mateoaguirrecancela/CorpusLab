@@ -13,7 +13,9 @@
       "darkMode": "Modo oscuro",
       "lightMode": "Modo claro",
       "logout": "Cerrar sesión",
-      "loggingOut": "Cerrando sesión..."
+      "loggingOut": "Cerrando sesión...",
+      "reload": "Recargar",
+      "backToHome": "Volver al inicio"
     },
     "aria": {
       "expandSidebar": "Expandir barra lateral",
@@ -30,9 +32,10 @@
     },
     "notFound": {
       "code": "Error 404",
-      "name": "Página no encontrada",
-      "primaryAction": "Volver al inicio",
-      "imageAlt": "Ilustración de página no encontrada"
+      "name": "Página no encontrada"
+    },
+    "pageError": {
+      "title": "Algo ha fallado"
     },
     "pageLoadError": "No se pudo abrir la página. Recárgala.",
     "optional": "(opcional)"

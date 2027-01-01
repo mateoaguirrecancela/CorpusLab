@@ -13,7 +13,9 @@
       "darkMode": "Modo escuro",
       "lightMode": "Modo claro",
       "logout": "Pechar sesión",
-      "loggingOut": "Pechando sesión..."
+      "loggingOut": "Pechando sesión...",
+      "reload": "Recargar",
+      "backToHome": "Volver ao inicio"
     },
     "aria": {
       "expandSidebar": "Expandir barra lateral",
@@ -30,9 +32,10 @@
     },
     "notFound": {
       "code": "Erro 404",
-      "name": "Páxina non atopada",
-      "primaryAction": "Volver ao inicio",
-      "imageAlt": "Ilustración de páxina non atopada"
+      "name": "Páxina non atopada"
+    },
+    "pageError": {
+      "title": "Algo fallou"
     },
     "pageLoadError": "Non se puido abrir a páxina. Recárgaa.",
     "optional": "(opcional)"

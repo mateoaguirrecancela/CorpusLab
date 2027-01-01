@@ -1,9 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import notFoundIllustration from '@/assets/404.svg';
-import { Logo } from '@/components/common/Logo';
+import { StatusPage } from '@/app/router/StatusPage';
+import { IncompleteLogo } from '@/components/common/IncompleteLogo';
 import { buttonVariants } from '@/components/ui/buttonVariants';
-import { cn } from '@/shared/utils/cn';
 
 type NotFoundPageProps = {
   embedded?: boolean;
@@ -13,43 +12,24 @@ export default function NotFoundPage({ embedded = false }: Readonly<NotFoundPage
   const { t } = useTranslation();
 
   return (
-    <div className="text-foreground">
-      {!embedded && (
-        <header>
-          <div className="mx-auto flex h-18 w-full max-w-7xl items-center px-6 sm:px-8">
-            <Link className="inline-flex items-center gap-2" to="/home">
-              <Logo />
-              <span className="text-lg font-semibold tracking-tight text-foreground">
-                {t('common.appName')}
-              </span>
-            </Link>
-          </div>
-        </header>
-      )}
-
-      <section className="grid items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(320px,1fr)]">
-        <div className="mx-auto w-full max-w-lg lg:ml-auto lg:mr-0">
-          <p className="mt-4 text-7xl font-semibold tracking-tight text-primary sm:text-8xl">
-            {t('common.notFound.code')}
-          </p>
-
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            {t('common.notFound.name')}
-          </h1>
-
-          <Link className={cn(buttonVariants(), 'mt-8')} to="/home">
-            {t('common.notFound.primaryAction')}
-          </Link>
+    <StatusPage
+      actions={
+        <Link className={buttonVariants()} to="/home">
+          {t('common.actions.backToHome')}
+        </Link>
+      }
+      embedded={embedded}
+      picture={
+        <div
+          aria-label={t('common.notFound.code')}
+          className="flex items-center text-[8.5rem] leading-[0.8] font-bold tracking-tighter select-none md:text-[15.5rem]"
+          role="img"
+        >
+          4
+          <IncompleteLogo className="mr-[0.04em] ml-[0.08em] h-[0.78em] text-(--primary)" />4
         </div>
-
-        <div className="mx-auto w-full max-w-xl lg:ml-0">
-          <img
-            alt={t('common.notFound.imageAlt')}
-            className="h-auto w-full"
-            src={notFoundIllustration}
-          />
-        </div>
-      </section>
-    </div>
+      }
+      title={t('common.notFound.name')}
+    />
   );
 }
