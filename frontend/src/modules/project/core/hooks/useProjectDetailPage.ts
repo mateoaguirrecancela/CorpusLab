@@ -23,7 +23,7 @@ import {
   type ProjectDetail,
 } from '@/modules/project/shared/types/project';
 import { triggerBlobDownload } from '@/modules/project/shared/utils/fileDownloadUtils';
-import { normalizeCompletionPercentage } from '@/modules/project/shared/utils/projectUtils';
+import { normalizeCompletionPercentage } from '@/shared/utils/percentage';
 import { isPositiveId } from '@/modules/project/shared/utils/projectFormUtils';
 import { useLoadErrorMessage } from '@/shared/hooks/useLoadErrorMessage';
 

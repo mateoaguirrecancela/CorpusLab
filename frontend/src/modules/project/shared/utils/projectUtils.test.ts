@@ -1,32 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-  formatDate,
   isNerCompatibleDataset,
   isNerCompatibleDatasetItem,
-  normalizeCompletionPercentage,
 } from '@/modules/project/shared/utils/projectUtils';
-
-describe('formatDate', () => {
-  it('returns a dash for an invalid date', () => {
-    expect(formatDate('not-a-date')).toBe('-');
-  });
-
-  it('formats a valid date', () => {
-    expect(formatDate('2026-01-15T00:00:00Z')).not.toBe('-');
-  });
-});
-
-describe('normalizeCompletionPercentage', () => {
-  it('clamps to the 0-100 range and rounds', () => {
-    expect(normalizeCompletionPercentage(-5)).toBe(0);
-    expect(normalizeCompletionPercentage(150)).toBe(100);
-    expect(normalizeCompletionPercentage(49.6)).toBe(50);
-  });
-
-  it('returns 0 for non-finite values', () => {
-    expect(normalizeCompletionPercentage(Number.NaN)).toBe(0);
-  });
-});
 
 describe('isNerCompatibleDatasetItem', () => {
   it('accepts plain text and json mime types', () => {

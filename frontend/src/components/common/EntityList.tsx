@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { NameTile } from '@/components/common/NameTile';
 import { RoleBadge } from '@/components/common/RoleBadge';
 import { cn } from '@/shared/utils/cn';
+import { normalizeCompletionPercentage } from '@/shared/utils/percentage';
 import { Progress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -25,14 +26,6 @@ type EntityRowProps = Readonly<{
   /** Actions of the row. Use null to keep their space in the rows that have none. */
   trailing?: ReactNode;
 }>;
-
-function normalizeCompletionPercentage(value: number): number {
-  if (!Number.isFinite(value)) {
-    return 0;
-  }
-
-  return Math.min(100, Math.max(0, Math.round(value)));
-}
 
 /**
  * When there is room, the rows share the columns of the list: each one is as wide as its longest

@@ -15,7 +15,7 @@ import {
   type CsvLabelColumnValue,
 } from '@/modules/project/annotation/utils/annotationPageUtils';
 import { isPositiveId } from '@/modules/project/shared/utils/projectFormUtils';
-import { normalizeCompletionPercentage } from '@/modules/project/shared/utils/projectUtils';
+import { normalizeCompletionPercentage } from '@/shared/utils/percentage';
 
 export function useProjectAnnotationPage() {
   const navigate = useNavigate();
